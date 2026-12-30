@@ -79,7 +79,7 @@ const m13: ContentModule = {
             },
             {
               id: "m13-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "الفرق بين الاسمين المتشابهين: " }, { text: "Spoofing", style: "strong" }, { text: " هو تزييف الهوية، مثل عنوان المرسل. و" }, { text: "Phishing", style: "strong" }, { text: " هو خداع الإنسان ليعطي معلوماته، وكثيرًا ما يستعمل بريدًا مزيّفًا." }],
+              spans: [{ text: "الفرق بين الاسمين المتشابهين: " }, { text: "Spoofing", style: "strong" }, { text: " هو تزييف الهوية، مثل عنوان المرسل. و" }, { text: "Phishing", style: "strong" }, { text: " هو خداع الإنسان ليعطي معلوماته، وكثيرًا ما يستعمل بريدًا مزيّفًا. " }, { text: "البريد المزعج (Spam)", style: "strong" }, { text: ": رسائل كثيرة لم نطلبها، وغالبًا دعاية. " }, { text: "الفيروس (Virus)", style: "strong" }, { text: ": برنامج ضارّ يدخل الحاسوب وينتشر بنسخ نفسه." }],
             },
             {
               // ENRICHMENT: SVG of two table rows students often mix up — Session Hijacking seizes an already-open
@@ -170,6 +170,9 @@ const m13: ContentModule = {
             {
               id: "m13-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "القفل يعني أن الاتصال مشفّر فقط، ولا يعني أن الموقع صادق.", style: "strong" }, { text: " الموقع المزيّف يمكن أن يعرض قفلًا أيضًا، لذلك افحص اسم الموقع قبل كتابة كلمة المرور." }],
+            },
+            {
+              id: "m13-l01-p02-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "جدار الحماية (Firewall):", style: "strong" }, { text: " جهاز أو برنامج يفحص البيانات الداخلة والخارجة، ويسمح بها أو يمنعها حسب قواعد. لا يشفّر البيانات ولا يوزّع عناوين." }],
             },
             {
               // ENRICHMENT: SVG of the «SSL/TLS و HTTPS» card — browser ↔ server over an SSL/TLS-protected channel, and

@@ -8,7 +8,7 @@ import manifest from "./manifest";
 import { loadBundledModuleContent } from "../bundledModules";
 import type { ContentModule } from "../types";
 
-const CID = "791381b", OWN = ["m10", "m11"].map(m => CID + "-" + m);
+const CID = "791381b", OWN = ["m10", "m11", "m12"].map(m => CID + "-" + m);
 const load = () => Promise.all(manifest.modules.map(m => loadBundledModuleContent(CID, m.id)));
 const pages = (m: ContentModule) => m.lessons.flatMap(l => l.pages);
 const strings = (x: unknown): string[] => (typeof x === "string" ? [x] : x && typeof x === "object" ? Object.values(x).flatMap(strings) : []);

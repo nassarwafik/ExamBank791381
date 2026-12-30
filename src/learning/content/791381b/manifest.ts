@@ -54,7 +54,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p02",
@@ -66,7 +69,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p03",
@@ -78,7 +84,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p04",
@@ -90,7 +99,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p05",
@@ -102,7 +114,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p06",
@@ -114,7 +129,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p07",
@@ -126,7 +144,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p08",
@@ -138,7 +159,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p09",
@@ -150,7 +174,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p10",
@@ -162,7 +189,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p11",
@@ -174,7 +204,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نظام التشغيل والحاسوب 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p12",
@@ -186,7 +219,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p13",
@@ -198,7 +234,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنواع الشبكات وأشكال التوصيل 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p14",
@@ -210,7 +249,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p15",
@@ -222,7 +264,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p16",
@@ -234,7 +279,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أسماء المواقع والعناوين 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p17",
@@ -246,7 +294,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p18",
@@ -258,7 +309,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p19",
@@ -270,7 +324,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p20",
@@ -282,7 +339,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p21",
@@ -294,7 +354,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p22",
@@ -306,7 +369,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p23",
@@ -318,7 +384,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p24",
@@ -330,7 +399,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنواع الشبكات وأشكال التوصيل 2026"
+              ]
             },
             {
               "id": "791381b-m03-l02-p25",
@@ -342,7 +414,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2026"
+              ]
             }
           ]
         },
@@ -373,7 +448,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2026"
+              ]
             },
             {
               "id": "791381b-m03-l03-p03",
@@ -385,7 +463,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2026"
+              ]
             },
             {
               "id": "791381b-m03-l03-p04",
@@ -397,7 +478,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2026"
+              ]
             },
             {
               "id": "791381b-m03-l03-p05",
@@ -409,7 +493,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2026"
+              ]
             },
             {
               "id": "791381b-m03-l03-p06",
@@ -421,7 +508,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2026"
+              ]
             },
             {
               "id": "791381b-m03-l03-p07",
@@ -433,7 +523,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2026"
+              ]
             },
             {
               "id": "791381b-m03-l03-p08",
@@ -445,7 +538,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 15,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2026"
+              ]
             },
             {
               "id": "791381b-m03-l03-p09",
@@ -457,7 +553,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 16,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه 2026"
+              ]
             },
             {
               "id": "791381b-m03-l03-p10",
@@ -469,7 +568,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 17,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكول OSPF 2026"
+              ]
             },
             {
               "id": "791381b-m03-l03-p11",
@@ -481,7 +583,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 18,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكول OSPF 2026"
+              ]
             },
             {
               "id": "791381b-m03-l03-p12",
@@ -493,7 +598,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 19,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "ترجمة العناوين NAT 2026"
+              ]
             },
             {
               "id": "791381b-m03-l03-p13",
@@ -505,7 +613,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 20,
                 "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2026"
+              ]
             }
           ]
         }
@@ -551,7 +662,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 1,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p02",
@@ -563,7 +677,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 2,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p03",
@@ -575,7 +692,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 2,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنواع الشبكات وأشكال التوصيل 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p04",
@@ -587,7 +707,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 2,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p05",
@@ -599,7 +722,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 2,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p06",
@@ -611,7 +737,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 2,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p07",
@@ -623,7 +752,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 3,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p08",
@@ -635,7 +767,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 3,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p09",
@@ -647,7 +782,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 3,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p10",
@@ -659,7 +797,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 3,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p11",
@@ -671,7 +812,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p12",
@@ -683,7 +827,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p13",
@@ -695,7 +842,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p14",
@@ -707,7 +857,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p15",
@@ -719,7 +872,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p16",
@@ -731,7 +887,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p17",
@@ -743,7 +902,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p18",
@@ -755,7 +917,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p19",
@@ -767,7 +932,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أجهزة الشبكة 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p20",
@@ -779,7 +947,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p21",
@@ -791,7 +962,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2025"
+              ]
             },
             {
               "id": "791381b-m02-l02-p22",
@@ -803,7 +977,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه 2025"
+              ]
             }
           ]
         },
@@ -834,7 +1011,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2025"
+              ]
             },
             {
               "id": "791381b-m02-l03-p03",
@@ -846,7 +1026,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2025"
+              ]
             },
             {
               "id": "791381b-m02-l03-p04",
@@ -858,7 +1041,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2025"
+              ]
             },
             {
               "id": "791381b-m02-l03-p05",
@@ -870,7 +1056,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2025"
+              ]
             },
             {
               "id": "791381b-m02-l03-p06",
@@ -882,7 +1071,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2025"
+              ]
             },
             {
               "id": "791381b-m02-l03-p07",
@@ -894,7 +1086,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2025"
+              ]
             },
             {
               "id": "791381b-m02-l03-p08",
@@ -906,7 +1101,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قوائم الوصول ACL 2025"
+              ]
             },
             {
               "id": "791381b-m02-l03-p09",
@@ -918,7 +1116,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2025"
+              ]
             },
             {
               "id": "791381b-m02-l03-p10",
@@ -930,7 +1131,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكول OSPF 2025"
+              ]
             },
             {
               "id": "791381b-m02-l03-p11",
@@ -942,7 +1146,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "التوجيه الثابت 2025"
+              ]
             },
             {
               "id": "791381b-m02-l03-p12",
@@ -954,7 +1161,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 15,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكول OSPF 2025"
+              ]
             },
             {
               "id": "791381b-m02-l03-p13",
@@ -966,7 +1176,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 16,
                 "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه 2025"
+              ]
             }
           ]
         }
@@ -1012,7 +1225,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 2,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p02",
@@ -1024,7 +1240,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 3,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p03",
@@ -1036,7 +1255,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 3,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p04",
@@ -1048,7 +1270,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 3,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p05",
@@ -1060,7 +1285,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 3,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p06",
@@ -1072,7 +1300,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p07",
@@ -1084,7 +1315,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p08",
@@ -1096,7 +1330,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p09",
@@ -1108,7 +1345,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p10",
@@ -1120,7 +1360,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p11",
@@ -1132,7 +1375,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p12",
@@ -1144,7 +1390,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p13",
@@ -1156,7 +1405,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p14",
@@ -1168,7 +1420,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أجهزة الشبكة 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p15",
@@ -1180,7 +1435,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نظام التشغيل والحاسوب 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p16",
@@ -1192,7 +1450,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p17",
@@ -1204,7 +1465,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p18",
@@ -1216,7 +1480,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p19",
@@ -1228,7 +1495,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p20",
@@ -1240,7 +1510,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p21",
@@ -1252,7 +1525,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أجهزة الشبكة 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p22",
@@ -1264,7 +1540,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p23",
@@ -1276,7 +1555,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نظام التشغيل والحاسوب 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p24",
@@ -1288,7 +1570,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2024"
+              ]
             },
             {
               "id": "791381b-m01-l02-p25",
@@ -1300,7 +1585,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة 2024"
+              ]
             }
           ]
         },
@@ -1331,7 +1619,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2024"
+              ]
             },
             {
               "id": "791381b-m01-l03-p03",
@@ -1343,7 +1634,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2024"
+              ]
             },
             {
               "id": "791381b-m01-l03-p04",
@@ -1355,7 +1649,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2024"
+              ]
             },
             {
               "id": "791381b-m01-l03-p05",
@@ -1367,7 +1664,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أجهزة الشبكة 2024"
+              ]
             },
             {
               "id": "791381b-m01-l03-p06",
@@ -1379,7 +1679,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة 2024"
+              ]
             },
             {
               "id": "791381b-m01-l03-p07",
@@ -1391,7 +1694,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة 2024"
+              ]
             },
             {
               "id": "791381b-m01-l03-p08",
@@ -1403,7 +1709,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2024"
+              ]
             },
             {
               "id": "791381b-m01-l03-p09",
@@ -1415,7 +1724,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2024"
+              ]
             },
             {
               "id": "791381b-m01-l03-p10",
@@ -1427,7 +1739,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكولات طبقة النقل 2024"
+              ]
             },
             {
               "id": "791381b-m01-l03-p11",
@@ -1439,7 +1754,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2024"
+              ]
             },
             {
               "id": "791381b-m01-l03-p12",
@@ -1451,7 +1769,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكول OSPF 2024"
+              ]
             },
             {
               "id": "791381b-m01-l03-p13",
@@ -1463,7 +1784,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "التوجيه الثابت 2024"
+              ]
             },
             {
               "id": "791381b-m01-l03-p14",
@@ -1475,7 +1799,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2024"
+              ]
             },
             {
               "id": "791381b-m01-l03-p15",
@@ -1487,7 +1814,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قوائم الوصول ACL 2024"
+              ]
             },
             {
               "id": "791381b-m01-l03-p16",
@@ -1499,7 +1829,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2024"
+              ]
             },
             {
               "id": "791381b-m01-l03-p17",
@@ -1511,7 +1844,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 15,
                 "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "ربط المفاتيح، والتوجيه بين شبكات VLAN 2024"
+              ]
             }
           ]
         }
@@ -1557,7 +1893,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2023"
+              ]
             },
             {
               "id": "791381b-m04-l02-p02",
@@ -1569,7 +1908,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2023"
+              ]
             },
             {
               "id": "791381b-m04-l02-p03",
@@ -1581,7 +1923,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2023"
+              ]
             },
             {
               "id": "791381b-m04-l02-p04",
@@ -1593,7 +1938,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2023"
+              ]
             },
             {
               "id": "791381b-m04-l02-p05",
@@ -1605,7 +1953,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2023"
+              ]
             },
             {
               "id": "791381b-m04-l02-p06",
@@ -1617,7 +1968,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IPv6 2023"
+              ]
             },
             {
               "id": "791381b-m04-l02-p07",
@@ -1629,7 +1983,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ 2023"
+              ]
             },
             {
               "id": "791381b-m04-l02-p08",
@@ -1641,7 +1998,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2023"
+              ]
             },
             {
               "id": "791381b-m04-l02-p09",
@@ -1653,7 +2013,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2023"
+              ]
             },
             {
               "id": "791381b-m04-l02-p10",
@@ -1665,7 +2028,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2023"
+              ]
             },
             {
               "id": "791381b-m04-l02-p11",
@@ -1677,7 +2043,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2023"
+              ]
             },
             {
               "id": "791381b-m04-l02-p12",
@@ -1689,7 +2058,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه 2023"
+              ]
             }
           ]
         },
@@ -1708,7 +2080,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2023"
+              ]
             },
             {
               "id": "791381b-m04-l03-p02",
@@ -1720,7 +2095,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2023"
+              ]
             },
             {
               "id": "791381b-m04-l03-p03",
@@ -1732,7 +2110,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2023"
+              ]
             },
             {
               "id": "791381b-m04-l03-p04",
@@ -1744,7 +2125,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2023"
+              ]
             },
             {
               "id": "791381b-m04-l03-p05",
@@ -1756,7 +2140,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2023"
+              ]
             },
             {
               "id": "791381b-m04-l03-p06",
@@ -1768,7 +2155,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أجهزة الشبكة 2023"
+              ]
             },
             {
               "id": "791381b-m04-l03-p07",
@@ -1780,7 +2170,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2023"
+              ]
             },
             {
               "id": "791381b-m04-l03-p08",
@@ -1792,7 +2185,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2023"
+              ]
             },
             {
               "id": "791381b-m04-l03-p09",
@@ -1804,7 +2200,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2023"
+              ]
             },
             {
               "id": "791381b-m04-l03-p10",
@@ -1816,7 +2215,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكول OSPF 2023"
+              ]
             },
             {
               "id": "791381b-m04-l03-p11",
@@ -1828,7 +2230,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2023"
+              ]
             },
             {
               "id": "791381b-m04-l03-p12",
@@ -1840,7 +2245,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكة اللاسلكيّة 2023"
+              ]
             }
           ]
         },
@@ -1859,7 +2267,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قوائم الوصول ACL 2023"
+              ]
             },
             {
               "id": "791381b-m04-l04-p02",
@@ -1871,7 +2282,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكول OSPF 2023"
+              ]
             },
             {
               "id": "791381b-m04-l04-p03",
@@ -1883,7 +2297,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2023"
+              ]
             },
             {
               "id": "791381b-m04-l04-p04",
@@ -1895,7 +2312,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "حماية منافذ المفتاح 2023"
+              ]
             },
             {
               "id": "791381b-m04-l04-p05",
@@ -1907,7 +2327,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 16,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "ربط المفاتيح، والتوجيه بين شبكات VLAN 2023"
+              ]
             },
             {
               "id": "791381b-m04-l04-p06",
@@ -1919,7 +2342,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 16,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2023"
+              ]
             },
             {
               "id": "791381b-m04-l04-p07",
@@ -1931,7 +2357,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 17,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قوائم الوصول ACL 2023"
+              ]
             },
             {
               "id": "791381b-m04-l04-p08",
@@ -1943,7 +2372,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 17,
                 "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2023"
+              ]
             }
           ]
         }
@@ -1989,7 +2421,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 2,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2022"
+              ]
             },
             {
               "id": "791381b-m05-l02-p02",
@@ -2001,7 +2436,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 2,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2022"
+              ]
             },
             {
               "id": "791381b-m05-l02-p03",
@@ -2013,7 +2451,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 3,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2022"
+              ]
             },
             {
               "id": "791381b-m05-l02-p04",
@@ -2025,7 +2466,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 3,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2022"
+              ]
             },
             {
               "id": "791381b-m05-l02-p05",
@@ -2037,7 +2481,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 3,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2022"
+              ]
             },
             {
               "id": "791381b-m05-l02-p06",
@@ -2049,7 +2496,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 3,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2022"
+              ]
             },
             {
               "id": "791381b-m05-l02-p07",
@@ -2061,7 +2511,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2022"
+              ]
             },
             {
               "id": "791381b-m05-l02-p08",
@@ -2073,7 +2526,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2022"
+              ]
             },
             {
               "id": "791381b-m05-l02-p09",
@@ -2085,7 +2541,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2022"
+              ]
             },
             {
               "id": "791381b-m05-l02-p10",
@@ -2097,7 +2556,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2022"
+              ]
             },
             {
               "id": "791381b-m05-l02-p11",
@@ -2109,7 +2571,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2022"
+              ]
             },
             {
               "id": "791381b-m05-l02-p12",
@@ -2121,7 +2586,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2022"
+              ]
             }
           ]
         },
@@ -2140,7 +2608,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة 2022"
+              ]
             },
             {
               "id": "791381b-m05-l03-p02",
@@ -2152,7 +2623,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2022"
+              ]
             },
             {
               "id": "791381b-m05-l03-p03",
@@ -2164,7 +2638,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2022"
+              ]
             },
             {
               "id": "791381b-m05-l03-p04",
@@ -2176,7 +2653,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2022"
+              ]
             },
             {
               "id": "791381b-m05-l03-p05",
@@ -2188,7 +2668,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "التوجيه الثابت 2022"
+              ]
             },
             {
               "id": "791381b-m05-l03-p06",
@@ -2200,7 +2683,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكولات طبقة النقل 2022"
+              ]
             },
             {
               "id": "791381b-m05-l03-p07",
@@ -2212,7 +2698,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2022"
+              ]
             },
             {
               "id": "791381b-m05-l03-p08",
@@ -2224,7 +2713,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IPv6 2022"
+              ]
             },
             {
               "id": "791381b-m05-l03-p09",
@@ -2236,7 +2728,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "حماية منافذ المفتاح 2022"
+              ]
             },
             {
               "id": "791381b-m05-l03-p10",
@@ -2248,7 +2743,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2022"
+              ]
             },
             {
               "id": "791381b-m05-l03-p11",
@@ -2260,7 +2758,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2022"
+              ]
             },
             {
               "id": "791381b-m05-l03-p12",
@@ -2272,7 +2773,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه 2022"
+              ]
             }
           ]
         },
@@ -2291,7 +2795,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2022"
+              ]
             },
             {
               "id": "791381b-m05-l04-p02",
@@ -2303,7 +2810,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2022"
+              ]
             },
             {
               "id": "791381b-m05-l04-p03",
@@ -2315,7 +2825,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكول OSPF 2022"
+              ]
             },
             {
               "id": "791381b-m05-l04-p04",
@@ -2327,7 +2840,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قوائم الوصول ACL 2022"
+              ]
             },
             {
               "id": "791381b-m05-l04-p05",
@@ -2339,7 +2855,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 15,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2022"
+              ]
             },
             {
               "id": "791381b-m05-l04-p06",
@@ -2351,7 +2870,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 16,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "التوجيه الثابت 2022"
+              ]
             },
             {
               "id": "791381b-m05-l04-p07",
@@ -2363,7 +2885,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 17,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2022"
+              ]
             },
             {
               "id": "791381b-m05-l04-p08",
@@ -2375,7 +2900,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 17,
                 "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قوائم الوصول ACL 2022"
+              ]
             }
           ]
         }
@@ -2421,7 +2949,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة 2021"
+              ]
             },
             {
               "id": "791381b-m06-l02-p02",
@@ -2433,7 +2964,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة 2021"
+              ]
             },
             {
               "id": "791381b-m06-l02-p03",
@@ -2445,7 +2979,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2021"
+              ]
             },
             {
               "id": "791381b-m06-l02-p04",
@@ -2457,7 +2994,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2021"
+              ]
             },
             {
               "id": "791381b-m06-l02-p05",
@@ -2469,7 +3009,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أجهزة الشبكة 2021"
+              ]
             },
             {
               "id": "791381b-m06-l02-p06",
@@ -2481,7 +3024,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "حماية منافذ المفتاح 2021"
+              ]
             },
             {
               "id": "791381b-m06-l02-p07",
@@ -2493,7 +3039,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2021"
+              ]
             },
             {
               "id": "791381b-m06-l02-p08",
@@ -2505,7 +3054,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2021"
+              ]
             },
             {
               "id": "791381b-m06-l02-p09",
@@ -2517,7 +3069,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2021"
+              ]
             },
             {
               "id": "791381b-m06-l02-p10",
@@ -2529,7 +3084,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكول OSPF 2021"
+              ]
             },
             {
               "id": "791381b-m06-l02-p11",
@@ -2541,7 +3099,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2021"
+              ]
             },
             {
               "id": "791381b-m06-l02-p12",
@@ -2553,7 +3114,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2021"
+              ]
             }
           ]
         },
@@ -2572,7 +3136,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p02",
@@ -2584,7 +3151,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكول OSPF 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p03",
@@ -2596,7 +3166,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p04",
@@ -2608,7 +3181,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p05",
@@ -2620,7 +3196,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p06",
@@ -2632,7 +3211,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكولات طبقة النقل 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p07",
@@ -2644,7 +3226,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p08",
@@ -2656,7 +3241,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p09",
@@ -2668,7 +3256,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "حماية منافذ المفتاح 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p10",
@@ -2680,7 +3271,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p11",
@@ -2692,7 +3286,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p12",
@@ -2704,7 +3301,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p13",
@@ -2716,7 +3316,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p14",
@@ -2728,7 +3331,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IPv6 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p15",
@@ -2740,7 +3346,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p16",
@@ -2752,7 +3361,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أجهزة الشبكة 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p17",
@@ -2764,7 +3376,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أجهزة الشبكة 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p18",
@@ -2776,7 +3391,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p19",
@@ -2788,7 +3406,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 16,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكول OSPF 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p20",
@@ -2800,7 +3421,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 16,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p21",
@@ -2812,7 +3436,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 17,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "التوجيه الثابت 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p22",
@@ -2824,7 +3451,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 17,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "التوجيه الثابت 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p23",
@@ -2836,7 +3466,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 18,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكول OSPF 2021"
+              ]
             },
             {
               "id": "791381b-m06-l03-p24",
@@ -2848,7 +3481,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 18,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكول OSPF 2021"
+              ]
             }
           ]
         },
@@ -2867,7 +3503,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 19,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قوائم الوصول ACL 2021"
+              ]
             },
             {
               "id": "791381b-m06-l04-p02",
@@ -2879,7 +3518,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 19,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أمان الشبكة والهجمات 2021"
+              ]
             },
             {
               "id": "791381b-m06-l04-p03",
@@ -2891,7 +3533,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 20,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "حماية منافذ المفتاح 2021"
+              ]
             },
             {
               "id": "791381b-m06-l04-p04",
@@ -2903,7 +3548,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 20,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قوائم الوصول ACL 2021"
+              ]
             },
             {
               "id": "791381b-m06-l04-p05",
@@ -2915,7 +3563,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 20,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IPv6 2021"
+              ]
             },
             {
               "id": "791381b-m06-l04-p06",
@@ -2927,7 +3578,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 21,
                 "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة 2021"
+              ]
             }
           ]
         }
@@ -2973,7 +3627,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2021"
+              ]
             },
             {
               "id": "791381b-m07-l02-p02",
@@ -2985,7 +3642,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2021"
+              ]
             },
             {
               "id": "791381b-m07-l02-p03",
@@ -2997,7 +3657,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أجهزة الشبكة 2021"
+              ]
             },
             {
               "id": "791381b-m07-l02-p04",
@@ -3009,7 +3672,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2021"
+              ]
             },
             {
               "id": "791381b-m07-l02-p05",
@@ -3021,7 +3687,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2021"
+              ]
             },
             {
               "id": "791381b-m07-l02-p06",
@@ -3033,7 +3702,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2021"
+              ]
             },
             {
               "id": "791381b-m07-l02-p07",
@@ -3045,7 +3717,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2021"
+              ]
             },
             {
               "id": "791381b-m07-l02-p08",
@@ -3057,7 +3732,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2021"
+              ]
             },
             {
               "id": "791381b-m07-l02-p09",
@@ -3069,7 +3747,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2021"
+              ]
             },
             {
               "id": "791381b-m07-l02-p10",
@@ -3081,7 +3762,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2021"
+              ]
             },
             {
               "id": "791381b-m07-l02-p11",
@@ -3093,7 +3777,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2021"
+              ]
             },
             {
               "id": "791381b-m07-l02-p12",
@@ -3105,7 +3792,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2021"
+              ]
             }
           ]
         },
@@ -3124,7 +3814,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p02",
@@ -3136,7 +3829,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكول OSPF 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p03",
@@ -3148,7 +3844,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p04",
@@ -3160,7 +3859,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "التوجيه الثابت 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p05",
@@ -3172,7 +3874,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p06",
@@ -3184,7 +3889,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p07",
@@ -3196,7 +3904,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p08",
@@ -3208,7 +3919,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p09",
@@ -3220,7 +3934,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p10",
@@ -3232,7 +3949,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكولات طبقة النقل 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p11",
@@ -3244,7 +3964,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p12",
@@ -3256,7 +3979,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p13",
@@ -3268,7 +3994,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IPv6 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p14",
@@ -3280,7 +4009,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p15",
@@ -3292,7 +4024,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p16",
@@ -3304,7 +4039,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكة الواسعة WAN 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p17",
@@ -3316,7 +4054,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكة الواسعة WAN 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p18",
@@ -3328,7 +4069,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 15,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p19",
@@ -3340,7 +4084,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 16,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p20",
@@ -3352,7 +4099,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 16,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p21",
@@ -3364,7 +4114,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 16,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p22",
@@ -3376,7 +4129,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 16,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p23",
@@ -3388,7 +4144,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 17,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
+              ]
             },
             {
               "id": "791381b-m07-l03-p24",
@@ -3400,7 +4159,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 17,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
+              ]
             }
           ]
         },
@@ -3419,7 +4181,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 18,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2021"
+              ]
             },
             {
               "id": "791381b-m07-l04-p02",
@@ -3431,7 +4196,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 19,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2021"
+              ]
             },
             {
               "id": "791381b-m07-l04-p03",
@@ -3443,7 +4211,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 19,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "التوجيه الثابت 2021"
+              ]
             },
             {
               "id": "791381b-m07-l04-p04",
@@ -3455,7 +4226,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 21,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "حماية منافذ المفتاح 2021"
+              ]
             },
             {
               "id": "791381b-m07-l04-p05",
@@ -3467,7 +4241,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 22,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
+              ]
             },
             {
               "id": "791381b-m07-l04-p06",
@@ -3479,7 +4256,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 22,
                 "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2021"
+              ]
             }
           ]
         }
@@ -3525,7 +4305,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2020"
+              ]
             },
             {
               "id": "791381b-m08-l02-p02",
@@ -3537,7 +4320,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2020"
+              ]
             },
             {
               "id": "791381b-m08-l02-p03",
@@ -3549,7 +4335,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ 2020"
+              ]
             },
             {
               "id": "791381b-m08-l02-p04",
@@ -3561,7 +4350,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2020"
+              ]
             },
             {
               "id": "791381b-m08-l02-p05",
@@ -3573,7 +4365,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2020"
+              ]
             },
             {
               "id": "791381b-m08-l02-p06",
@@ -3585,7 +4380,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2020"
+              ]
             },
             {
               "id": "791381b-m08-l02-p07",
@@ -3597,7 +4395,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "ربط المفاتيح، والتوجيه بين شبكات VLAN 2020"
+              ]
             },
             {
               "id": "791381b-m08-l02-p08",
@@ -3609,7 +4410,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2020"
+              ]
             },
             {
               "id": "791381b-m08-l02-p09",
@@ -3621,7 +4425,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2020"
+              ]
             },
             {
               "id": "791381b-m08-l02-p10",
@@ -3633,7 +4440,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2020"
+              ]
             }
           ]
         },
@@ -3652,7 +4462,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2020"
+              ]
             },
             {
               "id": "791381b-m08-l03-p02",
@@ -3664,7 +4477,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2020"
+              ]
             },
             {
               "id": "791381b-m08-l03-p03",
@@ -3676,7 +4492,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2020"
+              ]
             },
             {
               "id": "791381b-m08-l03-p04",
@@ -3688,7 +4507,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2020"
+              ]
             },
             {
               "id": "791381b-m08-l03-p05",
@@ -3700,7 +4522,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IPv6 2020"
+              ]
             },
             {
               "id": "791381b-m08-l03-p06",
@@ -3712,7 +4537,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IPv6 2020"
+              ]
             },
             {
               "id": "791381b-m08-l03-p07",
@@ -3724,7 +4552,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2020"
+              ]
             },
             {
               "id": "791381b-m08-l03-p08",
@@ -3736,7 +4567,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2020"
+              ]
             },
             {
               "id": "791381b-m08-l03-p09",
@@ -3748,7 +4582,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة 2020"
+              ]
             },
             {
               "id": "791381b-m08-l03-p10",
@@ -3760,7 +4597,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2020"
+              ]
             },
             {
               "id": "791381b-m08-l03-p11",
@@ -3772,7 +4612,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكة اللاسلكيّة 2020"
+              ]
             },
             {
               "id": "791381b-m08-l03-p12",
@@ -3784,7 +4627,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكة اللاسلكيّة 2020"
+              ]
             },
             {
               "id": "791381b-m08-l03-p13",
@@ -3796,7 +4642,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه 2020"
+              ]
             }
           ]
         },
@@ -3815,7 +4664,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 17,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "حماية منافذ المفتاح 2020"
+              ]
             },
             {
               "id": "791381b-m08-l04-p02",
@@ -3827,7 +4679,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 18,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قوائم الوصول ACL 2020"
+              ]
             },
             {
               "id": "791381b-m08-l04-p03",
@@ -3839,7 +4694,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 19,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قوائم الوصول ACL 2020"
+              ]
             },
             {
               "id": "791381b-m08-l04-p04",
@@ -3851,7 +4709,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 19,
                 "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة 2020"
+              ]
             }
           ]
         }
@@ -3897,7 +4758,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2019"
+              ]
             },
             {
               "id": "791381b-m09-l02-p02",
@@ -3909,7 +4773,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2019"
+              ]
             },
             {
               "id": "791381b-m09-l02-p03",
@@ -3921,7 +4788,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 4,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2019"
+              ]
             },
             {
               "id": "791381b-m09-l02-p04",
@@ -3933,7 +4803,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص 2019"
+              ]
             },
             {
               "id": "791381b-m09-l02-p05",
@@ -3945,7 +4818,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2019"
+              ]
             },
             {
               "id": "791381b-m09-l02-p06",
@@ -3957,7 +4833,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أجهزة الشبكة 2019"
+              ]
             },
             {
               "id": "791381b-m09-l02-p07",
@@ -3969,7 +4848,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 5,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات 2019"
+              ]
             },
             {
               "id": "791381b-m09-l02-p08",
@@ -3981,7 +4863,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل 2019"
+              ]
             },
             {
               "id": "791381b-m09-l02-p09",
@@ -3993,7 +4878,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الكوابل ووسائط الاتصال 2019"
+              ]
             },
             {
               "id": "791381b-m09-l02-p10",
@@ -4005,7 +4893,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 6,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2019"
+              ]
             }
           ]
         },
@@ -4024,7 +4915,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الكوابل ووسائط الاتصال 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p02",
@@ -4036,7 +4930,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p03",
@@ -4048,7 +4945,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 7,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p04",
@@ -4060,7 +4960,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p05",
@@ -4072,7 +4975,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p06",
@@ -4084,7 +4990,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 8,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p07",
@@ -4096,7 +5005,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أمان الشبكة والهجمات 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p08",
@@ -4108,7 +5020,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p09",
@@ -4120,7 +5035,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 9,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "ترجمة العناوين NAT 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p10",
@@ -4132,7 +5050,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p11",
@@ -4144,7 +5065,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p12",
@@ -4156,7 +5080,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 10,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p13",
@@ -4168,7 +5095,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p14",
@@ -4180,7 +5110,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p15",
@@ -4192,7 +5125,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 11,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أنواع الشبكات وأشكال التوصيل 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p16",
@@ -4204,7 +5140,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "التوجيه الثابت 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p17",
@@ -4216,7 +5155,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p18",
@@ -4228,7 +5170,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 12,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الشبكة اللاسلكيّة 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p19",
@@ -4240,7 +5185,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "قوائم الوصول ACL 2019"
+              ]
             },
             {
               "id": "791381b-m09-l03-p20",
@@ -4252,7 +5200,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 13,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP 2019"
+              ]
             }
           ]
         },
@@ -4271,7 +5222,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 14,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "نشر تعريف شبكات VLAN بين المفاتيح 2019"
+              ]
             },
             {
               "id": "791381b-m09-l04-p02",
@@ -4283,7 +5237,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 15,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "أجهزة الشبكة 2019"
+              ]
             },
             {
               "id": "791381b-m09-l04-p03",
@@ -4295,7 +5252,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 16,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "ربط المفاتيح، والتوجيه بين شبكات VLAN 2019"
+              ]
             },
             {
               "id": "791381b-m09-l04-p04",
@@ -4307,7 +5267,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 16,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا 2019"
+              ]
             },
             {
               "id": "791381b-m09-l04-p05",
@@ -4319,7 +5282,10 @@ const manifest: LearningCourseManifest = {
                 "pdfPageStart": 17,
                 "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
                 "exam": "official"
-              }
+              },
+              "keywords": [
+                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ 2019"
+              ]
             }
           ]
         }
@@ -4363,7 +5329,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 4"
-              }
+              },
+              "keywords": [
+                "أجهزة الشبكة"
+              ]
             },
             {
               "id": "791381b-m10-l02-p02",
@@ -4374,7 +5343,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 2,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 1"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها"
+              ]
             },
             {
               "id": "791381b-m10-l02-p03",
@@ -4385,7 +5357,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 1"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع"
+              ]
             },
             {
               "id": "791381b-m10-l02-p04",
@@ -4396,7 +5371,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 2"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ"
+              ]
             },
             {
               "id": "791381b-m10-l02-p05",
@@ -4407,7 +5385,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 3"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع"
+              ]
             },
             {
               "id": "791381b-m10-l02-p06",
@@ -4418,7 +5399,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 4"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع"
+              ]
             },
             {
               "id": "791381b-m10-l02-p07",
@@ -4429,7 +5413,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 20"
-              }
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا"
+              ]
             },
             {
               "id": "791381b-m10-l02-p08",
@@ -4440,7 +5427,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 23"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP"
+              ]
             },
             {
               "id": "791381b-m10-l02-p09",
@@ -4451,7 +5441,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 1,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 1"
-              }
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها"
+              ]
             },
             {
               "id": "791381b-m10-l02-p10",
@@ -4462,7 +5455,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 24"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات"
+              ]
             },
             {
               "id": "791381b-m10-l02-p11",
@@ -4473,7 +5469,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 16"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP"
+              ]
             },
             {
               "id": "791381b-m10-l02-p12",
@@ -4484,7 +5483,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 18"
-              }
+              },
+              "keywords": [
+                "بروتوكولات طبقة النقل"
+              ]
             },
             {
               "id": "791381b-m10-l02-p13",
@@ -4495,7 +5497,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 هـ"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين"
+              ]
             },
             {
               "id": "791381b-m10-l02-p14",
@@ -4506,7 +5511,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 18"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل"
+              ]
             }
           ]
         },
@@ -4524,7 +5532,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 25 د"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN"
+              ]
             },
             {
               "id": "791381b-m10-l03-p02",
@@ -4535,7 +5546,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 17,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 32"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN"
+              ]
             },
             {
               "id": "791381b-m10-l03-p03",
@@ -4546,7 +5560,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 17"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل"
+              ]
             },
             {
               "id": "791381b-m10-l03-p04",
@@ -4557,7 +5574,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 23"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل"
+              ]
             },
             {
               "id": "791381b-m10-l03-p05",
@@ -4568,7 +5588,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 أ"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN"
+              ]
             },
             {
               "id": "791381b-m10-l03-p06",
@@ -4579,7 +5602,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 د"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات"
+              ]
             },
             {
               "id": "791381b-m10-l03-p07",
@@ -4590,7 +5616,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 5 أ"
-              }
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN"
+              ]
             }
           ]
         }
@@ -4634,7 +5663,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 21"
-              }
+              },
+              "keywords": [
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص"
+              ]
             },
             {
               "id": "791381b-m11-l02-p02",
@@ -4645,7 +5677,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 18"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين"
+              ]
             },
             {
               "id": "791381b-m11-l02-p03",
@@ -4656,7 +5691,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 10"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع"
+              ]
             },
             {
               "id": "791381b-m11-l02-p04",
@@ -4667,7 +5705,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 7"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين"
+              ]
             },
             {
               "id": "791381b-m11-l02-p05",
@@ -4678,7 +5719,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 4"
-              }
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع"
+              ]
             },
             {
               "id": "791381b-m11-l02-p06",
@@ -4689,7 +5733,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 6"
-              }
+              },
+              "keywords": [
+                "عناوين IPv6"
+              ]
             },
             {
               "id": "791381b-m11-l02-p07",
@@ -4700,7 +5747,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 14"
-              }
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP"
+              ]
             },
             {
               "id": "791381b-m11-l02-p08",
@@ -4711,7 +5761,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 11"
-              }
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات"
+              ]
             },
             {
               "id": "791381b-m11-l02-p09",
@@ -4722,7 +5775,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 2 أ"
-              }
+              },
+              "keywords": [
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص"
+              ]
             },
             {
               "id": "791381b-m11-l02-p10",
@@ -4733,7 +5789,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 19"
-              }
+              },
+              "keywords": [
+                "أجهزة الشبكة"
+              ]
             },
             {
               "id": "791381b-m11-l02-p11",
@@ -4744,7 +5803,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 1 أ"
-              }
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ"
+              ]
             },
             {
               "id": "791381b-m11-l02-p12",
@@ -4755,7 +5817,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 هـ"
-              }
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين"
+              ]
             },
             {
               "id": "791381b-m11-l02-p13",
@@ -4766,7 +5831,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 25"
-              }
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة"
+              ]
             },
             {
               "id": "791381b-m11-l02-p14",
@@ -4777,7 +5845,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 5"
-              }
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل"
+              ]
             }
           ]
         },
@@ -4795,7 +5866,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 13"
-              }
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل"
+              ]
             },
             {
               "id": "791381b-m11-l03-p02",
@@ -4806,7 +5880,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 13"
-              }
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه"
+              ]
             },
             {
               "id": "791381b-m11-l03-p03",
@@ -4817,7 +5894,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 6"
-              }
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه"
+              ]
             },
             {
               "id": "791381b-m11-l03-p04",
@@ -4828,7 +5908,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ي ب"
-              }
+              },
+              "keywords": [
+                "التوجيه الثابت"
+              ]
             },
             {
               "id": "791381b-m11-l03-p05",
@@ -4839,7 +5922,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 16,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 ي ب"
-              }
+              },
+              "keywords": [
+                "بروتوكول OSPF"
+              ]
             },
             {
               "id": "791381b-m11-l03-p06",
@@ -4850,7 +5936,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 20,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 7 د"
-              }
+              },
+              "keywords": [
+                "قوائم الوصول ACL"
+              ]
             },
             {
               "id": "791381b-m11-l03-p07",
@@ -4861,7 +5950,10 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 4 د"
-              }
+              },
+              "keywords": [
+                "ترجمة العناوين NAT"
+              ]
             },
             {
               "id": "791381b-m11-l03-p08",
@@ -4872,7 +5964,1663 @@ const manifest: LearningCourseManifest = {
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
                 "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 17"
+              },
+              "keywords": [
+                "التوجيه الثابت"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "791381b-m12",
+      "title": "تدريب حسب النمط — من إعداد الكتاب",
+      "order": 12,
+      "lessons": [
+        {
+          "id": "791381b-m12-l01",
+          "title": "دليل التدريب",
+          "order": 1,
+          "pages": [
+            {
+              "id": "791381b-m12-l01-p01",
+              "title": "كيف تتدرّب؟",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 1,
+                "sourceNote": "امتحان تدريبي من إعداد الكتاب، وليس امتحان بجروت"
               }
+            },
+            {
+              "id": "791381b-m12-l01-p02",
+              "title": "أين يظهر كل موضوع في الامتحانات؟",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 1,
+                "sourceNote": "امتحان تدريبي من إعداد الكتاب، وليس امتحان بجروت"
+              }
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l02",
+          "title": "أنواع الشبكات وأشكال التوصيل",
+          "order": 2,
+          "pages": [
+            {
+              "id": "791381b-m12-l02-p01",
+              "title": "تدريب 1 — من يعطي الخدمة في الشبكة؟",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 7,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 12"
+              },
+              "keywords": [
+                "أنواع الشبكات وأشكال التوصيل"
+              ]
+            },
+            {
+              "id": "791381b-m12-l02-p02",
+              "title": "تدريب 2 — شبكة لعيادة تكبر",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 2,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 3"
+              },
+              "keywords": [
+                "أنواع الشبكات وأشكال التوصيل"
+              ]
+            },
+            {
+              "id": "791381b-m12-l02-p03",
+              "title": "تدريب 3 — شكل التوصيل ومكان العطل",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 11,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 23"
+              },
+              "keywords": [
+                "أنواع الشبكات وأشكال التوصيل"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l03",
+          "title": "الكوابل ووسائط الاتصال",
+          "order": 3,
+          "pages": [
+            {
+              "id": "791381b-m12-l03-p01",
+              "title": "تدريب 1 — ما الذي يوجد داخل كل كابل؟",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 6,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 2 د"
+              },
+              "keywords": [
+                "الكوابل ووسائط الاتصال"
+              ]
+            },
+            {
+              "id": "791381b-m12-l03-p02",
+              "title": "تدريب 2 — أيّ كابل لكل جهازين؟",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 7,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 3 أ"
+              },
+              "keywords": [
+                "الكوابل ووسائط الاتصال"
+              ]
+            },
+            {
+              "id": "791381b-m12-l03-p03",
+              "title": "تدريب 3 — تخطيط الكوابل في مصنع",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 6,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 2 د"
+              },
+              "keywords": [
+                "الكوابل ووسائط الاتصال"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l04",
+          "title": "أجهزة الشبكة",
+          "order": 4,
+          "pages": [
+            {
+              "id": "791381b-m12-l04-p01",
+              "title": "تدريب 1 — من يقوم بكل عمل؟",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 5,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 1 هـ"
+              },
+              "keywords": [
+                "أجهزة الشبكة"
+              ]
+            },
+            {
+              "id": "791381b-m12-l04-p02",
+              "title": "تدريب 2 — جدول العناوين في SW-LIB",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 9,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 18"
+              },
+              "keywords": [
+                "أجهزة الشبكة"
+              ]
+            },
+            {
+              "id": "791381b-m12-l04-p03",
+              "title": "تدريب 3 — كم حاسوبًا تصل إليه الرسالة؟",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 15,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 7 ب"
+              },
+              "keywords": [
+                "أجهزة الشبكة"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l05",
+          "title": "عنوان الجهاز في الشبكة المحلّيّة، والإطارات",
+          "order": 5,
+          "pages": [
+            {
+              "id": "791381b-m12-l05-p01",
+              "title": "تدريب 1 — بطاقتان من المصنع نفسه",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 5,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 5"
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات"
+              ]
+            },
+            {
+              "id": "791381b-m12-l05-p02",
+              "title": "تدريب 2 — إطار يصل إلى مفتاح المكتبة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 14,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ط و"
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات"
+              ]
+            },
+            {
+              "id": "791381b-m12-l05-p03",
+              "title": "تدريب 3 — عناوين الإطار قبل الراوتر وبعده",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 15,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 29"
+              },
+              "keywords": [
+                "عنوان الجهاز في الشبكة المحلّيّة، والإطارات"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l06",
+          "title": "نظام التشغيل والحاسوب",
+          "order": 6,
+          "pages": [
+            {
+              "id": "791381b-m12-l06-p01",
+              "title": "تدريب 1 — نظام، أم برنامج، أم قطعة؟",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 6,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 15"
+              },
+              "keywords": [
+                "نظام التشغيل والحاسوب"
+              ]
+            },
+            {
+              "id": "791381b-m12-l06-p02",
+              "title": "تدريب 2 — بلديّة تختار نظامًا",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 7,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 10"
+              },
+              "keywords": [
+                "نظام التشغيل والحاسوب"
+              ]
+            },
+            {
+              "id": "791381b-m12-l06-p03",
+              "title": "تدريب 3 — تبديل قرص في حاسوب المختبر",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 8,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 23"
+              },
+              "keywords": [
+                "نظام التشغيل والحاسوب"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l07",
+          "title": "نموذج OSI ونموذج TCP/IP",
+          "order": 7,
+          "pages": [
+            {
+              "id": "791381b-m12-l07-p01",
+              "title": "تدريب 1 — رقم طبقة لبروتوكول",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 10,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 4 هـ"
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP"
+              ]
+            },
+            {
+              "id": "791381b-m12-l07-p02",
+              "title": "تدريب 2 — ماذا يفعل الخادم عند الاستلام",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 17,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 31"
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP"
+              ]
+            },
+            {
+              "id": "791381b-m12-l07-p03",
+              "title": "تدريب 3 — في أيّ طبقة الخلل",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 4,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 7"
+              },
+              "keywords": [
+                "نموذج OSI ونموذج TCP/IP"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l08",
+          "title": "بروتوكولات الشبكة المحلّيّة ورسائل الفحص",
+          "order": 8,
+          "pages": [
+            {
+              "id": "791381b-m12-l08-p01",
+              "title": "تدريب 1 — حاسوب يبحث عن الطابعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 7,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 21"
+              },
+              "keywords": [
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص"
+              ]
+            },
+            {
+              "id": "791381b-m12-l08-p02",
+              "title": "تدريب 2 — ماذا دخل إلى جدول ARP",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 11,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 و"
+              },
+              "keywords": [
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص"
+              ]
+            },
+            {
+              "id": "791381b-m12-l08-p03",
+              "title": "تدريب 3 — من الأمر ping حتى أوّل ردّ",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 9,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ج"
+              },
+              "keywords": [
+                "بروتوكولات الشبكة المحلّيّة ورسائل الفحص"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l09",
+          "title": "بروتوكولات طبقة النقل",
+          "order": 9,
+          "pages": [
+            {
+              "id": "791381b-m12-l09-p01",
+              "title": "تدريب 1 — رسالة ناقصة في فتح اتّصال",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 10,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 3 و"
+              },
+              "keywords": [
+                "بروتوكولات طبقة النقل"
+              ]
+            },
+            {
+              "id": "791381b-m12-l09-p02",
+              "title": "تدريب 2 — أيّ بروتوكول نقل يناسب الخدمة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 8,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 18"
+              },
+              "keywords": [
+                "بروتوكولات طبقة النقل"
+              ]
+            },
+            {
+              "id": "791381b-m12-l09-p03",
+              "title": "تدريب 3 — كم وصل وكم أُرسل",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 11,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ط"
+              },
+              "keywords": [
+                "بروتوكولات طبقة النقل"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l10",
+          "title": "البروتوكولات وأرقام المنافذ",
+          "order": 10,
+          "pages": [
+            {
+              "id": "791381b-m12-l10-p01",
+              "title": "تدريب 1 — رسالة تخرج من برنامج البريد",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 3,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 2"
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ"
+              ]
+            },
+            {
+              "id": "791381b-m12-l10-p02",
+              "title": "تدريب 2 — خدمات بحسب رقم المنفذ",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 4,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 1 أ"
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ"
+              ]
+            },
+            {
+              "id": "791381b-m12-l10-p03",
+              "title": "تدريب 3 — جدار حماية يوقف التصفّح",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 12,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 ح"
+              },
+              "keywords": [
+                "البروتوكولات وأرقام المنافذ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l11",
+          "title": "أنظمة العدّ والتحويل بينها",
+          "order": 11,
+          "pages": [
+            {
+              "id": "791381b-m12-l11-p01",
+              "title": "تدريب 1 — من عشري إلى ثنائي",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 2,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 1"
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها"
+              ]
+            },
+            {
+              "id": "791381b-m12-l11-p02",
+              "title": "تدريب 2 — خانتان من عنوان MAC",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 1,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 1"
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها"
+              ]
+            },
+            {
+              "id": "791381b-m12-l11-p03",
+              "title": "تدريب 3 — جزء المضيف وعنوان كامل بالثنائي",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 6,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 18"
+              },
+              "keywords": [
+                "أنظمة العدّ والتحويل بينها"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l12",
+          "title": "عناوين IP: المبنى والفئات والأنواع",
+          "order": 12,
+          "pages": [
+            {
+              "id": "791381b-m12-l12-p01",
+              "title": "تدريب 1 — تصنيف عناوين إلى فئات",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 3,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 10"
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع"
+              ]
+            },
+            {
+              "id": "791381b-m12-l12-p02",
+              "title": "تدريب 2 — عناوين لها عمل خاصّ",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 4,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 1"
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع"
+              ]
+            },
+            {
+              "id": "791381b-m12-l12-p03",
+              "title": "تدريب 3 — حاسوب مختبر بلا إنترنت",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 3,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 4"
+              },
+              "keywords": [
+                "عناوين IP: المبنى والفئات والأنواع"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l13",
+          "title": "قناع الشبكة وتقسيم العناوين",
+          "order": 13,
+          "pages": [
+            {
+              "id": "791381b-m12-l13-p01",
+              "title": "تدريب 1 — عنوان الشبكة لطابعة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 7,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 18"
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين"
+              ]
+            },
+            {
+              "id": "791381b-m12-l13-p02",
+              "title": "تدريب 2 — قناع لمئة كاميرا",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 10,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 هـ"
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين"
+              ]
+            },
+            {
+              "id": "791381b-m12-l13-p03",
+              "title": "تدريب 3 — حاسوب لا يصل إلى البوّابة",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 12,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 25 ب"
+              },
+              "keywords": [
+                "قناع الشبكة وتقسيم العناوين"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l14",
+          "title": "عناوين IPv6",
+          "order": 14,
+          "pages": [
+            {
+              "id": "791381b-m12-l14-p01",
+              "title": "تدريب 1 — هل العنوان مكتوب حسب القواعد؟",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 9,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 4 ج"
+              },
+              "keywords": [
+                "عناوين IPv6"
+              ]
+            },
+            {
+              "id": "791381b-m12-l14-p02",
+              "title": "تدريب 2 — أقصر كتابة لعنوانين",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 5,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 6"
+              },
+              "keywords": [
+                "عناوين IPv6"
+              ]
+            },
+            {
+              "id": "791381b-m12-l14-p03",
+              "title": "تدريب 3 — كتابة كاملة واختصار فيه خطأ",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 20,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 7 هـ"
+              },
+              "keywords": [
+                "عناوين IPv6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l15",
+          "title": "توزيع العناوين تلقائيًّا",
+          "order": 15,
+          "pages": [
+            {
+              "id": "791381b-m12-l15-p01",
+              "title": "تدريب 1 — وظيفة كل أمر في الخادم",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 4,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 1 ج"
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا"
+              ]
+            },
+            {
+              "id": "791381b-m12-l15-p02",
+              "title": "تدريب 2 — خادم عناوين لقاعة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 16,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 7 د"
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا"
+              ]
+            },
+            {
+              "id": "791381b-m12-l15-p03",
+              "title": "تدريب 3 — خلل في خادم العناوين",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 16,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 30"
+              },
+              "keywords": [
+                "توزيع العناوين تلقائيًّا"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l16",
+          "title": "أسماء المواقع والعناوين",
+          "order": 16,
+          "pages": [
+            {
+              "id": "791381b-m12-l16-p01",
+              "title": "تدريب 1 — ماذا يحدث قبل فتح موقع",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 11,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ح"
+              },
+              "keywords": [
+                "أسماء المواقع والعناوين"
+              ]
+            },
+            {
+              "id": "791381b-m12-l16-p02",
+              "title": "تدريب 2 — فحص اسم من شاشة الأوامر",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 8,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 15"
+              },
+              "keywords": [
+                "أسماء المواقع والعناوين"
+              ]
+            },
+            {
+              "id": "791381b-m12-l16-p03",
+              "title": "تدريب 3 — حاسوب واحد لا يفتح المواقع",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 12,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 ح"
+              },
+              "keywords": [
+                "أسماء المواقع والعناوين"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l17",
+          "title": "أوامر الفحص واكتشاف الخلل",
+          "order": 17,
+          "pages": [
+            {
+              "id": "791381b-m12-l17-p01",
+              "title": "تدريب 1 — هل الحاسوب يصل إلى الراوتر؟",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 4,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 6"
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل"
+              ]
+            },
+            {
+              "id": "791381b-m12-l17-p02",
+              "title": "تدريب 2 — تعريفات حاسوب المختبر",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 7,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 3 ب–هـ"
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل"
+              ]
+            },
+            {
+              "id": "791381b-m12-l17-p03",
+              "title": "تدريب 3 — حاسوب لا يخرج من شبكته",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 6,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 2 ج"
+              },
+              "keywords": [
+                "أوامر الفحص واكتشاف الخلل"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l18",
+          "title": "أوامر أجهزة Cisco وأوضاع العمل",
+          "order": 18,
+          "pages": [
+            {
+              "id": "791381b-m12-l18-p01",
+              "title": "تدريب 1 — كيف تتغيّر بداية السطر",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 3,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 5"
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل"
+              ]
+            },
+            {
+              "id": "791381b-m12-l18-p02",
+              "title": "تدريب 2 — أيّ أمر أعطى هذا المخرَج",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 11,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 23"
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل"
+              ]
+            },
+            {
+              "id": "791381b-m12-l18-p03",
+              "title": "تدريب 3 — راوتر بعد انقطاع الكهرباء",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 17,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 6 و"
+              },
+              "keywords": [
+                "أوامر أجهزة Cisco وأوضاع العمل"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l19",
+          "title": "كلمات المرور والدخول إلى الأجهزة",
+          "order": 19,
+          "pages": [
+            {
+              "id": "791381b-m12-l19-p01",
+              "title": "تدريب 1 — حماية وضع التمكين في SW-GYM",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 8,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 25"
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة"
+              ]
+            },
+            {
+              "id": "791381b-m12-l19-p02",
+              "title": "تدريب 2 — أربع كلمات مرور في راوتر واحد",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 19,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 7 د–هـ"
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة"
+              ]
+            },
+            {
+              "id": "791381b-m12-l19-p03",
+              "title": "تدريب 3 — ما الذي تغيّر بعد التعديل؟",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 10,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 هـ"
+              },
+              "keywords": [
+                "كلمات المرور والدخول إلى الأجهزة"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l20",
+          "title": "الشبكات المحلّيّة الافتراضيّة VLAN",
+          "order": 20,
+          "pages": [
+            {
+              "id": "791381b-m12-l20-p01",
+              "title": "تدريب 1 — قراءة جدول الـ VLANs في مفتاح",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 7,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 16"
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN"
+              ]
+            },
+            {
+              "id": "791381b-m12-l20-p02",
+              "title": "تدريب 2 — طلب ARP في مطعم",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 13,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 25 د"
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN"
+              ]
+            },
+            {
+              "id": "791381b-m12-l20-p03",
+              "title": "تدريب 3 — حاسوب معزول عن قسمه",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 10,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 5 أ"
+              },
+              "keywords": [
+                "الشبكات المحلّيّة الافتراضيّة VLAN"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l21",
+          "title": "ربط المفاتيح، والتوجيه بين شبكات VLAN",
+          "order": 21,
+          "pages": [
+            {
+              "id": "791381b-m12-l21-p01",
+              "title": "تدريب 1 — أيّ وضع لكل منفذ",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 5,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 3"
+              },
+              "keywords": [
+                "ربط المفاتيح، والتوجيه بين شبكات VLAN"
+              ]
+            },
+            {
+              "id": "791381b-m12-l21-p02",
+              "title": "تدريب 2 — منفذ فرعيّ لشبكة جديدة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 16,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 29"
+              },
+              "keywords": [
+                "ربط المفاتيح، والتوجيه بين شبكات VLAN"
+              ]
+            },
+            {
+              "id": "791381b-m12-l21-p03",
+              "title": "تدريب 3 — شبكة واحدة لا تعبر بين المفتاحين",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 15,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ط ز"
+              },
+              "keywords": [
+                "ربط المفاتيح، والتوجيه بين شبكات VLAN"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l22",
+          "title": "نشر تعريف شبكات VLAN بين المفاتيح",
+          "order": 22,
+          "pages": [
+            {
+              "id": "791381b-m12-l22-p01",
+              "title": "تدريب 1 — دور كل مفتاح",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 6,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 2 هـ"
+              },
+              "keywords": [
+                "نشر تعريف شبكات VLAN بين المفاتيح"
+              ]
+            },
+            {
+              "id": "791381b-m12-l22-p02",
+              "title": "تدريب 2 — تعريف مفتاحين في مجال واحد",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 14,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 7 أ"
+              },
+              "keywords": [
+                "نشر تعريف شبكات VLAN بين المفاتيح"
+              ]
+            },
+            {
+              "id": "791381b-m12-l22-p03",
+              "title": "تدريب 3 — القائمة لا تصل إلى مفتاح",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 6,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 2 ب"
+              },
+              "keywords": [
+                "نشر تعريف شبكات VLAN بين المفاتيح"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l23",
+          "title": "الحلقات بين المفاتيح، ومجالات التصادم والبثّ",
+          "order": 23,
+          "pages": [
+            {
+              "id": "791381b-m12-l23-p01",
+              "title": "تدريب 1 — أربعة حواسيب وثلاثة أجهزة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 5,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 7"
+              },
+              "keywords": [
+                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ"
+              ]
+            },
+            {
+              "id": "791381b-m12-l23-p02",
+              "title": "تدريب 2 — عدّ المجالات في شبكة مكتب",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 17,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 7 هـ"
+              },
+              "keywords": [
+                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ"
+              ]
+            },
+            {
+              "id": "791381b-m12-l23-p03",
+              "title": "تدريب 3 — منفذ مغلق بين المفاتيح",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 11,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 5 هـ"
+              },
+              "keywords": [
+                "الحلقات بين المفاتيح، ومجالات التصادم والبثّ"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l24",
+          "title": "حماية منافذ المفتاح",
+          "order": 24,
+          "pages": [
+            {
+              "id": "791381b-m12-l24-p01",
+              "title": "تدريب 1 — تشغيل الحماية على منفذ",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 5,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 1 و"
+              },
+              "keywords": [
+                "حماية منافذ المفتاح"
+              ]
+            },
+            {
+              "id": "791381b-m12-l24-p02",
+              "title": "تدريب 2 — إطارات تصل إلى منفذ محميّ",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 17,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 7 أ"
+              },
+              "keywords": [
+                "حماية منافذ المفتاح"
+              ]
+            },
+            {
+              "id": "791381b-m12-l24-p03",
+              "title": "تدريب 3 — منفذ توقّف عن العمل",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 14,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 28"
+              },
+              "keywords": [
+                "حماية منافذ المفتاح"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l25",
+          "title": "مفاهيم التوجيه وجدول التوجيه",
+          "order": 25,
+          "pages": [
+            {
+              "id": "791381b-m12-l25-p01",
+              "title": "تدريب 1 — متى تخرج الرزمة من شبكتها",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 6,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 12"
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه"
+              ]
+            },
+            {
+              "id": "791381b-m12-l25-p02",
+              "title": "تدريب 2 — من أيّ منفذ تخرج الرزمة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 16,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 6 ب"
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه"
+              ]
+            },
+            {
+              "id": "791381b-m12-l25-p03",
+              "title": "تدريب 3 — جدول توجيه بدون مخرج إلى الإنترنت",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 14,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 6"
+              },
+              "keywords": [
+                "مفاهيم التوجيه وجدول التوجيه"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l26",
+          "title": "التوجيه الثابت",
+          "order": 26,
+          "pages": [
+            {
+              "id": "791381b-m12-l26-p01",
+              "title": "تدريب 1 — معنى كل جزء في أمر التوجيه",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 19,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 7 ج"
+              },
+              "keywords": [
+                "التوجيه الثابت"
+              ]
+            },
+            {
+              "id": "791381b-m12-l26-p02",
+              "title": "تدريب 2 — مسار ذهاب ومسار عودة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 13,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ي ب"
+              },
+              "keywords": [
+                "التوجيه الثابت"
+              ]
+            },
+            {
+              "id": "791381b-m12-l26-p03",
+              "title": "تدريب 3 — رزمة لا تصل إلى هدفها",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 16,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 30"
+              },
+              "keywords": [
+                "التوجيه الثابت"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l27",
+          "title": "التوجيه حسب عدد القفزات",
+          "order": 27,
+          "pages": [
+            {
+              "id": "791381b-m12-l27-p01",
+              "title": "تدريب 1 — سطر RIP في جدول التوجيه",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 14,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 6"
+              },
+              "keywords": [
+                "التوجيه حسب عدد القفزات"
+              ]
+            },
+            {
+              "id": "791381b-m12-l27-p02",
+              "title": "تدريب 2 — الطريق في RIP والطريق في OSPF",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 16,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 ي ب"
+              },
+              "keywords": [
+                "التوجيه حسب عدد القفزات"
+              ]
+            },
+            {
+              "id": "791381b-m12-l27-p03",
+              "title": "تدريب 3 — ماذا يحدث عندما ينقطع خطّ",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 17,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 25 ط"
+              },
+              "keywords": [
+                "التوجيه حسب عدد القفزات"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l28",
+          "title": "بروتوكول OSPF",
+          "order": 28,
+          "pages": [
+            {
+              "id": "791381b-m12-l28-p01",
+              "title": "تدريب 1 — أمر OSPF فيه ثلاثة فراغات",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 18,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 6 و"
+              },
+              "keywords": [
+                "بروتوكول OSPF"
+              ]
+            },
+            {
+              "id": "791381b-m12-l28-p02",
+              "title": "تدريب 2 — إعلان شبكتين في OSPF",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 12,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ي أ"
+              },
+              "keywords": [
+                "بروتوكول OSPF"
+              ]
+            },
+            {
+              "id": "791381b-m12-l28-p03",
+              "title": "تدريب 3 — راوتران لا يتبادلان المسارات",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 15,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 ي أ"
+              },
+              "keywords": [
+                "بروتوكول OSPF"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l29",
+          "title": "بروتوكول EIGRP",
+          "order": 29,
+          "pages": [
+            {
+              "id": "791381b-m12-l29-p01",
+              "title": "تدريب 1 — سطر يبدأ بالحرف D",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 12,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 6 ب"
+              },
+              "keywords": [
+                "بروتوكول EIGRP"
+              ]
+            },
+            {
+              "id": "791381b-m12-l29-p02",
+              "title": "تدريب 2 — ثلاثة بروتوكولات والشبكة نفسها",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 14,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 6"
+              },
+              "keywords": [
+                "بروتوكول EIGRP"
+              ]
+            },
+            {
+              "id": "791381b-m12-l29-p03",
+              "title": "تدريب 3 — جاران لا يتعرّفان على بعضهما",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 16,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 6 أ"
+              },
+              "keywords": [
+                "بروتوكول EIGRP"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l30",
+          "title": "الشبكة الواسعة WAN",
+          "order": 30,
+          "pages": [
+            {
+              "id": "791381b-m12-l30-p01",
+              "title": "تدريب 1 — أيّ شبكة لأيّ مسافة",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 14,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 5 د"
+              },
+              "keywords": [
+                "الشبكة الواسعة WAN"
+              ]
+            },
+            {
+              "id": "791381b-m12-l30-p02",
+              "title": "تدريب 2 — زبونان على الألياف نفسها",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 14,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 5 هـ"
+              },
+              "keywords": [
+                "الشبكة الواسعة WAN"
+              ]
+            },
+            {
+              "id": "791381b-m12-l30-p03",
+              "title": "تدريب 3 — خطوط منفصلة أم خدمة واحدة",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 14,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 5 د"
+              },
+              "keywords": [
+                "الشبكة الواسعة WAN"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l31",
+          "title": "قوائم الوصول ACL",
+          "order": 31,
+          "pages": [
+            {
+              "id": "791381b-m12-l31-p01",
+              "title": "تدريب 1 — من القناع إلى wildcard",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 19,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 7 أ"
+              },
+              "keywords": [
+                "قوائم الوصول ACL"
+              ]
+            },
+            {
+              "id": "791381b-m12-l31-p02",
+              "title": "تدريب 2 — منع حاسوب واحد في مكتبة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 12,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 ز"
+              },
+              "keywords": [
+                "قوائم الوصول ACL"
+              ]
+            },
+            {
+              "id": "791381b-m12-l31-p03",
+              "title": "تدريب 3 — قائمة وصول لا تمنع Telnet",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 17,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 32"
+              },
+              "keywords": [
+                "قوائم الوصول ACL"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l32",
+          "title": "ترجمة العناوين NAT",
+          "order": 32,
+          "pages": [
+            {
+              "id": "791381b-m12-l32-p01",
+              "title": "تدريب 1 — عنوان مكتب في الإنترنت",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 9,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 4 د"
+              },
+              "keywords": [
+                "ترجمة العناوين NAT"
+              ]
+            },
+            {
+              "id": "791381b-m12-l32-p02",
+              "title": "تدريب 2 — قراءة جدول الترجمة",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 19,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 25 ي أ"
+              },
+              "keywords": [
+                "ترجمة العناوين NAT"
+              ]
+            },
+            {
+              "id": "791381b-m12-l32-p03",
+              "title": "تدريب 3 — حواسيب لا تخرج إلى الإنترنت",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 19,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 25 ي أ"
+              },
+              "keywords": [
+                "ترجمة العناوين NAT"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l33",
+          "title": "الشبكة اللاسلكيّة",
+          "order": 33,
+          "pages": [
+            {
+              "id": "791381b-m12-l33-p01",
+              "title": "تدريب 1 — حقول في صفحة الراوتر اللاسلكيّ",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 12,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 24"
+              },
+              "keywords": [
+                "الشبكة اللاسلكيّة"
+              ]
+            },
+            {
+              "id": "791381b-m12-l33-p02",
+              "title": "تدريب 2 — شبكة لا تظهر في الهاتف",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 13,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 5 هـ"
+              },
+              "keywords": [
+                "الشبكة اللاسلكيّة"
+              ]
+            },
+            {
+              "id": "791381b-m12-l33-p03",
+              "title": "تدريب 3 — جهاز قديم لا يتّصل",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 12,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 6 ج"
+              },
+              "keywords": [
+                "الشبكة اللاسلكيّة"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "791381b-m12-l34",
+          "title": "أمان الشبكة والهجمات",
+          "order": 34,
+          "pages": [
+            {
+              "id": "791381b-m12-l34-p01",
+              "title": "تدريب 1 — ما اسم كل هجوم؟",
+              "order": 1,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 19,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 7 ب"
+              },
+              "keywords": [
+                "أمان الشبكة والهجمات"
+              ]
+            },
+            {
+              "id": "791381b-m12-l34-p02",
+              "title": "تدريب 2 — رسالة عن طرد بريديّ",
+              "order": 2,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 9,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 4 ب"
+              },
+              "keywords": [
+                "أمان الشبكة والهجمات"
+              ]
+            },
+            {
+              "id": "791381b-m12-l34-p03",
+              "title": "تدريب 3 — خادم مدرسة بطيء جدًّا",
+              "order": 3,
+              "source": {
+                "kind": "book",
+                "sourceId": "791381b",
+                "pdfPageStart": 19,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 7 ب"
+              },
+              "keywords": [
+                "أمان الشبكة والهجمات"
+              ]
             }
           ]
         }
@@ -4913,6 +7661,13 @@ const manifest: LearningCourseManifest = {
       "moduleIds": [
         "791381b-m10",
         "791381b-m11"
+      ]
+    },
+    {
+      "id": "b5",
+      "label": "تدريب حسب النمط — من إعداد الكتاب، ليس من امتحان بجروت",
+      "moduleIds": [
+        "791381b-m12"
       ]
     }
   ]
