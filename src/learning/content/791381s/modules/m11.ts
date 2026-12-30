@@ -76,6 +76,10 @@ const m11: ContentModule = {
                 { text: " لا يعني أن كل الخدمات تعمل. يعني فقط أن الجهازين متصلان على مستوى الشبكة." },
               ],
             },
+            {
+              id: "m11-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "والعكس صحيح أيضًا: فشل " }, { text: "ping", style: "code" }, { text: " لا يعني دائمًا أن الجهاز معطّل، فقد يمنع الجدار الناري رسائل الفحص. افحص بالترتيب: " }, { text: "127.0.0.1", style: "code" }, { text: " ثم البوابة ثم " }, { text: "8.8.8.8", style: "code" }, { text: " ثم اسم موقع." }],
+            },
           ],
         },
         {
@@ -104,6 +108,10 @@ const m11: ContentModule = {
                 { text: "." },
               ],
             },
+            {
+              id: "m11-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الأمر " }, { text: "ipconfig", style: "code" }, { text: " وحده يعرض العنوان والقناع والبوابة فقط. " }, { text: "لرؤية عنوان MAC", style: "strong" }, { text: " وخادم DNS نكتب " }, { text: "ipconfig /all", style: "code" }, { text: ". ولتجديد العنوان نكتب " }, { text: "ipconfig /release", style: "code" }, { text: " ثم " }, { text: "ipconfig /renew", style: "code" }, { text: "." }],
+            },
           ],
         },
         {
@@ -125,6 +133,10 @@ const m11: ContentModule = {
                 { text: "خطوة بعد خطوة", style: "strong" },
                 { text: " (راوتر بعد راوتر)." },
               ],
+            },
+            {
+              id: "m11-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "السطر رقم 1 في المخرَج هو أقرب راوتر، أي البوابة الافتراضية، والسطر الأخير هو الهدف. والعلامة " }, { text: "*", style: "code" }, { text: " تعني أنه لم يصل ردّ من هذه المحطة." }],
             },
             {
               // ENRICHMENT: SVG — «خطوة بعد خطوة (راوتر بعد راوتر)»: the packet advances one router at a time to the site.

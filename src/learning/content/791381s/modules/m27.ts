@@ -156,6 +156,10 @@ const m27: ContentModule = {
               ],
             },
             {
+              id: "m27-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "العنوان الأخير هو عنوان " }, { text: "الراوتر الجار", style: "strong" }, { text: "، لا عنوان راوترنا. ويحتاج الراوتر الثاني أيضًا إلى مسار عودة، وإلا لا يصل الردّ: " }, { text: "ip route 192.168.1.0 255.255.255.0 10.0.0.1", style: "code" }, { text: "." }],
+            },
+            {
               id: "m27-l01-p03-sim-static", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "مثال موجّه: كتابة مسار ثابت إلى الشبكة 192.168.2.0",
@@ -199,12 +203,16 @@ const m27: ContentModule = {
               ],
             },
             {
+              id: "m27-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "التحديث الدوري هو سلوك RIP", style: "strong" }, { text: " (كل 30 ثانية)، وهو أوضح مثال على Distance Vector. أما EIGRP فهو نوع متطوّر منه: يرسل تحديثًا " }, { text: "عند التغيير فقط", style: "strong" }, { text: "، ورسائل Hello قصيرة ليتأكّد أن جاره موجود." }],
+            },
+            {
               id: "m27-l01-p04-v-updates", type: "visual", origin: "teacher-enrichment",
               visualId: "791381/m27/routing-update-types", motion: true,
               source: src(83),
               title: "رسم متحرّك: تحديثات دورية مقابل تحديث عند التغيير",
               alt: "رسم متحرّك من لوحتين: لوحة Distance Vector فيها «تحديثات دورية» و EIGRP وثلاث نقاط تضيء واحدة بعد الأخرى، ولوحة Link-State فيها «تحديث عند التغيير + خريطة كاملة» و OSPF ونقطة واحدة تضيء «عند حدوث تغيير فقط».",
-              caption: "Distance Vector (مثل EIGRP) يرسل تحديثات دورية، و Link-State (مثل OSPF) يرسل عند التغيير فقط.",
+              caption: "المثال الدقيق للتحديثات الدورية هو RIP. أما EIGRP المكتوب في الرسم فهو نوع متطوّر يرسل عند التغيير فقط، مثل OSPF.",
             },
             {
               id: "m27-l01-p04-student", type: "callout", origin: "book", kind: "summary", title: "للطالب",
@@ -239,6 +247,10 @@ const m27: ContentModule = {
                 ["RIP", "على عدد القفزات Hops (عدد الراوترات في الطريق)."],
               ],
             },
+            {
+              id: "m27-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "كلما زادت سرعة الخط " }, { text: "صغرت", style: "strong" }, { text: " الكلفة (Cost)، والأصغر أفضل. إذن يختار OSPF الخط الأسرع." }],
+            },
           ],
         },
         {
@@ -260,6 +272,10 @@ const m27: ContentModule = {
                 { text: "AD الأصغر", style: "strong" },
                 { text: "." },
               ],
+            },
+            {
+              id: "m27-l01-p06-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "هذه المقارنة تكون للشبكة نفسها والقناع نفسه. قبلها يختار الراوتر " }, { text: "المسار الأكثر تحديدًا", style: "strong" }, { text: "، أي القناع الأطول، مثل " }, { text: "/24", style: "code" }, { text: " قبل " }, { text: "/16", style: "code" }, { text: ". والمسار الافتراضي " }, { text: "0.0.0.0/0", style: "code" }, { text: " يُستعمل أخيرًا." }],
             },
             {
               id: "m27-l01-p06-table", type: "table", origin: "book",
@@ -381,13 +397,13 @@ const m27: ContentModule = {
                 groups: [{ id: "dv", text: "Distance Vector" }, { id: "ls", text: "Link-State" }],
                 items: [
                   { id: "i1", text: "يرسل تحديثات عند التغيير فقط" },
-                  { id: "i2", text: "يعتمد على Metric ويرسل تحديثات دورية (كل فترة)" },
+                  { id: "i2", text: "يعرف الطرق من جيرانه ويرسل تحديثات دورية (كل فترة)" },
                   { id: "i3", text: "يجمع معلومات عن الشبكة كلها" },
-                  { id: "i4", text: "مثال: EIGRP" },
+                  { id: "i4", text: "مثال: RIP" },
                   { id: "i5", text: "مثال: OSPF" },
                 ],
                 assign: { i1: "ls", i2: "dv", i3: "ls", i4: "dv", i5: "ls" },
-                feedback: { explanation: "Distance Vector: يعتمد على Metric ويرسل تحديثات دورية (كل فترة)، مثال EIGRP. Link-State: يجمع معلومات عن الشبكة كلها ويرسل تحديثات عند التغيير فقط، مثال OSPF." },
+                feedback: { explanation: "Distance Vector: يعرف الطرق من جيرانه، ومثاله البسيط RIP الذي يرسل تحديثًا كل 30 ثانية. EIGRP من النوع نفسه لكنه متطوّر: يرسل عند التغيير فقط. Link-State: يجمع معلومات عن الشبكة كلها ويرسل عند التغيير، مثال OSPF." },
               },
             },
             {

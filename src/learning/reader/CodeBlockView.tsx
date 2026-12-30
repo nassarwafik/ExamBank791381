@@ -1,5 +1,6 @@
-import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { CodeBlock } from "../content/types";
+import { typedCommands } from "./typedCommands";
 import type { CodeRunTarget } from "./CSharpCodePanel";
 
 // The Reader's `code` block. The established languages (cli / text / config) keep their exact code markup (<pre><code dir=ltr>); since
@@ -45,9 +46,33 @@ function Listing({ language, code }: { language: string; code: string }) {
     return () => ro.disconnect();
   }, [code]);
   const reach = scrolls ? { tabIndex: 0, role: "region", "aria-label": LISTING_NAME[language] ?? "كود" } : {};
-  return (
+  const listing = (
     <div ref={ref} className="learning-reader-codewrap" {...reach}>
       <pre className="learning-reader-code"><code dir="ltr" className={"lang-" + language}>{code}</code></pre>
+    </div>
+  );
+  const commands = language === "cli" ? typedCommands(code) : "";
+  return commands ? <div className="learning-reader-cli">{listing}<CopyCommands commands={commands} /></div> : listing;
+}
+
+/** NET6 (docs/enterprise-net6a-copy-commands.md) — «نسخ الأوامر» under a command listing, for a simulator or a real device. */
+function CopyCommands({ commands }: { commands: string }) {
+  const [status, setStatus] = useState("");
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  const copy = async () => {
+    let ok = false;
+    setStatus("");                                                                       // a second click is announced again
+    try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(commands); ok = true; } } catch { ok = false; }
+    setStatus(ok ? "تم نسخ الأوامر" : "تعذّر النسخ، حدّد الأوامر وانسخها يدويًا");
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setStatus(""), 4000);
+  };
+  return (
+    <div className="learning-reader-cli-bar">
+      <button type="button" className="learning-reader-cli-copy" onClick={copy}>نسخ الأوامر</button>
+      {/* a polite live region without the "status" role: the page has one status message of its own (bookmarks, notes) */}
+      <span className="learning-reader-cli-status" aria-live="polite">{status}</span>
     </div>
   );
 }

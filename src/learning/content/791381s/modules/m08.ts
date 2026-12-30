@@ -123,6 +123,10 @@ const m08: ContentModule = {
               spans: [{ text: "نكتب 255 في كل أقسام جزء الجهاز.", style: "strong" }],
             },
             {
+              id: "m08-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "هذه القاعدة للأقنعة " }, { text: "/8", style: "code" }, { text: " و" }, { text: "/16", style: "code" }, { text: " و" }, { text: "/24", style: "code" }, { text: ". وعندما لا يعرف الجهاز شبكته بعد، مثل حاسوب يبحث عن خادم DHCP، يستعمل عنوان البث العام " }, { text: "255.255.255.255", style: "code" }, { text: "." }],
+            },
+            {
               id: "m08-l01-p01-ip-table", type: "table", origin: "book",
               headers: ["عنوان الشبكة", "القناع", "عنوان البث"],
               rows: [
@@ -204,6 +208,10 @@ const m08: ContentModule = {
               ],
             },
             {
+              id: "m08-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "MAC الهدف هو كرت المستقبِل فقط إذا كان الجهازان في الشبكة نفسها.", style: "strong" }, { text: " إذا كان الهدف في شبكة أخرى، مثل موقع في الإنترنت، يبقى IP الهدف عنوان الجهاز البعيد، لكن MAC الهدف هو MAC البوابة (الراوتر)." }],
+            },
+            {
               id: "m08-l01-p02-cases", type: "list", origin: "book", variant: "plain",
               items: [
                 { id: "m08-l01-p02-cs1", text: [{ text: "في رسالة Unicast:", style: "strong" }, { text: " مصدر واحد وهدف واحد محدّد، فتُملأ الحقول الأربعة بعناوين معروفة." }] },
@@ -249,6 +257,10 @@ const m08: ContentModule = {
                 { text: "1024 ضعفًا", style: "strong" },
                 { text: " (ما عدا البايت = 8 بت)." },
               ],
+            },
+            {
+              id: "m08-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "في هذا الجدول تكبر الوحدات " }, { text: "كلما نزلنا", style: "strong" }, { text: " من Bit إلى TB. من وحدة صغيرة إلى كبيرة نقسم، ومن كبيرة إلى صغيرة نضرب. مثال: " }, { text: "3 MB = 3 × 1024 = 3072 KB", style: "code" }, { text: "." }],
             },
             {
               id: "m08-l01-p03-v-ladder", type: "visual", origin: "teacher-enrichment",
@@ -351,11 +363,11 @@ const m08: ContentModule = {
             },
             {
               id: "m08-l02-p01-q08", type: "practice", origin: "teacher-enrichment", reveal: true,
-              question: { kind: "trueFalse", prompt: "في رسالة Unicast مصدر واحد وهدف واحد محدّد، فتُملأ الحقول الأربعة بعناوين معروفة.", answer: true, feedback: { explanation: "في رسالة Unicast: مصدر واحد وهدف واحد محدّد، فتُملأ الحقول الأربعة (IP و MAC للمرسِل والمستقبِل) بعناوين معروفة." } },
+              question: { kind: "trueFalse", prompt: "في رسالة Unicast مصدر واحد وهدف واحد محدّد، فتُملأ الحقول الأربعة بعناوين معروفة.", answer: true, feedback: { explanation: "في رسالة Unicast: مصدر واحد وهدف واحد محدّد، فتُملأ الحقول الأربعة بعناوين معروفة. إذا كان المستقبِل في شبكة أخرى يكون MAC الهدف هو MAC البوابة." } },
             },
             {
               id: "m08-l02-p01-q09", type: "practice", origin: "teacher-enrichment", reveal: true,
-              question: { kind: "trueFalse", prompt: "في جدول وحدات التخزين، كل وحدة أكبر من التي قبلها 1024 ضعفًا بلا أي استثناء.", answer: false, feedback: { explanation: "كلما صعدنا في الجدول، تكبر الوحدة 1024 ضعفًا (ما عدا البايت = 8 بت)." } },
+              question: { kind: "trueFalse", prompt: "في جدول وحدات التخزين، كل وحدة أكبر من التي قبلها 1024 ضعفًا بلا أي استثناء.", answer: false, feedback: { explanation: "كل وحدة تساوي 1024 من الوحدة التي قبلها، ما عدا البايت: البايت = 8 بت. مثال: 1 MB = 1024 KB." } },
             },
             {
               id: "m08-l02-p01-q10", type: "practice", origin: "teacher-enrichment", reveal: true,

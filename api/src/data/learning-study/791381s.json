@@ -64,7 +64,6 @@
         "m01-l02-p01-q11": {
           "kind": "wordBank",
           "answers": {
-            "b1": "الحجم",
             "b2": "المسافة",
             "b3": "PAN",
             "b4": "WAN"
@@ -605,7 +604,7 @@
           "kind": "wordBank",
           "answers": {
             "b1": "الحماية",
-            "b2": "الجودة",
+            "b2": "التشويش",
             "b3": "الضوء"
           }
         }
@@ -5158,6 +5157,33 @@
               "kind": "switch.portSecurityViolation",
               "deviceId": "sw1",
               "interface": "f0/1",
+              "value": "restrict"
+            },
+            {
+              "id": "max2",
+              "label": "SW1: جهاز واحد فقط على f0/2 (maximum 1)",
+              "weight": 1,
+              "kind": "switch.portSecurityMaximum",
+              "deviceId": "sw1",
+              "interface": "f0/2",
+              "value": 1
+            },
+            {
+              "id": "sticky2",
+              "label": "SW1: Sticky MAC على f0/2",
+              "weight": 1,
+              "kind": "switch.portSecuritySticky",
+              "deviceId": "sw1",
+              "interface": "f0/2",
+              "value": true
+            },
+            {
+              "id": "viol2",
+              "label": "SW1: المخالفة على f0/2 = restrict",
+              "weight": 1,
+              "kind": "switch.portSecurityViolation",
+              "deviceId": "sw1",
+              "interface": "f0/2",
               "value": "restrict"
             },
             {
