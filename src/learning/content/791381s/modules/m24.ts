@@ -99,6 +99,10 @@ const m24: ContentModule = {
               columnDirs: ["rtl", "rtl", "ltr"],
             },
             {
+              id: "m24-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "للدخول إلى الوضع المتقدّم نكتب " }, { text: "enable", style: "code" }, { text: ". أما " }, { text: "enable secret", style: "code" }, { text: " فنكتبه مرة واحدة ليضع كلمة المرور التي تحمي هذا الدخول." }],
+            },
+            {
               id: "m24-l01-p02-memo", type: "text", origin: "book",
               spans: [{ text: "Console = قريب من الجهاز (بكابل) · VTY = دخول عن بُعد", style: "strong" }],
             },
@@ -192,6 +196,10 @@ const m24: ContentModule = {
               ],
             },
             {
+              id: "m24-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "في السويتش 16 خطًا، لذلك نرى أحيانًا " }, { text: "line vty 0 15", style: "code" }, { text: ". وحتى نصل إلى السويتش من بعيد يجب أن يكون له عنوان IP على " }, { text: "interface vlan 1", style: "code" }, { text: "." }],
+            },
+            {
               id: "m24-l01-p04-sim-vty", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "تحدّي الأمر: كلمة مرور للدخول عن بُعد",
@@ -220,6 +228,10 @@ const m24: ContentModule = {
                 { text: "SSH", style: "strong" },
                 { text: " بدل Telnet، لأنه أكثر أمانًا ويشفّر البيانات." },
               ],
+            },
+            {
+              id: "m24-l01-p04-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "password", style: "code" }, { text: " مع " }, { text: "login", style: "code" }, { text: " يكفيان لـ Telnet. " }, { text: "أما SSH فيحتاج أوامر أخرى:", style: "strong" }, { text: " اسم للجهاز واسم مجال ومفتاح واسم مستخدم، ثم " }, { text: "login local", style: "code" }, { text: " و" }, { text: "transport input ssh", style: "code" }, { text: "." }],
             },
           ],
         },
@@ -257,6 +269,10 @@ const m24: ContentModule = {
                   ],
                 },
               ],
+            },
+            {
+              id: "m24-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "إذا كتبنا " }, { text: "enable password", style: "code" }, { text: " و" }, { text: "enable secret", style: "code" }, { text: " معًا، " }, { text: "يطلب الجهاز كلمة ", style: "strong" }, { text: "enable secret", style: "code" }, { text: " فقط", style: "strong" }, { text: "." }],
             },
             {
               id: "m24-l01-p05-sim-encrypt", type: "simulation", origin: "teacher-enrichment",
@@ -368,7 +384,7 @@ const m24: ContentModule = {
             {
               id: "m24-l02-p01-q03", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
-                kind: "matching", prompt: "صِل كل طريقة دخول بأمرها:",
+                kind: "matching", prompt: "صِل كل طريقة دخول بالأمر الذي نبدأ به حمايتها:",
                 left: [
                   { id: "console", text: "Console" },
                   { id: "vty", text: "VTY" },

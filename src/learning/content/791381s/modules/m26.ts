@@ -152,6 +152,10 @@ const m26: ContentModule = {
               ],
             },
             {
+              id: "m26-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "HDLC في أجهزة Cisco خاص بها", style: "strong" }, { text: "، وهو الأصل على المنفذ التسلسلي. إذا كان الراوتر الثاني من شركة أخرى نستعمل PPP. ويجب أن يكون النوع نفسه في الطرفين." }],
+            },
+            {
               id: "m26-l01-p03-v-hdlc-metro", type: "visual", origin: "teacher-enrichment",
               visualId: "791381/m26/hdlc-vs-metro", motion: false,
               source: src(81),
@@ -166,6 +170,10 @@ const m26: ContentModule = {
             {
               id: "m26-l01-p03-exam", type: "text", origin: "book",
               spans: [{ text: "للامتحان: التقنيات القديمة Frame Relay وATM، والأحدث HDLC وMetro Ethernet", style: "strong" }],
+            },
+            {
+              id: "m26-l01-p03-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "كلمة «الأحدث» هنا تعني «ما زالت مستعملة». HDLC نفسه بروتوكول قديم، لكنه ما زال مستعملًا بين راوترات Cisco، أما Frame Relay وATM فقلّ استعمالهما كثيرًا." }],
             },
           ],
         },
@@ -248,11 +256,11 @@ const m26: ContentModule = {
             {
               id: "m26-l02-p01-q09", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
-                kind: "classify", prompt: "صنّف تقنيات WAN: قديمة أم أحدث؟",
-                groups: [{ id: "old", text: "تقنيات قديمة" }, { id: "new", text: "تقنيات أحدث" }],
+                kind: "classify", prompt: "صنّف تقنيات WAN: قلّ استعمالها اليوم، أم ما زالت مستعملة؟",
+                groups: [{ id: "old", text: "قلّ استعمالها" }, { id: "new", text: "ما زالت مستعملة" }],
                 items: [{ id: "i1", text: "HDLC" }, { id: "i2", text: "Frame Relay" }, { id: "i3", text: "Metro Ethernet" }, { id: "i4", text: "ATM" }],
                 assign: { i1: "new", i2: "old", i3: "new", i4: "old" },
-                feedback: { explanation: "للامتحان: التقنيات القديمة Frame Relay و ATM، والأحدث HDLC و Metro Ethernet." },
+                feedback: { explanation: "يسمّي الكتاب المجموعة الثانية «الأحدث»: HDLC و Metro Ethernet. HDLC بروتوكول قديم، لكنه ما زال مستعملًا بين راوترات Cisco. أما Frame Relay و ATM فقلّ استعمالهما كثيرًا." },
               },
             },
             {

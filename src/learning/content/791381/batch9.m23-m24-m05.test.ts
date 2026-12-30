@@ -263,10 +263,10 @@ describe("Batch 9 — the twelve REAL book CLI exercises (simulation / cli-termi
   it("Port Security: the guided box (182) completes with the book's lines and rejects a wrong MAC; the Sticky challenge (183) accepts only its two commands; the task (184) needs enabled + maximum 3 + shutdown on an access port", () => {
     const g = exOf("m23-l02-p01-sim");
     expect(createSession(g).state.mode).toBe("global");
-    const done = drive(g, "interface f0/1", "switchport mode access", "switchport port-security mac-address 00A0.1234.5678", "switchport port-security violation shutdown");
-    expect([done.completed, done.stepIndex]).toEqual([true, 4]);
-    const wrongMac = drive(g, "interface f0/1", "switchport mode access", "switchport port-security mac-address 00A0.1234.9999");
-    expect([wrongMac.stepIndex, last(wrongMac).feedback]).toEqual([2, CLI_FEEDBACK.retry]);
+    const done = drive(g, "interface f0/1", "switchport mode access", "switchport port-security", "switchport port-security mac-address 00A0.1234.5678", "switchport port-security violation shutdown");
+    expect([done.completed, done.stepIndex, done.state.interfaces["f0/1"].portSecurity?.enabled]).toEqual([true, 5, true]);   // NET1: the protection is really on
+    const wrongMac = drive(g, "interface f0/1", "switchport mode access", "switchport port-security", "switchport port-security mac-address 00A0.1234.9999");
+    expect([wrongMac.stepIndex, last(wrongMac).feedback]).toEqual([3, CLI_FEEDBACK.retry]);
     const c = exOf("m23-l02-p02-sim");
     let s = createSession(c);
     expect([s.state.mode, s.state.interfaces["f0/1"].switchportMode]).toEqual(["interface", "access"]);
@@ -278,8 +278,8 @@ describe("Batch 9 — the twelve REAL book CLI exercises (simulation / cli-termi
     s = submitCommand(c, s, "switchport port-security mac-address sticky");
     expect([s.completed, s.state.interfaces["f0/1"].portSecurity]).toEqual([true, { enabled: true, sticky: true }]);
     const t = exOf("m23-l02-p03-sim");
-    const partial = drive(t, "enable", "conf t", "interface f0/1", "switchport mode access", "switchport port-security maximum 3", "switchport port-security violation shutdown");
-    expect([partial.completed, goalStatus(t, partial.state).map(x => x.met)]).toEqual([false, [true, false, true, true]]);
+    const partial = drive(t, "enable", "conf t", "interface f0/1", "switchport mode access", "switchport port-security maximum 3", "switchport port-security violation shutdown", "switchport port-security mac-address sticky");
+    expect([partial.completed, goalStatus(t, partial.state).map(x => x.met)]).toEqual([false, [true, false, true, true, true]]);
     expect(submitCommand(t, partial, "switchport port-security").completed).toBe(true);
     expect(drive(t, "enable", "conf t", "interface f0/2", "switchport mode access", "switchport port-security", "switchport port-security maximum 3", "switchport port-security violation shutdown").completed).toBe(false);
   });
@@ -318,7 +318,7 @@ describe("Batch 9 — the twelve REAL book CLI exercises (simulation / cli-termi
     const bad = drive(g, "enable", "config t", "hostname SW1", "banner motd Welcome");
     expect([bad.stepIndex, last(bad).status]).toEqual([3, "invalid"]);
     const v = exOf("m05-l01-p02-sim");
-    const vs = drive(v, "interface range f0/1-10", "switchport access vlan 10", "exit", "vlan 10", "exit", "interface f0/24", "switchport mode trunk");
+    const vs = drive(v, "interface range f0/1-10", "switchport mode access", "switchport access vlan 10", "exit", "vlan 10", "exit", "interface f0/24", "switchport mode trunk");
     expect([vs.completed, vs.state.interfaces["f0/10"].accessVlan, vs.state.vlans["10"], vs.state.interfaces["f0/24"].switchportMode]).toEqual([true, 10, {}, "trunk"]);
     expect(drive(v, "interface f0/1").stepIndex).toBe(0);   // a single port is not the range the book prints
     const fx = exOf("m05-l02-p01-sim");
@@ -329,8 +329,8 @@ describe("Batch 9 — the twelve REAL book CLI exercises (simulation / cli-termi
     expect(fx.steps![3].instruction).toContain("line vty 0-4");
     const sub = exOf("m05-l02-p02-sim");
     expect(sub.device).toBe("router");
-    const wrongVlan = drive(sub, "enable", "configure terminal", "interface g0/0.10", "encapsulation dot1Q 20", "ip address 192.168.10.254 255.255.255.0");
-    expect([wrongVlan.completed, goalStatus(sub, wrongVlan.state).map(x => x.met)]).toEqual([false, [false, true, true]]);
+    const wrongVlan = drive(sub, "enable", "configure terminal", "interface g0/0", "no shutdown", "exit", "interface g0/0.10", "encapsulation dot1Q 20", "ip address 192.168.10.254 255.255.255.0");
+    expect([wrongVlan.completed, goalStatus(sub, wrongVlan.state).map(x => x.met)]).toEqual([false, [false, true, true, true]]);
     expect(submitCommand(sub, wrongVlan, "encapsulation dot1Q 10").completed).toBe(true);
     const ps = exOf("m05-l02-p03-sim");
     const three = drive(ps, "enable", "conf t", "interface f0/1", "switchport mode access", "switchport port-security", "switchport port-security maximum 3", "switchport port-security violation shutdown");
