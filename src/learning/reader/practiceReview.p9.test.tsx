@@ -21,6 +21,19 @@ describe("«راجع في الكتاب» under an exercise", () => {
     fireEvent.click(screen.getByRole("button", { name: "راجع في الكتاب: جداول منطقية" }));
     expect(open).toHaveBeenCalledWith("899371-m04-l01-p04");
   });
+  it("with `reviewAfter` the link waits for the answer, and goes away when the learner starts again (BNET5)", async () => {
+    const { open, bookPages } = book({ "899371-m04-l01-p04": "جداول منطقية" });
+    const waiting = page("899371-m04-l01-p04");
+    Object.assign(waiting.blocks[0], { reviewAfter: true, reveal: true });
+    render(<LearningPageRenderer header={header} body={{ kind: "ready", page: waiting }} bookPages={bookPages} />);
+    const link = () => screen.queryByRole("button", { name: "راجع في الكتاب: جداول منطقية" });
+    expect(link()).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: "خطأ" }));
+    fireEvent.click((await screen.findByRole("button", { name: "راجع في الكتاب: جداول منطقية" })));
+    expect(open).toHaveBeenCalledWith("899371-m04-l01-p04");
+    fireEvent.click(screen.getByRole("button", { name: "أعد السؤال" }));
+    expect(link()).toBeNull();
+  });
   it("no link when the exercise names no page, when the page is not in this Reader's book, or with no book at all", () => {
     const { bookPages } = book({ "899371-m04-l01-p04": "جداول منطقية" });
     render(<LearningPageRenderer header={header} body={{ kind: "ready", page: page() }} bookPages={bookPages} />);

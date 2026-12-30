@@ -1,0 +1,15 @@
+/* SNET4 — «بطاقات التذكّر» (FlashcardsActivity). Buttons reuse activities.css. */
+.learning-cards{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--eb-space-3); min-width:0; }
+.learning-cards p{ margin:0; line-height:1.9; }
+.learning-cards .learning-cards-count{ font-size:var(--eb-fs-14); color:var(--eb-muted); }
+.learning-cards-card{ align-self:stretch; min-height:9rem; display:flex; flex-direction:column; justify-content:center; gap:var(--eb-space-3); padding:var(--eb-space-4); text-align:center; background:var(--eb-surface); border:1px solid var(--eb-line); border-radius:var(--eb-r); overflow-wrap:anywhere; }
+.learning-cards-card .learning-cards-front{ font-size:var(--eb-fs-18, 18px); font-weight:var(--eb-fw-semibold); }
+.learning-cards-card .learning-cards-back{ padding-top:var(--eb-space-3); border-top:1px dashed var(--eb-line); font-size:var(--eb-fs-18, 18px); color:var(--eb-primary-strong); }
+.learning-cards-lines{ white-space:pre-line; }
+.learning-cards-card .learning-cards-back.learning-cards-lines{ align-self:center; max-width:100%; text-align:left; font-size:var(--eb-fs-14); }
+.learning-cards-actions{ display:flex; flex-wrap:wrap; gap:var(--eb-space-3); }
+.learning-cards-list{ align-self:stretch; margin:0; }
+.learning-cards-list > div{ padding-block:var(--eb-space-2); border-bottom:1px solid var(--eb-line); }
+.learning-cards-list dt{ font-weight:var(--eb-fw-semibold); }
+.learning-cards-list dd{ margin:0; line-height:1.9; overflow-wrap:anywhere; }
+@media print{ .learning-cards button{ display:none; } }

@@ -361,7 +361,7 @@ const CALLOUT_LABELS: Record<CalloutKind, string> = {
 
 /** Generic labelled/feature list. `cards` → a responsive grid (collapses on mobile); `checklist` → checked rows;
  *  `plain` → a simple list. Semantic <ul>/<li>; term is a real <strong>; text is safe spans, never raw HTML. */
-function ListView({ block }: { block: ListBlock }) {
+function ListView({ block, bookPages }: { block: ListBlock; bookPages?: ActivityRenderContext["bookPages"] }) {
   const variant = block.variant ?? "cards";
   // An "ordered" list is a real <ol> (numbered procedure); every other variant is a semantic <ul>.
   const ListTag = variant === "ordered" ? "ol" : "ul";
@@ -376,6 +376,7 @@ function ListView({ block }: { block: ListBlock }) {
               {it.term && <span className="learning-reader-list-term">{it.term}</span>}
               <span className="learning-reader-list-text" dir={block.dir}><RichTextRenderer spans={it.text} /></span>
               {it.note && <span className="learning-reader-list-note">{it.note}</span>}
+              {it.pageId && bookPages?.title(it.pageId) && <button type="button" className="learning-reader-practice-reviewlink" aria-label={"افتح الصفحة: " + bookPages.title(it.pageId)} onClick={() => bookPages.open(it.pageId!)}>افتح الصفحة</button>}
             </div>
           </li>
         ))}
@@ -468,17 +469,18 @@ function renderBlock(block: ContentBlock, ctx: ActivityRenderContext): ReactNode
           </div>
         );
     case "list":
-      return <ListView block={block} />;
+      return <ListView block={block} bookPages={ctx.bookPages} />;
     case "unit-opener":
       return <UnitOpenerView block={block} />;
     case "practice": {
       const answer = (onVerdict: ActivityRenderContext["onVerdict"]) => <PracticeBlockView question={block.question} activityId={block.id} pageId={ctx.pageId} study={ctx.study} serverCheck={block.serverCheck === true} studyEligible={block.studyEligible !== false} reveal={block.reveal === true} onVerdict={onVerdict} />;
-      const view = block.reveal && ctx.drawings?.length ? <Suspense fallback={<p className="learning-reader-status" role="status">جارٍ تحميل السؤال…</p>}><DiagramAfterVerdict blocks={ctx.drawings} onVerdict={ctx.onVerdict}>{answer}</DiagramAfterVerdict></Suspense> : answer(ctx.onVerdict);
+      const view = (onVerdict: ActivityRenderContext["onVerdict"]) => block.reveal && ctx.drawings?.length ? <Suspense fallback={<p className="learning-reader-status" role="status">جارٍ تحميل السؤال…</p>}><DiagramAfterVerdict blocks={ctx.drawings} onVerdict={onVerdict}>{answer}</DiagramAfterVerdict></Suspense> : answer(onVerdict);
       // 899371 P9 (plan §22): «راجع في الكتاب» — the lesson page this exercise practises, when that page is in this Reader's book.
       const target = block.reviewPageId && ctx.bookPages ? ctx.bookPages.title(block.reviewPageId) : null;
-      if (!target) return view;
+      if (!target) return view(ctx.onVerdict);
       const open = ctx.bookPages!.open, to = block.reviewPageId!;
-      return <>{view}<p className="learning-reader-practice-review"><button type="button" className="learning-reader-practice-reviewlink" onClick={() => open(to)}>راجع في الكتاب: {target}</button></p></>;
+      const link = <p className="learning-reader-practice-review"><button type="button" className="learning-reader-practice-reviewlink" onClick={() => open(to)}>راجع في الكتاب: {target}</button></p>;
+      return block.reviewAfter ? <AfterVerdict onVerdict={ctx.onVerdict} after={link}>{view}</AfterVerdict> : <>{view(ctx.onVerdict)}{link}</>;
     }
     case "practice-table":
       return <PracticeTableView block={block} pageId={ctx.pageId} study={ctx.study} />;
@@ -615,4 +617,11 @@ function LibraryTrainingView({ block, host }: { block: LibraryTrainingBlock; hos
       )}
     </section>
   );
+}
+
+/** BNET5 — what may tell an exercise's answer (`after`) waits for its verdict, and goes away when the learner starts again. */
+function AfterVerdict({ onVerdict, after, children }: { onVerdict: ActivityRenderContext["onVerdict"]; after: ReactNode; children: (onVerdict: ActivityRenderContext["onVerdict"]) => ReactNode }) {
+  const [judged, setJudged] = useState(false);
+  const report = useCallback((id: string, verdict: "right" | "wrong" | null) => { setJudged(verdict !== null); onVerdict?.(id, verdict); }, [onVerdict]);
+  return <>{children(report)}{judged && after}</>;
 }
