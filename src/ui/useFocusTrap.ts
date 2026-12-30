@@ -9,6 +9,8 @@ function focusables(root: HTMLElement): HTMLElement[] {
 export type FocusTrapOptions = {
   /** Restore focus to the element focused at activation when the trap deactivates (default true — shell drawer). */
   restoreFocus?: boolean;
+  /** While it answers true, another open modal owns Tab and this trap leaves the key alone (the Reader's presentation mode under a portalled Dialog). */
+  suspended?: () => boolean;
 };
 
 // While `active`: moves focus into the container (unless focus is already inside it), keeps Tab / Shift+Tab inside,
@@ -17,6 +19,7 @@ export type FocusTrapOptions = {
 // deactivates its trap while it is merely covered, and owns focus return itself when it genuinely closes.
 export default function useFocusTrap(ref: RefObject<HTMLElement | null>, active: boolean, onEscape?: () => void, options?: FocusTrapOptions) {
   const restoreFocus = options?.restoreFocus !== false;
+  const suspended = options?.suspended;
   useEffect(() => {
     if (!active) return;
     const root = ref.current;
@@ -26,7 +29,7 @@ export default function useFocusTrap(ref: RefObject<HTMLElement | null>, active:
     if (first && !root.contains(document.activeElement)) first.focus();
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") { event.preventDefault(); onEscape?.(); return; }
-      if (event.key !== "Tab" || !root) return;
+      if (event.key !== "Tab" || !root || suspended?.()) return;
       const items = focusables(root);
       if (!items.length) { event.preventDefault(); return; }
       const firstItem = items[0], lastItem = items[items.length - 1];
@@ -39,5 +42,5 @@ export default function useFocusTrap(ref: RefObject<HTMLElement | null>, active:
       document.removeEventListener("keydown", onKeyDown);
       if (restoreFocus && previous && document.contains(previous)) previous.focus();
     };
-  }, [ref, active, onEscape, restoreFocus]);
+  }, [ref, active, onEscape, restoreFocus, suspended]);
 }
