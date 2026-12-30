@@ -55,7 +55,7 @@ const m21: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m21-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m21-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m21/ipv6-anatomy", motion: false,
               source: src(166),
               title: "مخطط: بنية عنوان IPv6",
@@ -64,7 +64,7 @@ const m21: ContentModule = {
             },
             {
               id: "m21-l01-p01-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("الميزان السادس عشر هو الذي درسته في وحدة الأعداد: أرقامه من "), L("0"), T(" إلى "), L("9"), T(" ثم الحروف من "), L("a"), T(" إلى "), L("f"), T(". لذلك تظهر حروف مثل "), L("d"), T(" و "), L("b"), T(" و "), L("f"), T(" داخل عنوان "), L("IPv6"), T(".")],
+              spans: [T("الميزان السادس عشر هو الذي درسته في وحدة الأعداد: أرقامه من "), L("0"), T(" إلى "), L("9"), T(" ثم الحروف من "), L("a"), T(" إلى "), L("f"), T(". لذلك تظهر حروف مثل "), L("d"), T(" و "), L("b"), T(" و "), L("f"), T(" داخل عنوان "), L("IPv6"), T(". بدقّة أكثر: العنوان يُعطى لبطاقة الشبكة في الجهاز. وفي "), L("IPv6"), T(" يكون للبطاقة عادةً أكثر من عنوان: عنوان محلي يبدأ بـ "), L("fe80"), T(" يعمل داخل الشبكة فقط، وعنوان عام للإنترنت.")],
             },
             {
               id: "m21-l01-p01-q1", type: "practice", origin: "teacher-enrichment",
@@ -117,7 +117,7 @@ const m21: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m21-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m21-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m21/ipv6-compression", motion: true,
               source: src(167),
               title: "مخطط: اختصار عناوين IPv6",
@@ -204,7 +204,7 @@ const m21: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m21-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m21-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m21/well-known-ports", motion: false,
               source: src(168),
               title: "مخطط: المنافذ المهمة وأرقامها",

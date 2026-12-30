@@ -42,6 +42,7 @@ const blockBy = (p: ContentPage, id: string): ContentBlock => p.blocks.find(b =>
 const plain = (p: ContentPage): string => JSON.stringify(p.blocks);
 const sel = (cell: unknown) => cell as PracticeTableSelectCell;
 const allBlocks = pages.flatMap(p => p.blocks);
+const CORRECTION = /-n\d\d$/;   // NET1: a teacher's correction placed directly after a book block
 const M19 = "791381-m19", M04 = "791381-m04";
 const byId = Object.fromEntries(manifest.modules.map(m => [m.id, m]));
 const NEXT_BATCH_PDF = 158;
@@ -125,7 +126,8 @@ describe("Batch 7 — validation, identities, mapping PDF 140–157, covers PDF 
       for (const line of b.code.split("\n")) expect(line, b.id).toMatch(/^(Switch|Router)(\(config\)#|\(config-subif\)#|\(config-if\)#|\(config-if-range\)#) \S/);
       expect(b.code, b.id).not.toMatch(/%|\bshow\b|Building configuration|\[OK\]|Enter configuration|copy running|no shutdown|\bexit\b|\bend\b/);
     }
-    expect(json).not.toMatch(/\bshow (vlan|vtp|running|interfaces)\b|\bhostname\b|write memory|copy run|spanning-tree|ip routing|ip default-gateway|\bsecret\b|\bline (vty|console)|vtp version|vtp pruning|transparent|revision/i);
+    // a NET1 correction may name `show vtp status` (the revision check before connecting a used switch); the block field `revision` is not the VTP word
+    expect(JSON.stringify(allBlocks.filter(b => !CORRECTION.test(b.id)), (k, v) => (k === "revision" ? undefined : v))).not.toMatch(/\bshow (vlan|vtp|running|interfaces)\b|\bhostname\b|write memory|copy run|spanning-tree|ip routing|ip default-gateway|\bsecret\b|\bline (vty|console)|vtp version|vtp pruning|transparent|revision/i);
   });
 });
 
@@ -287,7 +289,7 @@ describe("Batch 7 — pedagogy: worksheets, solved example, practices with «ا�
 describe("Batch 7 — provenance, RTL/LTR, safety", () => {
   it("book-derived blocks are origin:book (m19 15 · m04 36); every practice / worksheet / example / clarification / heading is enrichment", () => {
     for (const b of allBlocks) {
-      if (["practice", "practice-table", "example", "heading", "visual"].includes(b.type) || (b.type === "callout" && b.kind === "clarification")) expect(b.origin, b.id).toBe("teacher-enrichment");
+      if (["practice", "practice-table", "example", "heading", "visual"].includes(b.type) || (b.type === "callout" && b.kind === "clarification") || CORRECTION.test(b.id)) expect(b.origin, b.id).toBe("teacher-enrichment");
       else expect(b.origin, b.id).toBe("book");
     }
     expect(BATCH.map(m => pagesOf(m).flatMap(p => p.blocks).filter(b => b.origin === "book").length)).toEqual([15, 40]);   // m04 +4 book pointers (T19–T22) since the Learning-Practice phase

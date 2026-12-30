@@ -1,76 +1,54 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, Cell, End, Frame, Mid, Start } from "../../kit";
 
 /**
- * «العنوان IPv6 — البنية والتصغير» (Book 791381, PDF 244) — the summary page's own three parts: the structure (128 bit
- * = 8 Hextets of 16 bit; a /64 prefix on the left, a 64-bit device part on the right), the exact compression example
- * (full 2001:0DB8:0000:0000:0000:0000:0000:0001 → drop leading zeros 2001:DB8:0:0:0:0:0:1 → :: once 2001:DB8::1),
- * and the special addresses (::1 Loopback, :: no address, FE80::/10 Link-Local, FF00::/8 Multicast, no Broadcast in
- * IPv6). Purely a still summary (no motion). Book scope: exactly the PDF244 information — no external IPv6 rules and
- * no PDF167 example addresses.
+ * «العنوان IPv6 — البنية والتصغير» (Book 791381, PDF 244) — the page's three parts: the structure (128 bit = 8
+ * groups, a /64 network half on the left and a device half on the right), the exact compression example in its three
+ * steps, and the special addresses (no Broadcast in IPv6). Static. Exactly the information of PDF 244, no example of
+ * PDF 167.
  */
-const STRUCTURE: [string, string][] = [
-  ["الطول الكلّي", "128 bit"],
-  ["التقسيم", "8 مجموعات (Hextet = 16 bit)"],
-  ["جزء الشبكة (يسار)", "Prefix 64 bit  /64"],
-  ["جزء الجهاز (يمين)", "64 bit"],
-];
 const COMPRESS: [string, string][] = [
-  ["الكامل", "2001:0DB8:0000:0000:0000:0000:0000:0001"],
-  ["حذف الأصفار البادئة", "2001:DB8:0:0:0:0:0:1"],
-  ["الشكل النهائي (:: مرة واحدة)", "2001:DB8::1"],
+  ["العنوان الكامل", "2001:0DB8:0000:0000:0000:0000:0000:0001"],
+  ["خطوة 1: نحذف الأصفار البادئة", "2001:DB8:0:0:0:0:0:1"],
+  ["‏خطوة 2: نكتب :: مرة واحدة فقط", "2001:DB8::1"],
 ];
-const SPECIAL: [string, string][] = [
-  ["::1", "Loopback"],
-  ["::", "لا عنوان"],
-  ["FE80::/10", "Link-Local"],
-  ["FF00::/8", "Multicast"],
-];
-const X = 16, W = 348;
-export default function Ipv6Summary({ ariaLabel, className }: LearningVisualProps) {
+const SPECIAL: [string, string][] = [["::1", "Loopback"], ["::", "لا عنوان"], ["FE80::/10", "Link-Local"], ["FF00::/8", "Multicast"]];
+const head = (y: number, label: string) => <End x={352} y={y}>{label}</End>;
+export default function Ipv6Summary(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 372"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="18" textAnchor="middle">‏IPv6 — البنية والتصغير</text>
-
-      {/* A. structure */}
-      <text className="eb-visual-part-label" x="190" y="36" textAnchor="middle">أ · البنية</text>
-      {STRUCTURE.map(([k, v], i) => {
-        const y = 44 + i * 22;
-        return (
-          <g key={"s" + i} data-struct={k}>
-            <rect className="eb-visual-zone" x={X} y={y} width={W} height="19" rx="4" />
-            <text className="eb-visual-part-label" x={X + 100} y={y + 10} dominantBaseline="central" textAnchor="middle">{k}</text>
-            <text className="eb-visual-token is-octet" x={X + W - 10} y={y + 10} dominantBaseline="central" textAnchor="end" fontSize="11" direction="ltr">{v}</text>
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 336">
+      {head(10, "أ · البنية: \u200E128 bit = 8 مجموعات (Hextet)")}
+      <g data-struct="groups">
+        {Array.from({ length: 8 }, (_, i) => (
+          <g key={i}>
+            <Cell c={"seg " + (i < 4 ? "is-v4" : "is-v6")} x={4 + i * 43 + (i > 3 ? 8 : 0)} y={24} w={41} h={24} r={4} s={11}>16 bit</Cell>
           </g>
-        );
-      })}
+        ))}
+        <line x1={179} y1={20} x2={179} y2={66} strokeDasharray="4 3" style={{ stroke: "var(--eb-primary)", strokeWidth: 2 }} />
+        <Mid x={89} y={62}>{"جزء الشبكة: \u200E64 bit (/64)\u200E"}</Mid>
+        <Mid x={269} y={62}>{"جزء الجهاز: \u200E64 bit"}</Mid>
+      </g>
 
-      {/* B. compression */}
-      <text className="eb-visual-part-label" x="190" y="152" textAnchor="middle">ب · التصغير خطوة بخطوة</text>
-      {COMPRESS.map(([k, v], i) => {
-        const y = 160 + i * 30;
-        return (
-          <g key={"c" + i} data-compress={v}>
-            <rect className="eb-visual-zone" x={X} y={y} width={W} height="26" rx="4" />
-            <text className="eb-visual-meta" x={X + 10} y={y + 8} dominantBaseline="central" textAnchor="start">{k}</text>
-            <text className="eb-visual-token is-octet" x={X + W / 2} y={y + 19} dominantBaseline="central" textAnchor="middle" fontSize="11" direction="ltr">{v}</text>
-          </g>
-        );
-      })}
+      {head(88, "ب · التصغير خطوة بخطوة")}
+      {COMPRESS.map(([k, v], i) => (
+        <g key={v} data-compress={v}>
+          <Box c="seg" x={4} y={100 + i * 46} w={352} h={40} r={6} />
+          <End c="caption-svg" x={346} y={111 + i * 46}>{k}</End>
+          <Start c="token" x={14} y={128 + i * 46} s={13.5}>{v}</Start>
+        </g>
+      ))}
 
-      {/* C. special addresses */}
-      <text className="eb-visual-part-label" x="190" y="262" textAnchor="middle">ج · عناوين خاصة (لا Broadcast في IPv6)</text>
+      {head(252, "‏ج · عناوين خاصة (لا Broadcast في IPv6)")}
       {SPECIAL.map(([k, v], i) => {
-        const y = 270 + i * 22;
+        const x = 4 + (i % 2) * 178, y = 266 + Math.floor(i / 2) * 34;
         return (
-          <g key={"p" + i} data-special={k}>
-            <rect className="eb-visual-zone" x={X} y={y} width={W} height="19" rx="4" />
-            <text className="eb-visual-token is-octet" x={X + 10} y={y + 10} dominantBaseline="central" textAnchor="start" fontSize="11" direction="ltr">{k}</text>
-            <text className="eb-visual-part-label" x={X + W - 10} y={y + 10} dominantBaseline="central" textAnchor="end" direction="ltr">{v}</text>
+          <g key={k} data-special={k}>
+            <Box c="seg is-v6" x={x} y={y} w={174} h={29} r={6} />
+            <Start c="token" x={x + 10} y={y + 15} s={13}>{k}</Start>
+            <End x={x + 164} y={y + 15} s={12}>{v}</End>
           </g>
         );
       })}
-      <text className="eb-visual-caption-svg" x="190" y="366" textAnchor="middle">‏احذف الأصفار البادئة ثم استبدل أطول سلسلة أصفار بـ :: مرة واحدة</text>
-    </svg>
+    </Frame>
   );
 }

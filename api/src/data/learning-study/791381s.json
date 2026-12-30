@@ -7378,15 +7378,15 @@
         },
         "m41-l02-p01-q4": {
           "kind": "shortInput",
-          "answer": "trunk"
+          "answer": "trunk",
+          "accept": [
+            "tr",
+            "tru"
+          ]
         },
         "m41-l02-p01-q5": {
           "kind": "shortInput",
           "answer": "vlan"
-        },
-        "m41-l02-p01-q6": {
-          "kind": "shortInput",
-          "answer": "native"
         }
       }
     },
@@ -7407,13 +7407,9 @@
         },
         "m41-l02-p02-q4": {
           "kind": "shortInput",
-          "answer": "0.0.0.255"
-        },
-        "m41-l02-p02-q5": {
-          "kind": "shortInput",
           "answer": "eigrp"
         },
-        "m41-l02-p02-q6": {
+        "m41-l02-p02-q5": {
           "kind": "shortInput",
           "answer": "20"
         }
@@ -7440,7 +7436,15 @@
         },
         "m41-l02-p03-q5": {
           "kind": "shortInput",
+          "answer": "0.0.255.255"
+        },
+        "m41-l02-p03-q6": {
+          "kind": "shortInput",
           "answer": "overload"
+        },
+        "m41-l02-p03-q7": {
+          "kind": "shortInput",
+          "answer": "native"
         }
       }
     },
@@ -7473,12 +7477,6 @@
           "correct": [
             "b"
           ]
-        },
-        "m41-l03-p01-q4": {
-          "kind": "multipleChoice",
-          "correct": [
-            "d"
-          ]
         }
       }
     },
@@ -7504,6 +7502,12 @@
           ]
         },
         "m41-l03-p02-q4": {
+          "kind": "multipleChoice",
+          "correct": [
+            "d"
+          ]
+        },
+        "m41-l03-p02-q5": {
           "kind": "multipleChoice",
           "correct": [
             "d"
@@ -7639,7 +7643,9 @@
             "sh int trunk",
             "sh interfaces trunk",
             "show int trunk",
-            "sh interface trunk"
+            "sh interface trunk",
+            "sh int tr",
+            "show int tr"
           ]
         },
         "m41-l04-p03-q8": {
@@ -7712,7 +7718,10 @@
         },
         "m41-l06-p01-q2": {
           "kind": "shortInput",
-          "answer": "10101000"
+          "answer": "10101000",
+          "accept": [
+            "1010 1000"
+          ]
         },
         "m41-l06-p01-q3": {
           "kind": "shortInput",
@@ -7761,7 +7770,10 @@
         },
         "m41-l06-p02-q4": {
           "kind": "shortInput",
-          "answer": "11001000"
+          "answer": "11001000",
+          "accept": [
+            "1100 1000"
+          ]
         },
         "m41-l06-p02-q5": {
           "kind": "matching",
@@ -7863,7 +7875,9 @@
             "sh int trunk",
             "sh interfaces trunk",
             "show int trunk",
-            "sh interface trunk"
+            "sh interface trunk",
+            "sh int tr",
+            "show int tr"
           ]
         },
         "m41-l07-p02-q5": {
@@ -7972,8 +7986,7 @@
           "pairs": {
             "l1": "r2",
             "l2": "r1",
-            "l3": "r4",
-            "l4": "r3"
+            "l3": "r3"
           }
         }
       }

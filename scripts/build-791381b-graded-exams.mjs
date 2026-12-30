@@ -50,6 +50,8 @@ export const EXAMS = Object.freeze([
   Object.freeze({ n: 1, module: "m10", source: "scripts/bagrut-course/791381b/p1.mjs", minutes: 90 }),
   Object.freeze({ n: 2, module: "m11", source: "scripts/bagrut-course/791381b/p2.mjs", minutes: 90 }),
 ]);
+/** Images of an earlier edition of an item. An exam already assigned was frozen with their paths, so they stay served when a drawing is replaced. */
+export const EARLIER_IMAGES = Object.freeze({ "BG791381-01": [], "BG791381-02": ["9f151c2eb079de58.png"] });
 export const itemId = n => "BG791381-" + String(n).padStart(2, "0");
 export const questionId = (n, i) => `${itemId(n)}-Q${String(i + 1).padStart(2, "0")}`;
 
@@ -86,7 +88,8 @@ export function readExercises(exam, modules = buildCourse({ COURSE, UNITS }).mod
     for (const page of lesson.pages) {
       let lead = [], drawing = null;
       for (const b of page.blocks) {
-        if (b.type === "text") lead.push(textOf(b));
+        // the card of topic, level and skill (`-t01`) is help, never part of an exam's question
+        if (b.type === "text") { if (!/-t\d+$/.test(b.id)) lead.push(textOf(b)); }
         else if (b.type === "diagram" || b.type === "visual") drawing = b;
         else if (b.type === "practice" && b.question) {
           out.push({ section: lesson.title, page: page.title, pageId: page.id, id: b.id, lead: lead.join("\n"), drawing, question: b.question });
@@ -225,7 +228,8 @@ function main() {
   for (const { item, images } of built) {
     writeFileSync(join(items, item.libraryItemId + ".json"), JSON.stringify(item, null, 2));
     const dir = join(ASSETS_DIR, item.libraryItemId);
-    rmSync(dir, { recursive: true, force: true });
+    const earlier = EARLIER_IMAGES[item.libraryItemId] ?? [];
+    for (const f of existsSync(dir) ? readdirSync(dir) : []) if (!earlier.includes(f)) rmSync(join(dir, f));
     if (images.length) mkdirSync(dir, { recursive: true });
     for (const im of images) copyFileSync(im.file, join(dir, im.name));
   }

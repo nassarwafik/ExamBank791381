@@ -14,6 +14,7 @@
     "check:bundle": "node scripts/check-bundle-budget.mjs",
     "check:csp": "node scripts/check-csp-meta.mjs dist/index.html && node scripts/check-csp-meta.mjs dist/lab.html --lab",
     "check:protected-assets": "node scripts/check-protected-assets.mjs",
+    "load:ld0": "node api/tests/load-ld0/cli.js",
     "preview": "vite preview",
     "test": "vitest run",
     "build:exam-library": "node scripts/build-791381-library.cjs",

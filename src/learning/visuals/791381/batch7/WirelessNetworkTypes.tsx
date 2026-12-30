@@ -1,39 +1,33 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, End, Frame, Start } from "../../kit";
 
 /**
- * «أنواع الشبكات اللاسلكية» (Book 791381, PDF 161) — the page's OWN four wireless network types, by scope from nearest
- * to widest: PAN / WPAN (very close, personal — phone & Bluetooth headset, Bluetooth / IR), WLAN (a wireless local
- * network — home or school), and WWAN (a wide wireless network — 4G / 5G). Static diagram (no motion): a range scale
- * placing each type by how far it reaches. Book scope for PDF 161 ONLY: exactly these names and examples — there is NO
- * WMAN on this page, and PAN and WPAN both appear for very-near devices; no external classification is substituted.
+ * «أنواع الشبكات اللاسلكية» (Book 791381, PDF 161) — the page's OWN four types, from the nearest to the widest: PAN
+ * and WPAN (both very near), WLAN, WWAN, each with the book's idea and example; the bar shows the range (not to
+ * scale). Static. Exactly these names — there is NO WMAN on the page.
  */
-const TYPES = [
-  { name: "PAN", idea: "أجهزة قريبة جدًا", ex: "هاتف وسماعة" },
-  { name: "WPAN", idea: "اتصال شخصي", ex: "Bluetooth / IR" },
-  { name: "WLAN", idea: "شبكة محلية", ex: "بيت أو مدرسة" },
-  { name: "WWAN", idea: "شبكة واسعة", ex: "4G / 5G" },
+const TYPES: [string, string, string, number][] = [
+  ["PAN", "أجهزة قريبة جدًا", "هاتف وسماعة بلوتوث", 18],
+  ["WPAN", "اتصال شخصي لاسلكي", "Bluetooth / IR", 18],
+  ["WLAN", "شبكة محلية لاسلكية", "بيت أو مدرسة", 62],
+  ["WWAN", "شبكة واسعة لاسلكية", "4G / 5G", 132],
 ];
-export default function WirelessNetworkTypes({ ariaLabel, className }: LearningVisualProps) {
+export default function WirelessNetworkTypes(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 200"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="20" textAnchor="middle">‏أنواع الشبكات اللاسلكية — حسب المدى</text>
-      <text className="eb-visual-part-label" x="24" y="40">أقرب</text>
-      <text className="eb-visual-part-label" x="356" y="40" textAnchor="end">أوسع</text>
-      {/* range axis */}
-      <line className="eb-visual-axis" x1="24" y1="48" x2="356" y2="48" />
-      {TYPES.map((t, i) => {
-        const x = 30 + i * 86;
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 204">
+      <Start x={72} y={10} s={12}>المدى: من الأقرب إلى الأوسع</Start>
+      {TYPES.map(([name, idea, ex, range], i) => {
+        const y = 22 + i * 45;
         return (
-          <g key={t.name} data-wtype={t.name}>
-            <rect className="eb-visual-seg is-v4" x={x} y="60" width="76" height="96" rx="8" opacity={0.55 + i * 0.15} />
-            <text className="eb-visual-node-label" x={x + 38} y="80" textAnchor="middle" fontSize="13">{t.name}</text>
-            <text className="eb-visual-meta" x={x + 38} y="104" textAnchor="middle">{t.idea}</text>
-            <text className="eb-visual-token" x={x + 38} y="132" textAnchor="middle" fontSize="9.5">{t.ex}</text>
+          <g key={name} data-wtype={name}>
+            <Box c="seg" x={4} y={y} w={352} h={40} r={7} />
+            <Start c="token" x={14} y={y + 20} s={15}>{name}</Start>
+            <Box c="router" x={72} y={y + 14} w={range} h={12} r={6} />
+            <End x={346} y={y + 12}>{idea}</End>
+            <End c="caption-svg" x={346} y={y + 29}>{ex}</End>
           </g>
         );
       })}
-      <text className="eb-visual-caption-svg" x="190" y="180" textAnchor="middle">‏WPAN = بلوتوث · WLAN = بيت · WWAN = خلوي — كلّها لاسلكية (W = Wireless)</text>
-    </svg>
+    </Frame>
   );
 }

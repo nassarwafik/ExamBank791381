@@ -58,6 +58,17 @@ describe("flashcards", () => {
     expect(screen.getByText("22").className).not.toContain("learning-cards-lines");
   });
 
+  it("a reset starts the deck again", () => {
+    const { rerender } = show({ cards });
+    press("أظهر الجواب"); press("عرفتها");
+    expect(screen.getByText("عرفت 1 من 2")).toBeTruthy();
+    const props = { block: { id: "f1", type: "guided", guidedType: "flashcards", version: 1, origin: "teacher-enrichment", steps: [], config: { cards } }, commands: { reset: 1 }, emit: vi.fn() } as unknown as LearningActivityProps;
+    rerender(<FlashcardsActivity {...props} />);
+    expect(screen.getByText("عرفت 0 من 2")).toBeTruthy();
+    expect(screen.getByText("HTTP")).toBeTruthy();
+    expect(screen.queryByText("80")).toBeNull();
+  });
+
   it("a card that is not whole is left out; no whole card is an honest empty state", () => {
     show({ cards: [{ front: "x" }, cards[1]] });
     expect(screen.getByText("عرفت 0 من 1")).toBeTruthy();

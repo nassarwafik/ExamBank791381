@@ -1125,7 +1125,7 @@ const content: ContentModule = {
             },
             {
               id: "m39-l07-p01-v1", origin: "teacher-enrichment", type: "visual", visualId: "791381/m28/network-device-roles", title: "مخطط: أجهزة الشبكة ووظائفها",
-              alt: "مخطط يعرض الأجهزة Hub و Switch و Router و Access Point و Modem مع وظيفة كل جهاز والطبقة التي يعمل فيها.",
+              alt: "خمسة صفوف، لكل جهاز وظيفته وطبقته. Hub: «يرسل للجميع (قديم)»، الطبقة 1 Physical. Switch: «يرسل للمقصود فقط ويحفظ MAC»، الطبقة 2 Data Link. Router: «يربط شبكات مختلفة ويفهم IP»، الطبقة 3 Network. Access Point: «نقطة وصول Wi-Fi لاسلكية»، الطبقة 2 Data Link. Modem: «يحوّل الإشارة: رقمي وتناظري»، الطبقة 1 Physical.",
             },
             {
               id: "m39-l07-p01-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " السويتش لا يعرف مكان الجهاز في البداية. عندها يرسل إلى كل المنافذ ما عدا منفذ الدخول." }],
@@ -1157,7 +1157,7 @@ const content: ContentModule = {
             },
             {
               id: "m39-l07-p02-v1", origin: "teacher-enrichment", type: "visual", visualId: "791381/m13/tcp-vs-udp", title: "رسم: TCP يؤكّد و UDP يرسل فقط",
-              alt: "لوحتان: في لوحة TCP تذهب البيانات ثم يعود تأكيد الوصول، وفي لوحة UDP تنطلق الرسائل بسرعة في اتجاه واحد بلا تأكيد.",
+              alt: "رسم متحرّك من قسمين، في كل منهما «المرسِل» على اليسار و«المستقبِل» على اليمين. TCP «موثوق: يتأكّد من الوصول»: تذهب البيانات إلى المستقبِل، ثم يعود «تأكيد الوصول ACK» إلى المرسِل. «مناسب: الويب، البريد، الملفات». UDP «سريع: بلا تأكيد»: ثلاث رسائل متتابعة تذهب إلى المستقبِل ولا يعود شيء. «مناسب: بث مباشر، ألعاب».",
             },
             {
               id: "m39-l07-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " DNS يستعمل الاثنين: UDP للسؤال العادي، و TCP للجواب الكبير." }],
@@ -1191,7 +1191,7 @@ const content: ContentModule = {
             },
             {
               id: "m39-l07-p03-v1", origin: "teacher-enrichment", type: "visual", visualId: "791381/m07/ipv4-vs-ipv6", title: "مخطط: مقارنة IPv4 و IPv6",
-              alt: "مخطط يقارن عنوان IPv4 المكوّن من 4 مقاطع رقمية بعنوان IPv6 المكوّن من 8 مجموعات.",
+              alt: "مخطط من قسمين. IPv4: المثال 192.168.1.5 في أربعة مربعات: 192 و 168 و 1 و 5، وتحتها «4 مقاطع من الأرقام فقط، طولها 32 بت». IPv6: المثال 2001:db8::1 في ثمانية مربعات: 2001 ثم 0db8 ثم خمسة أصفار ثم 1، وتحتها «8 مجموعات من أرقام وحروف، طولها 128 بت».",
             },
             {
               id: "m39-l07-p03-t2", origin: "teacher-enrichment", type: "text", spans: [{ text: "عنوان يبدأ بـ fe80:", style: "strong" }, { text: " عنوان محلي (Link-local). يصنعه الجهاز وحده، ويعمل داخل شبكته فقط، ولا يخرج عبر الراوتر. نراه في مخرج " }, { text: "ipconfig /all", style: "code" }, { text: "." }],
@@ -1235,7 +1235,7 @@ const content: ContentModule = {
             },
             {
               id: "m39-l07-p04-v1", origin: "teacher-enrichment", type: "visual", visualId: "791381/m07/private-public", title: "رسم: العناوين الخاصة داخل الشبكة والراوتر مخرجها",
-              alt: "رسم يبيّن ثلاثة أجهزة بعناوين خاصة داخل شبكة محلية متصلة عبر راوتر بالإنترنت.",
+              alt: "رسم متحرّك: على اليسار إطار «شبكة محلية — خاصة» فيه ثلاثة أجهزة بعناوين 192.168.1.5 و 192.168.1.6 و 192.168.1.20، وكلها متصلة بـ«راوتر» في الوسط. تحت الراوتر 203.0.113.7 «عنوانه العام». على اليمين «الإنترنت» وفيه «سيرفر» عنوانه 8.8.8.8 «عنوان عام». حزمة تخرج من الجهاز 192.168.1.5 وتمرّ عبر الراوتر إلى السيرفر.",
             },
             {
               id: "m39-l07-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " «خاص» لا يعني «ثابت». طابعة البيت قد يكون عنوانها خاصًا وثابتًا، وهاتفك خاصًا ومتغيّرًا." }],
@@ -1270,7 +1270,7 @@ const content: ContentModule = {
             },
             {
               id: "m39-l07-p05-v1", origin: "teacher-enrichment", type: "visual", visualId: "791381/m03/vlan-access-trunk-terms", title: "رسم: Access مقابل Trunk",
-              alt: "سويتشان بينهما كابل Trunk واحد تمرّ فيه حزم VLAN 10 و VLAN 20 معًا، وتحت كل سويتش جهاز موصول بمنفذ Access ينتمي إلى VLAN واحدة.",
+              alt: "رسم متحرّك: SW1 و SW2 بينهما كابل واحد سميك مكتوب عليه «Trunk: كابل واحد» و«VLAN 10 + VLAN 20». تحت كل سويتش وصلتان: وصلة متصلة إلى جهاز في VLAN 10، ووصلة خضراء متقطّعة إلى جهاز في VLAN 20. حزمة من VLAN 10 تعبر الـ Trunk إلى جهاز VLAN 10، وحزمة من VLAN 20 تعبره إلى جهاز VLAN 20. في الأسفل «كل وصلة إلى جهاز هي Access: لها VLAN واحدة» و«Access = جهاز في VLAN واحدة · Trunk = عدة VLAN بين السويتشات».",
             },
             {
               id: "m39-l07-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " منفذ Trunk العامل لا يظهر في " }, { text: "show vlan brief", style: "code" }, { text: ". هذا طبيعي، نبحث عنه في " }, { text: "show interfaces trunk", style: "code" }, { text: "." }],
@@ -1304,7 +1304,7 @@ const content: ContentModule = {
             },
             {
               id: "m39-l07-p06-v1", origin: "teacher-enrichment", type: "visual", visualId: "791381/m03/tagged-untagged-native", title: "رسم: Tagged و Untagged و Native",
-              alt: "سويتشان بينهما Trunk تعبره حزمة عليها Tag 10 وحزمة عليها Tag 20 وحزمة Native 99 بلا Tag، وتحت أحدهما حاسوب على منفذ Access يرسل بلا Tag.",
+              alt: "رسم متحرّك عنوانه «ثلاث حالات: Tagged و Native و Untagged». بين SW1 و SW2 وصلة «Trunk بين السويتشين» من المنفذ F0/24 في SW1، تعبرها ثلاث حزم: VLAN 10 وعليها Tag 10، و VLAN 20 وعليها Tag 20، و VLAN 99 «بلا Tag». تحت SW1 حاسوب PC على المنفذ F0/1. ومكتوب: «Tagged: حزم VLAN 10 و 20 تحمل Tag»، «Native: VLAN 99 تعبر Trunk بلا Tag»، «Untagged: منفذ Access للجهاز بلا Tag».",
             },
             {
               id: "m39-l07-p06-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " إذا كانت Native 99 على طرف و 1 على الطرف الآخر، تختلط الشبكتان ويظهر تحذير." }],
@@ -1339,7 +1339,7 @@ const content: ContentModule = {
             },
             {
               id: "m39-l07-p07-v1", origin: "teacher-enrichment", type: "visual", visualId: "791381/m27/admin-distance", title: "مخطط: Metric مقابل AD",
-              alt: "مخطط يميّز سؤالين: Metric يختار أفضل طريق داخل البروتوكول، و AD يختار بين البروتوكولات: Connected 0 ثم Static 1 ثم EIGRP 90 ثم OSPF 110 ثم RIP 120.",
+              alt: "مخطط عنوانه «سؤالان مختلفان، وفي الحالتين الأصغر أفضل». السؤال الأول، Metric: «أي طريق أفضل داخل البروتوكول؟»، وتحته EIGRP Metric = Bandwidth + Delay و OSPF Metric = Bandwidth. السؤال الثاني، AD: «أي مصدر نصدّق للشبكة نفسها؟»، وتحته Connected 0 «يفوز أولًا»، ثم Static 1، ثم EIGRP 90، ثم OSPF 110، ثم RIP 120 «الأخير».",
             },
             {
               id: "m39-l07-p07-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " كتابك يذكر EIGRP مثالًا على التحديثات الدورية. في الواقع RIP يرسل دوريًا، و EIGRP يرسل عند التغيير فقط." }],
@@ -1371,7 +1371,7 @@ const content: ContentModule = {
             },
             {
               id: "m39-l07-p08-v1", origin: "teacher-enrichment", type: "visual", visualId: "791381/m06/acl-gate", title: "رسم متحرّك: بوابة permit و deny",
-              alt: "رسم متحرّك: حزمة مسموحة تعبر واجهة الراوتر وتكمل طريقها، وحزمة ممنوعة تتوقّف عند الواجهة.",
+              alt: "رسم متحرّك عنوانه «ACL: بوابة على واجهة الراوتر». على اليسار جهازان، وفي الوسط بوابة ACL ملاصقة للراوتر Router، وعلى اليمين «الوجهة». حزمة «الجهاز الأول» خضراء وعليها «Permit ✓»: تعبر البوابة والراوتر وتصل إلى الوجهة. حزمة «الجهاز الثاني» حمراء على خط متقطّع وعليها «Deny ✕»: تتوقّف عند البوابة. في الأسفل بطاقتان. Standard: «قريبة من الوجهة»، «تفحص المصدر فقط». Extended: «قريبة من المصدر»، «تفحص المصدر والوجهة والبروتوكول والمنفذ».",
             },
             {
               id: "m39-l07-p08-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " إذا وضعنا Standard قرب المصدر، نمنع الجهاز من كل الشبكات، لا من الهدف وحده." }],
@@ -1403,7 +1403,7 @@ const content: ContentModule = {
             },
             {
               id: "m39-l07-p09-v1", origin: "teacher-enrichment", type: "visual", visualId: "791381/m28/nat-pat-apipa", title: "مخطط: NAT و PAT و APIPA",
-              alt: "مخطط يعرض NAT لتحويل العنوان الخاص إلى عام، و PAT لعدة أجهزة بعنوان عام واحد بالمنافذ، ومنفصلًا عنهما APIPA عند فشل DHCP.",
+              alt: "مخطط من ثلاثة صفوف. تحت العنوان «تحويل العنوان للخروج إلى الإنترنت» صفان. NAT «العنوان الخاص يصبح عامًّا»: من «عنوان خاص» إلى «الراوتر» ثم إلى «عنوان عام». PAT «عنوان عام واحد لعدة أجهزة (Ports)»: من «عدة أجهزة» إلى «الراوتر» ثم إلى «عنوان واحد + منفذ». وتحت خط فاصل متقطّع «ليس تحويلًا: علامة على مشكلة» الصف الثالث. APIPA «الجهاز يعطي نفسه عنوانًا»: من «فشل DHCP» إلى «الجهاز» ثم إلى 169.254.x.x.",
             },
             {
               id: "m39-l07-p09-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " APIPA ليس تحويلًا. هو عنوان مؤقت يبدأ بـ 169.254 عندما لا يجيب خادم DHCP." }],
@@ -1436,7 +1436,7 @@ const content: ContentModule = {
             },
             {
               id: "m39-l07-p10-v1", origin: "teacher-enrichment", type: "visual", visualId: "791381/m14/ssh-vs-telnet", title: "رسم: SSH مشفّر و Telnet مكشوف",
-              alt: "لوحتان: في لوحة SSH قناة مشفّرة لا يمكن قراءتها، وفي لوحة Telnet قناة مكشوفة يمكن قراءتها.",
+              alt: "رسم متحرّك من قسمين، في كل منهما حزمة تسير من «المدير» على اليسار إلى «الجهاز» على اليمين. SSH «قناة مشفّرة»: الحزمة داخل قناة مغلقة، و«من يتنصّت على الخط يرى» رموزًا غير مفهومة: x7#Q!9vK2@. Telnet «نص صريح مكشوف»: الحزمة على خط متقطّع مكشوف، و«من يتنصّت على الخط يرى» كلمة المرور نفسها: password: 1234.",
             },
             {
               id: "m39-l07-p10-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " " }, { text: "service password-encryption", style: "code" }, { text: " لا يحمي Telnet. الكلمة تمرّ في الكابل مكشوفة." }],
@@ -1500,7 +1500,7 @@ const content: ContentModule = {
             },
             {
               id: "m39-l07-p12-v1", origin: "teacher-enrichment", type: "visual", visualId: "791381/m14/dns-http-dhcp", title: "رسم: وظيفة DNS و HTTP و DHCP",
-              alt: "رسم يعرض وظيفة كل خدمة: DNS يحوّل الاسم إلى عنوان، و HTTP ينقل صفحة الويب، و DHCP يعطي الجهاز عنوانًا.",
+              alt: "رسم متحرّك لثلاث خطوات مرقّمة تُقرأ من اليمين إلى اليسار وبينها أسهم. 1 DHCP: «يمنح الجهاز عنوان IP تلقائيًّا». 2 DNS: «يحوّل الاسم google.com إلى عنوان IP». 3 HTTP: «يجلب صفحة الويب من الخادم».",
             },
             {
               id: "m39-l07-p12-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " خادم DHCP هو الذي يخبر الجهاز بعنوان خادم DNS. لذلك خطأ في إعداد DHCP قد يظهر كمشكلة DNS." }],
@@ -1539,7 +1539,7 @@ const content: ContentModule = {
             },
             {
               id: "m39-l08-p01-v1", origin: "teacher-enrichment", type: "visual", visualId: "791381/m13/osi-seven-layers", title: "مخطط: طبقات OSI السبع",
-              alt: "مخطط يعرض طبقات نموذج OSI السبع من التطبيقات إلى الإشارات بترتيبها.",
+              alt: "رسم متحرّك لسبعة صفوف من الأعلى إلى الأسفل: 7 التطبيق Application، و 6 العرض Presentation، و 5 الجلسة Session، و 4 النقل Transport «TCP/UDP»، و 3 الشبكة Network «IP»، و 2 ربط البيانات Data Link «MAC»، و 1 الفيزيائية Physical «Cable». على اليمين سهم ينزل: «إرسال من 7 إلى 1». على اليسار سهم أخضر متقطّع يصعد: «استقبال من 1 إلى 7».",
             },
             {
               id: "m39-l08-p01-t2", origin: "teacher-enrichment", type: "text", spans: [{ text: "للحفظ:", style: "strong" }, { text: " احفظ أرقام الأجهزة أولًا: كابل 1، سويتش 2، راوتر 3. ثم TCP في 4. للثلاث العليا فكّر من فوق: 7 البرنامج الذي تستعمله، 6 شكل البيانات وتشفيرها، 5 فتح الجلسة وإغلاقها." }],
@@ -1738,7 +1738,7 @@ const content: ContentModule = {
             },
             {
               id: "m39-l08-p06-v1", origin: "teacher-enrichment", type: "visual", visualId: "791381/m03/cli-mode-ladder", title: "مخطط: من enable إلى إعداد VLAN",
-              alt: "مخطط لأوضاع CLI: enable ينقل إلى وضع الأوامر المتقدّم، و configure terminal إلى وضع الإعدادات، ثم vlan 10 إلى وضع إعداد VLAN.",
+              alt: "مخطط عنوانه «الموجّه يتغيّر بعد كل أمر»، من الأعلى إلى الأسفل. أولًا Switch> «وضع المستخدم». نكتب enable فيصبح Switch# «وضع الأوامر المتقدّم». نكتب configure terminal فيصبح Switch(config)# «وضع الإعدادات». وتحته vlan 10 «مثال على أمر إعداد».",
             },
             {
               id: "m39-l08-p06-t2", origin: "teacher-enrichment", type: "text", spans: [{ text: "رسائل الخطأ:", style: "strong" }, { text: " " }, { text: "Invalid input detected", style: "code" }, { text: " تعني خطأ إملائيًا أو وضعًا خطأ. " }, { text: "Incomplete command", style: "code" }, { text: " تعني أن الأمر ناقص. " }, { text: "Ambiguous command", style: "code" }, { text: " تعني أن الاختصار قصير جدًا." }],
@@ -1782,7 +1782,7 @@ const content: ContentModule = {
             },
             {
               id: "m39-l08-p07-v1", origin: "teacher-enrichment", type: "visual", visualId: "791381/m28/route-types-summary", title: "مخطط: أنواع المسارات",
-              alt: "مخطط من جزأين: في الأعلى المسارات Static و Dynamic و Default، وفي الأسفل الأمر ip route مفكّكًا إلى الوجهة والقناع والراوتر التالي.",
+              alt: "مخطط من جزأين. في الأعلى ثلاث بطاقات. Static: «يدوي، يكتبه المدير، لا يتغيّر تلقائيًّا». Dynamic: «تلقائي بالبروتوكولات OSPF · EIGRP». Default: «لكل وجهة غير معروفة 0.0.0.0/0». في الأسفل «نقرأ أمر المسار الثابت جزءًا بعد جزء»: ip route «الأمر»، ثم 192.168.2.0 «الشبكة الهدف»، ثم 255.255.255.0 «القناع»، ثم 10.0.0.2 «القفزة التالية». وتحته «المسار الافتراضي: الشبكة والقناع أصفار» 0.0.0.0 0.0.0.0.",
             },
             {
               id: "m39-l08-p07-tb2", origin: "teacher-enrichment", type: "table", caption: "أوامر الفحص", headers: ["الأمر","ماذا يعرض؟"],

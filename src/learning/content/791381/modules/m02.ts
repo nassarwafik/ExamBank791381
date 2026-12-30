@@ -122,7 +122,7 @@ const m02: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 2): SVG visual enrichment appended after the book content.
-              id: "m02-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m02-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m02/binary-to-decimal", motion: true,
               source: src(16),
               title: "مخطط: قيمة كل خانة ثنائية",
@@ -132,8 +132,8 @@ const m02: ContentModule = {
             {
               id: "m02-l01-p01-q1", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "shortInput", prompt: "حوّل العدد الثنائي 01111011 إلى عشري كما في مثال الكتاب (اكتب العدد فقط).", answer: "123",
-                feedback: { hints: ["افحص صف الصناديق ثم اجمع القيم التي تحتها 1.", "64 + 32 + 16 + 8 + 2 + 1."], correctFeedback: "أحسنت — 01111011 تساوي 123.", incorrectFeedback: "افحص صندوق «النتيجة»: مجموع قيم الصناديق المضيئة.", explanation: "نجمع فقط القيم التي تحتها الرقم 1." },
+                kind: "shortInput", prompt: "حوّل العدد الثنائي 11001010 إلى عشري (اكتب العدد فقط).", answer: "202",
+                feedback: { hints: ["اكتب الأرقام تحت الصناديق من 128 إلى 1، ثم اجمع القيم التي تحتها 1.", "⁦128 + 64 + 8 + 2⁩."], correctFeedback: "أحسنت — 11001010 تساوي 202.", incorrectFeedback: "ضع العدد تحت الصناديق من 128 إلى 1 كما في مثال الصفحة، ثم اجمع فقط القيم التي تحتها 1.", explanation: "نجمع فقط القيم التي تحتها الرقم 1." },
               },
             },
             {
@@ -175,8 +175,8 @@ const m02: ContentModule = {
             {
               id: "m02-l01-p05-q1", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "shortInput", prompt: "حوّل العدد 44 إلى ثنائي بثمانية أرقام كما في نتيجة الكتاب.", answer: "00101100",
-                feedback: { hints: ["افحص صف الصناديق: 32 + 8 + 4 = 44.", "اكتب 1 تحت الصناديق المستعملة و0 تحت الباقي، من 128 إلى 1."], correctFeedback: "أحسنت — 44 تساوي 00101100.", incorrectFeedback: "افحص صندوق «النتيجة»: ثمانية أرقام من 128 إلى 1.", explanation: "نختار الصناديق التي مجموعها يساوي العدد ونكتب 1 تحتها." },
+                kind: "shortInput", prompt: "حوّل العدد 172 إلى ثنائي بثمانية أرقام.", answer: "10101100", accept: ["1010 1100"],
+                feedback: { hints: ["ابدأ من أكبر صندوق لا يزيد عن العدد: 128. كم بقي؟", "⁦128 + 32 + 8 + 4 = 172⁩."], correctFeedback: "أحسنت — 172 تساوي 10101100.", incorrectFeedback: "افحص مجموع الصناديق التي اخترتها: هل يساوي 172؟ ثم اكتب ثمانية أرقام من 128 إلى 1.", explanation: "نختار الصناديق التي مجموعها يساوي العدد ونكتب 1 تحتها." },
               },
             },
           ],
@@ -195,6 +195,10 @@ const m02: ContentModule = {
                 { id: "m02-l01-p02-digits", term: "الأرقام", text: [{ text: "من 0 إلى 9." }] },
                 { id: "m02-l01-p02-letters", term: "الأحرف", text: [{ text: "A B C D E F", dir: "ltr", style: "code" }] },
               ],
+            },
+            {
+              id: "m02-l01-p02-n01", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
+              spans: [{ text: "الاسم الشائع لهذا النظام هو «السداسي العشري» (" }, { text: "Hexadecimal", dir: "ltr", style: "code" }, { text: ")، أي أن أساسه 16. ستجده بهذا الاسم في درس عنوان " }, { text: "MAC", dir: "ltr", style: "code" }, { text: "." }],
             },
             { id: "m02-l01-p02-symbols", type: "text", origin: "book", spans: [{ text: "الرموز: " }, { text: "0 1 2 3 4 5 6 7 8 9 A B C D E F", dir: "ltr", style: "code" }] },
             {
@@ -244,14 +248,18 @@ const m02: ContentModule = {
               ],
             },
             {
+              id: "m02-l01-p06-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تنبيه",
+              spans: [{ text: "ينقص الجدول رمزان من الرموز الستة عشر: " }, { text: "7 = 0111", dir: "ltr", style: "code" }, { text: " و " }, { text: "F = 1111", dir: "ltr", style: "code" }, { text: ". أضفهما إلى دفترك؛ ستحتاج " }, { text: "F", dir: "ltr", style: "code" }, { text: " في مثال الصفحة التالية." }],
+            },
+            {
               id: "m02-l01-p06-key", type: "callout", origin: "book", kind: "remember", title: "احفظ الفكرة",
               spans: [{ text: "كل منزلة سادسية عشرية تساوي 4 بتات (أرقام) ثنائية بالضبط." }],
             },
             {
               id: "m02-l01-p06-q1", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "trueFalse", prompt: "كل منزلة سادسية عشرية تساوي 4 بتات (أرقام) ثنائية بالضبط.", answer: true,
-                feedback: { hints: ["افحص صندوق «احفظ الفكرة»."], correctFeedback: "أحسنت — كل رمز Hex يقابل 4 بتات.", incorrectFeedback: "افحص صندوق «احفظ الفكرة».", explanation: "لهذا يختصر Hex الأعداد الثنائية الطويلة." },
+                kind: "trueFalse", prompt: "عند تحويل A3 إلى الثنائي نكتب 101011.", answer: false,
+                feedback: { hints: ["كم بتًا يجب أن نكتب لكل رمز؟", "الرمز 3 في الجدول هو 0011."], correctFeedback: "إجابتك صحيحة، العبارة خاطئة — رمزان يحتاجان 8 بتات، والمكتوب 6 فقط.", incorrectFeedback: "عدّ البتات المكتوبة، ثم افحص صندوق «احفظ الفكرة»: كم بتًا لكل رمز؟", explanation: "كل رمز يُكتب بأربعة بتات كاملة: A هو 1010 و3 هو 0011، إذن A3 = 10100011." },
               },
             },
             {
@@ -291,7 +299,7 @@ const m02: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 2): SVG visual enrichment appended after the book content.
-              id: "m02-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m02-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m02/hex-to-binary", motion: true,
               source: src(20),
               title: "مخطط: كل رمز Hex إلى 4 بتات",
@@ -341,8 +349,8 @@ const m02: ContentModule = {
             {
               id: "m02-l01-p07-q1", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "shortInput", prompt: "حوّل العدد الثنائي 0010 0101 1010 1001 إلى السادس عشر كما في نتيجة الكتاب.", answer: "25A9",
-                feedback: { hints: ["افحص صف «كل 4 بتات إلى رمز».", "0010 = 2، 0101 = 5، 1010 = A، 1001 = 9."], correctFeedback: "أحسنت — النتيجة 25A9.", incorrectFeedback: "افحص صندوق النتيجة تحت الجدول: كل مجموعة من 4 بتات تصبح رمزًا واحدًا.", explanation: "نقسّم إلى مجموعات من 4 من اليمين لليسار ثم نحوّل كل مجموعة." },
+                kind: "shortInput", prompt: "حوّل العدد الثنائي 1110101111 إلى السادس عشر.", answer: "3AF",
+                feedback: { hints: ["قسّم العدد إلى مجموعات من 4 بتات ابتداءً من اليمين.", "المجموعة اليسرى ناقصة، فأكملها بصفرين: ⁦0011 1010 1111⁩."], correctFeedback: "أحسنت — النتيجة 3AF.", incorrectFeedback: "هل بدأت التقسيم من اليمين؟ وهل أكملت المجموعة اليسرى بالأصفار؟ بعدها حوّل كل مجموعة إلى رمز واحد.", explanation: "نقسّم إلى مجموعات من 4 من اليمين لليسار ثم نحوّل كل مجموعة." },
               },
             },
             {
@@ -375,7 +383,7 @@ const m02: ContentModule = {
             {
               id: "m02-l01-p08-qrnote", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلم",
               source: src(22, 20),
-              spans: [{ text: "رموز التدريبات (QR) موجودة في الكتاب المطبوع وتُفتح بكاميرا الهاتف لحلّها إلكترونيًا؛ وفي هذه النسخة التفاعلية تحلّ التدريب مباشرة من هنا عند إتاحته لصفك." }],
+              spans: [{ text: "رموز التدريبات (QR) موجودة في الكتاب المطبوع وتُفتح بكاميرا الهاتف لحلّها إلكترونيًا؛ وفي هذه النسخة التفاعلية تحلّ التدريب مباشرة من هنا عند إتاحته لصفك. التدريبان 3 و4 عن عناوين IP، فعُد إليهما بعد إنهاء الوحدة الثالثة." }],
             },
           ],
         },
@@ -410,12 +418,12 @@ const m02: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 2): SVG visual enrichment appended after the book content.
-              id: "m02-l01-p09-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m02-l01-p09-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m02/conversion-map", motion: true,
               source: src(23),
               title: "مخطط: خريطة التحويلات",
-              alt: "مخطط مثلث يربط الأنظمة الثلاثة: العشري والثنائي والسادس عشري مع اتجاهات التحويل بينها.",
-              caption: "يمكن التنقّل بين العشري والثنائي والسادس عشري في الاتجاهين.",
+              alt: "مخطط مثلث: سهم باتجاهين بين العشري والثنائي، وسهم باتجاهين بين الثنائي و Hex (كل رمز 4 بتات)، ومن العشري إلى Hex نمرّ عبر الثنائي.",
+              caption: "نتنقّل بين العشري و Hex مرورًا بالثنائي.",
             },
             {
               id: "m02-l01-p09-q1", type: "practice", origin: "teacher-enrichment",

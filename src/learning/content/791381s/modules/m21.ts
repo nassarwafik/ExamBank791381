@@ -75,8 +75,8 @@ const m21: ContentModule = {
               visualId: "791381/m21/ipv6-anatomy", motion: false,
               source: src(63, 64),
               title: "مخطط: طول IPv4 مقابل طول IPv6",
-              alt: "شريطان: شريط قصير لـ IPv4 مكتوب فيه «32 بت»، وشريط أطول بأربع مرات لـ IPv6 مكتوب فيه «128 بت»؛ وتحتهما أن IPv6 يُكتب بالسادس عشري Hexadecimal.",
-              caption: "IPv4 = 32 بت · IPv6 = 128 بت، ويُكتب IPv6 بالسادس عشري (Hex) — لذلك هو أطول بكثير.",
+              alt: "شريطان: شريط قصير لـ IPv4 مكتوب فيه «32 بت»، وشريط أطول بأربع مرات لـ IPv6 مكتوب فيه «128 بت = 4 مرات 32». تحتهما أن IPv6 يُكتب بالنظام السادس عشر Hexadecimal، ورموزه الستة عشر: 0 1 2 3 4 5 6 7 8 9 a b c d e f.",
+              caption: "IPv4 = 32 بت · IPv6 = 128 بت، لذلك IPv6 أطول بأربع مرات. ونكتبه بالسادس عشري (Hex) حتى تكون كتابته أقصر.",
             },
             {
               id: "m21-l01-p01-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
@@ -223,7 +223,7 @@ const m21: ContentModule = {
               visualId: "791381/m21/well-known-ports", motion: false,
               source: src(64, 65),
               title: "مخطط: المنافذ المهمة وأرقامها",
-              alt: "تسع بطاقات، في كل بطاقة اسم خدمة ورقم منفذها: HTTP 80، HTTPS 443، DNS 53، SSH 22، Telnet 23، FTP 21، SMTP 25، POP3 110، IMAP 143.",
+              alt: "تسع بطاقات، في كل بطاقة اسم خدمة ورقم منفذها وعملها. HTTP 80: تصفّح. HTTPS 443: تصفّح آمن. DNS 53: اسم الموقع إلى IP. SSH 22: اتصال آمن. Telnet 23: اتصال غير آمن. FTP 21: نقل ملفات. SMTP 25: إرسال بريد. POP3 110: استقبال بريد. IMAP 143: استقبال بريد.",
               caption: "رقم المنفذ يوصل البيانات إلى البرنامج الصحيح داخل الجهاز: HTTP 80 · HTTPS 443 · SSH 22 · Telnet 23 · DNS 53.",
             },
             {

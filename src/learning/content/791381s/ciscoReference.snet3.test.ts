@@ -29,14 +29,16 @@ describe("the phone wrap", () => {
 });
 
 describe("the reference covers the fifteen groups and the two added ones (SNET6)", () => {
-  it("each group page has a when, a listing, a check listing, a mistake and a question", () => {
+  it("each group page has a when, a listing, a check listing, a mistake and a question, and the question is plain text", () => {
     const groups = pages.slice(1);
     expect(groups).toHaveLength(17);
     for (const p of groups) {
       const s = JSON.stringify(p.blocks);
       for (const part of ["متى؟", "انتبه:"]) expect(s, p.id).toContain(part);
       expect(s, p.id).toMatch(/show /);
-      expect(p.blocks.at(-1)!.type, p.id).toBe("practice");
+      const last = p.blocks.at(-1)!;
+      expect(last.type, p.id).toBe("practice");
+      if (last.type === "practice") expect(last.question.prompt, p.id).not.toContain("**");   // a prompt is shown as written
     }
   });
 });

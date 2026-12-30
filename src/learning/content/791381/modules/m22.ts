@@ -10,7 +10,7 @@
 // Add / Save, Static) are LTR spans; the DORA order is prose «ثم», never an arrow glyph.
 // INTERACTIVE CLI (Batch 8): the three router pages carry declarative `simulation / cli-terminal / v1` exercises
 // (guided on PDF 172, command challenges on PDF 173, a multi-step task on PDF 174) whose expected commands are the
-// book's own lines; the interface name G0/0 comes from the book's PDF 174 explanation («interface G0/0»). Any
+// book's own lines (NET1 adds one: the .51–.254 exclusion that makes the PDF 171 range true); the interface name G0/0 comes from the book's PDF 174 explanation («interface G0/0»). Any
 // simulated output is instructional simulation, never book content.
 // SOURCE LEVEL: the book gives the DHCP idea, DORA, one router example with seven commands, four notes and the three
 // server steps — no lease times, relay agents, DHCPv6 or `show` verification. Nothing more is added.
@@ -32,7 +32,7 @@ const ST = (key: (typeof STAGES)[number]): PracticeTableSelectCell => ({ kind: "
 const ROLES = ["نحدّد الواجهة المتصلة بالشبكة", "عنوان الراوتر داخل الشبكة", "يحدّد نطاق التوزيع", "تُعطى تلقائيًا للأجهزة"] as const;
 const RO = (key: (typeof ROLES)[number]): PracticeTableSelectCell => ({ kind: "select", options: [...ROLES], key });
 
-const GW = "192.168.1.254", MASK = "255.255.255.0", NET = "192.168.1.0", DNS = "8.8.8.8", EX_FROM = "192.168.1.1", EX_TO = "192.168.1.9";
+const GW = "192.168.1.254", MASK = "255.255.255.0", NET = "192.168.1.0", DNS = "8.8.8.8", EX_FROM = "192.168.1.1", EX_TO = "192.168.1.9", EX2_FROM = "192.168.1.51", EX2_TO = "192.168.1.254";
 
 const m22: ContentModule = {
   id: "791381-m22",
@@ -71,15 +71,15 @@ const m22: ContentModule = {
             {
               // ENRICHMENT (Batch 8; Reader follow-up: teacher-authorized unit-level enrichment showing the TWO DHCP
               // methods — router-as-DHCP or a dedicated DHCP server — both introduced in this unit, PDF 169–176).
-              id: "m22-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m22-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m22/dhcp-automatic-config", motion: true,
               // Teacher-enrichment evidence range: the automatic-DHCP concept prints on PDF 169; the two source
               // methods (router-as-DHCP, dedicated server) are established across the unit (PDF 169–176). The PAGE
               // source stays PDF 169 — only this enrichment block documents the wider range.
               source: { kind: "book", sourceId: CID, pdfPageStart: 169, pdfPageEnd: 176 },
               title: "مخطط: DHCP تلقائيًا — الراوتر أو خادم مخصّص",
-              alt: "مخطط متحرّك يبيّن طريقتين لتوفير DHCP: الراوتر كخادم DHCP أو خادم DHCP مخصّص، وكلاهما يعطي الجهاز الجديد عنوان IP والبوابة وخادم DNS تلقائيًا بدل الإدخال اليدوي، دون عرض مراحل التبادل الأربع.",
-              caption: "‏الراوتر أو خادم مخصّص — كلاهما يوزّع IP والبوابة و DNS تلقائيًا.",
+              alt: "مخطط متحرّك يبيّن طريقتين لتوفير DHCP: الراوتر كخادم DHCP أو خادم DHCP مخصّص، وكلاهما يعطي الجهاز الجديد عنوان IP والقناع والبوابة وخادم DNS تلقائيًا بدل الإدخال اليدوي، دون عرض مراحل التبادل الأربع.",
+              caption: "‏الراوتر أو خادم مخصّص، وكلاهما يوزّع IP والقناع والبوابة و DNS تلقائيًا.",
             },
             {
               id: "m22-l01-p01-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
@@ -139,7 +139,7 @@ const m22: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m22-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m22-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m22/dhcp-dora", motion: true,
               source: src(170),
               title: "مخطط: مراحل DHCP الأربع (DORA)",
@@ -199,16 +199,16 @@ const m22: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m22-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m22-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m22/dhcp-pool-excluded", motion: false,
               source: src(171),
               title: "مخطط: نطاق توزيع DHCP في المثال",
               alt: "مخطط لمساحة العناوين 192.168.1.0/24 يبيّن نطاق توزيع DHCP في المثال من 192.168.1.10 إلى 192.168.1.50 فقط، والعناوين قبله وبعده ليست ضمن النطاق، والبوابة 192.168.1.254 خارج النطاق.",
-              caption: "‏نطاق التوزيع في المثال من 192.168.1.10 إلى 192.168.1.50 فقط، والبوابة 192.168.1.254 خارجه.",
+              caption: "‏نطاق التوزيع في المثال من 192.168.1.10 إلى 192.168.1.50 فقط، بعد استثناء 1–9 و 51–254.",
             },
             {
               id: "m22-l01-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("هذا هو المثال الذي ستنفّذه بالأوامر في الصفحتين التاليتين: الشبكة "), L("192.168.1.0"), T(" بقناع "), L(MASK), T(" (هذا معنى "), L("/24"), T(")، والراوتر يحمل العنوان "), L(GW), T(" ويكون بوابة الأجهزة. نطاق التوزيع من "), L("192.168.1.10"), T(" إلى "), L("192.168.1.50"), T(" هو قرار التصميم في المثال.")],
+              spans: [T("هذا هو المثال الذي ستنفّذه بالأوامر في الصفحتين التاليتين: الشبكة "), L("192.168.1.0"), T(" بقناع "), L("255.255.255.0"), T(" (هذا معنى "), L("/24"), T(")، والراوتر يحمل العنوان "), L("192.168.1.254"), T(" ويكون بوابة الأجهزة. انتبه: أمر الشبكة يتيح كل عناوينها ولا يحدّد عنوانًا أخيرًا. لذلك، حتى يبقى التوزيع من "), L("192.168.1.10"), T(" إلى "), L("192.168.1.50"), T(" فقط (41 عنوانًا)، نستثني ما قبله وما بعده.")],
             },
             {
               id: "m22-l01-p03-q1", type: "practice", origin: "teacher-enrichment",
@@ -275,7 +275,7 @@ const m22: ContentModule = {
             },
             {
               id: "m22-l02-p01-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("لاحظ تغيّر المؤشّر في صندوق الكتاب: "), L("Router(config-if)#"), T(" يعني أنك داخل واجهة (يذكر الكتاب في صفحة شرح الأوامر أنها "), L("interface G0/0"), T(")، و "), L("Router(config)#"), T(" يعني وضع الإعداد العام، و "), L("Router(dhcp-config)#"), T(" يعني أنك داخل مجموعة التوزيع "), L("LAN"), T(". في المحاكي أدناه ستنتقل بين هذه الأوضاع بنفسك.")],
+              spans: [T("صندوق الكتاب يبدأ من داخل الواجهة: قبله ندخل إلى وضع الإعداد العام ثم إلى الواجهة، وبعد "), L("no shutdown"), T(" نخرج منها قبل إنشاء المجموعة. لاحظ تغيّر المؤشّر في صندوق الكتاب: "), L("Router(config-if)#"), T(" يعني أنك داخل واجهة (يذكر الكتاب في صفحة شرح الأوامر أنها "), L("interface G0/0"), T(")، و "), L("Router(config)#"), T(" يعني وضع الإعداد العام، و "), L("Router(dhcp-config)#"), T(" يعني أنك داخل مجموعة التوزيع "), L("LAN"), T(". في المحاكي أدناه ستنتقل بين هذه الأوضاع بنفسك.")],
             },
             {
               id: "m22-l02-p01-sim", type: "simulation", origin: "teacher-enrichment",
@@ -352,6 +352,10 @@ const m22: ContentModule = {
               ],
             },
             {
+              id: "m22-l02-p02-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تنبيه: إكمال المثال",
+              spans: [T("الاستثناء في الكتاب يحجز العناوين من 1 إلى 9 فقط، فيبقى التوزيع ممكنًا من 10 حتى آخر الشبكة. حتى يتوقّف التوزيع عند "), L("192.168.1.50"), T(" كما في المثال، نستثني أيضًا، بالأمر نفسه، العناوين من "), L("192.168.1.51"), T(" إلى "), L("192.168.1.254"), T("؛ وبذلك يُستثنى عنوان الراوتر أيضًا.")],
+            },
+            {
               id: "m22-l02-p02-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [T("نستثني غالبًا عناوين الراوتر والسيرفرات والطابعات حتى لا يأخذها جهاز عادي.")],
             },
@@ -365,7 +369,7 @@ const m22: ContentModule = {
               title: "تحدّي الأمر: أكمل الجزء الثاني بنفسك",
               description: "أنت داخل مجموعة التوزيع LAN بعد الجزء الأول. اكتب الأمر المطلوب في كل سؤال؛ المحاكي يخبرك إن كان صحيحًا أو إن كنت في الوضع غير المناسب، دون كشف الإجابة. محاكاة تعليمية مبسّطة.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "التحدّي: حدّد Gateway للأجهزة بعنوان 192.168.1.254، ثم خادم DNS بعنوان 8.8.8.8، ثم — من وضع الإعداد العام — استثنِ العناوين من 192.168.1.1 إلى 192.168.1.9." },
+              fallback: { text: "التحدّي: حدّد Gateway للأجهزة بعنوان 192.168.1.254، ثم خادم DNS بعنوان 8.8.8.8، ثم — من وضع الإعداد العام — استثنِ العناوين من 192.168.1.1 إلى 192.168.1.9، ثم من 192.168.1.51 إلى 192.168.1.254." },
               config: EX({
                 kind: "challenge",
                 device: "router",
@@ -377,9 +381,10 @@ const m22: ContentModule = {
                   { id: "c1", instruction: "اكتب الأمر الذي يحدّد Gateway للأجهزة بعنوان 192.168.1.254", expect: { command: "default-router", args: { address: GW } }, hints: ["اسم الأمر يعني «الراوتر الافتراضي» بالإنجليزية، ويُكتب داخل المجموعة.", "الأمر يبدأ بـ default- ويليه العنوان."] },
                   { id: "c2", instruction: "اكتب الأمر الذي يحدّد خادم DNS بعنوان 8.8.8.8", expect: { command: "dns-server", args: { addresses: [DNS] } }, hints: ["الأمر يحمل اسم الخدمة التي تحوّل اسم الموقع إلى IP.", "الأمر يبدأ بـ dns- ويليه العنوان."] },
                   { id: "c3", instruction: "عد إلى وضع الإعداد العام ثم اكتب الأمر الذي يستثني العناوين من 192.168.1.1 إلى 192.168.1.9 من التوزيع", expect: { command: "ip-dhcp-excluded-address", args: { from: EX_FROM, to: EX_TO } }, hints: ["هذا الأمر لا يُكتب داخل المجموعة؛ اخرج أولًا إلى وضع الإعداد العام (config)#.", "الأمر يبدأ بـ ip dhcp excluded-address ويليه عنوان البداية ثم عنوان النهاية."] },
+                  { id: "c4", instruction: "أكمل المثال: استثنِ أيضًا العناوين من 192.168.1.51 إلى 192.168.1.254، حتى يتوقّف التوزيع عند 192.168.1.50", expect: { command: "ip-dhcp-excluded-address", args: { from: EX2_FROM, to: EX2_TO } }, hints: ["الأمر نفسه من الخطوة السابقة، مع عنوانين آخرين.", "عنوان البداية 192.168.1.51 وعنوان النهاية 192.168.1.254."] },
                 ],
                 allowed: ["default-router", "dns-server", "ip-dhcp-excluded-address"],
-                completion: "✓ صحيح في كل الأوامر — أكملت الجزء الثاني كما في الكتاب.",
+                completion: "✓ صحيح في كل الأوامر — أكملت الجزء الثاني، والتوزيع الآن من 192.168.1.10 إلى 192.168.1.50 فقط.",
               }),
             },
             {
@@ -436,7 +441,7 @@ const m22: ContentModule = {
             },
             {
               id: "m22-l02-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("«تُعطى تلقائيًا» تعني أن الأجهزة تستلم قيم "), L("default-router"), T(" و "), L("dns-server"), T(" ضمن إعدادات "), L("DHCP"), T(" دون أن يكتبها أحد على الحاسوب. المهمة أدناه تجمع أوامر الصفحتين السابقتين في إعداد واحد كامل.")],
+              spans: [T("«تُعطى تلقائيًا» تعني أن الأجهزة تستلم قيم "), L("default-router"), T(" و "), L("dns-server"), T(" ضمن إعدادات "), L("DHCP"), T(" دون أن يكتبها أحد على الحاسوب. ويقول الكتاب إن "), L("network"), T(" «يحدّد نطاق التوزيع»؛ وبدقّة أكثر هو يحدّد الشبكة كلها، والنطاق الفعلي هو عناوينها بعد حذف العناوين المستثناة. المهمة أدناه تجمع أوامر الصفحتين السابقتين في إعداد واحد كامل.")],
             },
             {
               id: "m22-l02-p03-sim", type: "simulation", origin: "teacher-enrichment",
@@ -444,7 +449,7 @@ const m22: ContentModule = {
               title: "مهمة إعداد: أعدّ DHCP على الراوتر كاملًا",
               description: "ابدأ من وضع المستخدم ونفّذ الجزء الأول والثاني بنفسك بأي ترتيب صحيح. تكتمل المهمة فقط عندما تصبح كل الإعدادات المطلوبة موجودة على الراوتر. محاكاة تعليمية مبسّطة.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "المهمة: الواجهة G0/0 بالعنوان 192.168.1.254 والقناع 255.255.255.0 ومشغّلة؛ مجموعة التوزيع LAN بالشبكة 192.168.1.0 والقناع 255.255.255.0، البوابة 192.168.1.254، وخادم DNS 8.8.8.8؛ والعناوين من 192.168.1.1 إلى 192.168.1.9 مستثناة." },
+              fallback: { text: "المهمة: الواجهة G0/0 بالعنوان 192.168.1.254 والقناع 255.255.255.0 ومشغّلة؛ مجموعة التوزيع LAN بالشبكة 192.168.1.0 والقناع 255.255.255.0، البوابة 192.168.1.254، وخادم DNS 8.8.8.8؛ والعناوين من 192.168.1.1 إلى 192.168.1.9 ومن 192.168.1.51 إلى 192.168.1.254 مستثناة." },
               config: EX({
                 kind: "task",
                 device: "router",
@@ -457,8 +462,9 @@ const m22: ContentModule = {
                   { id: "g5", label: "Gateway للأجهزة هو 192.168.1.254", condition: { kind: "dhcp-pool", name: "LAN", prop: "defaultRouter", value: GW } },
                   { id: "g6", label: "خادم DNS للأجهزة هو 8.8.8.8", condition: { kind: "dhcp-pool", name: "LAN", prop: "dnsServers", value: [DNS] } },
                   { id: "g7", label: "العناوين من 192.168.1.1 إلى 192.168.1.9 مستثناة من التوزيع", condition: { kind: "dhcp-excluded", from: EX_FROM, to: EX_TO } },
+                  { id: "g8", label: "العناوين من 192.168.1.51 إلى 192.168.1.254 مستثناة من التوزيع", condition: { kind: "dhcp-excluded", from: EX2_FROM, to: EX2_TO } },
                 ],
-                hints: ["ابدأ بالانتقال إلى وضع الإعداد العام، ثم راجع صندوقي الكتاب في الصفحتين السابقتين: أوامر الواجهة أولًا ثم أوامر المجموعة.", "تسلسل الأوضاع: interface G0/0 لأوامر الواجهة، ثم exit، ثم ip dhcp pool LAN لأوامر المجموعة، ثم exit قبل أمر الاستثناء."],
+                hints: ["ابدأ بالانتقال إلى وضع الإعداد العام، ثم راجع صندوقي الكتاب في الصفحتين السابقتين: أوامر الواجهة أولًا ثم أوامر المجموعة.", "تسلسل الأوضاع: interface G0/0 لأوامر الواجهة، ثم exit، ثم ip dhcp pool LAN لأوامر المجموعة، ثم exit قبل أمرَي الاستثناء."],
                 completion: "✓ أحسنت، الإعداد المطلوب مكتمل: الواجهة، المجموعة، البوابة، DNS، والعناوين المستثناة.",
               }),
             },
@@ -482,7 +488,7 @@ const m22: ContentModule = {
                   hints: ["البطاقة الثالثة في شرح الأوامر.", "يُكتب داخل مجموعة التوزيع ويليه عنوان الشبكة والقناع."],
                   correctFeedback: "صحيح — network يحدّد نطاق التوزيع.",
                   incorrectFeedback: "افحص شرح الكتاب: «network: يحدّد نطاق التوزيع».",
-                  explanation: "ip address عنوان الراوتر داخل الشبكة، interface G0/0 يحدّد الواجهة، و network يحدّد نطاق التوزيع.",
+                  explanation: "ip address عنوان الراوتر داخل الشبكة، interface G0/0 يحدّد الواجهة، و network يحدّد الشبكة التي نوزّع منها. النطاق الفعلي هو عناوين هذه الشبكة بعد حذف العناوين المستثناة.",
                 },
               },
             },
@@ -514,7 +520,7 @@ const m22: ContentModule = {
             },
             {
               id: "m22-l02-p04-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("«مدة العنوان» تعني أن العنوان الذي يعطيه "), L("DHCP"), T(" ليس دائمًا؛ له مدة صلاحية، وبعدها يطلب الجهاز تجديده. وإذا لم يجد الجهاز خادم "), L("DHCP"), T(" أصلًا فإنه يعطي نفسه عنوانًا يبدأ بـ "), L("169.254"), T(" — فرؤية هذا العنوان على حاسوب تعني أن التوزيع لم ينجح.")],
+              spans: [T("«مدة العنوان» تعني أن العنوان الذي يعطيه "), L("DHCP"), T(" ليس دائمًا؛ له مدة صلاحية. يطلب الجهاز التجديد قبل انتهائها، عادةً عند مرور نصف المدة. وإذا انتهت دون تجديد يتوقّف عن استعمال العنوان ويبدأ من جديد بـ "), L("Discover"), T(". وإذا لم يجد الجهاز خادم "), L("DHCP"), T(" أصلًا فإنه يعطي نفسه عنوان "), L("APIPA"), T("، وهو يبدأ دائمًا بـ "), L("169.254"), T(" — فرؤية هذا العنوان على حاسوب تعني أن التوزيع لم ينجح.")],
             },
             {
               id: "m22-l02-p04-q1", type: "practice", origin: "teacher-enrichment",
@@ -574,7 +580,7 @@ const m22: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m22-l03-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m22-l03-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m22/dedicated-dhcp-server", motion: false,
               source: src(176),
               title: "مخطط: توزيع DHCP من خادم مخصّص",
@@ -647,7 +653,7 @@ const m22: ContentModule = {
             },
             {
               id: "m22-l03-p02-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("تبويب "), L("Services"), T(" هو مكان الخدمات التي يقدّمها السيرفر، و "), L("DHCP"), T(" واحدة منها. في الرسم يقوم السيرفر بالدور الذي قام به الراوتر في الصفحات السابقة، ويصل إلى الأجهزة عبر "), L("Switch"), T(".")],
+              spans: [T("تبويب "), L("Services"), T(" هو مكان الخدمات التي يقدّمها السيرفر، و "), L("DHCP"), T(" واحدة منها. في الرسم يقوم السيرفر بالدور الذي قام به الراوتر في الصفحات السابقة، ويصل إلى الأجهزة عبر "), L("Switch"), T(". وقبل تشغيل الخدمة نعطي السيرفر نفسه عنوانًا ثابتًا من الشبكة نفسها.")],
             },
             {
               id: "m22-l03-p02-q1", type: "practice", origin: "teacher-enrichment",

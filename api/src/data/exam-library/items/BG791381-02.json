@@ -18,8 +18,8 @@
   "autoGradableCount": 26,
   "manualReviewCount": 0,
   "libraryVersion": 1,
-  "sourceSha": "e1e0f7a1ab06805b42207511c5e33bcd58faea0b587d5269781a6aae5cc407ef",
-  "contentHash": "5912326de4f2dc4ed136c9bd78aa1ba887915cd4f1477367b13acb70499ee717",
+  "sourceSha": "0713b75b4e063d616a2fdf371f9c7e89f0befbb563d122618b8ee4b01c788b40",
+  "contentHash": "aafb765517d0232cd15d31189d01c791431abc4b40e5111d63f1396eac72e0eb",
   "convertedAt": "2026-12-15T00:00:00.000Z",
   "source": {
     "repository": "791381b-graded",
@@ -738,7 +738,7 @@
                   "id": "img-0",
                   "origin": "uploaded",
                   "contentType": "image/png",
-                  "dataUrl": "/exam-library/assets/BG791381-02/9f151c2eb079de58.png"
+                  "dataUrl": "/exam-library/assets/BG791381-02/82a9e2543bf17a6b.png"
                 }
               ],
               "prompt": null

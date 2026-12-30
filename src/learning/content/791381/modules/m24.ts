@@ -70,7 +70,7 @@ const m24: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m24-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m24-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m24/device-security-layers", motion: false,
               source: src(185),
               title: "مخطط: حماية الجهاز نفسه بكلمات المرور",
@@ -79,7 +79,7 @@ const m24: ContentModule = {
             },
             {
               id: "m24-l01-p01-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("في الوحدات السابقة حمينا الشبكة (جدار الحماية، "), L("Port Security"), T("…)؛ هنا نحمي الجهاز نفسه: من يستطيع فتح السويتش أو الراوتر وتغيير إعداداته. الصفحة التالية تعرض الطرق الثلاث للدخول، وكل طريقة لها كلمة مرور.")],
+              spans: [T("في الوحدات السابقة حمينا الشبكة (جدار الحماية، "), L("Port Security"), T("…)؛ هنا نحمي الجهاز نفسه: من يستطيع فتح السويتش أو الراوتر وتغيير إعداداته. الصفحة التالية تعرض طريقتي الدخول ووضع الأوامر المتقدّم، ولكل منها كلمة مرور.")],
             },
             {
               id: "m24-l01-p01-q1", type: "practice", origin: "teacher-enrichment",
@@ -104,7 +104,7 @@ const m24: ContentModule = {
               headers: ["الجملة", "الإجابة"],
               columnDirs: ["rtl", "ltr"],
               rows: [
-                ["الدخول إلى أجهزة Cisco قد يكون من Console أو VTY أو ______", { kind: "select", options: ["Enable", "DHCP", "VLAN"], key: "Enable" }],
+                ["بحسب قائمة الكتاب، الدخول إلى أجهزة Cisco قد يكون من Console أو VTY أو ______", { kind: "select", options: ["Enable", "DHCP", "VLAN"], key: "Enable" }],
               ],
             },
           ],
@@ -133,7 +133,7 @@ const m24: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m24-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m24-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m24/device-access-paths", motion: false,
               source: src(186),
               title: "مخطط: طرق الدخول إلى أجهزة Cisco",
@@ -142,7 +142,7 @@ const m24: ContentModule = {
             },
             {
               id: "m24-l01-p02-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("الأرقام في الأمرين هي أرقام الخطوط: "), L("line console 0"), T(" هو خط الكابل المباشر الوحيد، و "), L("line vty 0 4"), T(" يعني خمسة خطوط للدخول عن بُعد (من 0 إلى 4) تُضبط معًا. الصفحتان التاليتان تكملان كل أمر بكلمة المرور.")],
+              spans: [T("الأرقام في الأمرين هي أرقام الخطوط: "), L("line console 0"), T(" هو خط الكابل المباشر الوحيد، و "), L("line vty 0 4"), T(" يعني خمسة خطوط للدخول عن بُعد (من 0 إلى 4) تُضبط معًا، والدخول عن بُعد يحتاج إلى عنوان IP على الجهاز. أما "), L("Enable"), T(" فليس طريقة دخول ثالثة، بل وضع أعلى ننتقل إليه بعد الدخول. الصفحتان التاليتان تكملان أمري الخطوط بكلمة المرور.")],
             },
             {
               id: "m24-l01-p02-ws", type: "practice-table", origin: "teacher-enrichment", caption: "ورقة عمل: اختر أمر كل طريقة دخول كما في بطاقات الكتاب",
@@ -203,6 +203,10 @@ const m24: ContentModule = {
             {
               id: "m24-l02-p01-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [T("يُفضّل "), L("SSH"), T(" بدل "), L("Telnet"), T(" لأنه أكثر أمانًا ويشفّر البيانات.")],
+            },
+            {
+              id: "m24-l02-p01-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تنبيه",
+              spans: [T("كلمة المرور مع "), L("login"), T(" في الصندوق تخدم "), L("Telnet"), T(". أما "), L("SSH"), T(" فيحتاج إعدادًا إضافيًا: اسم مستخدم وكلمة سر ("), L("username admin secret …"), T(")، واسم جهاز غير الاسم الافتراضي ("), L("hostname"), T(")، واسم مجال ("), L("ip domain-name"), T(")، ومفتاح تشفير ("), L("crypto key generate rsa"), T(")، ثم داخل خطوط "), L("VTY"), T(" الأمران "), L("login local"), T(" و "), L("transport input ssh"), T(". ومن يدخل عن بُعد يحتاج أيضًا إلى "), L("enable secret"), T(" على الجهاز كي يصل إلى وضع الأوامر المتقدّم. في الواقع اختر كلمة مرور أقوى من مثال التدريب.")],
             },
             {
               id: "m24-l02-p01-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
@@ -351,7 +355,7 @@ const m24: ContentModule = {
             },
             {
               id: "m24-l02-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("بدون "), L("service password-encryption"), T(" تظهر كلمات مرور الخطوط كما كُتبت عند عرض الإعدادات؛ بعده تظهر مخفية. أما "), L("enable secret"), T(" فيُحفظ مشفّرًا دائمًا، ولهذا هو أقوى من "), L("enable password"), T(" الذي لا يذكره الكتاب إلا للمقارنة. المهمة أدناه تجمع حماية الجهاز كلها.")],
+              spans: [T("بدون "), L("service password-encryption"), T(" تظهر كلمات مرور الخطوط كما كُتبت عند عرض الإعدادات؛ بعده تظهر مخفية، لكن هذا الإخفاء ضعيف ويمكن عكسه بأدوات معروفة. أما "), L("enable secret"), T(" فيُحفظ بصمةً ("), L("Hash"), T(") لا تُعاد إلى الكلمة الأصلية، ولهذا هو أقوى من "), L("enable password"), T(" الذي لا يذكره الكتاب إلا للمقارنة. المهمة أدناه تجمع حماية الجهاز كلها.")],
             },
             {
               id: "m24-l02-p03-sim", type: "simulation", origin: "teacher-enrichment",
@@ -372,7 +376,7 @@ const m24: ContentModule = {
                   { id: "g5", label: "وضع الأوامر المتقدّم محمي بـ enable secret cisco123", condition: { kind: "device", prop: "enableSecret", value: PW } },
                   { id: "g6", label: "تشفير كلمات المرور مفعّل", condition: { kind: "device", prop: "passwordEncryption", value: true } },
                 ],
-                hints: ["لكل خط دخول وضعه الخاص: ادخل بـ line ثم اكتب password و login، ثم exit قبل الخط التالي.", "أمرا التشفير و enable secret يُكتبان في وضع الإعداد العام (config)#، لا داخل الخط."],
+                hints: ["لكل خط دخول وضعه الخاص: ادخل بـ line ثم اكتب password و login. في هذا المحاكي اكتب exit قبل الخط التالي (الجهاز الحقيقي يقبل الانتقال مباشرة).", "أمرا التشفير و enable secret يُكتبان في وضع الإعداد العام (config)#، لا داخل الخط."],
                 completion: "✓ أحسنت، الجهاز محمي: Console و VTY بكلمة مرور، enable secret، والتشفير مفعّل.",
               }),
             },
@@ -431,7 +435,7 @@ const m24: ContentModule = {
             },
             {
               id: "m24-l02-p04-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("«الإعدادات الحالية» هي ما يعمل به الجهاز الآن في الذاكرة، و«المحفوظة» هي ما يعود إليه بعد إعادة التشغيل. الكتاب لا يعرض أمر الحفظ نفسه، لذلك في المحاكي يعرض "), L("show startup-config"), T(" أنه لا يوجد شيء محفوظ بعد — وهذا مخرج محاكاة تعليمية، لا مخرج جهاز حقيقي.")],
+              spans: [T("«الإعدادات الحالية» هي ما يعمل به الجهاز الآن في الذاكرة، و«المحفوظة» هي ما يعود إليه بعد إعادة التشغيل. أمر الحفظ لا يذكره الكتاب: من وضع الأوامر المتقدّم نكتب "), L("copy running-config startup-config"), T(" ثم نضغط "), L("Enter"), T(" للموافقة على الاسم. ما لم نحفظه يضيع عند إعادة التشغيل. هذا المحاكي لا يدعم أمر الحفظ، لذلك يعرض "), L("show startup-config"), T(" فيه أنه لا يوجد شيء محفوظ بعد.")],
             },
             {
               id: "m24-l02-p04-sim", type: "simulation", origin: "teacher-enrichment",
@@ -501,7 +505,7 @@ const m24: ContentModule = {
             },
             {
               id: "m24-l03-p01-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("يمكن فتح التدريبات 23–26 من داخل المنصة عندما يصبح الجزء المرتبط بكل تدريب متاحًا؛ وهنا نضيف بعدها مراجعة قصيرة تجمع الوحدات الثلاث التي يذكرها الكتاب.")],
+              spans: [T("يمكن فتح التدريبات 23–26 من داخل المنصة عندما يصبح الجزء المرتبط بكل تدريب متاحًا؛ التدريبان 23 و 24 مرتبطان بوحدتين لاحقتين (التوجيه وقوائم التحكم)، فيُفتحان بعدهما. وهنا نضيف مراجعة قصيرة لوحدة حماية الأجهزة.")],
             },
             // ── Learning Practice (Reader position 178): the platform's T23–T26, one card per printed training
             // (T25 / T26 are the comprehensive basic-section exams). Metadata only — the host / API decide availability.

@@ -118,7 +118,7 @@ const m17: ContentModule = {
               visualId: "791381/m03/tagged-untagged-native", motion: true,
               source: src(49),
               title: "رسم توضيحي: Tagged و Untagged و Native",
-              alt: "سويتشان SW1 و SW2 بينهما وصلة Trunk تعبرها ثلاث حزم: حزمة عليها «Tag 10»، وحزمة عليها «Tag 20»، وحزمة Native 99 «بلا Tag»؛ وتحت SW1 حاسوب على منفذ Access يرسل «بلا Tag (Untagged)».",
+              alt: "سويتشان SW1 و SW2 بينهما وصلة Trunk من المنفذ F0/24. تعبرها ثلاث حزم: حزمة VLAN 10 عليها «Tag 10»، وحزمة VLAN 20 عليها «Tag 20»، وحزمة VLAN 99 عليها «بلا Tag». تحت SW1 حاسوب PC على المنفذ F0/1. وبجانبه شرح الحالات الثلاث: Tagged: حزم VLAN 10 و 20 تحمل Tag. Native: حزم VLAN 99 تعبر Trunk بلا Tag. Untagged: منفذ Access للجهاز بلا Tag.",
               caption: "على Trunk: VLAN 10 و 20 مع Tag، والـ Native بدون Tag · على منفذ Access: الحزمة بدون Tag.",
             },
             {
@@ -289,7 +289,7 @@ const m17: ContentModule = {
               visualId: "791381/m03/access-port-assignment", motion: true,
               source: src(50),
               title: "رسم توضيحي: منفذ Access في VLAN 10",
-              alt: "ثلاثة أسطر أوامر تظهر بالترتيب: interface f0/1 ثم switchport mode access ثم switchport access vlan 10؛ وبعد السطر الأخير يصبح الجهاز الموصول بالمنفذ f0/1 «عضو VLAN 10» داخل مجموعة VLAN 10.",
+              alt: "ثلاثة أوامر مرقّمة تظهر بالترتيب: 1 interface f0/1، ثم 2 switchport mode access، ثم 3 switchport access vlan 10. بجانبها إطار VLAN 10 فيه سويتش وحاسوب موصول بالمنفذ F0/1. بعد الأمر الثالث تظهر تحت الحاسوب عبارة «عضو في VLAN 10». وتحت الأوامر: لعدة منافذ معًا يكون الأمر الأول interface range f0/1-10.",
               caption: "منفذ Access لجهاز نهائي: ينتمي إلى VLAN واحدة، والجهاز يرسل ويستقبل بدون Tag.",
             },
             {

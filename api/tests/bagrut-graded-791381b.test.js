@@ -104,7 +104,8 @@ describe("BGB-G1 — the shipped graded exams are exactly the build of the book"
       expect(JSON.stringify(b.item, null, 2), b.entry.libraryItemId).toBe(fs.readFileSync(path.join(LIB, "items", b.entry.libraryItemId + ".json"), "utf8"));
       expect(catalog.find(e => e.libraryItemId === b.entry.libraryItemId)).toEqual(b.entry);
       const dir = path.join(ASSETS, b.entry.libraryItemId);
-      expect(fs.readdirSync(dir).sort(), b.entry.libraryItemId).toEqual(b.images.map(i => i.name).sort());
+      expect(fs.readdirSync(dir).sort(), b.entry.libraryItemId).toEqual([...b.images.map(i => i.name), ...B.EARLIER_IMAGES[b.entry.libraryItemId]].sort());
+      for (const f of B.EARLIER_IMAGES[b.entry.libraryItemId]) expect(sha16(fs.readFileSync(path.join(dir, f))) + ".png", "an assigned exam still shows it").toBe(f);
       for (const im of b.images) expect(fs.readFileSync(path.join(dir, im.name)).equals(fs.readFileSync(im.file)), im.name).toBe(true);
     }
     expect(B.mergeCatalog(catalog, built.map(b => b.entry))).toEqual(catalog);
@@ -127,6 +128,7 @@ describe("BGB-G1 — the shipped graded exams are exactly the build of the book"
         const own = q.kind === "trueFalse" ? B.statementText(q.prompt) : B.promptText(q.prompt);
         expect(node.text.startsWith((ex.lead ? ex.lead + "\n" : "") + own), at).toBe(true);
         expect(node.text, at).not.toMatch(/اضغط فراغًا|جرّب في المختبر/);
+        expect(node.text, at + ": the book's help is no part of an exam").not.toMatch(/المستوى: |المهارة: /);
         if (q.kind === "trueFalse") expect(node.text, at).not.toMatch(/(^|\n)(أ|ب|ج|د)\. /);
         if (q.kind === "multipleChoice") {
           expect(node.options.map(o => o.text), at).toEqual(q.options.map(o => B.choiceText(o.text)));

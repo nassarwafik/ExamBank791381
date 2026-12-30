@@ -1,46 +1,41 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, End, Frame, Mid, Txt } from "../../kit";
 
 /**
- * «مبنى الرسائل في الشبكات» (Book 791381, PDF 73) — a network message carries addressing fields around its data. The
- * book's worked Unicast example PC1 → PC2: MAC الهدف / MAC المصدر / IP الهدف / IP المصدر, then the data. Shown as a
- * labelled frame with the exact example values. Motion: a highlight sweeps across the header fields. Reduced motion ⇒
- * a static frame. All addresses render LTR.
+ * «مبنى الرسائل في الشبكات» (Book 791381, PDF 73) — a network message carries addressing fields BEFORE its data. The
+ * page's worked Unicast example PC1 → PC2: the MAC header (الهدف ثم المصدر), then the IP header (المصدر ثم الهدف), then
+ * the data. The fields are numbered in the order they stand in the message and stacked, so every full address is readable.
+ * Motion: a highlight goes through the fields in that order. Reduced motion ⇒ a static message.
  */
 const FIELDS = [
-  { ar: "MAC الهدف", v: "B4:11:C2:07:9E:31" },
-  { ar: "MAC المصدر", v: "A0:02:AF:2D:10:22" },
-  { ar: "IP الهدف", v: "192.168.1.20" },
-  { ar: "IP المصدر", v: "192.168.1.10" },
+  { ar: "MAC الهدف", v: "B4:11:C2:07:9E:31", who: "كرت PC2" },
+  { ar: "MAC المصدر", v: "A0:02:AF:2D:10:22", who: "كرت PC1" },
+  { ar: "IP المصدر", v: "192.168.1.10", who: "PC1" },
+  { ar: "IP الهدف", v: "192.168.1.20", who: "PC2" },
 ];
-export default function MessageStructure({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
-  const x0 = 12, w = 86, gap = 3, y = 54, h = 44;
-  const dataX = x0 + FIELDS.length * (w + gap);
+const H = 34, GAP = 5, Y0 = 32;
+export default function MessageStructure({ reducedMotion, ...svg }: LearningVisualProps) {
+  const yOf = (i: number) => Y0 + i * (H + GAP);
+  const row = (i: number, cls: string) => (
+    <Box c={"seg " + cls} x={34} y={yOf(i)} w={338} h={H} r={6}>
+      {/* one field at a time takes a thick border: 5 fields, 0.8 s each */}
+      {!reducedMotion && <animate attributeName="stroke-width" dur="4s" begin={`${i * 0.8}s`} repeatCount="indefinite" values="4;4;1.2;1.2" keyTimes="0;0.18;0.22;1" />}
+    </Box>
+  );
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 150"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-part-label" x="12" y="34">حقول العنونة (الترويسة)</text>
-      {FIELDS.map((f, i) => {
-        const x = x0 + i * (w + gap);
-        return (
-          <g key={i}>
-            <rect className={"eb-visual-seg is-v4" + (!reducedMotion && i === 0 ? " eb-visual-glow-anim" : "")} x={x} y={y} width={w} height={h} rx="5" />
-            <text className="eb-visual-part-label" x={x + w / 2} y={y + 15} textAnchor="middle">{f.ar}</text>
-            <text className="eb-visual-token" x={x + w / 2} y={y + 32} textAnchor="middle" direction="ltr">{f.v}</text>
-          </g>
-        );
-      })}
-      {/* data payload */}
-      <rect className="eb-visual-seg is-v6" x={dataX} y={y} width="18" height={h} rx="5" />
-      <text className="eb-visual-part-label" x={dataX + 9} y={y - 6} textAnchor="middle">البيانات</text>
-      {/* a subtle sweep marker over the header when motion is on */}
-      {!reducedMotion ? (
-        <>
-          <path id="ms-sweep" className="eb-visual-route" d={`M ${x0 + w / 2} ${y - 12} L ${x0 + 3 * (w + gap) + w / 2} ${y - 12}`} />
-          <g className="eb-visual-packet"><rect x="-5" y="-4" width="10" height="8" rx="2" /><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#ms-sweep" /></animateMotion></g>
-        </>
-      ) : null}
-      <text className="eb-visual-caption-svg" x="190" y="126" textAnchor="middle">مثال Unicast: PC1 ← يرسل → PC2</text>
-      <text className="eb-visual-meta" x="190" y="140" textAnchor="middle">العناوين تحيط بالبيانات فتصل الرسالة إلى الجهاز الصحيح</text>
-    </svg>
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 230">
+      <Txt x={372} y={20} textAnchor="end" s={15}>رسالة Unicast من PC1 إلى PC2</Txt>
+      {FIELDS.map((f, i) => (
+        <g key={i}>
+          {row(i, "is-v4")}
+          <End c="caption-svg" x={362} y={yOf(i) + H / 2} s={14}>{f.ar}</End>
+          <Txt c="token" x={44} y={yOf(i) + H / 2} textAnchor="start" dominantBaseline="central" s={15}>{f.v}</Txt>
+          <Mid c="caption-svg" x={238} y={yOf(i) + H / 2} s={13}>{f.who}</Mid>
+        </g>
+      ))}
+      {row(4, "is-v6")}
+      <Mid x={203} y={yOf(4) + H / 2} s={15}>البيانات</Mid>
+      {[0, 1, 2, 3, 4].map(i => <Mid key={i} c="token" x={17} y={yOf(i) + H / 2} s={15}>{i + 1}</Mid>)}
+    </Frame>
   );
 }
