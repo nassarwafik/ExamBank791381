@@ -22,6 +22,10 @@ const { loadDocs } = require("../classes-students-read-cache");
 const { normalizeClassStatus } = require("../class-lifecycle");
 const { legacyDataOwner } = require("../teacher-tenancy");
 const { createPendingGradingReader, pendingForClassMembers } = require("../pending-grading");
+// Phase H1-3 — the teacher index's maintenance when the class's owner is decided (assign) or undone. OFF unless the server setting
+// MEMBER_INDEX_MAINTENANCE is "on": each call is then exactly the plain `mut` / `upload`. Students' `ownerId` is no index reference.
+const memberIndex = require("../member-index");
+const isClassPath = (c, classId) => c.type === "class" && c.path === memberIndex.CLASS_PREFIX + classId + ".json";
 
 const CLASS_PREFIX = "platform/classes/";
 const USER_PREFIX = "platform/users/";
@@ -176,7 +180,8 @@ async function apply(container, { classId, decision, to = "", reason, previewDig
     for (const c of ledger.changes) {
       try {
         let outcome = "skipped";
-        await mut(container, c.path, cur => {
+        const write = fn => (isClassPath(c, classId) ? memberIndex.mutateClass(container, classId, fn, { mutate: mut, deps }) : mut(container, c.path, fn));
+        await write(cur => {
           if (c.type === "class") {
             if (!cur) throw new LegacyRefusal(404, "CLASS_NOT_FOUND", "الصف غير موجود.");
             const history = Array.isArray(cur.ownerHistory) ? cur.ownerHistory : [];
@@ -271,7 +276,10 @@ async function undo(container, { migrationId, reason, actor, nowMs = Date.now() 
       delete next.ownerId;
       if (c.type === "student") { delete next.legacyOwnershipMigrationId; next.profileRevision = Number(cur.profileRevision || 0) + 1; }
       else next.ownerHistory = [...cur.ownerHistory, { from: ledger.to, to: null, at, by: actor, reason: note, migrationId, undo: true }];
-      try { await upload(container, c.path, next, etag); }
+      try {
+        if (isClassPath(c, ledger.classId)) await memberIndex.writeClassConditional(container, ledger.classId, cur, next, () => upload(container, c.path, next, etag), { deps });
+        else await upload(container, c.path, next, etag);
+      }
       catch (e) {
         if (storage.isConcurrencyConflict(e)) throw new LegacyRefusal(409, "UNDO_CONFLICT", "تغيّر الصف أو بعض طلابه أثناء التراجع. أعد المحاولة.", { conflicts: [{ type: c.type, ...(c.userId ? { userId: c.userId } : {}) }] });
         throw e;

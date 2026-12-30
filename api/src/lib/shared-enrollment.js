@@ -4,6 +4,9 @@ const { sharedClassIds, sharedClassEntries } = require("./class-membership");
 const { addToRosterIndex, removeFromRosterIndex } = require("./class-roster-index");
 const { createPendingGradingReader } = require("./pending-grading");
 const { observeSchoolCrossing } = require("./school-isolation");
+// Phase H1-3 — the member index's maintenance (sharedClasses and sharedHistory are references of the student document). OFF unless the
+// server setting MEMBER_INDEX_MAINTENANCE is "on": each call is then exactly `mut(container, blob, fn)`.
+const memberIndex = require("./member-index");
 
 // Tadris+ P11-A — ONE student account in MORE THAN ONE class (owner decision: «الطالب يستطيع ان يتعلم عند اكثر من معلم»).
 //
@@ -23,7 +26,6 @@ const { observeSchoolCrossing } = require("./school-isolation");
 // while that work still awaits the teacher (an open attempt, a result to review) — checked before the write and AGAIN after it (an
 // attempt started in between puts the student back), the QA2-8 pattern of the transfer.
 
-const USER_PREFIX = "platform/users/";
 const MAX_SHARED_CLASSES = 8;
 const MAX_HISTORY = 50;
 
@@ -63,7 +65,7 @@ async function enrollStudents(container, classroom, userIds, { actor = "", nowMs
       if (!isSafeId(userId)) throw NOT_FOUND();
       let written = null;
       try {
-        written = await mut(container, USER_PREFIX + userId + ".json", cur => {
+        written = await memberIndex.mutateUser(container, userId, cur => {
           if (!cur || cur.role !== "student" || String(cur.userId || "") !== userId) throw NOT_FOUND();
           if (String(cur.classId || "") === classId || sharedClassIds(cur).includes(classId)) throw new NoWrite();
           if (cur.archived === true) throw new EnrollmentRefusal(409, "STUDENT_ARCHIVED", "الطالب مؤرشف عند معلمه. يُستعاد من الأرشيف أولًا.");
@@ -75,7 +77,7 @@ async function enrollStudents(container, classroom, userIds, { actor = "", nowMs
             sharedHistory: [...historyOf(cur), { classId, action: "added", at, by: actor }],
             updatedAt: at
           };
-        });
+        }, { mutate: mut, deps });
       } catch (e) {
         if (!(e instanceof NoWrite)) throw e;
         already.push(userId);
@@ -126,14 +128,13 @@ async function unenrollStudent(container, classId, userId, { actor = "", nowMs =
   const mut = deps.mutateJsonWithRetry || storage.mutateJsonWithRetry;
   const pendingOf = () => (deps.createPendingGradingReader || createPendingGradingReader)(container).count(userId, classId);
   if (!isSafeId(userId) || !isSafeId(classId)) throw NOT_FOUND();
-  const blob = USER_PREFIX + userId + ".json";
   const at = new Date(nowMs).toISOString();
 
   const before = await pendingOf();
   if (before > 0) throw new EnrollmentRefusal(409, "PENDING_GRADING", pendingMessage(before), { pendingCount: before });
 
   let removedEntry = null;
-  await mut(container, blob, cur => {
+  await memberIndex.mutateUser(container, userId, cur => {
     if (!cur || cur.role !== "student" || String(cur.userId || "") !== userId) throw NOT_FOUND();
     const entries = sharedClassEntries(cur);
     removedEntry = entries.find(e => e.classId === classId) || null;
@@ -144,20 +145,20 @@ async function unenrollStudent(container, classId, userId, { actor = "", nowMs =
       sharedHistory: [...historyOf(cur), { classId, action: "removed", at, by: actor }],
       updatedAt: at
     };
-  });
+  }, { mutate: mut, deps });
 
   // QA2-8 pattern: an attempt the student started in this class between the check and the write is visible now → the student is put
   // back (only when nothing changed the entry since), and the removal is refused like the pre-check.
   const after = await pendingOf();
   if (after > 0) {
-    await mut(container, blob, cur => {
+    await memberIndex.mutateUser(container, userId, cur => {
       if (!cur || cur.role !== "student") return cur;
       const history = Array.isArray(cur.sharedHistory) ? cur.sharedHistory : [];
       const last = history[history.length - 1];
       if (!last || last.at !== at || last.action !== "removed" || last.classId !== classId) return cur;   // changed since: leave it
       if (String(cur.classId || "") === classId || sharedClassIds(cur).includes(classId)) return cur;
       return { ...cur, sharedClasses: [...sharedClassEntries(cur), removedEntry], sharedHistory: history.slice(0, -1), updatedAt: new Date().toISOString() };
-    });
+    }, { mutate: mut, deps });
     throw new EnrollmentRefusal(409, "PENDING_GRADING", pendingMessage(after), { pendingCount: after });
   }
 
