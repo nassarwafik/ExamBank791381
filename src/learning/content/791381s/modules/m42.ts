@@ -162,9 +162,9 @@ const content: ContentModule = {
               id: "m42-l02-p01-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "في كل وحدة: اقرأ البطاقة، ثم حلّ تدريبات الوحدة. إذا أخطأت كثيرًا، افتح دروس الوحدة قبل أن تتابع. جلسة واحدة في اليوم تكفي." }],
             },
             {
-              id: "m42-l02-p01-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 1: الأعداد والعناوين (65 دقيقة)", items: [
+              id: "m42-l02-p01-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "الجلسة 1: الأعداد والعناوين (64 دقيقة)", items: [
                 { id: "i1", text: [{ text: "بطاقة: أساسيات الشبكات" }], note: "دقيقتان", pageId: "791381s-m39-l01-p01" },
-                { id: "i2", text: [{ text: "تدريبات الوحدة 1" }], note: "15 دقيقة", pageId: "791381s-m01-l02-p01" },
+                { id: "i2", text: [{ text: "تدريبات الوحدة 1" }], note: "14 دقيقة", pageId: "791381s-m01-l02-p01" },
                 { id: "i3", text: [{ text: "بطاقة: الأعداد والتحويل" }], note: "دقيقتان", pageId: "791381s-m39-l01-p02" },
                 { id: "i4", text: [{ text: "تدريبات الوحدة 2" }], note: "14 دقيقة", pageId: "791381s-m02-l02-p01" },
                 { id: "i5", text: [{ text: "بطاقة: عناوين IP" }], note: "دقيقتان", pageId: "791381s-m39-l01-p03" },

@@ -82,7 +82,6 @@
           "order": [
             "pan",
             "lan",
-            "man",
             "wan"
           ]
         },

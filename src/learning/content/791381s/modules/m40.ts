@@ -608,7 +608,7 @@ const content: ContentModule = {
               id: "m40-l03-p05-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "إذا كانت شبكة الإدارة هي VLAN 10 نكتب " }, { text: "interface vlan 10", style: "code" }, { text: "، ويجب أن تكون VLAN 10 موجودة وفيها منفذ يعمل." }],
             },
             {
-              id: "m40-l03-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " بدون " }, { text: "ip default-gateway", style: "code" }, { text: " نصل إلى السويتش من شبكته فقط، ولا نصل إليه من شبكة أخرى." }],
+              id: "m40-l03-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " عنوان السويتش للإدارة فقط. بوابة الحواسيب (Default Gateway) تبقى عنوان الراوتر." }],
             },
             {
               id: "m40-l03-p05-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1063,12 +1063,12 @@ const content: ContentModule = {
               ].join("\n"),
             },
             {
-              id: "m40-l05-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " بدون " }, { text: "ipv6 unicast-routing", style: "code" }, { text: " تأخذ الواجهات عناوينها، لكن الراوتر لا ينقل حزم IPv6 بين الشبكات." }],
+              id: "m40-l05-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " في IPv6 لا نكتب قناعًا بعد العنوان. نكتب طول الشبكة، مثل " }, { text: "/64", style: "code" }, { text: "." }],
             },
             {
               id: "m40-l05-p05-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "ما الأمر الذي يشغّل توجيه IPv6 على الراوتر؟", answer: "ipv6 unicast-routing",
-                feedback: { explanation: "نكتبه مرة واحدة في وضع الإعدادات العامة." } },
+              question: { kind: "shortInput", prompt: "واجهات R1 تعمل ولها عناوين IPv6، لكنه لا ينقل الحزم بين الشبكتين. أي أمر ناقص؟", answer: "ipv6 unicast-routing",
+                feedback: { explanation: "بدونه تأخذ الواجهات عناوينها، لكن الراوتر لا يوجّه حزم IPv6. نكتبه مرة واحدة في وضع الإعدادات العامة." } },
               reviewPageId: "791381s-m38-l03-p02",
             },
           ],
