@@ -60,8 +60,8 @@ describe("791381s — identity and registration", () => {
 
   it("modules m00–m36 in section order, then the practice modules m37 «ابنِ الشبكة» and m38 «ابنِ الشبكة: التوجيه والأمان» and the added revision modules (m39 …); every batch module exists and each module is in exactly one batch", () => {
     const ids = manifest.modules.map(m => m.id);
-    expect(ids).toEqual(Array.from({ length: 40 }, (_, n) => CID + "-m" + String(n).padStart(2, "0")));
-    expect(manifest.modules.map(m => m.order)).toEqual(Array.from({ length: 40 }, (_, n) => n));
+    expect(ids).toEqual(Array.from({ length: 41 }, (_, n) => CID + "-m" + String(n).padStart(2, "0")));
+    expect(manifest.modules.map(m => m.order)).toEqual(Array.from({ length: 41 }, (_, n) => n));
     const inBatches = manifest.batches!.flatMap(b => b.moduleIds);
     expect([...inBatches].sort()).toEqual([...ids].sort());
     expect(new Set(inBatches).size).toBe(inBatches.length);
