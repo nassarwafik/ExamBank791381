@@ -1,0 +1,27 @@
+{
+  "schema": "ld0-price-table/1",
+  "assumption": true,
+  "notice": "أسعار افتراضية (placeholder) للتجربة فقط، وليست أسعارًا حقيقية لأي مزوّد. استبدل الجدول بجدول أسعار المالك قبل H1-5، ولا تقرأ أي رقم كلفة محسوب منه على أنه كلفة فعلية.",
+  "currency": "PLACEHOLDER_UNIT",
+  "storage": {
+    "readPer10k": 1,
+    "writePer10k": 10,
+    "listPer10k": 10,
+    "otherPer10k": 1,
+    "dataReadPerGiB": 0,
+    "dataWrittenPerGiB": 0
+  },
+  "functions": {
+    "perMillionExecutions": 1
+  },
+  "classOf": {
+    "download": "read",
+    "properties": "read",
+    "upload": "write",
+    "list": "list",
+    "delete": "other",
+    "leaseAcquire": "write",
+    "leaseRelease": "write",
+    "other": "other"
+  }
+}

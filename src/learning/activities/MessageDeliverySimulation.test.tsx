@@ -28,6 +28,17 @@ const mount = async () => { const r = render(<LearningActivityHost block={block}
 const hops = async (n: number) => { for (let i = 0; i < n; i++) await act(async () => { await vi.advanceTimersByTimeAsync(700); }); };
 const steps = () => [...document.querySelectorAll(".learning-msg-step")].map(li => li.textContent || "");
 const outcomes = () => [...document.querySelectorAll(".learning-msg-outcomes li")].map(li => li.textContent);
+/** The devices a message dot stands at (a dot is drawn 20 above the middle of its device's box); "Router" for the boundary, "—" for elsewhere. */
+const dotsAt = () => {
+  const boxes = [...document.querySelectorAll(".learning-msg-node, .learning-msg-router")].map(g => {
+    const r = g.querySelector("rect")!, n = (a: string) => Number(r.getAttribute(a));
+    return { name: g.querySelector(".learning-msg-label")!.textContent!, x0: n("x"), x1: n("x") + n("width"), cy: n("y") + n("height") / 2 };
+  });
+  return [...document.querySelectorAll(".learning-msg-packet")].map(c => {
+    const x = Number(c.getAttribute("cx")), y = Number(c.getAttribute("cy")) + 20;
+    return boxes.find(b => x >= b.x0 && x <= b.x1 && Math.abs(b.cy - y) < 1)?.name ?? "—";
+  }).sort();
+};
 /** Parses the aria-live mirror into [sender, receiver] pairs; asserts prose form and no arrow glyphs. */
 const chain = () => {
   const texts = steps();
@@ -104,6 +115,24 @@ describe("behaviour", () => {
     fireEvent.click(screen.getByRole("button", { name: "إعادة تعيين" }));
     expect(screen.getByRole("radio", { name: "Unicast" }).getAttribute("aria-checked")).toBe("true");
     expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it("the drawn message reaches exactly the devices that receive: never a non-member of the group, one copy per device in a Broadcast and one that stops at the Router (NET1 B-04)", async () => {
+    await mount();
+    vi.useFakeTimers();
+    const send = () => fireEvent.click(screen.getByRole("button", { name: "أرسل الرسالة" }));
+    send();
+    expect(dotsAt()).toEqual(["PC1"]);
+    await hops(2);
+    expect(dotsAt()).toEqual(["PC3"]);
+    fireEvent.click(screen.getByRole("radio", { name: "Multicast" }));
+    send(); await hops(2);
+    expect(dotsAt()).toEqual(["PC2", "PC4"]);
+    fireEvent.click(screen.getByRole("radio", { name: "Broadcast" }));
+    send(); await hops(2);
+    expect(dotsAt()).toEqual(["PC2", "PC3", "PC4"]);
+    await hops(1);
+    expect(dotsAt()).toEqual(["PC2", "PC3", "PC4", "Router"]);
   });
 
   it("reduced motion: the final state renders at once (no timers); malformed config (group = everyone) → note; unsupported version → faithful text fallback", async () => {
