@@ -543,7 +543,7 @@ const m08: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر ipconfig»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "أوراق التلخيص 791381s: «الأمر ping»، في وحدة «أوامر فحص الشبكة»"
                   },
                   {
                     "label": "تدرّب",
@@ -587,7 +587,7 @@ const m08: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l17-p01",
+              "reviewPageId": "791381b-m12-l08-p02",
               "reviewAfter": true
             }
           ]
@@ -1191,7 +1191,7 @@ const m08: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر ipconfig»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "أوراق التلخيص 791381s: «الأمر ping»، في وحدة «أوامر فحص الشبكة»"
                   },
                   {
                     "label": "تدرّب",
@@ -1235,7 +1235,7 @@ const m08: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l17-p01",
+              "reviewPageId": "791381b-m12-l17-p02",
               "reviewAfter": true
             }
           ]
@@ -1702,7 +1702,7 @@ const m08: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l12-p01",
+              "reviewPageId": "791381b-m12-l12-p02",
               "reviewAfter": true
             }
           ]
@@ -1970,20 +1970,12 @@ const m08: ContentModule = {
                   "text": "المخرج الذي رأيته في المختبر يعطي الجوابين معًا."
                 },
                 "lesson": {
-                  "text": "كتاب 791381: «HTTPS / POP / IMAP / ICMP / ARP»، في وحدة «البروتوكولات»"
+                  "text": "كتاب 791381: «أوامر CMD و Show»، في وحدة «الملخّص الشامل»"
                 },
                 "path": [
                   {
                     "label": "افهم الفكرة",
-                    "text": "كتاب 791381: «HTTPS / POP / IMAP / ICMP / ARP»، في وحدة «البروتوكولات»"
-                  },
-                  {
-                    "label": "التفاصيل أو مثال",
-                    "text": "كتاب 791381: «أمر arp»، في وحدة «أوامر فحص الشبكة»"
-                  },
-                  {
-                    "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر arp»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "كتاب 791381: «أوامر CMD و Show»، في وحدة «الملخّص الشامل»"
                   },
                   {
                     "label": "تدرّب",
@@ -2026,11 +2018,11 @@ const m08: ContentModule = {
                   "four"
                 ],
                 "feedback": {
-                  "explanation": "في Windows يرسل ping كافتراض 4 رسائل Echo ثم يتوقّف ويعرض الملخّص: ⁦Sent = 4⁩.\nلإرسال عدد آخر نستعمل الخيار ⁦-n⁩، ولإرسال متواصل الخيار ⁦-t⁩.\n\nخطأ شائع: الخلط مع راوتر Cisco، حيث يرسل الأمر 5 رسائل كافتراض.\n\nكيف تتحقّق؟ اكتب ⁦ping 127.0.0.1⁩ في الحاسوب، وعُدّ أسطر Reply."
+                  "explanation": "في Windows يرسل ping كافتراض 4 رسائل Echo ثم يتوقّف ويعرض الملخّص: ⁦Sent = 4⁩.\nلإرسال عدد آخر نستعمل الخيار ⁦-n⁩، ولإرسال متواصل الخيار ⁦-t⁩.\n\nخطأ شائع: الخلط مع راوتر Cisco، حيث يرسل الأمر 5 رسائل كافتراض.\n\nكيف تتحقّق؟ اكتب ⁦ping 127.0.0.1⁩ في الحاسوب، وعُدّ أسطر Reply.\n\nملاحظة للمعلم: السؤال لا يذكر الجهاز. الجواب المقصود هنا هو 4، كما في نظام Windows. في راوتر أو مفتاح Cisco يرسل الأمر 5 رسائل. لم نجد مفتاح إجابة رسميًّا."
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l08-p01",
+              "reviewPageId": "791381b-m12-l17-p01",
               "reviewAfter": true
             }
           ]
@@ -2150,7 +2142,7 @@ const m08: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر ipconfig»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "أوراق التلخيص 791381s: «الأمر ping»، في وحدة «أوامر فحص الشبكة»"
                   },
                   {
                     "label": "تدرّب",
@@ -2416,7 +2408,7 @@ const m08: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l18-p01",
+              "reviewPageId": "791381b-m12-l18-p02",
               "reviewAfter": true
             }
           ]
@@ -2877,7 +2869,7 @@ const m08: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l14-p01",
+              "reviewPageId": "791381b-m12-l14-p02",
               "reviewAfter": true
             }
           ]
@@ -5136,7 +5128,7 @@ const m08: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l31-p01",
+              "reviewPageId": "791381b-m12-l31-p03",
               "reviewAfter": true
             },
             {
@@ -5612,7 +5604,7 @@ const m08: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l31-p01",
+              "reviewPageId": "791381b-m12-l31-p03",
               "reviewAfter": true
             }
           ]

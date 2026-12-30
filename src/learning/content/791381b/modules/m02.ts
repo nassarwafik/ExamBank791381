@@ -727,7 +727,7 @@ const m02: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الشبكات السلكية التقليدية»، في وحدة «أنواع شبكات الاتصال (أشكال التوصيل)»"
+                    "text": "أوراق التلخيص 791381s: «الشبكات البسيطة»، في وحدة «أنواع شبكات الاتصال (أشكال التوصيل)»"
                   },
                   {
                     "label": "تدرّب",
@@ -1065,7 +1065,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l18-p01",
+              "reviewPageId": "791381b-m12-l18-p03",
               "reviewAfter": true
             }
           ]
@@ -1214,7 +1214,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l15-p01",
+              "reviewPageId": "791381b-m12-l12-p03",
               "reviewAfter": true
             }
           ]
@@ -1670,7 +1670,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l12-p01",
+              "reviewPageId": "791381b-m12-l12-p02",
               "reviewAfter": true
             }
           ]
@@ -3293,7 +3293,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l04-p01",
+              "reviewPageId": "791381b-m12-l23-p01",
               "reviewAfter": true
             }
           ]
@@ -3623,7 +3623,7 @@ const m02: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "أمامكم أقوال تتطرّق إلى البوّابة الافتراضيّة (שער ברירת המחדל — Default Gateway). حدّدوا بالنسبة لكلّ قول من الأقوال التالية، هل هو "
+                  "text": "أمامكم أقوال تتطرّق إلى البوّابة الافتراضيّة (שער ברירת המחדל — Default Gateway). حدّدوا بالنسبة لكلّ واحد منها هل هو "
                 },
                 {
                   "text": "صحيح",
@@ -3637,7 +3637,7 @@ const m02: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": "، وحوِّطوا الإجابة الصحيحة."
+                  "text": "، وحوِّطوا الإجابة الصحيحة:"
                 }
               ],
               "origin": "book"
@@ -4560,7 +4560,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l18-p01",
+              "reviewPageId": "791381b-m12-l19-p02",
               "reviewAfter": true
             }
           ]
@@ -4761,7 +4761,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l05-p01",
+              "reviewPageId": "791381b-m12-l05-p02",
               "reviewAfter": true
             }
           ]
@@ -6401,7 +6401,7 @@ const m02: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l26-p01",
+              "reviewPageId": "791381b-m12-l26-p02",
               "reviewAfter": true
             },
             {
@@ -7376,12 +7376,12 @@ const m02: ContentModule = {
                   "text": "من جهة الهدف توجد إمكانيّات أقلّ، فلا ننسى مسارًا."
                 },
                 "lesson": {
-                  "text": "كتاب 791381: «بروتوكولات التوجيه»، في وحدة «بروتوكولات التوجيه»"
+                  "text": "كتاب 791381: «Distance Vector / Link-State»، في وحدة «بروتوكولات التوجيه»"
                 },
                 "path": [
                   {
                     "label": "افهم الفكرة",
-                    "text": "كتاب 791381: «بروتوكولات التوجيه»، في وحدة «بروتوكولات التوجيه»"
+                    "text": "كتاب 791381: «Distance Vector / Link-State»، في وحدة «بروتوكولات التوجيه»"
                   },
                   {
                     "label": "التفاصيل أو مثال",

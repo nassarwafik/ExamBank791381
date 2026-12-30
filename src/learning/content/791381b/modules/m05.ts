@@ -659,7 +659,7 @@ const m05: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l12-p01",
+              "reviewPageId": "791381b-m12-l12-p02",
               "reviewAfter": true
             }
           ]
@@ -789,7 +789,7 @@ const m05: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l10-p01",
+              "reviewPageId": "791381b-m12-l16-p01",
               "reviewAfter": true
             }
           ]
@@ -1480,7 +1480,7 @@ const m05: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر ipconfig»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "أوراق التلخيص 791381s: «الأمر ping»، في وحدة «أوامر فحص الشبكة»"
                   },
                   {
                     "label": "تدرّب",
@@ -1524,7 +1524,7 @@ const m05: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l17-p01",
+              "reviewPageId": "791381b-m12-l17-p02",
               "reviewAfter": true
             }
           ]
@@ -1643,7 +1643,7 @@ const m05: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر ipconfig»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "أوراق التلخيص 791381s: «الأمر ping»، في وحدة «أوامر فحص الشبكة»"
                   },
                   {
                     "label": "تدرّب",
@@ -1687,7 +1687,7 @@ const m05: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l17-p01",
+              "reviewPageId": "791381b-m12-l17-p02",
               "reviewAfter": true
             }
           ]
@@ -1946,14 +1946,6 @@ const m05: ContentModule = {
                     "text": "كتاب 791381: «أوامر CMD و Show»، في وحدة «الملخّص الشامل»"
                   },
                   {
-                    "label": "التفاصيل أو مثال",
-                    "text": "كتاب 791381: «أمر arp»، في وحدة «أوامر فحص الشبكة»"
-                  },
-                  {
-                    "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر arp»، في وحدة «أوامر فحص الشبكة»"
-                  },
-                  {
                     "label": "تدرّب",
                     "text": "أوراق التلخيص 791381s: «تدريبات الوحدة: أوامر فحص الشبكة»، في وحدة «أوامر فحص الشبكة»"
                   }
@@ -2139,7 +2131,7 @@ const m05: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l11-p01",
+              "reviewPageId": "791381b-m12-l11-p02",
               "reviewAfter": true
             }
           ]
@@ -3904,7 +3896,7 @@ const m05: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l20-p01",
+              "reviewPageId": "791381b-m12-l21-p01",
               "reviewAfter": true
             }
           ]
@@ -4063,7 +4055,7 @@ const m05: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l25-p01",
+              "reviewPageId": "791381b-m12-l29-p02",
               "reviewAfter": true
             }
           ]
@@ -4087,7 +4079,7 @@ const m05: ContentModule = {
             "exam": "official"
           },
           "keywords": [
-            "نموذج OSI ونموذج TCP/IP 2022"
+            "بروتوكولات طبقة النقل 2022"
           ],
           "blocks": [
             {
@@ -4101,7 +4093,7 @@ const m05: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": "نموذج OSI ونموذج TCP/IP. "
+                  "text": "بروتوكولات طبقة النقل. "
                 },
                 {
                   "text": "المستوى: ",
@@ -4181,15 +4173,15 @@ const m05: ContentModule = {
                   },
                   {
                     "label": "التفاصيل أو مثال",
-                    "text": "كتاب 791381: «وحدات البيانات والتغليف»، في وحدة «الملخّص الشامل»"
+                    "text": "كتاب 791381: «TCP 3-Way Handshake»، في وحدة «تجزئة البيانات»"
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «ما هو نموذج OSI؟»، في وحدة «نموذج OSI ونموذج TCP/IP»"
+                    "text": "أوراق التلخيص 791381s: «بروتوكولا النقل: TCP و UDP»، في وحدة «نموذج OSI ونموذج TCP/IP»"
                   },
                   {
                     "label": "تدرّب",
-                    "text": "أوراق التلخيص 791381s: «تدريبات الوحدة: نموذج OSI ونموذج TCP/IP»، في وحدة «نموذج OSI ونموذج TCP/IP»"
+                    "text": "أوراق التلخيص 791381s: «تدريبات الوحدة: تجزئة البيانات والمصافحة الثلاثية»، في وحدة «تجزئة البيانات والمصافحة الثلاثية»"
                   }
                 ],
                 "book": "شبكات الاتصال 791381» أو «أوراق تلخيص شبكات الاتصال"
@@ -4229,7 +4221,7 @@ const m05: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l07-p01",
+              "reviewPageId": "791381b-m12-l09-p02",
               "reviewAfter": true
             }
           ]
@@ -4779,7 +4771,7 @@ const m05: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l28-p01",
+              "reviewPageId": "791381b-m12-l28-p02",
               "reviewAfter": true
             },
             {
@@ -5443,7 +5435,7 @@ const m05: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l31-p01",
+              "reviewPageId": "791381b-m12-l31-p02",
               "reviewAfter": true
             },
             {

@@ -536,7 +536,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l19-p01",
+              "reviewPageId": "791381b-m12-l19-p02",
               "reviewAfter": true
             }
           ]
@@ -997,7 +997,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l15-p01",
+              "reviewPageId": "791381b-m12-l12-p03",
               "reviewAfter": true
             }
           ]
@@ -1614,7 +1614,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l20-p01",
+              "reviewPageId": "791381b-m12-l22-p01",
               "reviewAfter": true
             }
           ]
@@ -1755,7 +1755,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l11-p01",
+              "reviewPageId": "791381b-m12-l11-p03",
               "reviewAfter": true
             }
           ]
@@ -2026,7 +2026,7 @@ const m06: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر ipconfig»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "أوراق التلخيص 791381s: «الأمر ping»، في وحدة «أوامر فحص الشبكة»"
                   },
                   {
                     "label": "تدرّب",
@@ -3150,7 +3150,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l09-p01",
+              "reviewPageId": "791381b-m12-l09-p02",
               "reviewAfter": true
             }
           ]
@@ -3600,7 +3600,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l07-p01",
+              "reviewPageId": "791381b-m12-l07-p02",
               "reviewAfter": true
             }
           ]
@@ -3730,7 +3730,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l11-p01",
+              "reviewPageId": "791381b-m12-l11-p02",
               "reviewAfter": true
             }
           ]
@@ -4219,7 +4219,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l15-p01",
+              "reviewPageId": "791381b-m12-l15-p02",
               "reviewAfter": true
             },
             {
@@ -4636,7 +4636,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l20-p01",
+              "reviewPageId": "791381b-m12-l21-p01",
               "reviewAfter": true
             }
           ]
@@ -4817,7 +4817,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l05-p01",
+              "reviewPageId": "791381b-m12-l05-p02",
               "reviewAfter": true
             }
           ]
@@ -5097,7 +5097,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l20-p01",
+              "reviewPageId": "791381b-m12-l21-p01",
               "reviewAfter": true
             }
           ]
@@ -5517,7 +5517,7 @@ const m06: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر ipconfig»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "أوراق التلخيص 791381s: «الأمر ping»، في وحدة «أوامر فحص الشبكة»"
                   },
                   {
                     "label": "تدرّب",
@@ -6062,7 +6062,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l26-p01",
+              "reviewPageId": "791381b-m12-l29-p02",
               "reviewAfter": true
             }
           ]
@@ -6229,7 +6229,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l26-p01",
+              "reviewPageId": "791381b-m12-l26-p02",
               "reviewAfter": true
             },
             {
@@ -9205,7 +9205,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l31-p01",
+              "reviewPageId": "791381b-m12-l31-p02",
               "reviewAfter": true
             }
           ]

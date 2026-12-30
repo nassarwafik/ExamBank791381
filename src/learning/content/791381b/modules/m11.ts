@@ -1222,7 +1222,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l14-p01",
+              "reviewPageId": "791381b-m12-l14-p02",
               "reviewAfter": true
             }
           ]
@@ -1377,7 +1377,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l07-p01",
+              "reviewPageId": "791381b-m12-l07-p02",
               "reviewAfter": true
             }
           ]
@@ -1686,7 +1686,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l08-p01",
+              "reviewPageId": "791381b-m12-l17-p02",
               "reviewAfter": true
             }
           ]
@@ -1835,7 +1835,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l04-p01",
+              "reviewPageId": "791381b-m12-l23-p01",
               "reviewAfter": true
             }
           ]
@@ -2020,7 +2020,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l10-p01",
+              "reviewPageId": "791381b-m12-l10-p02",
               "reviewAfter": true
             }
           ]
@@ -2151,7 +2151,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l13-p01",
+              "reviewPageId": "791381b-m12-l13-p02",
               "reviewAfter": true
             }
           ]
@@ -2606,7 +2606,7 @@ const m11: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر ipconfig»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "أوراق التلخيص 791381s: «الأمر ping»، في وحدة «أوامر فحص الشبكة»"
                   },
                   {
                     "label": "تدرّب",
@@ -2676,7 +2676,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l17-p01",
+              "reviewPageId": "791381b-m12-l17-p02",
               "reviewAfter": true
             },
             {
@@ -3230,7 +3230,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l25-p01",
+              "reviewPageId": "791381b-m12-l25-p02",
               "reviewAfter": true
             }
           ]
@@ -3541,7 +3541,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l28-p01",
+              "reviewPageId": "791381b-m12-l27-p02",
               "reviewAfter": true
             },
             {

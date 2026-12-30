@@ -2,11 +2,14 @@
 // own (basic, like the exam, challenge), with other numbers and another network, each with its own help and worked solution. They are never
 // called Bagrut questions: a page names the exam question whose PATTERN it follows (`from`), and the build checks that the question exists.
 // One file per topic: export default [{ from, title, level, blocks, help }, …]. Pages are never moved or removed: a new one is added at the end
-// of its topic's lesson, because its id is its place.
-import { readdirSync } from "node:fs";
+// of its topic's lesson, because its id is its place. `near: true` — the exam has no question of this pattern: `from` is the closest one, and
+// the page says «قريب من»; no exam question leads to it by its pattern.
+import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { TABLE, STEM, plain } from "../../../dsl.mjs";
+import { TABLE, STEM, FIG, AGAIN, plain } from "../../../dsl.mjs";
 import { TOPICS, LEVELS } from "../topics.mjs";
+import { DRAWINGS } from "../training-drawings/specs.mjs";
+
 
 const pad = n => String(n).padStart(2, "0");
 /** The topics of the module: a lesson each, in the order a learner should meet them. */
@@ -15,6 +18,9 @@ export const ORDER_OF_TOPICS = [
   "dhcp", "dns", "ping-troubleshoot", "router-cli", "passwords-ssh", "vlan", "trunk", "vtp", "stp", "port-security",
   "routing-general", "static-route", "rip", "ospf", "eigrp", "wan", "acl", "nat", "wireless", "security",
 ];
+/** BNET6 — the drawing of a question (topic/number), after its first text; an id of its own, so no block number moves. */
+const IMAGES = JSON.parse(readFileSync(new URL("../training-drawings/images.json", import.meta.url), "utf8"));
+const drawn = (key, blocks) => (DRAWINGS[key] ? [blocks[0], AGAIN(FIG(IMAGES[key], DRAWINGS[key].alt)), ...blocks.slice(1)] : blocks);
 const here = fileURLToPath(new URL(".", import.meta.url));
 export const TRAIN = Object.fromEntries(await Promise.all(readdirSync(here).filter(f => f.endsWith(".mjs") && f !== "index.mjs").map(async f => [f.slice(0, -4), (await import("./" + f)).default])));
 
@@ -32,12 +38,12 @@ export const trainPageId = (topic, i = 0) => "m" + TRAIN_UNIT + "-l" + pad(ORDER
 export function trainUnit(exams, help) {
   for (const t of Object.keys(TRAIN)) if (!ORDER_OF_TOPICS.includes(t)) throw new Error("training for an unknown topic: " + t);
   const topics = ORDER_OF_TOPICS.filter(t => TRAIN[t]), entries = {};
-  const lessons = topics.map((t, li) => ({ title: TOPICS[t][0], pages: TRAIN[t].map((q, i) => {
-    const src = examPage(exams, q.from);
+  const lessons = topics.map((t, li) => ({ title: TOPICS[t][0], pages: TRAIN[t].map((q0, i) => {
+    const q = { ...q0, blocks: drawn(t + "/" + (i + 1), q0.blocks) }, src = examPage(exams, q.from);
     entries["l" + pad(li + 2) + "-p" + pad(i + 1)] = { topic: t, level: q.level, ...q.help };
     const last = q.blocks.findLastIndex(b => b.type === "practice");
     if (last < 0) throw new Error("a training page without an answer: " + q.title);
-    return { title: "تدريب " + (i + 1) + " — " + q.title, pdf: src.pdf, from: q.from, own: true, revision: true, keywords: keywordsOf(t),
+    return { title: "تدريب " + (i + 1) + " — " + q.title, pdf: src.pdf, from: q.from, ...(q.near ? { near: true } : {}), own: true, revision: true, keywords: keywordsOf(t),
       blocks: q.blocks.map((b, k) => ({ ...b, origin: "teacher-enrichment", ...(b.type === "practice" ? { studyEligible: false } : {}), ...(k === last ? { reviewPageId: "791381b-" + src.id, reviewAfter: true } : {}) })) };
   }) }));
   // the guide: which exam questions ask each topic, by year, and where its training is
@@ -60,7 +66,7 @@ export function trainUnit(exams, help) {
       { title: "كيف تتدرّب؟", pdf: 1, own: true, revision: true, blocks: [
         STEM("هذه الأسئلة **ليست من امتحان بجروت**. كتبها الكتاب على نمط أسئلة البجروت، بأرقام وشبكات جديدة."),
         STEM("لكل موضوع ثلاثة أسئلة: تدريب 1 " + LEVELS[1] + "، وتدريب 2 مثل سؤال البجروت، وتدريب 3 " + LEVELS[3] + "."),
-        STEM("**متى تأتي إلى هنا؟** بعد سؤال بجروت أخطأت فيه، أو قبل الامتحان لموضوع ضعيف عندك. حُلّ تدريب 1. إذا نجحت فانتقل إلى 2 ثم 3. إذا أخطأت مرّتين فارجع إلى صفحة الشرح المذكورة في «مساعدة على مراحل»."),
+        STEM("**متى تأتي إلى هنا؟** بعد سؤال بجروت أخطأت فيه، أو قبل الامتحان لموضوع ضعيف عندك. حُلّ تدريب 1. إذا نجحت فانتقل إلى 2 ثم 3. إذا أخطأت مرّتين فارجع إلى صفحة الشرح المذكورة في «مساعدة على مراحل». إذا كُتب هناك أنّ الموضوع ليس في الكتاب، فارجع إلى دفتر الصفّ."),
       ] },
       { title: "أين يظهر كل موضوع في الامتحانات؟", pdf: 1, own: true, revision: true, blocks: [
         TABLE(["الموضوع", "أسئلة البجروت", "المستوى فيها"], guide.map(({ t, exams: m }) => [TOPICS[t][0],
@@ -80,13 +86,34 @@ export const keywordsOf = (topic, year) => [plain(TOPICS[topic][0]) + (year ? " 
 export const trainingFor = (exams, help) => {
   const own = new Map();
   for (const t of ORDER_OF_TOPICS) for (const [i, q] of (TRAIN[t] ?? []).entries()) {
+    if (q.near) continue;
     const { id } = examPage(exams, q.from), topic = help[id.slice(0, 3)]?.[id.slice(4)]?.topic;
     if (!own.has(id) || (own.get(id).t !== topic && t === topic)) own.set(id, { t, i });
   }
-  return (id, topic) => { const at = own.get(id); if (SENT_TO[id]) return trainPageId(SENT_TO[id]); return at ? trainPageId(at.t, at.i) : trainPageId(topic); };
+  return (id, topic) => { const at = own.get(id); if (SENT_TO[id]) return sentTo(id); return at ? trainPageId(at.t, at.i) : trainPageId(topic); };
 };
-/** Exam questions without a training on their own pattern for which another topic is closer than the one on their card: its first training. */
-export const SENT_TO = { "m02-l03-p02": "trunk", "m05-l02-p11": "ping-troubleshoot", "m07-l03-p23": "vlan", "m11-l02-p08": "stp" };
+/** Exam questions without a training on their own pattern for which another one is closer than the first of the topic on their card: that training
+ *  (topic/number) → the questions, by exam. */
+const SENT = {
+  "topology/1": "m01-l02-p14", "devices/2": "m01-l02-p21", "devices/3": "m03-l02-p06 m01-l02-p24 m07-l02-p09 m09-l02-p07 m10-l02-p10",
+  "ethernet-mac/1": "m03-l02-p14", "ethernet-mac/2": "m02-l03-p04 m01-l03-p05 m06-l03-p13 m10-l03-p06", "ethernet-mac/3": "m03-l03-p13",
+  "osi/2": "m04-l03-p02 m06-l03-p07 m11-l02-p07", "arp-icmp/1": "m03-l02-p02 m07-l02-p11 m09-l02-p05", "arp-icmp/2": "m07-l03-p12 m08-l02-p02",
+  "tcp-udp/2": "m05-l04-p01 m09-l03-p20 m06-l03-p06 m07-l03-p10 m10-l02-p12", "ports-services/2": "m09-l03-p14 m11-l02-p11 m10-l02-p04",
+  "dns/1": "m01-l02-p08 m05-l02-p03 m07-l02-p01", "binary/2": "m03-l02-p10 m05-l02-p12 m06-l03-p08 m10-l02-p09", "binary/3": "m01-l03-p02 m06-l02-p09",
+  "ip-class/2": "m03-l02-p07 m03-l02-p21 m02-l02-p09 m01-l02-p10 m01-l03-p03 m04-l02-p10 m04-l03-p05 m05-l02-p02 m07-l02-p04 m08-l02-p09 m09-l03-p02 m10-l02-p03",
+  "ip-class/3": "m02-l02-p06 m01-l02-p04 m01-l02-p12 m04-l03-p07 m06-l02-p04 m07-l02-p02 m07-l03-p05 m09-l03-p08 m10-l02-p06",
+  "subnet/2": "m01-l02-p22 m01-l03-p14 m09-l03-p11 m10-l02-p13 m11-l02-p12", "subnet/3": "m03-l02-p18", "ipv6/2": "m07-l03-p13 m08-l03-p06 m11-l02-p06",
+  "dhcp/2": "m03-l03-p08 m06-l03-p11", "ping-troubleshoot/1": "m05-l02-p11 m07-l02-p08 m07-l03-p01 m08-l03-p01 m09-l02-p02 m09-l02-p04",
+  "ping-troubleshoot/2": "m05-l02-p08 m05-l02-p09 m08-l02-p06 m11-l02-p09 m11-l03-p01", "ping-troubleshoot/3": "m07-l02-p10",
+  "router-cli/2": "m07-l04-p02 m08-l03-p03 m10-l03-p04", "router-cli/3": "m03-l02-p19 m02-l02-p05 m09-l03-p12 m10-l02-p14",
+  "passwords-ssh/2": "m02-l03-p03 m04-l03-p08 m01-l03-p07 m06-l02-p01 m07-l04-p05 m07-l04-p06", "vlan/1": "m07-l03-p23", "vlan/2": "m10-l03-p01",
+  "trunk/1": "m02-l03-p02 m05-l03-p11 m06-l03-p12 m06-l03-p15 m10-l03-p05", "vtp/1": "m06-l02-p08", "stp/1": "m03-l02-p20 m02-l02-p19 m04-l02-p11 m11-l02-p08 m11-l02-p10",
+  "routing-general/1": "m09-l02-p06 m10-l02-p01", "routing-general/2": "m11-l03-p03", "static-route/2": "m02-l03-p11 m06-l03-p22",
+  "rip/2": "m03-l03-p09 m07-l03-p02 m11-l03-p05", "ospf/2": "m03-l03-p11 m04-l04-p02 m05-l04-p03", "eigrp/2": "m05-l03-p12 m06-l03-p21", "wan/3": "m07-l03-p16",
+  "acl/2": "m04-l04-p01 m05-l04-p04 m06-l04-p04", "acl/3": "m04-l04-p07 m08-l04-p02 m08-l04-p03",
+};
+export const SENT_TO = Object.fromEntries(Object.entries(SENT).flatMap(([to, ids]) => ids.split(" ").map(id => [id, to])));
+export const sentTo = id => { const [topic, n] = SENT_TO[id].split("/"); return trainPageId(topic, n - 1); };
 /** Exam questions that the guide does not name under EIGRP: the first asks for that name, the second is about OSPF. */
 const GUIDE_SKIPS = new Set(["m09-l03-p17", "m06-l03-p19"]);
 export const withTrainingLinks = (exams, help, to = trainingFor(exams, help)) => exams.map(u => ({ ...u, lessons: u.lessons.map((l, li) => ({ ...l, pages: l.pages.map((p, pi) => {

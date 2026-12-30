@@ -636,7 +636,7 @@ const m09: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l08-p01",
+              "reviewPageId": "791381b-m12-l17-p01",
               "reviewAfter": true
             }
           ]
@@ -869,20 +869,12 @@ const m09: ContentModule = {
                   "text": "وظيفة الأمر تُعرف من مصدر الجواب: الحاسوب نفسه أم جهاز آخر."
                 },
                 "lesson": {
-                  "text": "كتاب 791381: «HTTPS / POP / IMAP / ICMP / ARP»، في وحدة «البروتوكولات»"
+                  "text": "كتاب 791381: «أوامر CMD و Show»، في وحدة «الملخّص الشامل»"
                 },
                 "path": [
                   {
                     "label": "افهم الفكرة",
-                    "text": "كتاب 791381: «HTTPS / POP / IMAP / ICMP / ARP»، في وحدة «البروتوكولات»"
-                  },
-                  {
-                    "label": "التفاصيل أو مثال",
-                    "text": "كتاب 791381: «أمر arp»، في وحدة «أوامر فحص الشبكة»"
-                  },
-                  {
-                    "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر arp»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "كتاب 791381: «أوامر CMD و Show»، في وحدة «الملخّص الشامل»"
                   },
                   {
                     "label": "تدرّب",
@@ -926,7 +918,7 @@ const m09: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l08-p01",
+              "reviewPageId": "791381b-m12-l17-p01",
               "reviewAfter": true
             }
           ]
@@ -1071,7 +1063,7 @@ const m09: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l05-p01",
+              "reviewPageId": "791381b-m12-l08-p01",
               "reviewAfter": true
             }
           ]
@@ -1220,7 +1212,7 @@ const m09: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l04-p01",
+              "reviewPageId": "791381b-m12-l25-p01",
               "reviewAfter": true
             }
           ]
@@ -1369,7 +1361,7 @@ const m09: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l05-p01",
+              "reviewPageId": "791381b-m12-l04-p03",
               "reviewAfter": true
             }
           ]
@@ -1488,7 +1480,7 @@ const m09: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر ipconfig»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "أوراق التلخيص 791381s: «الأمر ping»، في وحدة «أوامر فحص الشبكة»"
                   },
                   {
                     "label": "تدرّب",
@@ -2139,7 +2131,7 @@ const m09: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l12-p01",
+              "reviewPageId": "791381b-m12-l12-p02",
               "reviewAfter": true
             }
           ]
@@ -3032,7 +3024,7 @@ const m09: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l15-p01",
+              "reviewPageId": "791381b-m12-l12-p03",
               "reviewAfter": true
             }
           ]
@@ -3562,7 +3554,7 @@ const m09: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l13-p01",
+              "reviewPageId": "791381b-m12-l13-p02",
               "reviewAfter": true
             }
           ]
@@ -3712,7 +3704,7 @@ const m09: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l18-p01",
+              "reviewPageId": "791381b-m12-l18-p03",
               "reviewAfter": true
             }
           ]
@@ -4024,7 +4016,7 @@ const m09: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l10-p01",
+              "reviewPageId": "791381b-m12-l10-p02",
               "reviewAfter": true
             }
           ]
@@ -4125,7 +4117,7 @@ const m09: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الشبكات السلكية التقليدية»، في وحدة «أنواع شبكات الاتصال (أشكال التوصيل)»"
+                    "text": "أوراق التلخيص 791381s: «الشبكات البسيطة»، في وحدة «أنواع شبكات الاتصال (أشكال التوصيل)»"
                   },
                   {
                     "label": "تدرّب",
@@ -5626,7 +5618,7 @@ const m09: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l07-p01",
+              "reviewPageId": "791381b-m12-l09-p02",
               "reviewAfter": true
             }
           ]
