@@ -20,6 +20,10 @@ const { tenantOf, filterAccessible } = require("../lib/teacher-tenancy");
 // Phase H1-1 (PF-06) — the class and user documents (and the legacy published-assignment scan, which takes the same listJson) are still
 // listed on every request; an unchanged document comes from the shared ETag-verified cache (docs/enterprise-h1-1-teacher-reads-cache.md).
 const { listJsonCached } = require("../lib/classes-students-read-cache");
+// Phase H1-4 (PF-06) — MEMBER_INDEX_READS "shadow"/"on": the teacher's classes (teacher index) and the members of the classes this answer reports
+// (class index) may come from the member index (docs/enterprise-h1-4-index-reads.md). Off runs the two full listings below, unchanged. The
+// tenancy filter and the membership predicate are applied to whatever documents are read, exactly as before.
+const memberIndexReads = require("../lib/member-index-reads");
 
 const CP = "platform/classes/", UP = "platform/users/", SP = "platform/submissions/";
 
@@ -42,11 +46,16 @@ async function handler(request, deps = {}, obs = null) {
     if (capabilityDenial) return capabilityDenial;
     const container = deps.container || (deps.getContainer || getContainer)();
     const lj = deps.listJson || listJsonCached, nowMs = typeof deps.nowMs === "number" ? deps.nowMs : Date.now();
-    const [allClasses, users] = await Promise.all([lj(container, CP), lj(container, UP)]);
+    const viaIndex = !memberIndexReads.isOff(deps);
+    let allClasses, users;
+    if (!viaIndex) [allClasses, users] = await Promise.all([lj(container, CP), lj(container, UP)]);
+    else allClasses = await memberIndexReads.tenantClassDocs(container, { read: memberIndexReads.READS.PROGRESS_CLASSES, tenant: tenantOf(auth.user), fullScan: () => lj(container, CP), deps, obs });
     const classes = filterAccessible(allClasses, tenantOf(auth.user));
     const activeIds = new Set(classes.filter(c => c && c.classId && normalizeClassStatus(c) === "active").map(c => String(c.classId)));
     const idx = await loadPublishedAssignmentsForClasses(container, [...activeIds], { ...deps, listJson: lj }, obs);
     const published = [...idx.byClass.values()].flat().filter(a => a && a.assignmentId && normalizeAssignmentStatus(a) === "published" && activeIds.has(String(a.classId || "")));
+    // H1-4: the members are needed only for the classes this answer reports (the classes of `published`)
+    if (viaIndex) users = await memberIndexReads.classUserDocs(container, { read: memberIndexReads.READS.PROGRESS_MEMBERS, classIds: [...new Set(published.map(a => String(a.classId)))], populations: ["membership"], fullScan: () => lj(container, UP), deps, obs });
     const members = new Map();
     for (const u of users) { if (!u || u.role !== "student") continue; for (const cid of studentClassIds(u)) { if (activeIds.has(cid) && isStudentInClass(u, cid)) { if (!members.has(cid)) members.set(cid, []); members.get(cid).push(u); } } }
     const tally = { submissionDocsLoaded: 0 };

@@ -19,7 +19,8 @@ exactly `on`, and it is off by default. While it is off:
 - nothing is written under `platform/member-index/`;
 - no read uses the index.
 
-Wiring the reads is phase H1-4. Turning maintenance on, building the index and verifying it are actions for the owner (§13).
+Wiring the reads is phase H1-4 (`docs/enterprise-h1-4-index-reads.md`). Turning maintenance on, building the index and verifying it are
+actions for the owner (§13).
 
 ## 1. Scope
 
@@ -65,6 +66,9 @@ and its state document is operational).
 
   Off means no extra read, no extra write and no index name. The test "OFF: each maintained writer is exactly the caller's own call"
   proves this, as does the real-writer test "no setting: … write nothing under platform/member-index/".
+- **H1-4 addition:** while the reads setting `MEMBER_INDEX_READS` is exactly `shadow` or `on`, a writer that cannot maintain the index
+  (maintenance off, or a source key the index never holds) first records `state.unmaintained` and commits within the writer deadline of
+  that record, or refuses (`docs/enterprise-h1-4-index-reads.md` §5). With the reads off (the default) the writers are exactly as above.
 - **The repair refuses to apply while maintenance is off** (`MAINTENANCE_OFF`). An index that nobody maintains would go stale at once.
   The dry run works in both states.
 
@@ -179,7 +183,11 @@ waiting or replaceable.
   ETag). A later run whose scan began at least `QUARANTINE_MS` (writer deadline + 60 s) later replaces it with the scan's ids,
   conditional on the same ETag. By then every writer that added before the damage has committed or given up. Every writer since was
   refused by the malformed entry (§8). An entry that becomes readable again leaves the quarantine.
-- **The state document records `lastRepair`.** It is `complete` only when nothing was deferred, waiting or unreadable.
+- **The state document records `lastRepair`.** It is `complete` only when nothing was deferred, waiting or unreadable. Since H1-4 it also
+  records `scanStartedAt`, the time its scan began (the reads compare it with the last unmaintained write).
+- **Since H1-4 the repair creates an EMPTY entry** for every class it scans and for `@unowned`, when none exists (`created` in the
+  report). The reads treat a missing entry as unknown (a fallback), so a class nobody joined and a school with no unowned class would
+  otherwise always fall back.
 - **`complete` is not enough: the index must be `settled`** (Review Fix 1, independent review L4). A repair that added ids owes a
   re-check. `recheckNotBefore` is its time plus `recheckAfterMs`. That debt is carried forward by every later repair whose scan began
   earlier. Only a complete repair whose scan began at or after that time, and that added nothing, sets `settled: true`. So a repair can
@@ -420,6 +428,10 @@ or staging environment, never production) against the request time limit (§13 s
    each student's own owner (`canSee`). That is none of the three read populations, and teacher → classes → members is not its
    predicate. It keeps the full scan unless a later phase defines and proves a population for it.
 
+**Done in H1-4** (`docs/enterprise-h1-4-index-reads.md`): item 1 (§2, §6 there), item 2 with maintenance-off periods recorded as
+unmaintained writes (§4, §5 there), item 3 (§2 there), item 4 (the reads module is classified in the writer guard: it writes only its
+signal), item 5 (the owner rule, §10 and §12 there), item 6 (not switched, tested).
+
 ## 13. Owner activation steps (the owner's action, never an agent's)
 
 0. **Before step 1** (independent review I3): in a preview or staging environment, never production, time a 250-row import and a
@@ -435,8 +447,14 @@ or staging environment, never production) against the request time limit (§13 s
    `settled: true`.
 5. `POST /api/owner-member-index/verify`. The result must be `ok: true`, with the index EQUIVALENT (or SAFE_WITH_EXTRAS) and every read
    population `ok`.
-6. To stop: remove the setting. The documents stay (they are regenerable), and H1-4 must then fall back (§12 item 2). Deleting them is
-   not needed, and is not done automatically.
+6. To stop: **one setting per save** (H1-4 Review Fix 1, L3). While `MEMBER_INDEX_READS` is `shadow` or `on`, first set the reads off
+   and wait until no instance reads through the index (`docs/enterprise-h1-4-index-reads.md` §10); only then remove this setting.
+   Removing both in one save is not safe: during the restart overlap an old instance can still read through the index while a new one
+   already writes with both settings off, which records nothing. The reads fall back after maintenance comes off only while they are
+   still `shadow` / `on` (they then record the unmaintained writes, §12 item 2); with the reads off, a period with maintenance off is the
+   H1-4 owner rule's case (repair until settled and verify before the reads come back). The documents stay (they are regenerable).
+   Deleting them is not needed, and is not done automatically.
+7. Switching the teacher reads onto the index is H1-4's owner steps (`docs/enterprise-h1-4-index-reads.md` §10).
 
 ## 14. Known limitations
 
