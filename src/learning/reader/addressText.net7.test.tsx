@@ -38,7 +38,7 @@ describe("AddressText", () => {
     expect(css).toContain(".learning-reader-address{ white-space:normal; overflow-wrap:normal; word-break:normal; }");
   });
   it("a choice and a code span break the same way", () => {
-    for (const el of [<ChoiceText text={FULL} />, <RichTextRenderer spans={[{ text: FULL, style: "code" }]} />]) {
+    for (const el of [<ChoiceText key="choice" text={FULL} />, <RichTextRenderer key="code" spans={[{ text: FULL, style: "code" }]} />]) {
       const { container, unmount } = render(<p>{el}</p>);
       expect([container.textContent, container.querySelectorAll("wbr").length]).toEqual([FULL, 7]);
       unmount();
