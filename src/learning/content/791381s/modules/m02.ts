@@ -80,6 +80,10 @@ const m02: ContentModule = {
                 { text: "." },
               ],
             },
+            {
+              id: "m02-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "8 بتات معًا = بايت واحد (Byte).", style: "strong" }, { text: " لذلك نرسم 8 صناديق. أكبر عدد في 8 بتات هو 255، وعدد القيم الممكنة 256 لأننا نعدّ الصفر أيضًا." }],
+            },
           ],
         },
         {
@@ -206,6 +210,10 @@ const m02: ContentModule = {
                 ["الرقم", "0", "0", "1", "0", "1", "1", "0", "0"],
               ],
               columnDirs: ["rtl", "ltr", "ltr", "ltr", "ltr", "ltr", "ltr", "ltr", "ltr"],
+            },
+            {
+              id: "m02-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "انتبه لاتجاه القراءة: في هذا الجدول الصندوق 128 على اليمين. لكن " }, { text: "عند كتابة العدد الثنائي نضع رقم الصندوق 128 في أقصى اليسار", style: "strong" }, { text: " ورقم الصندوق 1 في أقصى اليمين، فيكون 44 هو " }, { text: "00101100", style: "code" }, { text: "." }],
             },
             {
               id: "m02-l01-p04-ex-sum", type: "text", origin: "book",
@@ -364,6 +372,10 @@ const m02: ContentModule = {
               ],
             },
             {
+              id: "m02-l01-p08-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "انتبه إلى السطرين الأخيرين: الطريقتان فيهما متبادلتان.", style: "strong" }, { text: " الصحيح: من الثنائي إلى Hex نقسّم إلى مجموعات من 4 بدءًا من اليمين ثم نستعمل الجدول. ومن Hex إلى الثنائي نكتب كل رمز Hex كأربعة بتات." }],
+            },
+            {
               id: "m02-l01-p08-important", type: "callout", origin: "book", kind: "important", title: "مهم للامتحان",
               spans: [
                 { text: "لا تحفظ الأجوبة فقط — احفظ " },
@@ -372,6 +384,10 @@ const m02: ContentModule = {
                 { text: "جدول التحويل", style: "strong" },
                 { text: ". هذه المهارات نحتاجها لاحقًا في عناوين IPv4 و IPv6 وقناع الشبكة." },
               ],
+            },
+            {
+              id: "m02-l01-p08-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "من Hex إلى العشري مباشرة:", style: "strong" }, { text: " الرمز الأيسر × 16 + الرمز الأيمن. مثال: " }, { text: "CD = 12 × 16 + 13 = 205", style: "code" }, { text: ". " }, { text: "من العشري إلى Hex", style: "strong" }, { text: " نمرّ بالثنائي: " }, { text: "175 = 1010 1111 = AF", style: "code" }, { text: "." }],
             },
           ],
         },

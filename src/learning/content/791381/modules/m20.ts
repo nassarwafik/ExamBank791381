@@ -78,7 +78,7 @@ const m20: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m20-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m20-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m20/dmz-three-zone", motion: true,
               source: src(159),
               title: "مخطط: DMZ — بنية المناطق الثلاث",
@@ -139,7 +139,7 @@ const m20: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m20-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m20-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m20/wifi-radio-link", motion: true,
               source: src(160),
               title: "مخطط: Wi-Fi — الوصلة اللاسلكية",
@@ -220,7 +220,7 @@ const m20: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m20-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m20-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m20/wireless-network-types", motion: false,
               source: src(161),
               title: "مخطط: أنواع الشبكات اللاسلكية حسب المدى",
@@ -229,7 +229,7 @@ const m20: ContentModule = {
             },
             {
               id: "m20-l01-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("الحرف "), L("W"), T(" في بداية الاسم يعني لاسلكي (Wireless): "), L("WLAN"), T(" شبكة محلية لاسلكية، و "), L("WWAN"), T(" شبكة واسعة لاسلكية. جدول الكتاب يذكر "), L("PAN"), T(" و "), L("WPAN"), T(" معًا، وكلاهما لأجهزة قريبة جدًا مثل الهاتف وسماعة البلوتوث.")],
+              spans: [T("الحرف "), L("W"), T(" في بداية الاسم يعني لاسلكي (Wireless): "), L("WLAN"), T(" شبكة محلية لاسلكية، و "), L("WWAN"), T(" شبكة واسعة لاسلكية. جدول الكتاب يذكر "), L("PAN"), T(" و "), L("WPAN"), T(" معًا: "), L("PAN"), T(" هو الاسم العام لشبكة شخصية بين أجهزة قريبة جدًا، وقد تكون بكابل "), L("USB"), T(" أو لاسلكية، و "), L("WPAN"), T(" هي الشبكة الشخصية اللاسلكية منها مثل "), L("Bluetooth"), T(".")],
             },
             {
               id: "m20-l01-p03-ws", type: "practice-table", origin: "teacher-enrichment", caption: "ورقة عمل: اختر نوع الشبكة اللاسلكية المناسب لكل مثال",
@@ -237,7 +237,7 @@ const m20: ContentModule = {
               rows: [
                 ["شبكة بيت أو مدرسة", TY("WLAN")],
                 ["شبكة الهاتف الخلوي 4G / 5G", TY("WWAN")],
-                ["هاتف وسماعة بلوتوث (Bluetooth / IR)", TY("WPAN")],
+                ["Bluetooth / IR — اتصال شخصي لاسلكي", TY("WPAN")],
               ],
               columnDirs: ["rtl", "ltr"],
             },
@@ -287,7 +287,7 @@ const m20: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m20-l02-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m20-l02-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m20/ssid-beacon", motion: true,
               source: src(162),
               title: "مخطط: SSID — بثّ اسم الشبكة",
@@ -296,7 +296,7 @@ const m20: ContentModule = {
             },
             {
               id: "m20-l02-p01-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("عندما تفتح قائمة شبكات "), L("Wi-Fi"), T(" على هاتفك، كل اسم تراه في القائمة هو "), L("SSID"), T(" لشبكة قريبة. إخفاؤه يجعل الشبكة لا تظهر في القائمة، لكنه ليس بديلًا عن كلمة مرور قوية.")],
+              spans: [T("عندما تفتح قائمة شبكات "), L("Wi-Fi"), T(" على هاتفك، كل اسم تراه في القائمة هو "), L("SSID"), T(" لشبكة قريبة. إخفاؤه يمنع ظهور الاسم في القائمة فقط، ولا يُعدّ حماية حقيقية: الاسم يُرسل مكشوفًا كلما اتصل جهاز بالشبكة، وبرامج فحص بسيطة تكشفه. الحماية الفعلية هي التشفير مع كلمة مرور قوية.")],
             },
             {
               id: "m20-l02-p01-q1", type: "practice", origin: "teacher-enrichment",
@@ -313,12 +313,12 @@ const m20: ContentModule = {
             {
               id: "m20-l02-p01-q2", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "multipleChoice", prompt: "بحسب الكتاب، ماذا يحدث عند إخفاء SSID؟",
-                options: [opt("m20-l02-p01-q2-a", "تزيد الحماية قليلًا، لكن كلمة المرور تبقى الأهم", true), opt("m20-l02-p01-q2-b", "تصبح الشبكة محمية تمامًا ولا تحتاج كلمة مرور"), opt("m20-l02-p01-q2-c", "يتوقّف الراوتر عن العمل")],
+                kind: "multipleChoice", prompt: "ماذا يحدث عند إخفاء SSID؟",
+                options: [opt("m20-l02-p01-q2-a", "لا يظهر الاسم في القائمة، لكن الحماية تبقى معتمدة على كلمة المرور", true), opt("m20-l02-p01-q2-b", "تصبح الشبكة محمية تمامًا ولا تحتاج كلمة مرور"), opt("m20-l02-p01-q2-c", "يتوقّف الراوتر عن العمل")],
                 feedback: {
-                  hints: ["السطر الأخير في قائمة الحقائق.", "الإخفاء يزيد الحماية، لكن ما الذي «يبقى الأهم»؟"],
-                  correctFeedback: "صحيح — يمكن إخفاؤه لزيادة الحماية، لكن كلمة المرور تبقى الأهم.",
-                  incorrectFeedback: "افحص السطر: «يمكن إخفاؤه لزيادة الحماية، لكن كلمة المرور تبقى الأهم».",
+                  hints: ["السطر الأخير في قائمة الحقائق.", "ما الذي «يبقى الأهم» للحماية؟"],
+                  correctFeedback: "صحيح — الإخفاء يخصّ الاسم فقط، وكلمة المرور تبقى الأهم.",
+                  incorrectFeedback: "افحص السطر الأخير في القائمة: «كلمة المرور تبقى الأهم»، وصندوق التوضيح.",
                   explanation: "إخفاء الاسم يمنع ظهور الشبكة في القائمة فقط؛ الحماية الحقيقية تأتي من كلمة مرور قوية وتشفير.",
                 },
               },
@@ -348,7 +348,7 @@ const m20: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m20-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m20-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m20/wifi-security", motion: false,
               source: src(163),
               title: "مخطط: أمان الشبكة اللاسلكية",
@@ -410,7 +410,7 @@ const m20: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m20-l02-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m20-l02-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m20/wifi-protection-technologies", motion: false,
               source: src(164),
               title: "مخطط: تقنيات حماية Wi-Fi",
@@ -419,7 +419,7 @@ const m20: ContentModule = {
             },
             {
               id: "m20-l02-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("الترتيب من الأقدم إلى الأحدث: "), L("WEP"), T(" ثم "), L("WPA"), T(" ثم "), L("WPA2"), T(" ثم "), L("WPA3"), T(". «مفاتيح تتغيّر» تعني أن مفتاح التشفير لا يبقى ثابتًا كما في "), L("WEP"), T("، وهذا ما جعل "), L("WPA"), T(" أفضل.")],
+              spans: [T("الترتيب من الأقدم إلى الأحدث: "), L("WEP"), T(" ثم "), L("WPA"), T(" ثم "), L("WPA2"), T(" ثم "), L("WPA3"), T(". «مفاتيح تتغيّر» تعني أن مفتاح التشفير لا يبقى ثابتًا كما في "), L("WEP"), T("، وهذا ما جعل "), L("WPA"), T(" أفضل في وقته. لكن "), L("WPA"), T(" قديم أيضًا ولا يُنصح به اليوم. الأقوى هو "), L("WPA3"), T("، و "), L("WPA2"), T(" مقبول إذا كان الجهاز لا يدعم "), L("WPA3"), T(".")],
             },
             {
               id: "m20-l02-p03-ws", type: "practice-table", origin: "teacher-enrichment", caption: "ورقة عمل: قيّم كل تقنية كما يقيّمها الكتاب",
@@ -480,7 +480,7 @@ const m20: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 7): SVG visual enrichment appended after the book content.
-              id: "m20-l02-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m20-l02-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m20/access-point-bridge", motion: false,
               source: src(165),
               title: "مخطط: Access Point يربط اللاسلكي بالسلكي",

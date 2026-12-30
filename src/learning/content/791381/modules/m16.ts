@@ -111,7 +111,7 @@ const m16: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m16-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m16-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m16/collision-domains", motion: true,
               source: src(98),
               title: "مخطط: مجالات التصادم — Hub مقابل Switch",
@@ -180,7 +180,7 @@ const m16: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m16-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m16-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m16/collision-domains", motion: true,
               source: src(99),
               title: "مخطط: كيف يقلّل السويتش التصادم",
@@ -230,7 +230,7 @@ const m16: ContentModule = {
             },
             {
               id: "m16-l02-p01-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("في وحدة أنواع الرسائل تعلّمت أن رسالة "), L("Broadcast"), T(" تصل لكل الأجهزة داخل الشبكة وأن الراوتر يوقفها. «مجال البث» هو اسم هذه المنطقة التي تصل إليها الرسالة. و "), L("VLAN"), T(" هنا مجرد اسم لطريقة تقسيم السويتش الواحد إلى أقسام منفصلة؛ تفاصيلها في دفعة لاحقة من الكتاب.")],
+              spans: [T("في وحدة أنواع الرسائل تعلّمت أن رسالة "), L("Broadcast"), T(" تصل لكل الأجهزة داخل الشبكة وأن الراوتر يوقفها. «مجال البث» هو اسم هذه المنطقة التي تصل إليها الرسالة. و "), L("VLAN"), T(" هنا مجرد اسم لطريقة تقسيم السويتش الواحد إلى أقسام منفصلة؛ تفاصيلها في وحدة لاحقة من الكتاب.")],
             },
             {
               id: "m16-l02-p01-q1", type: "practice", origin: "teacher-enrichment",
@@ -261,7 +261,7 @@ const m16: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m16-l02-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m16-l02-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m16/broadcast-domain", motion: true,
               source: src(100),
               title: "مخطط: مجال البث",
@@ -384,7 +384,7 @@ const m16: ContentModule = {
             },
             {
               id: "m16-l03-p01-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("«الحلقة» تحدث عندما يكون بين السويتشات أكثر من طريق، فتدور الرسالة نفسها بينها بلا نهاية. "), L("STP"), T(" لا يقطع الكابل؛ هو يعطّل الرابط الزائد مؤقّتًا فقط، ويمكن أن يعيد تشغيله إن تعطّل الطريق الأساسي.")],
+              spans: [T("«الحلقة» تحدث عندما يكون بين السويتشات أكثر من طريق، فتدور الرسالة نفسها بينها بلا نهاية. "), L("STP"), T(" لا يقطع الكابل؛ هو يعطّل الرابط الزائد مؤقّتًا فقط، ويمكن أن يعيد تشغيله إن تعطّل الطريق الأساسي. وانتبه: هذا البروتوكول (Spanning Tree Protocol) غير كابل STP.")],
             },
             {
               id: "m16-l03-p01-q1", type: "practice", origin: "teacher-enrichment",
@@ -415,7 +415,7 @@ const m16: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m16-l03-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m16-l03-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m16/stp-loop-blocking", motion: true,
               source: src(102),
               title: "مخطط: STP يحظر مسارًا زائدًا",
@@ -438,6 +438,10 @@ const m16: ContentModule = {
                 { id: "m16-l03-p02-half", term: "Half Duplex", text: [T("الجهاز يرسل أو يستقبل، لكن ليس في نفس الوقت. مثال: جهاز لاسلكي قديم.")], note: "اتجاه واحد في كل مرة" },
                 { id: "m16-l03-p02-full", term: "Full Duplex", text: [T("الجهاز يرسل ويستقبل في نفس الوقت. مثال: مكالمة هاتفية أو سويتش حديث.")], note: "اتجاهان في نفس الوقت" },
               ],
+            },
+            {
+              id: "m16-l03-p02-n01", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
+              spans: [T("أوضح مثال على "), L("Half Duplex"), T(" جهاز الاتصال اللاسلكي اليدوي الذي نضغط فيه زرًا لنتكلم. وشبكات "), L("Wi-Fi"), T(" الحديثة أيضًا ترسل أو تستقبل على القناة نفسها، لا الاثنين معًا. أما السويتش الحديث مع كابل فيعمل "), L("Full Duplex"), T(".")],
             },
             {
               id: "m16-l03-p02-diff", type: "callout", origin: "book", kind: "important", title: "الفرق",
@@ -472,7 +476,7 @@ const m16: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m16-l03-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m16-l03-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m16/half-full-duplex", motion: true,
               source: src(103),
               title: "مخطط: Half Duplex مقابل Full Duplex",
@@ -530,7 +534,7 @@ const m16: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص السطر الأخير في قائمة الصفحة.", "الجهاز يتحدث مع نفسه."],
-                  correctFeedback: "صحيح أنها خطأ — Localhost لا يحتاج اتصالًا بالإنترنت.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — Localhost لا يحتاج اتصالًا بالإنترنت.",
                   incorrectFeedback: "افحص قائمة الصفحة: «لا يحتاج اتصالًا بالإنترنت».",
                   explanation: "Localhost يشير إلى الجهاز نفسه، فالاختبار محلي.",
                 },
@@ -539,7 +543,7 @@ const m16: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m16-l04-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m16-l04-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m16/localhost-loopback", motion: true,
               source: src(104),
               title: "مخطط: Localhost والعودة إلى الجهاز نفسه",
@@ -612,7 +616,7 @@ const m16: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m16-l04-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m16-l04-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m16/apipa-fallback", motion: true,
               source: src(105),
               title: "مخطط: APIPA عند غياب DHCP",

@@ -85,7 +85,7 @@ const m06: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m06-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m06-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m06/acl-gate", motion: true,
               source: src(223),
               title: "مخطط: ACL — بوابة Permit / Deny",
@@ -152,7 +152,7 @@ const m06: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): SVG visual enrichment appended after the book content.
-              id: "m06-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m06-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m06/standard-acl-source", motion: true,
               source: src(224),
               title: "مخطط: Standard ACL — القرار على المصدر",
@@ -322,13 +322,13 @@ const m06: ContentModule = {
             },
             {
               id: "m06-l01-p05-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [L("host 192.168.1.10"), T(" اختصار لـ «هذا الجهاز وحده» بدل كتابة "), L("wildcard 0.0.0.0"), T(". الكتاب يكتب سطر التطبيق تحت "), L("(config-if)#"), T(" دون أن يسمّي الواجهة؛ في المهمّة أدناه اخترنا "), L("g0/0"), T(" كما في صفحة "), L("Standard ACL"), T(".")],
+              spans: [L("host 192.168.1.10"), T(" اختصار لـ «هذا الجهاز وحده» بدل كتابة "), L("wildcard 0.0.0.0"), T("؛ الصيغتان متكافئتان على الجهاز، والمهمّة أدناه تقبل صيغة "), L("host"), T(". الكتاب يكتب سطر التطبيق تحت "), L("(config-if)#"), T(" دون أن يسمّي الواجهة؛ في المهمّة أدناه اخترنا "), L("g0/0"), T(" كما في صفحة "), L("Standard ACL"), T(".")],
             },
             {
               id: "m06-l01-p05-sim", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "مهمّة: جهاز واحد، شبكة كاملة، وتطبيق على g0/0",
-              description: "أنت في وضع الإعداد العام للراوتر. المطلوب حالة نهائية: القائمة 30 تسمح للجهاز 192.168.1.10 وحده، القائمة 40 تسمح للشبكة 192.168.1.0/24، والقائمة 40 مطبّقة على الواجهة g0/0 بالاتجاه in. الترتيب لك؛ لا تنسَ «الخطأ الشائع». محاكاة تعليمية مبسّطة.",
+              description: "أنت في وضع الإعداد العام للراوتر. المطلوب حالة نهائية: القائمة 30 تسمح للجهاز 192.168.1.10 وحده، القائمة 40 تسمح للشبكة 192.168.1.0/24، والقائمة 40 مطبّقة على الواجهة g0/0 بالاتجاه in. الترتيب لك؛ لا تنسَ «الخطأ الشائع». اكتب الجهاز الواحد بالكلمة host. إن أخطأت في سطر فأعد ضبط المحاكي، ففيه لا يوجد أمر حذف. محاكاة تعليمية مبسّطة.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
               fallback: { text: "المهمّة: access-list 30 permit host 192.168.1.10 ثم access-list 40 permit 192.168.1.0 0.0.0.255 ثم interface g0/0 ثم ip access-group 40 in." },
               config: EX({
@@ -340,6 +340,8 @@ const m06: ContentModule = {
                   { id: "g-host", label: "القائمة 30 تسمح للجهاز 192.168.1.10 وحده", condition: { kind: "acl", number: 30, prop: "entry", value: `permit host ${HOST}` } },
                   { id: "g-net", label: "القائمة 40 تسمح للشبكة 192.168.1.0/24", condition: { kind: "acl", number: 40, prop: "entry", value: `permit ${LAN}` } },
                   { id: "g-apply", label: "القائمة 40 مطبّقة على g0/0 بالاتجاه in", condition: { kind: "interface", name: "g0/0", prop: "accessGroup", value: "40 in" } },
+                  { id: "g-one30", label: "القائمة 30 فيها سطر واحد فقط", condition: { kind: "acl", number: 30, prop: "count", value: 1 } },
+                  { id: "g-one40", label: "القائمة 40 فيها سطر واحد فقط", condition: { kind: "acl", number: 40, prop: "count", value: 1 } },
                 ],
                 hints: ["القائمتان تُكتبان في الإعداد العام؛ الكلمة host قبل عنوان الجهاز الواحد.", "التطبيق يكون داخل الواجهة g0/0 بـ ip access-group 40 in."],
                 completion: "✓ أحسنت، القائمتان مكتوبتان والقائمة 40 مطبّقة على الواجهة — لا «خطأ شائع» هنا.",
@@ -399,7 +401,7 @@ const m06: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 9): SVG visual enrichment appended after the book content.
-              id: "m06-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m06-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m06/extended-acl-decision", motion: true,
               source: src(227),
               title: "مخطط: Extended ACL — أربعة معايير",
@@ -427,7 +429,7 @@ const m06: ContentModule = {
                   { id: "c2", instruction: "اكتب القاعدة نفسها للمنفذ 443", expect: { command: "access-list", args: { number: 100, action: "permit", protocol: "tcp", source: "any", destination: "any", port: 443 } }, hints: ["غيّر رقم المنفذ فقط.", "eq 443."] },
                 ],
                 allowed: ["access-list"],
-                completion: "✓ صحيح — القائمة 100 تسمح بـ HTTP و HTTPS.",
+                completion: "✓ صحيح — القائمة 100 تسمح بـ HTTP و HTTPS فقط، وكل ما عداهما (مثل DNS) يُرفض ضمنيًا عند تطبيقها.",
               }),
             },
             {
@@ -560,7 +562,7 @@ const m06: ContentModule = {
             {
               id: "m06-l02-p02-r2", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "shortInput", prompt: "اكتب القاعدة القياسية التي تسمح للجهاز 192.168.1.10 وحده في القائمة 30 (الأمر كاملًا).", answer: `access-list 30 permit host ${HOST}`,
+                kind: "shortInput", prompt: "اكتب القاعدة القياسية التي تسمح للجهاز 192.168.1.10 وحده في القائمة 30، باستعمال الكلمة host (الأمر كاملًا).", answer: `access-list 30 permit host ${HOST}`,
                 feedback: {
                   hints: ["صفحة «أمثلة إضافية»، السطر الأول.", "الكلمة host قبل عنوان الجهاز."],
                   correctFeedback: "صحيح — access-list 30 permit host 192.168.1.10.",

@@ -98,7 +98,7 @@
       "activities": {
         "m02-l01-p01-q1": {
           "kind": "shortInput",
-          "answer": "123"
+          "answer": "202"
         },
         "m02-l01-p01-q2": {
           "kind": "multipleChoice",
@@ -113,7 +113,10 @@
       "activities": {
         "m02-l01-p05-q1": {
           "kind": "shortInput",
-          "answer": "00101100"
+          "answer": "10101100",
+          "accept": [
+            "1010 1100"
+          ]
         }
       }
     },
@@ -137,7 +140,7 @@
       "activities": {
         "m02-l01-p06-q1": {
           "kind": "trueFalse",
-          "answer": true
+          "answer": false
         },
         "m02-l01-p06-q2": {
           "kind": "shortInput",
@@ -161,7 +164,7 @@
       "activities": {
         "m02-l01-p07-q1": {
           "kind": "shortInput",
-          "answer": "25a9"
+          "answer": "3af"
         },
         "m02-l01-p07-q2": {
           "kind": "trueFalse",
@@ -281,7 +284,7 @@
         "m08-l02-p01-q1": {
           "kind": "multipleChoice",
           "correct": [
-            "m08-l02-p01-q1-a"
+            "m08-l02-p01-q1-b"
           ]
         }
       }
@@ -1525,7 +1528,7 @@
         },
         "m18-l02-p01-q2": {
           "kind": "shortInput",
-          "answer": "3"
+          "answer": "ack"
         },
         "m18-l02-p01-q3": {
           "kind": "trueFalse",
@@ -4211,6 +4214,15 @@
               "value": true
             },
             {
+              "id": "same20",
+              "label": "PC3 يصل إلى PC4 (نفس VLAN)",
+              "weight": 1,
+              "kind": "reachability",
+              "source": "pc3",
+              "destination": "pc4",
+              "value": true
+            },
+            {
               "id": "apart",
               "label": "PC1 لا يصل إلى PC3 (VLAN مختلفة)",
               "weight": 1,
@@ -5031,7 +5043,7 @@
             },
             {
               "id": "r1",
-              "label": "R1 تعلّم الشبكة 192.168.2.0/24 بمسار ثابت (S)",
+              "label": "في جدول توجيه R1 مسار ثابت (S) إلى الشبكة 192.168.2.0/24",
               "kind": "lab.route",
               "deviceId": "r1",
               "network": "192.168.2.0/24",
@@ -5039,7 +5051,7 @@
             },
             {
               "id": "r2",
-              "label": "R2 تعلّم الشبكة 192.168.1.0/24 بمسار ثابت (S)",
+              "label": "في جدول توجيه R2 مسار ثابت (S) إلى الشبكة 192.168.1.0/24",
               "kind": "lab.route",
               "deviceId": "r2",
               "network": "192.168.1.0/24",
@@ -5658,6 +5670,14 @@
               "value": false
             },
             {
+              "id": "noping2",
+              "label": "ping من PC2 إلى الخادم ممنوع",
+              "kind": "lab.reach",
+              "source": "pc2",
+              "destination": "192.168.2.100",
+              "value": false
+            },
+            {
               "id": "web1",
               "label": "PC1 يفتح موقع الخادم (HTTP)",
               "kind": "lab.reach",
@@ -5828,6 +5848,14 @@
               "source": "pc2",
               "destination": "8.8.8.8",
               "value": true
+            },
+            {
+              "id": "noprivate",
+              "label": "المزوّد لا يعرف الشبكة الخاصة: SRV1 لا يصل إلى 192.168.1.10",
+              "kind": "lab.reach",
+              "source": "srv1",
+              "destination": "192.168.1.10",
+              "value": false
             }
           ]
         }

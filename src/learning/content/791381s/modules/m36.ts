@@ -71,6 +71,10 @@ const m36: ContentModule = {
               ],
             },
             {
+              id: "m36-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "أنواع NAT:", style: "strong" }, { text: " Static: عنوان داخلي واحد مقابل عنوان عام ثابت، ويناسب الخادم. Dynamic: من مجموعة عناوين عامة. PAT (أو NAT overload): كل الأجهزة بعنوان عام واحد مع أرقام منافذ TCP وUDP، لا فتحات الكابل في الراوتر." }],
+            },
+            {
               id: "m36-l01-p01-idea", type: "callout", origin: "book", kind: "summary", title: "الفكرة",
               spans: [
                 { text: "NAT/PAT يتيحان لأجهزة الشبكة الخاصة الخروج إلى الإنترنت عبر عنوان عام، و" },
@@ -231,6 +235,10 @@ const m36: ContentModule = {
               ],
             },
             {
+              id: "m36-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الأرقام للحفظ. في الواقع يحتاج الحاسوب إلى MAC البوابة قبل أن يرسل أي شيء خارج شبكته، حتى سؤال DNS. إذا لم يكن محفوظًا " }, { text: "يبدأ ARP أولًا", style: "strong" }, { text: " ثم DNS ثم TCP ثم HTTP." }],
+            },
+            {
               id: "m36-l01-p04-v-journey", type: "visual", origin: "teacher-enrichment",
               visualId: "791381/m28/web-opening-journey", motion: true,
               source: src(111, 112),
@@ -263,6 +271,10 @@ const m36: ContentModule = {
                 ["arp -a", "جدول MAC"],
               ],
               columnDirs: ["ltr", "rtl"],
+            },
+            {
+              id: "m36-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الأمر " }, { text: "arp -a", style: "code" }, { text: " في الحاسوب يعرض " }, { text: "جدول ARP", style: "strong" }, { text: ": كل عنوان IP وعنوان MAC المناسب له. أما " }, { text: "show mac address-table", style: "code" }, { text: " في السويتش فيعرض كل عنوان MAC والمنفذ الذي خلفه." }],
             },
             { id: "m36-l01-p05-show-h", type: "heading", origin: "book", level: 3, text: "في الأجهزة · أوامر Show" },
             {
@@ -336,7 +348,7 @@ const m36: ContentModule = {
               rows: [
                 [TERM("NAT"), "تحويل عناوين IP الداخلية (الخاصة) إلى العامة."],
                 [TERM("PAT"), "عنوان عام واحد لعدة أجهزة باختلاف المنافذ (NAT + Ports)."],
-                [TERM("APIPA"), "عند فشل DHCP، يعطي الجهاز نفسه IP يبدأ بـ 169.254.x.x"],
+                [TERM("APIPA"), "عند فشل DHCP، يعطي الجهاز نفسه IP يبدأ بـ \u2066169.254.x.x\u2069"],
               ],
             },
             {
@@ -349,7 +361,7 @@ const m36: ContentModule = {
                 [CMD("ipconfig"), "عرض عنوان IP"],
                 [CMD("ipconfig /all"), "تفاصيل كاملة"],
                 [CMD("nslookup"), "فحص DNS"],
-                [CMD("arp -a"), "جدول MAC"],
+                [CMD("arp -a"), "جدول ARP: كل عنوان IP وعنوان MAC المناسب له"],
               ],
               columnDirs: ["ltr", "rtl"],
             },
@@ -360,7 +372,7 @@ const m36: ContentModule = {
               rows: [
                 [SHOW("show vlan brief"), "الـ VLANs ومنافذها"],
                 [SHOW("show interfaces trunk"), "منافذ Trunk"],
-                [SHOW("show mac address-table"), "جدول MAC"],
+                [SHOW("show mac address-table"), "جدول MAC في السويتش: كل عنوان MAC ومنفذه"],
                 [SHOW("show interfaces status"), "حالة المنافذ"],
                 [SHOW("show vtp status"), "إعدادات VTP"],
                 [SHOW("show spanning-tree"), "معلومات STP"],
@@ -374,12 +386,12 @@ const m36: ContentModule = {
               question: {
                 kind: "multipleChoice", prompt: "عند فشل DHCP يعطي الجهاز نفسه عنوان APIPA. بماذا يبدأ هذا العنوان؟",
                 options: [{ id: "a", text: "192.168.x.x" }, { id: "b", text: "8.8.x.x" }, { id: "c", text: "169.254.x.x", correct: true }, { id: "d", text: "0.0.x.x" }],
-                feedback: { explanation: "APIPA: عند فشل DHCP، يعطي الجهاز نفسه IP يبدأ بـ 169.254.x.x" },
+                feedback: { explanation: "APIPA: عند فشل DHCP، يعطي الجهاز نفسه IP يبدأ بـ \u2066169.254.x.x\u2069" },
               },
             },
             {
               id: "m36-l02-p01-q02", type: "practice", origin: "teacher-enrichment", reveal: true,
-              question: { kind: "trueFalse", prompt: "ظهور عنوان يبدأ بـ 169.254 على الجهاز يعني أن خادم DHCP أعطاه هذا العنوان.", answer: false, feedback: { explanation: "عند فشل DHCP يعطي الجهاز نفسه IP يبدأ بـ 169.254.x.x؛ لذلك APIPA إشارة إلى مشكلة في DHCP." } },
+              question: { kind: "trueFalse", prompt: "ظهور عنوان يبدأ بـ 169.254 على الجهاز يعني أن خادم DHCP أعطاه هذا العنوان.", answer: false, feedback: { explanation: "عند فشل DHCP يعطي الجهاز نفسه IP يبدأ بـ \u2066169.254.x.x\u2069؛ لذلك APIPA إشارة إلى مشكلة في DHCP." } },
             },
             {
               id: "m36-l02-p01-q03", type: "practice", origin: "teacher-enrichment", reveal: true,
