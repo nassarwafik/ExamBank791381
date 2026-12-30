@@ -68,7 +68,7 @@ const m05: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m05-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m05-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m05/cisco-cli-overview", motion: false,
               source: src(192),
               title: "مخطط: إدارة أجهزة Cisco عبر CLI",
@@ -217,7 +217,7 @@ const m05: ContentModule = {
             },
             {
               id: "m05-l01-p02-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("الصفحة مرجع، لا تسلسل واحد: "), L("vlan 10"), T(" يُكتب في الإعداد العام، وأمرا "), L("switchport"), T(" داخل المنافذ. لذلك في التحدّي أدناه تنتقل بين الأوضاع بنفسك ("), L("exit"), T(" للخروج من الوضع الحالي).")],
+              spans: [T("الصفحة مرجع، لا تسلسل واحد: "), L("vlan 10"), T(" يُكتب في الإعداد العام، وأمرا "), L("switchport"), T(" داخل المنافذ. لذلك في التحدّي أدناه تنتقل بين الأوضاع بنفسك ("), L("exit"), T(" للخروج من الوضع الحالي). ونضيف فيه "), L("switchport mode access"), T(" لأن المنفذ يُضبط "), L("Access"), T(" قبل ربطه بـ "), L("VLAN"), T(". في هذا المحاكي يجب كتابة "), L("exit"), T(" قبل "), L("vlan 10"), T(" وبعده؛ الجهاز الحقيقي يقبل الانتقال مباشرة.")],
             },
             {
               id: "m05-l01-p02-sim", type: "simulation", origin: "teacher-enrichment",
@@ -225,7 +225,7 @@ const m05: ContentModule = {
               title: "تحدّي الأمر: أوامر VLAN و Trunk",
               description: "أنت في وضع الإعداد العام. اكتب الأمر المطلوب في كل سؤال، وانتقل بين الأوضاع بنفسك عند الحاجة؛ المحاكي لا يكشف الإجابة. محاكاة تعليمية مبسّطة.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "التحدّي: حدّد المنافذ من f0/1 إلى f0/10 بأمر واحد، اربطها بـ VLAN 10، أنشئ VLAN 10 في الإعداد العام، ثم اجعل منفذًا آخر Trunk." },
+              fallback: { text: "التحدّي: حدّد المنافذ من f0/1 إلى f0/10 بأمر واحد، اجعلها Access، اربطها بـ VLAN 10، أنشئ VLAN 10 في الإعداد العام، ثم اجعل منفذًا آخر Trunk." },
               config: EX({
                 kind: "challenge",
                 device: "switch",
@@ -233,8 +233,9 @@ const m05: ContentModule = {
                 intro: "أنت في وضع الإعداد العام. انتقل بين الأوضاع بنفسك عند الحاجة.",
                 steps: [
                   { id: "c1", instruction: "اكتب الأمر الذي يحدّد المنافذ من f0/1 إلى f0/10 دفعة واحدة", expect: { command: "interface", args: { interfaces: ["f0/1", "f0/2", "f0/3", "f0/4", "f0/5", "f0/6", "f0/7", "f0/8", "f0/9", "f0/10"] } }, hints: ["السطر الأول في صندوق الكتاب؛ الكلمة range تعني مدى.", "يبدأ بـ interface range ويليه المدى f0/1-10."] },
+                  { id: "c-access", instruction: "اكتب الأمر الذي يجعل هذه المنافذ من نوع Access", expect: { command: "switchport-mode", args: { mode: "access" } }, hints: ["المنافذ التي تتصل بأجهزة نهائية، كما في صندوق «تذكّر».", "يبدأ بـ switchport mode ويليه نوع المنفذ."] },
                   { id: "c2", instruction: "اكتب الأمر الذي يربط هذه المنافذ بـ VLAN 10", expect: { command: "switchport-access-vlan", args: { vlanId: 10 } }, hints: ["السطر الثالث في صندوق الكتاب، ويُكتب داخل المنافذ.", "يبدأ بـ switchport access vlan."] },
-                  { id: "c3", instruction: "عد إلى الإعداد العام ثم اكتب الأمر الذي ينشئ VLAN 10", expect: { command: "vlan", args: { vlanId: 10 } }, hints: ["اخرج من المنافذ أولًا (exit)، فالأمر يُكتب في (config)#.", "السطر الثاني في صندوق الكتاب: كلمة ورقم."] },
+                  { id: "c3", instruction: "عد إلى الإعداد العام ثم اكتب الأمر الذي ينشئ VLAN 10", expect: { command: "vlan", args: { vlanId: 10 } }, hints: ["في هذا المحاكي اخرج من المنافذ أولًا (exit)، فالأمر يُكتب في (config)#.", "السطر الثاني في صندوق الكتاب: كلمة ورقم."] },
                   { id: "c4", instruction: "اختر منفذًا آخر (مثل f0/24) ثم اكتب الأمر الذي يجعله ناقلًا لعدة VLAN", expect: { command: "switchport-mode", args: { mode: "trunk" } }, hints: ["اخرج من وضع VLAN وادخل إلى المنفذ أولًا.", "السطر الأخير في صندوق الكتاب: switchport mode ثم نوع المنفذ."] },
                 ],
                 allowed: ["switchport-access-vlan", "switchport-mode"],
@@ -362,15 +363,15 @@ const m05: ContentModule = {
             },
             {
               id: "m05-l02-p02-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("هذه هي أوامر "), L("Router on a Stick"), T(" التي درستها: الرقم بعد النقطة في "), L("g0/0.10"), T(" هو رقم الواجهة الفرعية، ورقم "), L("VLAN"), T(" يُحدَّد بأمر "), L("encapsulation dot1Q"), T("، والعنوان يجعل الراوتر بوابة تلك الشبكة. المهمة أدناه تُنفَّذ على الراوتر.")],
+              spans: [T("هذه هي أوامر "), L("Router on a Stick"), T(" التي درستها: الرقم بعد النقطة في "), L("g0/0.10"), T(" هو رقم الواجهة الفرعية، ورقم "), L("VLAN"), T(" يُحدَّد بأمر "), L("encapsulation dot1Q"), T("، والعنوان يجعل الراوتر بوابة تلك الشبكة. وحتى تعمل يجب تشغيل المنفذ الأصلي بالأمر "), L("no shutdown"), T(" داخل "), L("g0/0"), T("، وأن يكون منفذ السويتش المقابل "), L("Trunk"), T(". المهمة أدناه تُنفَّذ على الراوتر.")],
             },
             {
               id: "m05-l02-p02-sim", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "مهمة إعداد: واجهة فرعية لـ VLAN 10 على الراوتر",
-              description: "ابدأ من وضع المستخدم على الراوتر ونفّذ أوامر الكتاب الثلاثة. تكتمل المهمة فقط عندما تصبح الواجهة الفرعية مضبوطة كما في الكتاب. محاكاة تعليمية مبسّطة.",
+              description: "ابدأ من وضع المستخدم على الراوتر، وشغّل المنفذ الأصلي g0/0، ثم نفّذ أوامر الكتاب الثلاثة. تكتمل المهمة عندما يعمل المنفذ الأصلي وتصبح الواجهة الفرعية مضبوطة كما في الكتاب. محاكاة تعليمية مبسّطة.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "المهمة: الواجهة الفرعية g0/0.10 بترميز dot1Q 10 والعنوان 192.168.10.254 بالقناع 255.255.255.0." },
+              fallback: { text: "المهمة: المنفذ الأصلي g0/0 يعمل (no shutdown)، والواجهة الفرعية g0/0.10 بترميز dot1Q 10 والعنوان 192.168.10.254 بالقناع 255.255.255.0." },
               config: EX({
                 kind: "task",
                 device: "router",
@@ -379,9 +380,10 @@ const m05: ContentModule = {
                   { id: "g1", label: "الواجهة الفرعية g0/0.10 تحمل ترميز dot1Q لـ VLAN 10", condition: { kind: "interface", name: "g0/0.10", prop: "encapsulationVlan", value: 10 } },
                   { id: "g2", label: "عنوانها 192.168.10.254", condition: { kind: "interface", name: "g0/0.10", prop: "ipAddress", value: "192.168.10.254" } },
                   { id: "g3", label: "قناعها 255.255.255.0", condition: { kind: "interface", name: "g0/0.10", prop: "subnetMask", value: "255.255.255.0" } },
+                  { id: "g4", label: "المنفذ الأصلي g0/0 يعمل (no shutdown)", condition: { kind: "interface", name: "g0/0", prop: "shutdown", value: false } },
                 ],
-                hints: ["انتقل إلى الإعداد العام ثم اختر الواجهة الفرعية بأمر interface واسمها بالنقطة.", "داخل الواجهة الفرعية: encapsulation dot1Q ثم ip address مع القناع."],
-                completion: "✓ أحسنت، الراوتر أصبح Gateway لـ VLAN 10 عبر الواجهة الفرعية g0/0.10.",
+                hints: ["شغّل المنفذ الأصلي أولًا: interface g0/0 ثم no shutdown؛ الواجهة الفرعية لا تعمل ما دام مطفأ. ثم اختر الواجهة الفرعية باسمها بالنقطة.", "داخل الواجهة الفرعية: encapsulation dot1Q ثم ip address مع القناع."],
+                completion: "✓ أحسنت، g0/0 يعمل و g0/0.10 أصبحت Gateway لـ VLAN 10. بقي أن يكون منفذ السويتش المقابل Trunk.",
               }),
             },
             {
@@ -441,7 +443,7 @@ const m05: ContentModule = {
             },
             {
               id: "m05-l02-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("هذا ملخّص وحدة "), L("Port Security"), T(" بحدّ أقصى جهازين بدل ثلاثة. لاحظ أن الكتاب يبدأ بتحديد المنفذ وجعله "), L("Access"), T(" قبل أوامر الحماية؛ وفي المحاكي تُفعَّل الحماية أيضًا بالأمر "), L("switchport port-security"), T(" كما في وحدة Port Security.")],
+              spans: [T("هذا ملخّص وحدة "), L("Port Security"), T(" بحدّ أقصى جهازين بدل ثلاثة. انتبه: سطور الكتاب هنا لا تكفي وحدها. على السويتش الحقيقي وفي المحاكي يجب تفعيل الحماية أيضًا بالأمر "), L("switchport port-security"), T(" وحده، وإلا بقيت القيم محفوظة بلا أثر.")],
             },
             {
               id: "m05-l02-p03-sim", type: "simulation", origin: "teacher-enrichment",
@@ -509,7 +511,7 @@ const m05: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m05-l03-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m05-l03-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m05/show-commands-map", motion: false,
               source: src(198),
               title: "مخطط: خريطة أوامر الفحص show",
@@ -518,7 +520,7 @@ const m05: ContentModule = {
             },
             {
               id: "m05-l03-p01-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("في محاكي هذه المنصة تعمل أوامر الفحص التالية بمخرجات مبسّطة: "), L("show running-config"), T("، "), L("show startup-config"), T("، "), L("show ip interface brief"), T("، "), L("show vlan brief"), T("، "), L("show vtp status"), T("، "), L("show ip dhcp pool"), T("، "), L("show port-security"), T(" و "), L("show port-security interface"), T(". الباقي (مثل "), L("show ip route"), T(" و "), L("show mac-address-table"), T(") مرجع للقراءة فقط هنا.")],
+              spans: [T("في محاكي هذه المنصة تعمل أوامر الفحص التالية بمخرجات مبسّطة: "), L("show running-config"), T("، "), L("show startup-config"), T("، "), L("show ip interface brief"), T("، "), L("show vlan brief"), T("، "), L("show vtp status"), T("، "), L("show ip dhcp pool"), T("، "), L("show port-security"), T("، "), L("show port-security interface"), T(" و "), L("show ip route"), T(". الباقي (مثل "), L("show interfaces"), T(" و "), L("show mac-address-table"), T(") مرجع للقراءة فقط هنا. وفي الأجهزة الحديثة يُكتب "), L("show mac address-table"), T(" بمسافة بدل الشرطة الأولى، وهكذا ستجده في وحدة الملخّص؛ صيغة الكتاب هنا هي القديمة.")],
             },
             {
               id: "m05-l03-p01-ws", type: "practice-table", origin: "teacher-enrichment", caption: "ورقة عمل: إلى أي مجموعة ينتمي كل أمر فحص؟ (اعتمد على بطاقات الكتاب)",
@@ -571,7 +573,7 @@ const m05: ContentModule = {
             },
             {
               id: "m05-l03-p02-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("هذه الصفحة تعريف بالأسماء فقط؛ شرح التوجيه و "), L("ACL"), T(" يأتي في الدفعة التالية من الكتاب، ولذلك لا تحاول تنفيذ أوامرها في المحاكي الآن.")],
+              spans: [T("هذه الصفحة تعريف بالأسماء فقط. ستدرس التوجيه في وحدة «بروتوكولات التوجيه» وقوائم التحكم في وحدة «قوائم التحكم "), L("ACL"), T("»، وهناك ستكتب أوامرها في المحاكي. الأمر "), L("show access-lists"), T(" للقراءة فقط: محاكي الأوامر لا يدعمه.")],
             },
             {
               id: "m05-l03-p02-q1", type: "practice", origin: "teacher-enrichment",

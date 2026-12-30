@@ -52,7 +52,7 @@ const LAN = build({
 const VLAN = build({
   id: "m29-l01-p02-build-vlan", title: "ابنِ الشبكة: قسمان على سويتش واحد (VLAN)",
   description: "ابنِ سويتشًا وأربعة حواسيب وقسّمها إلى VLAN 10 وVLAN 20، ثم اضغط «تحقّق من شبكتي».",
-  fallback: "SW1 وأربعة حواسيب على f0/1–f0/4؛ العناوين 192.168.10.1–4؛ vlan 10 وvlan 20؛ f0/1 وf0/2 في VLAN 10، f0/3 وf0/4 في VLAN 20؛ PC1 يصل إلى PC2 ولا يصل إلى PC3.",
+  fallback: "SW1 وأربعة حواسيب على f0/1–f0/4؛ العناوين 192.168.10.1–4؛ vlan 10 وvlan 20؛ f0/1 وf0/2 في VLAN 10، f0/3 وf0/4 في VLAN 20؛ PC1 يصل إلى PC2 وPC3 يصل إلى PC4، ولا يصل PC1 إلى PC3.",
   intro: "في المدرسة قسمان: الإدارة في VLAN 10 والطلاب في VLAN 20. ابنِ سويتشًا SW1 وأربعة حواسيب. صِل PC1 بالمنفذ f0/1 وPC2 بـ f0/2 وPC3 بـ f0/3 وPC4 بـ f0/4. أعطِ الحواسيب العناوين 192.168.10.1 و192.168.10.2 و192.168.10.3 و192.168.10.4 (القناع 255.255.255.0). ثم برمج SW1: أنشئ VLAN 10 وVLAN 20، وضع f0/1 وf0/2 في VLAN 10، وf0/3 وf0/4 في VLAN 20.",
   kinds: ["switch", "pc"],
   checks: [
@@ -64,6 +64,7 @@ const VLAN = build({
     { id: "p3", label: "المنفذ f0/3 في VLAN 20", weight: 1, kind: "switch.accessVlan", deviceId: "sw1", interface: "f0/3", value: 20 },
     { id: "p4", label: "المنفذ f0/4 في VLAN 20", weight: 1, kind: "switch.accessVlan", deviceId: "sw1", interface: "f0/4", value: 20 },
     reach("same", "PC1 يصل إلى PC2 (نفس VLAN)", "pc1", "pc2"),
+    reach("same20", "PC3 يصل إلى PC4 (نفس VLAN)", "pc3", "pc4"),
     reach("apart", "PC1 لا يصل إلى PC3 (VLAN مختلفة)", "pc1", "pc3", false),
   ],
   hints: [
@@ -71,7 +72,7 @@ const VLAN = build({
     "في سطر أوامر SW1: enable ثم configure terminal ثم vlan 10 ثم exit ثم vlan 20 ثم exit.",
     "لكل منفذ: interface f0/1 ثم switchport mode access ثم switchport access vlan 10 ثم exit (وهكذا لبقية المنافذ).",
   ],
-  explanation: "VLAN تقسم السويتش الواحد إلى شبكات منفصلة: PC1 وPC3 في نفس عناوين الشبكة، لكنهما في VLAN مختلفة فلا يصل أحدهما إلى الآخر بدون راوتر.",
+  explanation: "VLAN تقسم السويتش الواحد إلى شبكات منفصلة: وضعنا هنا عناوين من الشبكة نفسها عمدًا لنرى أن VLAN وحدها تمنع الاتصال بين PC1 وPC3. في شبكة حقيقية لكل VLAN شبكة عناوين خاصة بها (مثل 192.168.10.0 و192.168.20.0)، وعندها يستطيع الراوتر أن يصل بينهما.",
   solution: {
     config: net([dev("sw1", "switch", 0.5, 0.42), dev("pc1", "pc", 0.08, 0.88), dev("pc2", "pc", 0.36, 0.88), dev("pc3", "pc", 0.64, 0.88), dev("pc4", "pc", 0.92, 0.88)],
       [cable(1, "sw1", "f0/1", "pc1", "eth0"), cable(2, "sw1", "f0/2", "pc2", "eth0"), cable(3, "sw1", "f0/3", "pc3", "eth0"), cable(4, "sw1", "f0/4", "pc4", "eth0")]),
@@ -193,7 +194,7 @@ const WIFI = build({
   id: "m29-l03-p02-build-wifi", title: "ابنِ الشبكة: شبكة لاسلكية محميّة",
   description: "ابنِ شبكة فيها نقطة وصول لاسلكية محميّة بـ WPA2 ولابتوب متصل بها، ثم اضغط «تحقّق من شبكتي».",
   fallback: "AP1 وPC1 موصولان بـ SW1؛ AP1: SSID = SCHOOL، WPA2، كلمة المرور Net12345؛ LAP1 يتصل لاسلكيًا بـ SCHOOL؛ PC1 = 192.168.1.10، LAP1 = 192.168.1.20.",
-  intro: "ابنِ شبكة فيها نقطة وصول لاسلكية: نقطة وصول AP1 وسويتش SW1 وحاسوب PC1 ولابتوب LAP1. صِل AP1 وPC1 بالسويتش بكابل. على AP1 اجعل اسم الشبكة SSID = SCHOOL، والأمان WPA2، وكلمة المرور Net12345. ثم صِل LAP1 لاسلكيًا بالشبكة SCHOOL. العناوين: PC1 = 192.168.1.10 وLAP1 = 192.168.1.20 (القناع 255.255.255.0).",
+  intro: "ابنِ شبكة فيها نقطة وصول لاسلكية: نقطة وصول AP1 وسويتش SW1 وحاسوب PC1 ولابتوب LAP1. صِل AP1 وPC1 بالسويتش بكابل. على AP1 اجعل اسم الشبكة SSID = SCHOOL، والأمان WPA2، وكلمة مرور من 8 أحرف على الأقل، مثل Net12345. ثم صِل LAP1 لاسلكيًا بالشبكة SCHOOL. العناوين: PC1 = 192.168.1.10 وLAP1 = 192.168.1.20 (القناع 255.255.255.0).",
   kinds: ["ap", "switch", "pc", "laptop"],
   checks: [
     { id: "ap", label: "في الشبكة نقطة وصول AP1", kind: "build.device", deviceId: "ap1", deviceKind: "ap" },
@@ -205,7 +206,7 @@ const WIFI = build({
   ],
   hints: [
     "اختر AP1 وغيّر الإعدادات: SSID = SCHOOL، Security = WPA2، Passphrase = Net12345.",
-    "اختر LAP1 ← Wi-Fi ← اختر SCHOOL واكتب كلمة المرور Net12345 ← اتصال.",
+    "اختر LAP1 ← Wi-Fi ← اختر SCHOOL واكتب كلمة المرور نفسها ← اتصال.",
     "لا تنسَ عنوان LAP1 على محوّل Wi-Fi (wlan0): 192.168.1.20.",
   ],
   explanation: "نقطة الوصول تصل الأجهزة اللاسلكية بالشبكة السلكية. SSID هو اسم الشبكة، وWPA2 يحميها بكلمة مرور: بدونها لا يستطيع جهاز غريب أن يتصل.",
@@ -267,8 +268,8 @@ const m29: ContentModule = {
       order: 0,
       pages: [
         page("791381-m29-l00-p01", "ابنِ الشبكة بنفسك", 1, 7, ["ابنِ الشبكة", "مختبر الشبكات", "تمارين"], [
-          { id: "m29-l00-p01-opener", type: "unit-opener", origin: "teacher-enrichment", unitLabel: "وحدة تمارين", unitNumber: "29", title: "ابنِ الشبكة", subtitle: "من الشبكة الفارغة إلى شبكة تعمل", goal: "الهدف: تبني الشبكة بيدك وتبرمجها، ثم يفحصها الخادم هدفًا هدفًا." },
-          { id: "m29-l00-p01-text", type: "text", origin: "teacher-enrichment", spans: [T("في كل تمرين تبدأ بشبكة فارغة. تضيف الأجهزة، وتصلها بالكوابل، وتبرمجها كما في Packet Tracer. عندما تنتهي، اضغط «تحقّق من شبكتي»: الخادم يفحص شبكتك ويعلّم كل هدف بـ ✓ أو ✕.")] },
+          { id: "m29-l00-p01-opener", type: "unit-opener", origin: "teacher-enrichment", unitLabel: "وحدة تمارين", unitNumber: "29", title: "ابنِ الشبكة", subtitle: "من الشبكة الفارغة إلى شبكة تعمل", goal: "الهدف: تبني الشبكة بيدك وتبرمجها، ثم تفحصها المنصة هدفًا هدفًا." },
+          { id: "m29-l00-p01-text", type: "text", origin: "teacher-enrichment", spans: [T("في كل تمرين تبدأ بشبكة فارغة. تضيف الأجهزة، وتصلها بالكوابل، وتبرمجها كما في Packet Tracer. عندما تنتهي، اضغط «تحقّق من شبكتي»: المنصة تفحص شبكتك وتعلّم كل هدف بـ ✓ أو ✕.")] },
           {
             id: "m29-l00-p01-steps", type: "list", origin: "teacher-enrichment", variant: "plain",
             items: [

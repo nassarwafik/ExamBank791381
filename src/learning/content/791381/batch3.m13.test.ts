@@ -235,11 +235,11 @@ describe("m13 — pedagogy: worksheets, solved examples, inline practices with �
     expect(t2.type === "practice-table" && t2.rows.map(r => sel(r[1]).key)).toEqual(["TCP", "UDP", "TCP", "UDP", "TCP", "UDP"]);
     expect(t2.type === "practice-table" && t2.rows.map(r => r[0])).toEqual(["إرسال بريد إلكتروني.", "مكالمة صوتية مباشرة.", "نقل ملف يجب أن يصل كاملًا.", "لعبة جماعية عبر الشبكة.", "تصفّح موقع ويب.", "بث مباشر لمباراة."]);
   });
-  it("four SOLVED examples (send/receive order, MAC vs IP layer, Session → TCP/IP, file vs live stream) and four clarifications, all enrichment", () => {
+  it("four SOLVED examples (send/receive order, MAC vs IP layer, Session → TCP/IP, file vs live stream) and six clarifications, all enrichment", () => {
     const ex = allBlocks.filter(b => b.type === "example");
     expect(ex.map(b => [b.id, b.type === "example" && b.mode, b.origin])).toEqual([["m13-l01-p02-ex1", "solved", "teacher-enrichment"], ["m13-l01-p03-ex1", "solved", "teacher-enrichment"], ["m13-l02-p03-ex1", "solved", "teacher-enrichment"], ["m13-l03-p01-ex1", "solved", "teacher-enrichment"]]);
     const cl = allBlocks.filter(b => b.type === "callout" && b.kind === "clarification");
-    expect(cl.map(b => [b.id, b.origin])).toEqual([["m13-l01-p01-clar", "teacher-enrichment"], ["m13-l01-p02-clar", "teacher-enrichment"], ["m13-l02-p02-clar", "teacher-enrichment"], ["m13-l03-p01-clar", "teacher-enrichment"]]);
+    expect(cl.map(b => [b.id, b.origin])).toEqual([["m13-l01-p01-clar", "teacher-enrichment"], ["m13-l01-p02-clar", "teacher-enrichment"], ["m13-l01-p04-n01", "teacher-enrichment"], ["m13-l02-p02-clar", "teacher-enrichment"], ["m13-l03-p01-clar", "teacher-enrichment"], ["m13-l03-p03-n01", "teacher-enrichment"]]);
   });
   it("the closing review (r1–r3) is the LAST thing on PDF 86, after the UDP worksheet, easy → exam-like", () => {
     const p = pageBy("791381-m13-l03-p03");

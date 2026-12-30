@@ -89,7 +89,7 @@ const m13: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص صندوق «تذكّر».", "«بكلمات قليلة»."],
-                  correctFeedback: "صحيح أنها خطأ — احفظ وظيفة كل طبقة بكلمات قليلة.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — احفظ وظيفة كل طبقة بكلمات قليلة.",
                   incorrectFeedback: "افحص صندوق «تذكّر»: «لا تحفظ شرحًا طويلًا».",
                   explanation: "الكتاب يوصي بحفظ وظيفة كل طبقة بكلمات قليلة.",
                 },
@@ -173,7 +173,7 @@ const m13: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m13-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m13-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m13/osi-seven-layers", motion: true,
               source: src(78),
               title: "مخطط: طبقات OSI السبع — إرسال من 7 إلى 1 واستقبال من 1 إلى 7",
@@ -276,6 +276,10 @@ const m13: ContentModule = {
                 { id: "m13-l01-p04-a3", text: [T("أمثلة: "), L("HTTP, FTP, SMTP"), T(".")] },
                 { id: "m13-l01-p04-a4", text: [T("هي ما يتعامل معه الطالب مباشرة.")] },
               ],
+            },
+            {
+              id: "m13-l01-p04-n01", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
+              spans: [T("المتصفح نفسه ليس طبقة. هو برنامج يستعمل طبقة "), L("Application"), T("، أي بروتوكولات مثل "), L("HTTP"), T(" للويب و "), L("SMTP"), T(" للبريد.")],
             },
             {
               id: "m13-l01-p04-idea", type: "callout", origin: "book", kind: "important", title: "الفكرة",
@@ -448,7 +452,7 @@ const m13: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m13-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m13-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m13/tcpip-layers", motion: true,
               source: src(82),
               title: "مخطط: طبقات TCP/IP الأربع",
@@ -536,7 +540,7 @@ const m13: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m13-l02-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m13-l02-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m13/osi-vs-tcpip", motion: true,
               source: src(83),
               title: "مخطط: مقارنة OSI وTCP/IP",
@@ -579,7 +583,7 @@ const m13: ContentModule = {
             },
             {
               id: "m13-l03-p01-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("«موثوق» تعني أن المرسل يتأكّد أن البيانات وصلت كاملة وبالترتيب الصحيح، لذلك لا يضيع شيء لكن الأمر يأخذ وقتًا أطول. «سريع» تعني الإرسال دون انتظار التأكيد، لذلك قد يضيع جزء صغير لكن الوقت أقصر.")],
+              spans: [T("«موثوق» تعني أن المرسل يتأكّد أن البيانات وصلت كاملة وبالترتيب الصحيح، فإذا ضاع جزء يُعاد إرساله حتى تصل البيانات كاملة، لكن الأمر يأخذ وقتًا أطول. «سريع» تعني الإرسال دون انتظار التأكيد، لذلك قد يضيع جزء صغير لكن الوقت أقصر.")],
             },
             {
               id: "m13-l03-p01-ex1", type: "example", origin: "teacher-enrichment", mode: "solved",
@@ -610,7 +614,7 @@ const m13: ContentModule = {
             {
               id: "m13-l03-p01-q2", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "trueFalse", prompt: "TCP و UDP يعملان معًا في طبقة النقل Transport Layer.",
+                kind: "trueFalse", prompt: "كلٌّ من TCP و UDP يعمل في طبقة النقل Transport Layer.",
                 answer: true,
                 feedback: {
                   hints: ["افحص أول سطر في الصفحة.", "«كلاهما يعمل في …»."],
@@ -623,7 +627,7 @@ const m13: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m13-l03-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m13-l03-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m13/tcp-vs-udp", motion: true,
               source: src(84),
               title: "مخطط: TCP مقابل UDP",
@@ -690,6 +694,10 @@ const m13: ContentModule = {
                 { id: "m13-l03-p03-f2", text: [T("لا يضمن وصول كل الرسائل.")] },
                 { id: "m13-l03-p03-f3", text: [T("أمثلة: الألعاب، البث المباشر، المكالمات.")] },
               ],
+            },
+            {
+              id: "m13-l03-p03-n01", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
+              spans: [T("للامتحان: البث المباشر مثال على "), L("UDP"), T(". في الواقع اليوم: كثير من مواقع الفيديو ترسل الفيديو فوق "), L("TCP"), T("، لأنها تحفظ جزءًا منه في الجهاز قبل عرضه.")],
             },
             {
               id: "m13-l03-p03-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
