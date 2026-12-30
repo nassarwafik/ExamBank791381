@@ -14,7 +14,7 @@ describe("791381s m41 — active recall", () => {
     for (const b of all) {
       expect(b.reveal, b.id).toBe(true);
       expect(b.question.feedback?.explanation, b.id).toBeTruthy();
-      expect(b.reviewPageId, b.id).toMatch(/^791381s-(m\d\d-l01|m39-l0[78])-p\d\d$/);
+      expect(b.reviewPageId, b.id).toMatch(/^791381s-(m\d\d-l01|m39-l0[278])-p\d\d$/);
     }
   });
 

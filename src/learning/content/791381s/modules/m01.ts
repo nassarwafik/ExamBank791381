@@ -178,6 +178,9 @@ const m01: ContentModule = {
                 { text: ": PAN الأصغر \u200F←\u200F LAN \u200F←\u200F WAN الأكبر (العالم كله)." },
               ],
             },
+            {
+              id: "m01-l01-p03-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "نقسم الشبكات أيضًا حسب من يقدّم الخدمة. " }, { text: "خادم–زبون (Client-Server):", style: "strong" }, { text: " حاسوب مركزي اسمه الخادم يقدّم الملفات والخدمات، والزبائن يطلبون منه. الأفضلية: إدارة مركزية للتحديثات والحماية. " }, { text: "نظير إلى نظير (Peer-to-Peer):", style: "strong" }, { text: " لا يوجد خادم مركزي، وكل حاسوب خادم وزبون معًا. تناسب شبكة صغيرة." }],
+            },
           ],
         },
         {

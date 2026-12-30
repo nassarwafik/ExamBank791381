@@ -300,15 +300,6 @@ const content: ContentModule = {
                 feedback: { explanation: "show vlan brief يعرض كل VLAN ومنافذ Access التابعة لها." } },
               reviewPageId: "791381s-m16-l01-p05",
             },
-            {
-              id: "m41-l02-p01-c6", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "Switch(config-if)# switchport trunk ____ vlan 99",
-            },
-            {
-              id: "m41-l02-p01-q6", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "هذه الـ VLAN تمرّ بلا Tag. ما الكلمة الناقصة؟", answer: "native",
-                feedback: { explanation: "native هي الـ VLAN التي تمرّ على Trunk بلا Tag، ويجب أن تكون نفسها على الطرفين." } },
-              reviewPageId: "791381s-m17-l01-p03",
-            },
           ],
         },
         {
@@ -418,6 +409,15 @@ const content: ContentModule = {
                 feedback: { explanation: "overload يسمح لأجهزة كثيرة أن تستعمل عنوانًا عامًا واحدًا." } },
               reviewPageId: "791381s-m36-l01-p01",
             },
+            {
+              id: "m41-l02-p03-c7", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: "Switch(config-if)# switchport trunk ____ vlan 99",
+            },
+            {
+              id: "m41-l02-p03-q7", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "shortInput", prompt: "هذه الـ VLAN تمرّ بلا Tag. ما الكلمة الناقصة؟", answer: "native",
+                feedback: { explanation: "native هي الـ VLAN التي تمرّ على Trunk بلا Tag، ويجب أن تكون نفسها على الطرفين." } },
+              reviewPageId: "791381s-m17-l01-p03",
+            },
           ],
         },
         {
@@ -514,19 +514,6 @@ const content: ContentModule = {
                 feedback: { explanation: "الواجهة الفرعية تحتاج رقم VLAN أولًا، ثم العنوان." } },
               reviewPageId: "791381s-m19-l01-p06",
             },
-            {
-              id: "m41-l03-p01-c4", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
-                "Router(config)# interface g0/0.15",
-                "Router(config-subif)# encapsulation dot1Q 15",
-                "Router(config-subif)# ip address 192.168.10.254 255.255.255.0",
-              ].join("\n"),
-            },
-            {
-              id: "m41-l03-p01-q4", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "multipleChoice", prompt: "الشبكة 192.168.10.0 هي VLAN 10، وأجهزتها لا تصل إلى البوابة. ما الخطأ؟", options: [{ id: "a", text: "اسم الواجهة g0/0.15 ممنوع" }, { id: "b", text: "البوابة يجب أن تنتهي بـ 1" }, { id: "c", text: "القناع خاطئ" }, { id: "d", text: "الرقم بعد dot1Q يجب أن يكون 10", correct: true }],
-                feedback: { explanation: "الرقم بعد dot1Q هو رقم الـ VLAN. أما 15 في اسم الواجهة g0/0.15 فليس خطأ، لأنه اسم فقط." } },
-              reviewPageId: "791381s-m19-l01-p06",
-            },
           ],
         },
         {
@@ -585,6 +572,19 @@ const content: ContentModule = {
               question: { kind: "multipleChoice", prompt: "ما الخطأ في إعداد DHCP؟", options: [{ id: "a", text: "يجب كتابة area 0" }, { id: "b", text: "default-router يجب أن يكون 192.168.1.0" }, { id: "c", text: "اسم المجموعة يجب أن يكون رقمًا" }, { id: "d", text: "في network نكتب القناع العادي 255.255.255.0", correct: true }],
                 feedback: { explanation: "Wildcard يستعمل في OSPF و ACL. أما DHCP فيأخذ القناع العادي." } },
               reviewPageId: "791381s-m22-l01-p03",
+            },
+            {
+              id: "m41-l03-p02-c5", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
+                "Router(config)# interface g0/0.15",
+                "Router(config-subif)# encapsulation dot1Q 15",
+                "Router(config-subif)# ip address 192.168.10.254 255.255.255.0",
+              ].join("\n"),
+            },
+            {
+              id: "m41-l03-p02-q5", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "الشبكة 192.168.10.0 هي VLAN 10، وأجهزتها لا تصل إلى البوابة. ما الخطأ؟", options: [{ id: "a", text: "اسم الواجهة g0/0.15 ممنوع" }, { id: "b", text: "البوابة يجب أن تنتهي بـ 1" }, { id: "c", text: "القناع خاطئ" }, { id: "d", text: "الرقم بعد dot1Q يجب أن يكون 10", correct: true }],
+                feedback: { explanation: "الرقم بعد dot1Q هو رقم الـ VLAN. أما 15 في اسم الواجهة g0/0.15 فليس خطأ، لأنه اسم فقط." } },
+              reviewPageId: "791381s-m19-l01-p06",
             },
           ],
         },
@@ -808,7 +808,7 @@ const content: ContentModule = {
             },
             {
               id: "m41-l04-p03-q7", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "ما الأمر الذي يعطي هذا المخرج؟", answer: "show interfaces trunk", accept: ["show interface trunk","sh int trunk","sh interfaces trunk","show int trunk","sh interface trunk"],
+              question: { kind: "shortInput", prompt: "ما الأمر الذي يعطي هذا المخرج؟", answer: "show interfaces trunk", accept: ["show interface trunk","sh int trunk","sh interfaces trunk","show int trunk","sh interface trunk","sh int tr","show int tr"],
                 feedback: { explanation: "كلمة trunking ورقم Native يظهران في show interfaces trunk." } },
               reviewPageId: "791381s-m19-l01-p03",
             },
@@ -961,7 +961,7 @@ const content: ContentModule = {
             },
             {
               id: "m41-l06-p02-q4", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "ما الجزء host في 192.168.7.200/24 بالثنائي؟", answer: "11001000",
+              question: { kind: "shortInput", prompt: "ما الجزء host في 192.168.7.200/24 بالثنائي؟", answer: "11001000", accept: ["1100 1000"],
                 feedback: { explanation: "القناع \u2066/24\u2069، إذن الجزء host هو القسم الأخير فقط: 128 + 64 + 8 = 200." } },
               reviewPageId: "791381s-m04-l01-p03",
             },
@@ -976,9 +976,9 @@ const content: ContentModule = {
             },
             {
               id: "m41-l06-p02-q6", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "كلفة OSPF: الطريق أ فيه خط 100 Mb ثم خط 10 Mb. الطريق ب فيه خطّان 10 Mb. ما كلفة الطريق الذي يختاره الراوتر؟", answer: "11",
-                feedback: { explanation: "كلفة الخط = 100 ÷ سرعته. أ: 1 + 10 = 11. ب: 10 + 10 = 20. الأصغر يفوز، وهو أ." } },
-              reviewPageId: "791381s-m28-l01-p01",
+              question: { kind: "shortInput", prompt: "كلفة الخط في OSPF = 100 ÷ سرعته بالـ Mb. الطريق أ فيه خط 100 Mb ثم خط 10 Mb. الطريق ب فيه خطّان 10 Mb. ما كلفة الطريق الذي يختاره الراوتر؟", answer: "11",
+                feedback: { explanation: "أ: 1 + 10 = 11. ب: 10 + 10 = 20. الأصغر يفوز، وهو أ." } },
+              reviewPageId: "791381s-m27-l01-p05",
             },
             {
               id: "m41-l06-p02-q7", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -996,7 +996,7 @@ const content: ContentModule = {
               id: "m41-l06-p02-q9", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "shortInput", prompt: "سرعة الإنترنت 80 Mb في الثانية. كم MB في الثانية؟", answer: "10",
                 feedback: { explanation: "1 بايت = 8 بت، إذن 80 ÷ 8 = 10." } },
-              reviewPageId: "791381s-m08-l01-p03",
+              reviewPageId: "791381s-m39-l02-p04",
             },
             {
               id: "m41-l06-p02-q10", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1078,7 +1078,7 @@ const content: ContentModule = {
             },
             {
               id: "m41-l07-p02-q4", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "shortInput", prompt: "ما الأمر الذي يعرض منافذ Trunk في السويتش؟", answer: "show interfaces trunk", accept: ["show interface trunk","sh int trunk","sh interfaces trunk","show int trunk","sh interface trunk"],
+              question: { kind: "shortInput", prompt: "ما الأمر الذي يعرض منافذ Trunk في السويتش؟", answer: "show interfaces trunk", accept: ["show interface trunk","sh int trunk","sh interfaces trunk","show int trunk","sh interface trunk","sh int tr","show int tr"],
                 feedback: { explanation: "show interfaces trunk يعرض المنافذ وشبكات VLAN المسموحة." } },
               reviewPageId: "791381s-m19-l01-p03",
             },
@@ -1176,7 +1176,7 @@ const content: ContentModule = {
               id: "m41-l08-p01-q5", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "حاسوب 192.168.1.5/24 يرسل إلى 8.8.8.8. ما MAC الهدف في الإطار الذي يخرج من الحاسوب؟", options: [{ id: "a", text: "MAC الخادم 8.8.8.8" }, { id: "b", text: "FF:FF:FF:FF:FF:FF" }, { id: "c", text: "MAC البوابة (الراوتر)", correct: true }, { id: "d", text: "MAC الحاسوب نفسه" }],
                 feedback: { explanation: "الهدف في شبكة أخرى. عنوان IP الهدف يبقى 8.8.8.8، لكن الإطار يذهب أولًا إلى الراوتر." } },
-              reviewPageId: "791381s-m14-l01-p01",
+              reviewPageId: "791381s-m08-l01-p02",
             },
             {
               id: "m41-l08-p01-q6", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -1193,9 +1193,9 @@ const content: ContentModule = {
             {
               id: "m41-l08-p01-q8", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "matching", prompt: "ماذا يحدث عند العطل؟",
-                left: [{"id":"l1","text":"انقطع كابل حاسوب في Star"},{"id":"l2","text":"تعطّل السويتش في Star"},{"id":"l3","text":"انقطع الخط المشترك في Bus"},{"id":"l4","text":"انقطع خط واحد في Mesh"}],
-                right: [{"id":"r1","text":"يتوقّف كل من يتصل به"},{"id":"r2","text":"يتوقّف هذا الحاسوب فقط"},{"id":"r3","text":"تستعمل البيانات طريقًا آخر"},{"id":"r4","text":"تتعطّل الشبكة كلها"}],
-                pairs: {"l1":"r2","l2":"r1","l3":"r4","l4":"r3"},
+                left: [{"id":"l1","text":"انقطع كابل حاسوب في Star"},{"id":"l2","text":"انقطع الخط المشترك في Bus"},{"id":"l3","text":"انقطع خط واحد في Mesh"}],
+                right: [{"id":"r1","text":"تتعطّل الشبكة كلها"},{"id":"r2","text":"يتوقّف هذا الحاسوب فقط"},{"id":"r3","text":"تستعمل البيانات طريقًا آخر"}],
+                pairs: {"l1":"r2","l2":"r1","l3":"r3"},
                 feedback: { explanation: "كثرة الطرق في Mesh تحمي من العطل، لكنها تحتاج كوابل أكثر." } },
               reviewPageId: "791381s-m06-l01-p03",
             },
