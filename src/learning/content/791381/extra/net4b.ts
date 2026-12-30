@@ -42,7 +42,7 @@ const vlan = flow(
         steps: [
           { at: "a1", note: "يريد Pc1-ADMIN الوصول إلى 192.168.20.1. هذه شبكة أخرى، فيحتاج إلى بوابة. لا راوتر في هذه الشبكة، فلا بوابة.", ask: ask("الأجهزة على السويتش نفسه. هل تصل الرسالة إلى Pc1-GAZ؟", ["نعم، السويتش واحد", "لا، يلزم راوتر"], 1, "كل VLAN شبكة منفصلة. السويتش من الطبقة الثانية لا ينقل بين شبكتين."), end: "dropped" },
         ],
-        repair: { symptom: "الأجهزة داخل كل VLAN تتواصل، ولا تواصل بين الإدارة والمحاسبة.", cause: "الانتقال بين VLAN يحتاج إلى توجيه: راوتر (Router on a Stick) أو سويتش من الطبقة الثالثة.", commands: ["Switch(config)# interface g0/1", "Switch(config-if)# switchport mode trunk", "Router(config)# interface g0/0", "Router(config-if)# no shutdown", "Router(config-if)# interface g0/0.10", "Router(config-subif)# encapsulation dot1Q 10", "Router(config-subif)# ip address 192.168.10.254 255.255.255.0", "Router(config-subif)# interface g0/0.20", "Router(config-subif)# encapsulation dot1Q 20", "Router(config-subif)# ip address 192.168.20.254 255.255.255.0"], check: "اكتب في كل جهاز بوابة شبكته (.254)، ثم أرسل ping من 192.168.10.1 إلى 192.168.20.1. الأوامر مشروحة في وحدة Trunk و Router on a Stick." },
+        repair: { symptom: "الأجهزة داخل كل VLAN تتواصل، ولا تواصل بين الإدارة والمحاسبة.", cause: "الانتقال بين VLAN يحتاج إلى توجيه: راوتر (Router on a Stick) أو سويتش من الطبقة الثالثة.", commands: ["Switch(config)# interface g0/1", "Switch(config-if)# switchport mode trunk", "Router(config)# interface g0/0", "Router(config-if)# no shutdown", "Router(config-if)# interface g0/0.10", "Router(config-subif)# encapsulation dot1Q 10", "Router(config-subif)# ip address 192.168.10.254 255.255.255.0", "Router(config-subif)# interface g0/0.20", "Router(config-subif)# encapsulation dot1Q 20", "Router(config-subif)# ip address 192.168.20.254 255.255.255.0"], check: "اكتب في كل جهاز بوابة شبكته (‎.254)، ثم أرسل ping من 192.168.10.1 إلى 192.168.20.1. الأوامر مشروحة في وحدة Trunk و Router on a Stick." },
       },
     ],
     challenge: ask("نُقل كابل Pc2-GAZ خطأً إلى منفذ في VLAN 10 وبقي عنوانه 192.168.20.2. هل يصل إلى Pc1-GAZ؟", ["نعم، العنوان من شبكة المحاسبة", "لا، منفذه الآن في VLAN 10"], 1, "VLAN يحدّدها المنفذ لا عنوان IP. البث وسؤال ARP لن يصلا إلى VLAN 20."),
@@ -85,7 +85,7 @@ const trunk = flow(
         repair: { symptom: "الأجهزة على كل سويتش تتواصل، ولا تواصل بين السويتشين في VLAN نفسها.", cause: "طرف Trunk وطرف Access على الكابل نفسه.", commands: ["SW2(config)# interface g0/1", "SW2(config-if)# switchport mode trunk", "SW2(config-if)# end", "SW2# show interfaces trunk"], check: "يظهر المنفذ g0/1 في show interfaces trunk على السويتشين، و VLAN 10 و 20 في سطر الشبكات المسموحة." },
       },
     ],
-    challenge: ask("أربع شبكات VLAN بين سويتشين. كم كابلًا يلزم بلا Trunk، وكم مع Trunk؟", ["4 بلا Trunk، و 1 معه", "1 في الحالتين", "8 بلا Trunk، و 2 معه"], 0, "بلا Trunk كابل لكل VLAN. مع Trunk يحمل كابل واحد الأربع، والعلامة تفرّق بينها."),
+    challenge: ask("خمس شبكات VLAN بين سويتشين. كم كابلًا يلزم بلا Trunk، وكم مع Trunk؟", ["5 بلا Trunk، و 1 معه", "1 في الحالتين", "10 بلا Trunk، و 2 معه"], 0, "بلا Trunk كابل لكل VLAN. مع Trunk يحمل كابل واحد الخمس، والعلامة تفرّق بينها."),
     limits: "إطارات Native VLAN (وهي 1 في البداية) تعبر Trunk بلا علامة، ولا تظهر هنا.",
   });
 
@@ -231,7 +231,7 @@ const stdAcl = flow(
       {
         id: "permit", label: "PC-A مسموح",
         steps: [
-          { at: "a", to: ["r"], message: "إلى الخادم", fields: fields([["Source IP", "192.168.1.10"], ["Destination IP", "192.168.3.5"]]), note: "الرزمة تدخل الراوتر، ويختار لها المنفذ g0/0." },
+          { at: "a", to: ["r"], message: "إلى الخادم", fields: fields([["Source IP", "192.168.1.10"], ["Destination IP", "192.168.3.5"]]), note: "الرزمة تدخل الراوتر، ويختار لها الواجهة g0/0." },
           { at: "r", note: "على g0/0 قائمة في الاتجاه out، فتُفحص قبل الخروج. المصدر 192.168.1.10 يطابق السطر الأول.", table: aclTable(STD, 0), ask: ask("ماذا تفحص القائمة القياسية؟", ["المصدر فقط", "المصدر والوجهة", "المنفذ Port"], 0, "Standard ACL تنظر إلى عنوان المصدر وحده.") },
           { at: "r", to: ["s"], note: "permit: الرزمة تخرج إلى الخادم.", end: "delivered" },
         ],

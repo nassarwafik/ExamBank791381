@@ -222,8 +222,10 @@ export type CliStateCondition =
   | { kind: "device"; prop: "enableSecret" | "passwordEncryption" | "banner"; value: string | boolean }
   /** `id`: the process / AS number; `network`: one canonical statement («192.168.1.0 0.0.0.255 area 0» / «10.0.0.0»). */
   | { kind: "routing"; protocol: CliRoutingProtocol; prop: "id" | "network"; value: number | string }
-  /** `entry`: one canonical line («permit 192.168.1.0 0.0.0.255», «deny any», «permit tcp any any eq 80»); `count`: number of lines. */
-  | { kind: "acl"; number: number; prop: "entry" | "count"; value: string | number }
+  /** `entry`: one canonical line («permit 192.168.1.0 0.0.0.255», «deny any», «permit tcp any any eq 80»); `count`: number of lines.
+   *  `after` (optional, `entry` only): lines that must stand in the list BEFORE this one, since a router stops at the first line that
+   *  matches. Without it the place of the line is not checked. */
+  | { kind: "acl"; number: number; prop: "entry" | "count"; value: string | number; after?: string[] }
   /** `route`: one canonical static route («192.168.2.0 255.255.255.0 10.0.0.2», «0.0.0.0 0.0.0.0 10.0.0.2»); `count`: number of static routes. */
   | { kind: "static-route"; prop: "route" | "count"; value: string | number };
 

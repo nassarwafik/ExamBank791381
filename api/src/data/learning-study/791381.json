@@ -5940,7 +5940,7 @@
             },
             {
               "id": "ping6",
-              "label": "PC1 يصل إلى PC2 بـ IPv6 (2001:db8:2::10)",
+              "label": "PC1 يصل إلى PC2 بـ IPv6 (‎2001:db8:2::10)",
               "kind": "lab.reach6",
               "source": "pc1",
               "destination": "2001:db8:2::10",
@@ -5948,7 +5948,7 @@
             },
             {
               "id": "back6",
-              "label": "PC2 يصل إلى بوابته 2001:db8:2::1",
+              "label": "PC2 يصل إلى بوابته ‎2001:db8:2::1",
               "kind": "lab.reach6",
               "source": "pc2",
               "destination": "2001:db8:2::1",

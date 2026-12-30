@@ -36,6 +36,6 @@ describe("L.6b — the served module bodies carry no answer material", () => {
       }
     }
     expect(leaks.length, leaks.slice(0, 5).join(", ")).toBe(0);
-    expect([practice, tables]).toEqual([415, 64]);                         // every exercise of the book was looked at
+    expect([practice, tables]).toEqual([755, 84]);                         // every exercise of the book was looked at
   });
 });

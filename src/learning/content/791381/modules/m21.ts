@@ -130,20 +130,20 @@ const m21: ContentModule = {
             },
             {
               // ENRICHMENT (Reader follow-up): a small LOCAL practice simulator — the student types the shortened form
-              // of the FULL address and checks it offline (no grading, no persistence). It uses ONLY the three exact
-              // PDF 167 examples from the book table above; correctness is the book's EXACT short target, compared with
+              // of the FULL address and checks it offline (no grading, no persistence). Its three addresses are new: the
+              // book table above prints its own with their answers. Correctness is the EXACT short target, compared with
               // trim + case-insensitivity — the full long address and any non-final/partial compression are rejected.
               id: "m21-l01-p02-sim", type: "simulation", origin: "teacher-enrichment",
               simulationType: "ipv6-compress", version: 1,
               title: "تدرّب: اختصر العنوان الكامل",
-              description: "يظهر لك العنوان الكامل؛ اكتب شكله المختصر كما في الكتاب ثم اضغط «تحقّق». التحقق يتم محليًا وبدون تصحيح أو حفظ، ويُتجاهل اختلاف حجم الأحرف والمسافات المحيطة. الأمثلة الثلاثة هي نفسها أمثلة جدول الكتاب. تلميحان يشرحان الخطوتين دون كشف الإجابة.",
+              description: "يظهر لك العنوان الكامل؛ اكتب أقصر شكل له بقاعدة الكتاب، ثم اضغط «تحقّق». التحقق يتم محليًا وبدون تصحيح أو حفظ، ويُتجاهل اختلاف حجم الأحرف والمسافات المحيطة. العناوين هنا جديدة، وليست في الجدول. تلميحان يشرحان الخطوتين دون كشف الإجابة.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
               fallback: { text: "تدريب اختصار IPv6: احذف الأصفار في بداية كل مقطع، ثم استبدل المقاطع الصفرية المتتالية بـ :: مرة واحدة." },
               config: {
                 examples: [
-                  { long: "2001:0db8:0000:0000:0000:ff00:0042:8329", short: "2001:db8::ff00:42:8329" },
-                  { long: "fe80:0000:0000:0000:0202:b3ff:fe1e:8329", short: "fe80::202:b3ff:fe1e:8329" },
-                  { long: "2a00:8640:0000:0000:0200:23ff:fe10:8329", short: "2a00:8640::200:23ff:fe10:8329" },
+                  { long: "2001:0db8:00aa:0000:0000:0000:0000:0010", short: "2001:db8:aa::10" },
+                  { long: "fe80:0000:0000:0000:0a1b:00ff:0000:0009", short: "fe80::a1b:ff:0:9" },
+                  { long: "2001:0db8:0000:0040:0000:0000:0000:0300", short: "2001:db8:0:40::300" },
                 ],
               },
             },
@@ -259,7 +259,7 @@ const m21: ContentModule = {
                 options: [opt("m21-l01-p03-r2-a", "2001:db8::ff00:42:8329", true), opt("m21-l01-p03-r2-b", "2001:db8::ff00::42:8329"), opt("m21-l01-p03-r2-c", "2001:0db8::0042:8329")],
                 feedback: {
                   hints: ["الصف الأول في جدول الاختصار.", ":: مرة واحدة فقط، وتُحذف أصفار بداية المقطع."],
-                  correctFeedback: "صحيح — 2001:db8::ff00:42:8329.",
+                  correctFeedback: "صحيح — ‎2001:db8::ff00:42:8329.",
                   incorrectFeedback: "افحص جدول «أمثلة اختصار IPv6» وقاعدة «مرة واحدة فقط».",
                   explanation: "المقاطع الصفرية المتتالية الثلاثة تصبح ::، و 0db8 تصبح db8، و 0042 تصبح 42.",
                 },

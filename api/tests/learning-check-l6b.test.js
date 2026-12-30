@@ -28,12 +28,17 @@ const everything = Object.entries(CHECKS.pages).flatMap(([pageId, p]) => Object.
 // the book's practice blocks; the «ابنِ الشبكة» exercises (m29 / m30, network-build) are judged by their own judge — pinned in
 // api/tests/learning-network-build.test.js and src/learning/lab/networkBuild.contract.test.ts
 const all = everything.filter(a => a.key.kind !== "network-build");
+// the self-check exercises the NET programme added beside them (block ids `…-xNN`): judged like any other, never a study activity
+const ADDED = /-x\d\d$/;
 const right = key => {
   switch (key.kind) {
     case "multipleChoice": return { kind: "multipleChoice", optionId: key.correct[0] };
     case "trueFalse": return { kind: "trueFalse", value: key.answer };
     case "shortInput": return { kind: "shortInput", text: " " + key.answer.toUpperCase() + " " };
     case "practice-table": return { kind: "practice-table", choices: { ...key.cells } };
+    case "ordering": return { kind: "ordering", order: [...key.order] };
+    case "matching": return { kind: "matching", choices: { ...key.pairs } };
+    case "classify": return { kind: "classify", choices: { ...key.assign } };
   }
 };
 const wrong = key => {
@@ -42,19 +47,24 @@ const wrong = key => {
     case "trueFalse": return { kind: "trueFalse", value: !key.answer };
     case "shortInput": return { kind: "shortInput", text: key.answer + "x" };
     case "practice-table": { const cells = { ...key.cells }; const first = Object.keys(cells)[0]; cells[first] = cells[first] + "؟"; return { kind: "practice-table", choices: cells }; }
+    case "ordering": return { kind: "ordering", order: [...key.order].reverse() };
+    case "matching": { const [a, b] = Object.keys(key.pairs); return { kind: "matching", choices: { ...key.pairs, [a]: key.pairs[b] } }; }
+    case "classify": { const [first] = Object.keys(key.assign); return { kind: "classify", choices: { ...key.assign, [first]: "no-such-group" } }; }
   }
 };
 /** The key's own values, as they could appear in a reply (an MC's right option id, a short answer, a table cell's choice). */
 const keyValues = key => key.kind === "multipleChoice" ? key.correct : key.kind === "shortInput" ? [key.answer] : key.kind === "practice-table" ? Object.values(key.cells) : [];
 
 describe("L.6b — the check index and the pure checker", () => {
-  it("covers the whole book: 479 checkable blocks (257 MC, 91 T/F, 67 short, 64 tables) in all 28 modules; 4 self-checks", () => {
-    const kinds = {};
-    for (const a of all) kinds[a.key.kind] = (kinds[a.key.kind] || 0) + 1;
+  it("covers the whole book: 479 checkable blocks (257 MC, 91 T/F, 67 short, 64 tables) in all 28 modules; 4 self-checks; the added exercises are self-checks only", () => {
+    const kinds = {}, own = all.filter(a => !ADDED.test(a.activityId)), added = everything.filter(a => ADDED.test(a.activityId));
+    expect(added.length).toBe(363);                                                  // update with every added or removed exercise
+    expect(added.filter(a => a.study)).toEqual([]);                                 // the book's study activities are the ones it had
+    for (const a of own) kinds[a.key.kind] = (kinds[a.key.kind] || 0) + 1;
     expect(kinds).toEqual({ multipleChoice: 257, trueFalse: 91, shortInput: 67, "practice-table": 64 });
-    expect(new Set(all.map(a => a.moduleId)).size).toBe(28);
-    expect(everything.filter(a => a.key.kind === "network-build").map(a => [a.moduleId, a.study])).toEqual([...Array(7).fill(["791381-m29", true]), ...Array(8).fill(["791381-m30", true])]);
-    expect(all.filter(a => !a.study).map(a => a.key.kind)).toEqual(["practice-table", "practice-table", "practice-table", "practice-table"]);
+    expect(new Set(own.map(a => a.moduleId)).size).toBe(28);
+    expect(everything.filter(a => a.key.kind === "network-build" && !ADDED.test(a.activityId)).map(a => [a.moduleId, a.study])).toEqual([...Array(7).fill(["791381-m29", true]), ...Array(8).fill(["791381-m30", true])]);
+    expect(own.filter(a => !a.study).map(a => a.key.kind)).toEqual(["practice-table", "practice-table", "practice-table", "practice-table"]);
     expect(findCheckActivity(CHECKS, all[0].pageId, "nope")).toBeNull();
     expect(findCheckActivity(CHECKS, "../x", all[0].activityId)).toBeNull();
     expect(findCheckActivity(CHECKS, all[1].pageId === all[0].pageId ? "791381-m99-l01-p01" : all[1].pageId, all[0].activityId)).toBeNull();

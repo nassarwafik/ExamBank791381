@@ -19,7 +19,7 @@ function blockOf(node: Node, root: Node): Node {
  * breaks and the boundaries between blocks count as a space). Null when the quote is not on the page.
  */
 export function findQuoteRange(root: Node, quote: string): Range | null {
-  const wanted = quote.replace(/\s+/g, " ").trim();
+  const wanted = quote.replace(/[\u200e\u200f]/g, "").replace(/\s+/g, " ").trim();
   const doc = root.ownerDocument ?? (root as Document);
   if (!wanted || typeof doc?.createRange !== "function") return null;
   const chars: string[] = [];
@@ -34,6 +34,7 @@ export function findQuoteRange(root: Node, quote: string): Range | null {
     lastBlock = block;
     const data = text.data;
     for (let i = 0; i < data.length; i++) {
+      if (data[i] === "\u200e" || data[i] === "\u200f") continue; // a direction mark is not text: a quote saved before it was added still matches
       if (/\s/.test(data[i])) { if (!space) { chars.push(" "); at.push([text, i]); space = true; } }
       else { chars.push(data[i]); at.push([text, i]); space = false; }
     }

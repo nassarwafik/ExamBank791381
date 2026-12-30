@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { IconCheck, IconClose } from "../../icons";
 import type { LearningActivityProps } from "./engine";
 import { normalizeShort, readExamples } from "./ipv6";
+import AddressText from "../reader/AddressText";
 
 /**
  * Reader follow-up — `simulation / ipv6-compress / v1` (Book 791381 PDF 167).
@@ -32,7 +33,7 @@ export default function Ipv6CompressSimulator({ block, commands, emit }: Learnin
   return (
     <div className="learning-ipv6c" dir="rtl">
       <p className="learning-ipv6c-prompt">حوّل العنوان الكامل إلى شكله المختصر:</p>
-      <p className="learning-ipv6c-full" dir="ltr" data-full={ex.long}><code>{ex.long}</code></p>
+      <p className="learning-ipv6c-full" dir="ltr" data-full={ex.long}><code><AddressText text={ex.long} /></code></p>
 
       <label className="learning-ipv6c-label" htmlFor={`${block.id}-in`}>اكتب العنوان المختصر</label>
       <div className="learning-ipv6c-row">

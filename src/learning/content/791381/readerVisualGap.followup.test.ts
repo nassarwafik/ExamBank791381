@@ -15,6 +15,7 @@ import m22 from "./modules/m22";
 import type { ContentModule, ContentPage, VisualBlock, SimulationBlock, PracticeTableBlock, PracticeTableSelectCell } from "../types";
 import { REGISTERED_VISUAL_IDS, resolveVisual } from "../../visuals/registry";
 import { productionActivityRegistry } from "../../activities/engine";
+import { canonicalIpv6, readExamples } from "../../activities/ipv6";
 import { studyActivityOf, eligibleStudyActivities } from "../../study/eligibility";
 
 const pagesOf = (m: ContentModule): ContentPage[] => [...m.lessons].sort((a, b) => a.order - b.order).flatMap(l => [...l.pages].sort((a, b) => a.order - b.order));
@@ -139,7 +140,7 @@ describe("Reader follow-up — site 147 (PDF 160): source-faithful «حسنة أ
 });
 
 describe("Reader follow-up — site 154 (PDF 167): the IPv6 long→short practice simulator", () => {
-  it("m21 PDF 167 gains a simulation (ipv6-compress v1) that carries ONLY the three exact book examples, after the visual/note and before the closing practice", () => {
+  it("m21 PDF 167 gains a simulation (ipv6-compress v1) that carries three NEW addresses, none of them printed with its answer on the page (NET7), after the visual/note and before the closing practice", () => {
     const page = pageByPdf(m21, 167);
     const sim = page.blocks.find((b): b is SimulationBlock => b.type === "simulation");
     expect(sim, "the ipv6-compress simulation exists").toBeTruthy();
@@ -151,10 +152,12 @@ describe("Reader follow-up — site 154 (PDF 167): the IPv6 long→short practic
     expect(productionActivityRegistry.resolve(sim!)?.key).toBe("ipv6-compress");
     const examples = (sim!.config as { examples: { long: string; short: string }[] }).examples;
     expect(examples).toEqual([
-      { long: "2001:0db8:0000:0000:0000:ff00:0042:8329", short: "2001:db8::ff00:42:8329" },
-      { long: "fe80:0000:0000:0000:0202:b3ff:fe1e:8329", short: "fe80::202:b3ff:fe1e:8329" },
-      { long: "2a00:8640:0000:0000:0200:23ff:fe10:8329", short: "2a00:8640::200:23ff:fe10:8329" },
+      { long: "2001:0db8:00aa:0000:0000:0000:0000:0010", short: "2001:db8:aa::10" },
+      { long: "fe80:0000:0000:0000:0a1b:00ff:0000:0009", short: "fe80::a1b:ff:0:9" },
+      { long: "2001:0db8:0000:0040:0000:0000:0000:0300", short: "2001:db8:0:40::300" },
     ]);
+    expect(readExamples(sim!.config)).toEqual(examples);   // each pair is one address, so none is replaced by the fallback set
+    for (const ex of examples) { expect(canonicalIpv6(ex.long)).toBe(ex.short); expect(JSON.stringify(page.blocks.filter(b => b !== sim))).not.toContain(ex.short); }
     // the fallback (shown if the renderer can't load) must reveal NONE of the three short answers
     for (const ex of examples) expect(sim!.fallback!.text).not.toContain(ex.short);
     // placement: after the visual + note, before the closing practice; the page still ends with practice

@@ -30,7 +30,7 @@ const enter = ["enable", "configure terminal"];
 const iface = (name: string, address: string, mask: string, extra: string[] = []) => ["interface " + name, "ip address " + address + " " + mask, ...extra, "no shutdown", "exit"];
 
 // The WAN of the routing exercises: PC1 — R1 ═serial═ R2 — PC2 (the book's two-network example).
-const WAN_INTRO = "ابنِ راوترين R1 وR2 وحاسوبين. صِل PC1 بالمنفذ g0/0 في R1 وPC2 بالمنفذ g0/0 في R2، وصِل الراوترين بكابل تسلسلي من s0/0/0 إلى s0/0/0. العناوين: R1 g0/0 = 192.168.1.1 وR2 g0/0 = 192.168.2.1 (القناع 255.255.255.0)، والرابط التسلسلي: R1 s0/0/0 = 10.0.0.1 وR2 s0/0/0 = 10.0.0.2 (القناع 255.255.255.252)، وعلى R1 أضف clock rate 64000. PC1 = 192.168.1.10 وبوابته 192.168.1.1، PC2 = 192.168.2.10 وبوابته 192.168.2.1. ";
+const WAN_INTRO = "ابنِ راوترين R1 وR2 وحاسوبين. صِل PC1 بالمنفذ g0/0 في R1 وPC2 بالمنفذ g0/0 في R2، وصِل الراوترين بكابل تسلسلي من s0/0/0 إلى s0/0/0. العناوين: R1 g0/0 = 192.168.1.1 وR2 g0/0 = 192.168.2.1 (القناع 255.255.255.0)، والرابط التسلسلي: R1 s0/0/0 = 10.0.0.1 وR2 s0/0/0 = 10.0.0.2 (القناع 255.255.255.252)، وعلى R1 وحده أضف الأمر \u2066clock rate 64000\u2069. أعطِ الحاسوب PC1 العنوان \u2066192.168.1.10\u2069 والبوابة \u2066192.168.1.1\u2069، والحاسوب PC2 العنوان \u2066192.168.2.10\u2069 والبوابة \u2066192.168.2.1\u2069. ";
 const wanNet = () => net([dev("r1", "router", 0.25, 0.1), dev("r2", "router", 0.75, 0.1), dev("pc1", "pc", 0.25, 0.88), dev("pc2", "pc", 0.75, 0.88)],
   [cable(1, "r1", "s0/0/0", "r2", "s0/0/0"), cable(2, "r1", "g0/0", "pc1", "eth0"), cable(3, "r2", "g0/0", "pc2", "eth0")]);
 const wanBase = (r1Extra: string[], r2Extra: string[]) => [
@@ -81,7 +81,7 @@ const OSPF = build({
   intro: WAN_INTRO + "شغّل OSPF (رقم العملية 1) على الراوترين، وأعلن في المنطقة 0 عن الشبكة المحلية وعن شبكة الرابط. انتبه: OSPF يكتب Wildcard Mask وليس القناع.",
   kinds: ["router", "pc"],
   checks: wanChecks("O", learned("بـ OSPF (O)")),
-  hints: [...WAN_HINTS, "على R1: router ospf 1 ثم network 192.168.1.0 0.0.0.255 area 0 ثم network 10.0.0.0 0.0.0.3 area 0.", "Wildcard الشبكة /30 هو 0.0.0.3، والشبكة /24 هو 0.0.0.255."],
+  hints: [...WAN_HINTS, "على R1: router ospf 1 ثم network 192.168.1.0 0.0.0.255 area 0 ثم network 10.0.0.0 0.0.0.3 area 0.", "Wildcard الشبكة ‎/30 هو 0.0.0.3، والشبكة ‎/24 هو 0.0.0.255."],
   explanation: "OSPF بروتوكول Link-State: كل راوتر يعرف خريطة المنطقة كاملة ويحسب أقصر طريق حسب التكلفة (Cost). الجيران يجب أن يكونوا في المنطقة نفسها.",
   solution: { config: wanNet(), actions: wanBase(["router ospf 1", "network 192.168.1.0 0.0.0.255 area 0", "network 10.0.0.0 0.0.0.3 area 0", "exit"], ["router ospf 1", "network 192.168.2.0 0.0.0.255 area 0", "network 10.0.0.0 0.0.0.3 area 0", "exit"]) },
 });
@@ -170,7 +170,7 @@ const NAT = build({
     "PAT: access-list 1 permit 192.168.1.0 0.0.0.255 ثم ip nat inside source list 1 interface s0/0/0 overload.",
     "حدّد الجهتين: interface g0/0 ثم ip nat inside — وinterface s0/0/0 ثم ip nat outside. ثم جرّب show ip nat translations.",
   ],
-  explanation: "العناوين الخاصة (192.168.x.x) لا تمرّ في الإنترنت. PAT (NAT overload) يبدّل عنوان المصدر لكل الأجهزة بعنوان عام واحد ويميّز الاتصالات برقم المنفذ، فيعود الردّ إلى الجهاز الصحيح.",
+  explanation: "العناوين الخاصة (‎192.168.x.x) لا تمرّ في الإنترنت. PAT (NAT overload) يبدّل عنوان المصدر لكل الأجهزة بعنوان عام واحد ويميّز الاتصالات برقم المنفذ، فيعود الردّ إلى الجهاز الصحيح.",
   solution: {
     config: net([dev("r1", "router", 0.3, 0.1), dev("r2", "router", 0.75, 0.1), dev("sw1", "switch", 0.3, 0.42), dev("pc1", "pc", 0.15, 0.88), dev("pc2", "pc", 0.45, 0.88), dev("srv1", "server", 0.75, 0.78)],
       [cable(1, "r1", "s0/0/0", "r2", "s0/0/0"), cable(2, "r1", "g0/0", "sw1", "g0/1"), cable(3, "sw1", "f0/1", "pc1", "eth0"), cable(4, "sw1", "f0/2", "pc2", "eth0"), cable(5, "r2", "g0/0", "srv1", "eth0")]),
@@ -186,21 +186,21 @@ const NAT = build({
 const IPV6 = build({
   id: "m30-l03-p02-build-ipv6", title: "ابنِ الشبكة: شبكتان بـ IPv6",
   description: "ابنِ شبكتين بعناوين IPv6 يصل بينهما راوتر، ثم اضغط «تحقّق من شبكتي».",
-  fallback: "R1: ipv6 unicast-routing · g0/0 ipv6 address 2001:db8:1::1/64 · g0/1 ipv6 address 2001:db8:2::1/64 · PC1 2001:db8:1::10/64 (بوابة 2001:db8:1::1) · PC2 2001:db8:2::10/64 (بوابة 2001:db8:2::1).",
-  intro: "ابنِ راوترًا R1 وحاسوبين: PC1 على g0/0 وPC2 على g0/1. على R1 شغّل توجيه IPv6 (ipv6 unicast-routing)، وأعطِ g0/0 العنوان 2001:db8:1::1/64 وg0/1 العنوان 2001:db8:2::1/64 وشغّل المنفذين. في نموذج IPv6 للحاسوب: PC1 = 2001:db8:1::10/64 وبوابته 2001:db8:1::1، وPC2 = 2001:db8:2::10/64 وبوابته 2001:db8:2::1.",
+  fallback: "R1: ipv6 unicast-routing · g0/0 ipv6 address 2001:db8:1::1/64 · g0/1 ipv6 address 2001:db8:2::1/64 · PC1 2001:db8:1::10/64 (بوابة ‎2001:db8:1::1) · PC2 2001:db8:2::10/64 (بوابة ‎2001:db8:2::1).",
+  intro: "ابنِ راوترًا R1 وحاسوبين: PC1 على g0/0 وPC2 على g0/1. على R1 شغّل توجيه IPv6 (ipv6 unicast-routing)، وأعطِ g0/0 العنوان ‎2001:db8:1::1/64 وg0/1 العنوان ‎2001:db8:2::1/64 وشغّل المنفذين. في نموذج IPv6 للحاسوب: PC1 = ‎2001:db8:1::10/64 وبوابته ‎2001:db8:1::1، وPC2 = ‎2001:db8:2::10/64 وبوابته ‎2001:db8:2::1.",
   kinds: ["router", "pc"],
   checks: [
     linkCheck("l1", "PC1 موصول بالراوتر R1", "r1", "pc1"),
     linkCheck("l2", "PC2 موصول بالراوتر R1", "r1", "pc2"),
-    { id: "ping6", label: "PC1 يصل إلى PC2 بـ IPv6 (2001:db8:2::10)", kind: "lab.reach6", source: "pc1", destination: "2001:db8:2::10", value: true },
-    { id: "back6", label: "PC2 يصل إلى بوابته 2001:db8:2::1", kind: "lab.reach6", source: "pc2", destination: "2001:db8:2::1", value: true },
+    { id: "ping6", label: "PC1 يصل إلى PC2 بـ IPv6 (‎2001:db8:2::10)", kind: "lab.reach6", source: "pc1", destination: "2001:db8:2::10", value: true },
+    { id: "back6", label: "PC2 يصل إلى بوابته ‎2001:db8:2::1", kind: "lab.reach6", source: "pc2", destination: "2001:db8:2::1", value: true },
   ],
   hints: [
     "بدون ipv6 unicast-routing لا يمرّر الراوتر رزم IPv6 بين المنافذ.",
     "على المنفذ: interface g0/0 ثم ipv6 address 2001:db8:1::1/64 ثم no shutdown.",
     "في الحاسوب: نموذج IPv6 تحت سطح المكتب، ثم جرّب ping 2001:db8:2::10 في Command Prompt.",
   ],
-  explanation: "عنوان IPv6 طوله 128 بت ويُكتب بالنظام السادس عشر (Hex)، و/64 تعني أن أول 64 بت للشبكة. الراوتر يحتاج ipv6 unicast-routing ليمرّر رزم IPv6، والبوابة هي عنوان منفذ الراوتر في الشبكة.",
+  explanation: "عنوان IPv6 طوله 128 بت ويُكتب بالنظام السادس عشر (Hex)، و‎/64 تعني أن أول 64 بت للشبكة. الراوتر يحتاج ipv6 unicast-routing ليمرّر رزم IPv6، والبوابة هي عنوان منفذ الراوتر في الشبكة.",
   solution: {
     config: net([dev("r1", "router", 0.5, 0.1), dev("pc1", "pc", 0.25, 0.88), dev("pc2", "pc", 0.75, 0.88)], [cable(1, "r1", "g0/0", "pc1", "eth0"), cable(2, "r1", "g0/1", "pc2", "eth0")]),
     actions: [
@@ -247,7 +247,7 @@ const m30: ContentModule = {
       pages: [
         page("791381-m30-l01-p01", "WAN وتوجيه ثابت", 1, 211, ["WAN", "Serial", "Static Route", "ip route"], [howTo("m30-l01-p01-how", ["للكابل التسلسلي جهتان: DCE وDTE. جهة DCE وحدها (هنا R1) تعطي التوقيت بالأمر clock rate. في المختبر يعمل الرابط حتى لو نسيته، أما في جهاز حقيقي فيبقى متوقفًا.", "المسار الثابت: الشبكة البعيدة + القناع + عنوان الراوتر المقابل."]), STATIC]),
         page("791381-m30-l01-p02", "التوجيه الديناميكي RIP", 2, 212, ["RIP", "Distance Vector", "version 2"], [howTo("m30-l01-p02-how", ["أعلن عن كل شبكة متصلة بالراوتر.", "الحرف R في show ip route يعني مسارًا من RIP."]), RIP]),
-        page("791381-m30-l01-p03", "التوجيه الديناميكي OSPF", 3, 214, ["OSPF", "area 0", "Wildcard"], [howTo("m30-l01-p03-how", ["OSPF يكتب Wildcard: /24 = 0.0.0.255 و/30 = 0.0.0.3.", "جرّب show ip ospf neighbor."]), OSPF]),
+        page("791381-m30-l01-p03", "التوجيه الديناميكي OSPF", 3, 214, ["OSPF", "area 0", "Wildcard"], [howTo("m30-l01-p03-how", ["OSPF يكتب Wildcard: ‎/24 = 0.0.0.255 و‎/30 = 0.0.0.3.", "جرّب show ip ospf neighbor."]), OSPF]),
         page("791381-m30-l01-p04", "التوجيه الديناميكي EIGRP", 4, 218, ["EIGRP", "AS"], [howTo("m30-l01-p04-how", ["رقم AS نفسه على كل الراوترات.", "الحرف D في show ip route يعني مسارًا من EIGRP."]), EIGRP]),
       ],
     },
@@ -266,7 +266,7 @@ const m30: ContentModule = {
       order: 3,
       pages: [
         page("791381-m30-l03-p01", "NAT / PAT إلى الإنترنت", 1, 258, ["NAT", "PAT", "overload", "ip nat inside"], [howTo("m30-l03-p01-how", ["inside = جهة الشبكة الخاصة، outside = جهة الإنترنت.", "جرّب show ip nat translations بعد ping."]), NAT]),
-        page("791381-m30-l03-p02", "شبكتان بـ IPv6", 2, 166, ["IPv6", "ipv6 unicast-routing", "2001:db8"], [howTo("m30-l03-p02-how", ["ipv6 unicast-routing أولًا.", "عنوان الحاسوب في نموذج IPv6 تحت سطح المكتب."]), IPV6]),
+        page("791381-m30-l03-p02", "شبكتان بـ IPv6", 2, 166, ["IPv6", "ipv6 unicast-routing", "2001:db8"], [howTo("m30-l03-p02-how", ["على الراوتر شغّل توجيه IPv6 قبل العناوين، ثم فكّر: ماذا يحدث لو نسيته؟", "عنوان الحاسوب في نموذج IPv6 تحت سطح المكتب."]), IPV6]),
       ],
     },
   ],

@@ -229,7 +229,7 @@ describe("m08 — pedagogy standard: solved examples, guided practice, independe
     }
     const spec = examples.find(e => e.id === "m08-l02-p01-ex1");
     expect(spec && spec.type === "example" && spec.steps.map(s => s.text)).toEqual([
-      "/24 يعني أن أول 24 بت للشبكة.", "في مستوى هذه الوحدة، هذا يعني أول ثلاثة أقسام.", "جزء الشبكة: 192.168.10 — جزء الجهاز: 25.",
+      "\u200e/24 يعني أن أول 24 بت للشبكة.", "في مستوى هذه الوحدة، هذا يعني أول ثلاثة أقسام.", "جزء الشبكة: 192.168.10 — جزء الجهاز: 25.",
     ]);
   });
   it("every inline practice carries a key, an incorrectFeedback that says what to CHECK (starts with «افحص»), a hint ladder and is enrichment; MCQs have exactly one correct option", () => {

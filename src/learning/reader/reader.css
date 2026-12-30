@@ -333,6 +333,8 @@
    instead of hiding its last column behind a horizontal scroll. A technical value never breaks inside: a numeric table
    (dir="ltr") and an LTR cell (an address, a range) keep one line each, and the wrapper scrolls if they do not fit. */
 .learning-reader-table[dir="ltr"] th, .learning-reader-table[dir="ltr"] td, .learning-reader-table td[dir="ltr"]{ white-space:nowrap; }
+/* NET7 — a full IPv6 address (AddressText) breaks after a colon and nowhere else, in a sentence and in a table cell. */
+.learning-reader-address{ white-space:normal; overflow-wrap:normal; word-break:normal; }
 /* …and on a phone the cells give their text more room: a three-column table that holds an address or a MAC address
    (`192.168.10.24/29`, `FF:FF:FF:FF:FF:FF`, which never break) still fits 390px without a scroll. */
 @media (max-width: 479.98px){ .learning-reader-table th, .learning-reader-table td{ padding-inline:var(--eb-space-2); } }

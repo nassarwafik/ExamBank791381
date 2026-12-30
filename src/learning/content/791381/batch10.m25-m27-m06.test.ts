@@ -430,12 +430,12 @@ describe("Batch 10 — the fifteen REAL book CLI exercises (simulation / cli-ter
     expect(last(submitCommand(c, createSession(c), "interface g0/0")).status).toBe("ok");   // navigation stays free
     expect(last(submitCommand(c, createSession(c), "hostname R1")).status).toBe("not-required");
     const t = exOf("m06-l01-p05-sim");
-    const out = drive(t, "access-list 30 permit host 192.168.1.10", "access-list 40 permit 192.168.1.0 0.0.0.255", "interface g0/0", "ip access-group 40 out");
+    const out = drive(t, "access-list 30 permit host 192.168.1.10", "access-list 40 permit 192.168.1.0 0.0.0.255", "interface g0/1", "ip access-group 40 out");
     expect([out.completed, goalStatus(t, out.state).map(x => x.met)]).toEqual([false, [true, true, false, true, true]]);
-    expect(drive(t, "access-list 30 permit any", "access-list 30 permit host 192.168.1.10", "access-list 40 permit 192.168.1.0 0.0.0.255", "interface g0/0", "ip access-group 40 in").completed).toBe(false);   // NET1: an extra «permit any» no longer passes
+    expect(drive(t, "access-list 30 permit any", "access-list 30 permit host 192.168.1.10", "access-list 40 permit 192.168.1.0 0.0.0.255", "interface g0/1", "ip access-group 40 in").completed).toBe(false);   // NET1: an extra «permit any» no longer passes
     expect(submitCommand(t, out, "ip access-group 40 in").completed).toBe(true);
-    expect(drive(t, "access-list 30 permit host 192.168.1.10", "access-list 40 permit 192.168.1.0 0.0.0.255", "interface g0/1", "ip access-group 40 in").completed).toBe(false);
-    expect(drive(t, "access-list 30 permit 192.168.1.10 0.0.0.0", "access-list 40 permit 192.168.1.0 0.0.0.255", "interface g0/0", "ip access-group 40 in").completed).toBe(false);   // the book's form is `host`
+    expect(drive(t, "access-list 30 permit host 192.168.1.10", "access-list 40 permit 192.168.1.0 0.0.0.255", "interface g0/0", "ip access-group 40 in").completed).toBe(false);   // NET7: the network 192.168.1.0 stands behind g0/1
+    expect(drive(t, "access-list 30 permit 192.168.1.10 0.0.0.0", "access-list 40 permit 192.168.1.0 0.0.0.255", "interface g0/1", "ip access-group 40 in").completed).toBe(false);   // the book's form is `host`
     const x = exOf("m06-l01-p01-sim");
     let xs = drive(x, "access-list 100 permit tcp any any eq 80");
     expect([xs.stepIndex, last(xs).feedback]).toEqual([1, CLI_FEEDBACK.correct]);

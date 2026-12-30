@@ -8,14 +8,21 @@ import { NET2_A } from "./net2a";
 import { NET2_B } from "./net2b";
 import { NET2_C } from "./net2c";
 import { NET2_D } from "./net2d";
+import { NET5_A } from "./net5a";
+import { NET5_B } from "./net5b";
+import { NET5_C } from "./net5c";
+import { NET5_D } from "./net5d";
+import { NET6 } from "./net6";
+import { NET7 } from "./net7";
+import { withPlacedOptions } from "./optionOrder";
 
-export const EXTRAS: readonly Extra[] = [...NET4_A, ...NET4_B, ...NET2_A, ...NET2_B, ...NET2_C, ...NET2_D];
+export const EXTRAS: readonly Extra[] = [...NET4_A, ...NET4_B, ...NET2_A, ...NET2_B, ...NET2_C, ...NET2_D, ...NET5_A, ...NET5_B, ...NET5_C, ...NET5_D, ...NET6, ...NET7];
 
 const done = new WeakMap<ContentModule, ContentModule>();
 /** The loader of a module of this book: the same object at every call, like a plain import. */
 export async function withExtras(body: Promise<{ default: ContentModule }>): Promise<{ default: ContentModule }> {
   const module = (await body).default;
   let full = done.get(module);
-  if (!full) done.set(module, full = enrich(module, EXTRAS));
+  if (!full) done.set(module, full = withPlacedOptions(enrich(module, EXTRAS)));
   return { default: full };
 }

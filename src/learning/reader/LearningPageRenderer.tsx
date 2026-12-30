@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useState, type ReactNode } from "react";
 import { IconWarning, IconBook, IconSparkles, IconCheck, IconInfo } from "../../icons";
+import AddressText from "./AddressText";
 import RichTextRenderer from "./RichTextRenderer";
 import { isActivityBlock, isServerJudgedSimulation, type ContentBlock, type ContentPage, type ContentSource, type CalloutKind, type DiagramBlock, type ListBlock, type UnitOpenerBlock, type LibraryTrainingBlock, type ExamItemBlock } from "../content/types";
 import type { ExamItemHost, LibraryTrainingHost } from "../training/types";
@@ -456,7 +457,7 @@ function renderBlock(block: ContentBlock, ctx: ActivityRenderContext): ReactNode
             {block.caption && <caption>{block.caption}</caption>}
             <thead><tr>{block.headers.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead>
             {/* Optional per-COLUMN direction (generic): LTR technical cells inside an RTL table keep their digit order. */}
-            <tbody>{block.rows.map((row, r) => <tr key={r}>{row.map((cell, c) => <td key={c} dir={block.columnDirs?.[c]}>{cell}</td>)}</tr>)}</tbody>
+            <tbody>{block.rows.map((row, r) => <tr key={r}>{row.map((cell, c) => <td key={c} dir={block.columnDirs?.[c]}><AddressText text={cell} /></td>)}</tr>)}</tbody>
           </table>
         </div>
       );
@@ -525,7 +526,7 @@ function ExampleView({ block }: { block: Extract<ContentBlock, { type: "example"
     <div className="learning-reader-example">
       <p className="learning-reader-example-kicker">{solved ? "مثال محلول" : "مثال للحل"}</p>
       {block.title && <p className="learning-reader-example-title">{block.title}</p>}
-      {block.prompt && <p className="learning-reader-example-prompt"><span className="learning-reader-example-tag">المطلوب</span>{block.prompt}</p>}
+      {block.prompt && <p className="learning-reader-example-prompt"><span className="learning-reader-example-tag">المطلوب</span><AddressText text={block.prompt} /></p>}
       {block.steps.length > 0 && (
         <ol className="learning-reader-example-steps">
           {block.steps.map((s, i) => (
@@ -537,7 +538,7 @@ function ExampleView({ block }: { block: Extract<ContentBlock, { type: "example"
         <p className="learning-reader-example-result"><span className="learning-reader-example-tag">النتيجة</span>{
           // A technical value (`192.168.1.0/24`, `[3,5]`) is left-to-right monospace; a result that holds Arabic letters is a
           // sentence, drawn as the page's ordinary right-to-left text (left-to-right it would start from the wrong side).
-          /[\u0600-\u06FF]/.test(block.result) ? <span>{block.result}</span> : <span dir="ltr" className="learning-reader-mono">{block.result}</span>
+          /[\u0600-\u06FF]/.test(block.result) ? <span>{block.result}</span> : <span dir="ltr" className="learning-reader-mono"><AddressText text={block.result} /></span>
         }</p>
       )}
       {solved && block.explanation && <p className="learning-reader-example-explain">{block.explanation}</p>}

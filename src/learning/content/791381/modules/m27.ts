@@ -433,7 +433,7 @@ const m27: ContentModule = {
                   hints: ["الصف الأول في جدول الرسم.", "يبدأ بـ 10."],
                   correctFeedback: "صحيح — 10.0.0.0/30.",
                   incorrectFeedback: "افحص جدول «شبكتان متصلتان عبر راوترين».",
-                  explanation: "/30 شبكة صغيرة لعنوانين: واحد لكل طرف من الوصلة.",
+                  explanation: "‎/30 شبكة صغيرة لعنوانين: واحد لكل طرف من الوصلة.",
                 },
               },
             },
@@ -486,7 +486,7 @@ const m27: ContentModule = {
                 steps: [
                   { id: "s1", instruction: "فعّل OSPF برقم العملية 1", expect: { command: "router", args: { protocol: "ospf", number: 1 } }, success: "✓ أحسنت، أنت الآن في وضع إعداد التوجيه (config-router)#", hints: ["السطر الأول في صندوق الكتاب.", "الأمر يبدأ بـ router ospf."] },
                   { id: "s2", instruction: "أعلن الشبكة الأولى 192.168.1.0 في area 0", expect: { command: "network", args: { form: "ospf", address: NET1, wildcard: WC24, area: 0 } }, hints: ["السطر الثاني في صندوق الكتاب.", "network ثم الشبكة ثم wildcard 0.0.0.255 ثم area 0."] },
-                  { id: "s3", instruction: "أعلن الشبكة الثانية 10.0.0.0 (الوصلة /30) في area 0", expect: { command: "network", args: { form: "ospf", address: LINK, wildcard: WC30, area: 0 } }, hints: ["السطر الأخير في صندوق الكتاب.", "wildcard الوصلة /30 هو 0.0.0.3."] },
+                  { id: "s3", instruction: "أعلن الشبكة الثانية 10.0.0.0 (الوصلة ‎/30) في area 0", expect: { command: "network", args: { form: "ospf", address: LINK, wildcard: WC30, area: 0 } }, hints: ["السطر الأخير في صندوق الكتاب.", "wildcard الوصلة ‎/30 هو 0.0.0.3."] },
                 ],
                 completion: "✓ أحسنت، R1 يعلن شبكتيه في OSPF كما في الكتاب.",
               }),
@@ -568,8 +568,8 @@ const m27: ContentModule = {
                 intro: "أنت في وضع الإعداد العام للراوتر R2.",
                 steps: [
                   { id: "c1", instruction: "فعّل OSPF بنفس رقم العملية الذي استعمله R1", expect: { command: "router", args: { protocol: "ospf", number: 1 } }, hints: ["الصف الأول في جدول الأوامر: «نفس رقم العملية».", "router ospf ثم الرقم 1."] },
-                  { id: "c2", instruction: "أعلن شبكة R2 الأولى 192.168.2.0 في area 0", expect: { command: "network", args: { form: "ospf", address: NET2, wildcard: WC24, area: 0 } }, hints: ["السطر الثاني في صندوق الكتاب.", "wildcard الشبكة /24 هو 0.0.0.255."] },
-                  { id: "c3", instruction: "أعلن الشبكة المشتركة 10.0.0.0 في area 0", expect: { command: "network", args: { form: "ospf", address: LINK, wildcard: WC30, area: 0 } }, hints: ["السطر الأخير في صندوق الكتاب.", "wildcard الوصلة /30 هو 0.0.0.3."] },
+                  { id: "c2", instruction: "أعلن شبكة R2 الأولى 192.168.2.0 في area 0", expect: { command: "network", args: { form: "ospf", address: NET2, wildcard: WC24, area: 0 } }, hints: ["السطر الثاني في صندوق الكتاب.", "wildcard الشبكة ‎/24 هو 0.0.0.255."] },
+                  { id: "c3", instruction: "أعلن الشبكة المشتركة 10.0.0.0 في area 0", expect: { command: "network", args: { form: "ospf", address: LINK, wildcard: WC30, area: 0 } }, hints: ["السطر الأخير في صندوق الكتاب.", "wildcard الوصلة ‎/30 هو 0.0.0.3."] },
                 ],
                 allowed: ["network"],
                 completion: "✓ صحيح في كل الأوامر — R1 و R2 يتبادلان المعلومات الآن.",

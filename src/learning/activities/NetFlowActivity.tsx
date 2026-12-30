@@ -139,7 +139,7 @@ function StepView({ steps, at }: { steps: readonly NetFlowStep[]; at: number }) 
         {fields.length > 0 && (
           <div className="netlab-scroll" role="region" aria-label="حقول الرسالة" tabIndex={0}>
             <table className="netlab-table"><caption>{message ? <>الرسالة: <bdi>{message}</bdi></> : "الرسالة"}</caption><tbody>
-              {fields.map(f => <tr key={f.name} className={f.changed ? "is-changed" : undefined}><th scope="row" dir="ltr">{f.name}</th><td dir="ltr">{f.value}</td><td>{f.changed ? "تغيّر" : ""}</td></tr>)}
+              {fields.map(f => <tr key={f.name} className={f.changed ? "is-changed" : undefined}><th scope="row" dir={/^[A-Za-z]/.test(f.name) ? "ltr" : "rtl"}>{f.name}</th><td dir="ltr">{f.value}</td><td>{f.changed ? "تغيّر" : ""}</td></tr>)}
             </tbody></table>
           </div>
         )}
@@ -178,8 +178,8 @@ function Link({ a, b, link, on }: { a: NetFlowNode; b: NetFlowNode; link: NetFlo
   const d = Math.hypot(b.x - a.x, b.y - a.y) || 1, ux = (b.x - a.x) / d, uy = (b.y - a.y) / d;
   /** where the line leaves the box, then a little further: the port's place, beside the line */
   const edge = Math.min(Math.abs(ux) > 0.001 ? HALF.w / Math.abs(ux) : 1e9, Math.abs(uy) > 0.001 ? HALF.h / Math.abs(uy) : 1e9);
-  const port = (n: NetFlowNode, dir: 1 | -1) => ({ x: n.x + dir * ux * (edge + 17) + (Math.abs(uy) > 0.7 ? 18 : 0), y: n.y + dir * uy * (edge + 9) + (Math.abs(uy) > 0.7 ? 4 : -5) });
-  const pa = port(a, 1), pb = port(b, -1);
+  const port = (n: NetFlowNode, dir: 1 | -1, name = "") => ({ x: n.x + dir * ux * (edge + Math.max(17, name.length * 3 + 4)) + (Math.abs(uy) > 0.7 ? 18 : 0), y: n.y + dir * uy * (edge + 9) + (Math.abs(uy) > 0.7 ? 4 : -5) });
+  const pa = port(a, 1, link.aPort), pb = port(b, -1, link.bPort);
   return (
     <g>
       <line className={"netlab-link" + (link.kind ? " is-" + link.kind : "") + (on ? " is-on" : "")} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
