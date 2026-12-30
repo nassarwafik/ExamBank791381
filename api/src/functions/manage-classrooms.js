@@ -32,6 +32,9 @@ const { validateLearningModuleIds, findLearningCourse, courseHasSolutionRelease 
 const { isSafeId, cleanText, LIMITS } = require("../lib/roster-input");
 const { createPendingGradingReader, pendingForClassMembers, pendingClassMessage } = require("../lib/pending-grading");
 const { loadDocs } = require("../lib/classes-students-read-cache");
+// Phase H1-3 — the teacher index's maintenance at the class's creation (its owner). OFF unless the server setting
+// MEMBER_INDEX_MAINTENANCE is "on": the call is then exactly the plain create. The other class writes here keep the owner.
+const memberIndex = require("../lib/member-index");
 const { teacherCourseDecision, courseRefusal } = require("../lib/access/course-access");   // Tadris+ P5-A
 const { classTypeOf, parseClassType, applyClassType } = require("../lib/class-type");   // Tadris+ TU1
 const { labModeOf, parseLabMode, applyLabMode, labModeField } = require("../lib/class-lab-mode");   // Tadris+ O4
@@ -344,7 +347,7 @@ async function handler(request, deps = {}, obs = null) {
       const classroom = buildNewClassroomDocument({ name, grade, schoolYear, programCode, classType: type.value }, now, tenant, keyedId, schoolStamp);
       const classId = classroom.classId;
       if (keyedId) {
-        try { await (deps.uploadJsonConditional || uploadJsonConditional)(container, CLASS_PREFIX + classId + ".json", classroom, null); }
+        try { await memberIndex.createClass(container, classId, classroom, () => (deps.uploadJsonConditional || uploadJsonConditional)(container, CLASS_PREFIX + classId + ".json", classroom, null), { deps }); }
         catch (e) {
           if (!isConcurrencyConflict(e)) throw e;
           // The same submission already created this class: answer with it, write and audit nothing.
@@ -357,7 +360,7 @@ async function handler(request, deps = {}, obs = null) {
           };
         }
       }
-      else await up(container, CLASS_PREFIX + classId + ".json", classroom);
+      else await memberIndex.createClass(container, classId, classroom, () => up(container, CLASS_PREFIX + classId + ".json", classroom), { deps });
       // Roadmap #19: audit the class creation (high-value lifecycle mutation).
       const programCodes = getClassProgramCodes(classroom);
       await rec(container, { actor: auth.user?.sub, action: "class.create", targetType: "class", targetId: classId, targetLabel: name, details: { grade, schoolYear, ...(programCodes.length ? { programCodes } : {}), ...(type.value === "tutoring" ? { classType: "tutoring" } : {}) } });

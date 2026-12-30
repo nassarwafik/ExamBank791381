@@ -8,6 +8,9 @@ const { readTeacherAccount } = require("../lib/identity/teacher-accounts");
 const { schoolStampForAccount } = require("../lib/school-stamp");   // Tadris+ SK1 — the school key stamped at creation (H8-1)
 const { mutateJsonWithRetry, uploadJsonConditional, isConcurrencyConflict, downloadJsonOrNull } = require("../lib/platform-storage");
 const { loadDocs } = require("../lib/classes-students-read-cache");
+// Phase H1-3 — the teacher index's maintenance at the class's creation (its owner). OFF unless the server setting
+// MEMBER_INDEX_MAINTENANCE is "on": the call is then exactly the plain create-only write.
+const memberIndex = require("../lib/member-index");
 const { normalizeClassStatus } = require("../lib/class-lifecycle");
 const { getClassProgramCodes } = require("../lib/project-tracker/class-programs");
 const { isSafeId } = require("../lib/roster-input");
@@ -267,7 +270,7 @@ async function handler(request, deps = {}, obs = null) {
       }
       return await change({ actor, action: "owner.class.created", targetType: "class", targetId: classroom.classId, targetLabel: classroom.name, details: { accountId, grade: classroom.grade, schoolYear: classroom.schoolYear, ...(type.value === "tutoring" ? { classType: "tutoring" } : {}) } }, async () => {
         try {
-          await (deps.uploadJsonConditional || uploadJsonConditional)(container, CLASS_PREFIX + classroom.classId + ".json", classroom, null);
+          await memberIndex.createClass(container, classroom.classId, classroom, () => (deps.uploadJsonConditional || uploadJsonConditional)(container, CLASS_PREFIX + classroom.classId + ".json", classroom, null), { deps });
         } catch (e) {
           if (!isConcurrencyConflict(e)) throw e;
           const existing = keyedId ? await dl(container, CLASS_PREFIX + classroom.classId + ".json") : null;   // the same submission, repeated
@@ -359,7 +362,7 @@ async function handler(request, deps = {}, obs = null) {
         if (!isSafeId(userId)) return reply(404, { ok: false, code: "STUDENT_NOT_FOUND", error: "الطالب غير موجود." });
         return await atWrite({ actor, action: "owner.student.unenroll.requested", ...target, details: { accountId, userId } }, async guarded => {
           let removed;
-          try { removed = await unenrollStudent(guarded, classId, userId, { actor, nowMs, obs }, { mutateJsonWithRetry: deps.mutateJsonWithRetry }); }
+          try { removed = await unenrollStudent(guarded, classId, userId, { actor, nowMs, obs }, { mutateJsonWithRetry: deps.mutateJsonWithRetry, memberIndex: deps.memberIndex }); }
           catch (e) {
             if (e instanceof EnrollmentRefusal) return reply(e.status, { ok: false, code: e.code, ...e.extra, error: e.message });
             throw e;
@@ -373,7 +376,7 @@ async function handler(request, deps = {}, obs = null) {
       if (!userIds.length) return bad("STUDENTS_EMPTY", "اختر طالبًا واحدًا على الأقل.");
       if (userIds.length > MAX_IMPORT_ROWS) return bad("STUDENTS_TOO_MANY", "يمكن إضافة " + MAX_IMPORT_ROWS + " طالبًا كحد أقصى في العملية الواحدة.");
       return await atWrite({ actor, action: "owner.students.enroll.requested", ...target, details: { accountId, rows: userIds.length } }, async guarded => {
-        const r = await enrollStudents(guarded, { ...classroom, classId }, userIds, { actor, nowMs, obs }, { mutateJsonWithRetry: deps.mutateJsonWithRetry });
+        const r = await enrollStudents(guarded, { ...classroom, classId }, userIds, { actor, nowMs, obs }, { mutateJsonWithRetry: deps.mutateJsonWithRetry, memberIndex: deps.memberIndex });
         // the completion detail: counts only — never a name or an identity number
         if (r.enrolled.length) await record({ action: "student.enroll", ...target, details: { classId, enrolledCount: r.enrolled.length, alreadyCount: r.already.length, failedCount: r.errors.length } });
         return {
@@ -428,7 +431,7 @@ async function handler(request, deps = {}, obs = null) {
       const counts = { fromClassId: source.classId, fromAccountId: String(source.ownerId) };
       if (!candidates.length) return reply(200, { ok: true, enrolled: 0, already: plan.already, archived: plan.archived, failed: 0, rosterSynced: true, students: [], errors: [] });
       return await atWrite({ actor, action: "owner.students.copy.requested", ...where, details: { accountId, ...counts, rows: candidates.length } }, async guarded => {
-        const r = await enrollStudents(guarded, target, candidates, { actor, nowMs, obs }, { mutateJsonWithRetry: deps.mutateJsonWithRetry });
+        const r = await enrollStudents(guarded, target, candidates, { actor, nowMs, obs }, { mutateJsonWithRetry: deps.mutateJsonWithRetry, memberIndex: deps.memberIndex });
         // the completion detail: counts only — never a name or an identity number
         if (r.enrolled.length) await record({ action: "student.enroll", ...where, details: { classId: target.classId, ...counts, enrolledCount: r.enrolled.length, alreadyCount: r.already.length, failedCount: r.errors.length } });
         return {
