@@ -1,50 +1,49 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Fade, Frame, Group, Wire, Mid, Msg, Txt } from "../../kit";
 
 /**
  * «مشكلة Bus / التصادم» (Book 791381, PDF 59) — in a Bus every device shares ONE line; if two devices send at the
  * same instant, their data meet on that shared line and collide (Collision), the data is corrupted and re-sent.
- * Motion: two packets travel from opposite ends toward the middle and meet at the collision burst. Reduced motion ⇒
- * both packets parked either side of a static collision burst. Faithful to the page's worked example.
+ * Motion: two packets travel from opposite ends toward the middle, and only when they meet does the burst appear. Reduced
+ * motion ⇒ both packets parked either side of a static collision burst.
  */
-const BUS_Y = 96;
-const LEFT_D = `M 70 ${BUS_Y} L 190 ${BUS_Y}`;   // PC1 → middle
-const RIGHT_D = `M 310 ${BUS_Y} L 190 ${BUS_Y}`;  // PC2 → middle
-export default function BusCollision({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
-  const pc = (x: number, label: string) => (
-    <g>
-      <rect className="eb-visual-node" x={x - 26} y={BUS_Y - 58} width="52" height="30" rx="6" />
-      <text className="eb-visual-node-label" x={x} y={BUS_Y - 43} textAnchor="middle" dominantBaseline="central">{label}</text>
-      <line className="eb-visual-link" x1={x} y1={BUS_Y - 28} x2={x} y2={BUS_Y} />
+const BUS_Y = 112;
+export default function BusCollision({ reducedMotion, ...svg }: LearningVisualProps) {
+  const pc = (x: number, label: string, sends: boolean) => (
+    <g key={label}>
+      <Wire c={"link" + (sends ? " is-strong" : "")} x1={x} y1={50} x2={x} y2={BUS_Y} />
+      <Box c="node" x={x - 40} y={6} w={80} h={50} r={7} />
+      <Mid x={x} y={22} s={15}>{label}</Mid>
+      <Mid c="caption-svg" x={x} y={42} s={13}>{sends ? "يرسل" : "لا يرسل"}</Mid>
     </g>
   );
+  const run = { dur: "3s", repeatCount: "indefinite", keyPoints: "0;1;1", keyTimes: "0;0.6;1", calcMode: "linear" as const };
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 176"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 190">
       {/* the single shared bus line */}
-      <line className="eb-visual-link is-strong" x1="40" y1={BUS_Y} x2="340" y2={BUS_Y} />
-      <text className="eb-visual-part-label" x="190" y={BUS_Y + 22} textAnchor="middle">خط واحد مشترك (Bus)</text>
-      {pc(70, "PC1")}
-      {pc(310, "PC2")}
-      {/* invisible routes for the two packets */}
-      <path id="bc-l" className="eb-visual-route" d={LEFT_D} />
-      <path id="bc-r" className="eb-visual-route" d={RIGHT_D} />
-      {/* collision burst at the meeting point */}
-      <g className={reducedMotion ? "" : "eb-visual-pulse"}>
-        <path className="eb-visual-pin" d="M190 82 l4 9 9 -3 -6 8 6 8 -9 -3 -4 9 -4 -9 -9 3 6 -8 -6 -8 9 3 z" />
-      </g>
-      <text className="eb-visual-token is-octet" x="190" y={BUS_Y - 26} textAnchor="middle" direction="ltr">Collision</text>
+      <Wire x1={10} y1={BUS_Y} x2={370} y2={BUS_Y} style={{ strokeWidth: 5 }} />
       {!reducedMotion ? (
         <>
-          <g className="eb-visual-packet"><rect x="-7" y="-6" width="14" height="12" rx="3" /><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#bc-l" /></animateMotion></g>
-          <g className="eb-visual-packet"><rect x="-7" y="-6" width="14" height="12" rx="3" /><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#bc-r" /></animateMotion></g>
+          <Group c="packet"><Msg h={16} /><animateMotion {...run} path={`M 50 54 L 50 ${BUS_Y} L 181 ${BUS_Y}`} /></Group>
+          <Group c="packet"><Msg h={16} /><animateMotion {...run} path={`M 330 54 L 330 ${BUS_Y} L 199 ${BUS_Y}`} /></Group>
         </>
       ) : (
         <>
-          <rect className="eb-visual-packet-static" x="150" y={BUS_Y - 6} width="14" height="12" rx="3" />
-          <rect className="eb-visual-packet-static" x="216" y={BUS_Y - 6} width="14" height="12" rx="3" />
+          <Box c="packet-static" x={146} y={BUS_Y - 8} w={18} h={16} r={3} />
+          <Box c="packet-static" x={216} y={BUS_Y - 8} w={18} h={16} r={3} />
         </>
       )}
-      <text className="eb-visual-caption-svg" x="190" y="168" textAnchor="middle">إرسالان في اللحظة نفسها ⇐ تصادم فتتلف البيانات ويُعاد الإرسال</text>
-    </svg>
+      {pc(50, "PC1", true)}
+      {pc(190, "PC2", false)}
+      {pc(330, "PC3", true)}
+      {/* collision burst at the meeting point */}
+      <g opacity={reducedMotion ? 1 : 0}>
+        <path className="eb-visual-pin" d={`M190 ${BUS_Y - 26} l6 13 14 -7 -6 14 13 6 -13 6 6 14 -14 -7 -6 13 -6 -13 -14 7 6 -14 -13 -6 13 -6 -6 -14 14 7 z`} />
+        {!reducedMotion && <Fade dur="3s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.57;0.62;1" />}
+      </g>
+      <Base x={190} y={158} s={16} f="danger-tx">تصادم Collision</Base>
+      <Base c="caption-svg" x={190} y={180} s={13.5}>تتلف البيانات ويُعاد الإرسال</Base>
+      <Txt c="caption-svg" x={372} y={138} textAnchor="end" s={13}>خط واحد مشترك</Txt>
+    </Frame>
   );
 }

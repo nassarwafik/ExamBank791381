@@ -1,72 +1,74 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Cell, End, Fade, Frame, Group, Wire, Mid, Msg, Show, Start, Stroke, Title } from "../../kit";
 
 /**
- * «مبنى رسالة Broadcast» (Book 791381, PDF 74) — a Broadcast is understood as "for everyone" because its DESTINATION
- * MAC is FF:FF:FF:FF:FF:FF. The teacher-enrichment comparison on the page keeps the SOURCE fields unchanged
- * (IP 192.168.1.10, MAC A0:02:AF:2D:10:22) while only the destination MAC changes from one device
- * (B4:11:C2:07:9E:31, unicast) to FF:FF:FF:FF:FF:FF (broadcast). Motion TEACHES that causal link: the destination MAC
- * flips to all-F, and ONLY THEN the frame is delivered to every device inside the same local Broadcast Domain — the
- * router does not pass it on. Reduced motion ⇒ the broadcast frame + delivery shown statically. Not the generic m16
- * broadcast-domain fan-out: this one is about the FRAME'S destination field.
+ * «مبنى رسالة Broadcast» (Book 791381, PDF 74) — a Broadcast is "for everyone" because its DESTINATION MAC is
+ * FF:FF:FF:FF:FF:FF; the source fields do not change (the page's comparison with the unicast B4:11:C2:07:9E:31). Motion is
+ * causal and one-shot: the destination MAC becomes all-F, and ONLY THEN the frame goes from the sender through the switch to
+ * every device of the same Broadcast Domain; the router does not pass it. Reduced motion ⇒ the broadcast frame + delivery.
  */
-const SW = { x: 120, y: 150 };
-const DEVS = [{ x: 36, y: 150 }, { x: 120, y: 206 }, { x: 204, y: 150 }];
-export default function BroadcastMessageStructure({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+const RECV = [150, 184, 218];   // y of the three receiving devices
+const FIELDS = [
+  { y: 32, label: "‏IP المصدر", value: "192.168.1.10" },
+  { y: 57, label: "‏MAC المصدر", value: "A0:02:AF:2D:10:22" },
+];
+export default function BroadcastMessageStructure({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 236"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      {/* ── the frame: source fields fixed, destination MAC becomes all-F ── */}
-      <text className="eb-visual-row-label" x="190" y="20" textAnchor="middle">‏حقول رسالة Broadcast</text>
-      <rect className="eb-visual-seg" x="14" y="30" width="352" height="70" rx="8" />
-      {/* source IP (unchanged) */}
-      <text className="eb-visual-part-label" x="30" y="46">‏IP المصدر (لا يتغيّر)</text>
-      <text className="eb-visual-token" x="30" y="64" direction="ltr">192.168.1.10</text>
-      {/* source MAC (unchanged) */}
-      <text className="eb-visual-part-label" x="30" y="84">‏MAC المصدر (لا يتغيّر)</text>
-      <text className="eb-visual-token" x="30" y="98" direction="ltr" fontSize="11">A0:02:AF:2D:10:22</text>
-      {/* destination MAC — the field that changes */}
-      <text className="eb-visual-part-label" x="366" y="46" textAnchor="end">‏MAC الهدف</text>
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 290">
+      <Title>‏MAC الهدف في رسالة Broadcast</Title>
+      {FIELDS.map(f => (
+        <g key={f.y}>
+          <Box c="seg" x={12} y={f.y} w={356} h={23} r={5} />
+          <Start c="token" x={22} y={f.y + 12} s={12.5}>{f.value}</Start>
+          <Mid c="meta" x={212} y={f.y + 12}>لا يتغيّر</Mid>
+          <End x={358} y={f.y + 12}>{f.label}</End>
+        </g>
+      ))}
       <g data-dest="1">
-        {/* unicast value (one device) — present only while motion plays, fades to reveal broadcast */}
+        <Box c="node is-target" x={12} y={82} w={356} h={26} r={5} />
         {!reducedMotion && (
-          <text className="eb-visual-token is-octet" data-unicast="1" x="366" y="64" textAnchor="end" direction="ltr" fontSize="11" opacity="1">
+          <Start c="token" data-unicast="1" x={22} y={95} s={12.5}>
             B4:11:C2:07:9E:31
-            {/* ONE-SHOT: the unicast MAC fades out once (and stays gone) as the broadcast MAC is revealed — it never
-                restarts, so the frame does not flip back to unicast while the all-F value is still shown. */}
-            <animate id="bcUni" attributeName="opacity" begin="0s" dur="1.0s" values="1;1;0" keyTimes="0;0.55;1" fill="freeze" />
-          </text>
+            {/* one-shot: the unicast MAC fades out once and never comes back */}
+            <Fade id="bcUni" begin="0s" dur="1.0s" values="1;1;0" keyTimes="0;0.55;1" fill="freeze" />
+          </Start>
         )}
-        {/* broadcast value (everyone) */}
-        <text className="eb-visual-token" data-bcast="1" x="366" y="86" textAnchor="end" direction="ltr" fontSize="12" fontWeight="700" opacity={reducedMotion ? 1 : 0}>
-          FF:FF:FF:FF:FF:FF
-          {!reducedMotion && <animate id="bcChange" attributeName="opacity" begin="bcUni.end" dur="0.9s" values="0;1;1" keyTimes="0;0.5;1" fill="freeze" />}
-        </text>
+        <g opacity={reducedMotion ? 1 : 0}>
+          <Start c="token" data-bcast="1" x={22} y={95} s={12.5}>FF:FF:FF:FF:FF:FF</Start>
+          <Mid x={212} y={95} s={12}>أي: للجميع</Mid>
+          {!reducedMotion && <Fade id="bcChange" begin="bcUni.end" dur="0.9s" values="0;1;1" keyTimes="0;0.5;1" fill="freeze" />}
+        </g>
+        <End x={358} y={95}>‏MAC الهدف</End>
       </g>
-      <text className="eb-visual-meta" x="366" y="100" textAnchor="end">‏= أرسِل للجميع محليًا</text>
 
-      {/* ── delivery inside the one Broadcast Domain; router does not pass it ── */}
-      <rect className="eb-visual-zone" x="14" y="116" width="252" height="112" rx="12" />
-      <text className="eb-visual-zone-label" x="26" y="132">‏Broadcast Domain واحد</text>
-      {DEVS.map((d, i) => <line key={i} className="eb-visual-link is-strong" x1={SW.x} y1={SW.y} x2={d.x} y2={d.y} />)}
-      <rect className="eb-visual-switch-box" x={SW.x - 22} y={SW.y - 14} width="44" height="28" rx="6" />
-      <text className="eb-visual-node-label is-inverse" x={SW.x} y={SW.y} textAnchor="middle" dominantBaseline="central">Switch</text>
-      {DEVS.map((d, i) => <rect key={i} className="eb-visual-node is-target" x={d.x - 18} y={d.y - 12} width="36" height="24" rx="5" />)}
-      {/* router boundary — broadcast stops here */}
-      <line data-boundary="1" className="eb-visual-divider" x1="278" y1="116" x2="278" y2="228" stroke="var(--eb-danger)" strokeDasharray="5 4" />
-      <g transform="translate(300 150)"><rect className="eb-visual-router" x="-16" y="-12" width="32" height="24" rx="5" /><text className="eb-visual-node-label" x="0" y="0" textAnchor="middle" dominantBaseline="central" fontSize="10">راوتر</text></g>
-      <text className="eb-visual-part-label" x="322" y="182" textAnchor="middle">لا يعبر</text>
-      {/* motion: after the dest becomes all-F, the frame reaches every device (never past the router) */}
-      {!reducedMotion ? (
-        DEVS.map((d, i) => (
-          <g key={i} data-recv="1" className="eb-visual-packet">
-            <rect x="-5" y="-5" width="10" height="10" rx="2" />
-            <animateMotion id={i === 0 ? "bcDeliver" : undefined} begin="bcChange.end" dur="0.8s" path={`M ${SW.x} ${SW.y} L ${d.x} ${d.y}`} />
-          </g>
-        ))
+      {/* one Broadcast Domain: sender → switch → every device */}
+      <Box c="zone" x={12} y={118} w={254} h={138} r={12} />
+      <Base c="zone-label" x={100} y={136} s={12.5}>‏Broadcast Domain واحد</Base>
+      <Stroke d="M 142 198 L 142 244 L 330 244 L 330 206" style={{ stroke: "var(--eb-muted)", strokeWidth: 2 }} />
+      <Wire x1={80} y1={184} x2={114} y2={184} />
+      {RECV.map(y => <Wire key={y} x1={142} y1={184} x2={204} y2={y} />)}
+      {RECV.map((y, i) => reducedMotion ? (
+        <Box key={y} data-recv="1" c="packet-static" x={184} y={184 + (y - 184) * 0.76 - 5} w={10} h={10} r={2} />
       ) : (
-        DEVS.map((d, i) => <rect key={i} data-recv="1" className="eb-visual-packet-static" x={(SW.x + d.x) / 2 - 5} y={(SW.y + d.y) / 2 - 5} width="10" height="10" rx="2" />)
-      )}
-      <text className="eb-visual-caption-svg" x="190" y="232" textAnchor="middle">‏MAC الهدف = FF:FF:FF:FF:FF:FF ⇐ تصل للجميع داخل الشبكة المحلية</text>
-    </svg>
+        <Group key={y} data-recv="1" c="packet" opacity="0">
+          <Msg w={10} h={10} r={2} />
+          <Show begin="bcChange.end" fill="freeze" />
+          <animateMotion id={i === 0 ? "bcDeliver" : undefined} begin="bcChange.end" dur="1.4s" fill="freeze" path={`M 80 184 L 142 184 L 198 ${184 + (y - 184) * 0.9}`} />
+        </Group>
+      ))}
+      <Cell c="switch-box" x={114} y={170} w={56} h={28} r={6} t="node-label is-inverse">Switch</Cell>
+      <Cell c="node" x={20} y={170} w={60} h={28} r={5}>المرسل</Cell>
+      {RECV.map(y => (
+        <g key={y}>
+          <Cell c="node is-target" x={204} y={y - 12} w={52} h={24} r={5}>جهاز</Cell>
+        </g>
+      ))}
+      {/* the router is the border: the broadcast stops here */}
+      <Wire data-boundary="1" c="divider" x1={280} y1={118} x2={280} y2={256} style={{ stroke: "var(--eb-danger-tx)", strokeWidth: 2 }} />
+      <Stroke d="M 274 238 l 12 12 m 0 -12 l -12 12" style={{ stroke: "var(--eb-danger-tx)", strokeWidth: 3 }} />
+      <Cell c="router" x={298} y={178} w={64} h={28} r={6} t="node-label is-inverse">راوتر</Cell>
+      <Base x={330} y={166} s={12} f="danger-tx">يستقبلها ولا يمرّرها</Base>
+      <Base c="caption-svg" x={190} y={277}>‏تصل الرسالة إلى كل الأجهزة في الشبكة المحلية نفسها</Base>
+    </Frame>
   );
 }

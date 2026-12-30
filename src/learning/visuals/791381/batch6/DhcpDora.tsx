@@ -1,53 +1,46 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Frame, Group, Wire, Mid, Show, Title } from "../../kit";
 
 /**
- * «مراحل عمل DHCP» (Book 791381, PDF 170) — the DORA exchange between الجهاز (client) and خادم DHCP (server), in the
- * page's exact order and directions: Discover and Request leave the device (client → server); Offer and ACK come back
- * (server → client). Motion TEACHES the back-and-forth: one message travels per stage, each beginning only after the
- * previous stage ends. ONE-SHOT: the first stage begins at a fixed time (not from the last stage's end) and each
- * message freezes, so the exchange plays once and rests complete. Reduced motion ⇒ the four labelled stages shown
- * statically. Book scope: the four DORA stages and their directions only — no addresses, no pool/commands (PDF 171+).
+ * «مراحل عمل DHCP» (Book 791381, PDF 170; PDF 259) — the DORA exchange: Discover and Request go from the device to the server,
+ * Offer and ACK come back; every lane has an arrowhead in the direction of its message, so the still frame is complete. Motion:
+ * one message per stage, each only after the previous one, one-shot (freeze). No addresses or commands (PDF 171+).
  */
-const CLIENT = { x: 54 }, SERVER = { x: 326 };
-// [key, y, outbound?] — outbound = client→server (Discover, Request); inbound = server→client (Offer, ACK)
-const STAGES: [string, number, boolean][] = [
-  ["Discover", 60, true],
-  ["Offer", 96, false],
-  ["Request", 132, true],
-  ["ACK", 168, false],
+const A = 54, B = 326;
+// [stage, y, device → server?, what happens]
+const STAGES: [string, number, boolean, string][] = [
+  ["Discover", 90, true, "الجهاز يبحث عن خادم"],
+  ["Offer", 136, false, "الخادم يعرض عنوانًا"],
+  ["Request", 182, true, "الجهاز يطلب العنوان المعروض"],
+  ["ACK", 228, false, "الخادم يؤكّد"],
 ];
-export default function DhcpDora({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+const OUT = "var(--eb-primary-strong)", BACK = "var(--eb-success-tx)";
+export default function DhcpDora({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 214"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="22" textAnchor="middle">‏DORA: Discover · Offer · Request · ACK</text>
-
-      {/* the two actors */}
-      <rect className="eb-visual-node is-target" x={CLIENT.x - 30} y="38" width="60" height="30" rx="6" />
-      <text className="eb-visual-node-label" x={CLIENT.x} y="53" textAnchor="middle" dominantBaseline="central" fontSize="11">الجهاز</text>
-      <rect className="eb-visual-server" x={SERVER.x - 30} y="38" width="60" height="30" rx="6" />
-      <text className="eb-visual-node-label is-inverse" x={SERVER.x} y="53" textAnchor="middle" dominantBaseline="central" fontSize="10">خادم DHCP</text>
-      <line className="eb-visual-divider" x1={CLIENT.x} y1="72" x2={CLIENT.x} y2="196" />
-      <line className="eb-visual-divider" x1={SERVER.x} y1="72" x2={SERVER.x} y2="196" />
-
-      {/* the four stages, each a labelled lane; the moving message shows its direction */}
-      {STAGES.map(([key, y], i) => (
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 252">
+      <Title>DORA: Discover · Offer · Request · ACK</Title>
+      <Wire c="divider" x1={A} y1={62} x2={A} y2={244} />
+      <Wire c="divider" x1={B} y1={62} x2={B} y2={244} />
+      <Box c="node is-target" x={8} y={32} w={92} h={30} r={6} />
+      <Mid x={A} y={47}>الجهاز</Mid>
+      <Box c="server" x={280} y={32} w={92} h={30} r={6} />
+      <Mid c="node-label is-inverse" x={B} y={47}>خادم DHCP</Mid>
+      {STAGES.map(([key, y, out, what], i) => (
         <g key={key} data-step={key}>
-          <text className="eb-visual-part-label" x="190" y={y - 6} textAnchor="middle">{key}</text>
-          <line className="eb-visual-link is-faint" x1={CLIENT.x} y1={y} x2={SERVER.x} y2={y} />
-          <text className="eb-visual-meta" x="190" y={y + 13} textAnchor="middle">{STAGES[i][2] ? "الجهاز ← الخادم" : "الخادم ← الجهاز"}</text>
+          <Base x={190} y={y - 8}>{i + 1}. {key}</Base>
+          <line x1={out ? A : B} y1={y} x2={out ? B - 12 : A + 12} y2={y} strokeDasharray={out ? undefined : "7 4"} style={{ stroke: out ? OUT : BACK, strokeWidth: 2 }} />
+          <path d={out ? `M ${B - 12} ${y - 6} v 12 l 11 -6 z` : `M ${A + 12} ${y - 6} v 12 l -11 -6 z`} style={{ fill: out ? OUT : BACK }} />
+          <Base c="caption-svg" x={190} y={y + 15}>{what}</Base>
+          {!reducedMotion && (
+            <Group c="packet" opacity="0">
+              <Box x={-6} y={-6} w={12} h={12} r={2} style={{ fill: out ? OUT : BACK }} />
+              <Show begin={i === 0 ? "0.3s" : `dora${i - 1}.end`} fill="freeze" />
+              <animateMotion id={`dora${i}`} begin={i === 0 ? "0.3s" : `dora${i - 1}.end`} dur="1.1s" fill="freeze"
+                path={out ? `M ${A + 8} ${y} L ${B - 8} ${y}` : `M ${B - 8} ${y} L ${A + 8} ${y}`} />
+            </Group>
+          )}
         </g>
       ))}
-
-      {/* one message per stage, chained in DORA order; one-shot (freeze) */}
-      {!reducedMotion && STAGES.map(([key, y, out], i) => (
-        <g key={key} className="eb-visual-packet">
-          <rect x="-5" y="-5" width="10" height="10" rx="2" />
-          <animateMotion id={`dora${i}`} begin={i === 0 ? "0.3s" : `dora${i - 1}.end`} dur="0.85s" fill="freeze"
-            path={out ? `M ${CLIENT.x} ${y} L ${SERVER.x} ${y}` : `M ${SERVER.x} ${y} L ${CLIENT.x} ${y}`} />
-        </g>
-      ))}
-      <text className="eb-visual-caption-svg" x="190" y="206" textAnchor="middle">‏الطلب يبدأ من الجهاز، والخادم يردّ في كل مرّة — بالترتيب DORA</text>
-    </svg>
+    </Frame>
   );
 }

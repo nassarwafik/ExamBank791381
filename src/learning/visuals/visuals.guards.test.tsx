@@ -42,10 +42,14 @@ describe("visuals — no external dependency", () => {
 
 describe("visuals — responsive + RTL-safe", () => {
   it("every SVG declares a viewBox and scales to its container (no fixed pixel width)", () => {
+    // the drawings of 791381 share one root, `Frame` (kit.tsx): it writes the role for all of them, and its type lets no drawing change it
+    const frame = readFileSync(resolve("src/learning/visuals/kit.tsx"), "utf8");
+    expect(frame).toMatch(/export const Frame = [^\n]*\n\s*<svg [^\n]* role="img" \{\.\.\.rest\} \/>;/);
+    expect(/type FrameProps = [^\n]*"role"/.test(frame)).toBe(false);
     for (const s of sources) {
       expect(s).toMatch(/viewBox=/);
       expect(s).toMatch(/preserveAspectRatio=/);
-      expect(s).toMatch(/role="img"/);
+      expect(s).toMatch(/role="img"|<Frame \{\.\.\.\w+\} preserveAspectRatio=/);
     }
     // width/height come from CSS (width:100%; height:auto), not hard-coded on the element
     expect(noSpaces(css)).toContain("width:100%");
