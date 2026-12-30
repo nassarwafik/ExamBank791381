@@ -118,7 +118,7 @@ export default function LearningPageRenderer({ header, body, activity, training,
   const added = body.kind === "ready" && body.page.blocks.length > 0 && body.page.blocks.every(b => b.origin === "teacher-enrichment");
   // CS5 (docs/enterprise-cs5-reader-cs-books.md) — `is-calm`: a page of the C# books that holds ONLY added blocks says so once, in its head; its
   // text, code and tables are then drawn on the page itself, not each in a tinted box with the same tag. The tags stay in the document for
-  // assistive technology; a page that mixes the book with additions keeps every box.
+  // assistive technology; a page that mixes the book with additions keeps every box. SNET2 — also a `revision` page of the summary booklet (a revision card).
 
   // Unit-opener pages render an intentionally distinct hero instead of the normal lesson header. The hero owns the
   // focus target (its <h2> carries the reader's title id/class); the source line is kept for traceability.
@@ -136,7 +136,7 @@ export default function LearningPageRenderer({ header, body, activity, training,
   }
 
   return (
-    <article className={"learning-reader-page" + (added && /^899371b?$/.test(header.courseId) ? " is-calm" : "")} aria-labelledby="learning-reader-page-title" {...themeAttrs}>
+    <article className={"learning-reader-page" + (!added ? "" : header.courseId === "791381s" && body.kind === "ready" && body.page.revision ? " is-calm is-revision" : /^899371b?$/.test(header.courseId) ? " is-calm" : "")} aria-labelledby="learning-reader-page-title" {...themeAttrs}>
       <header className="learning-reader-pagehead">
         {/* Phase L.1 — the kicker names the unit (the Reader's toolbar already names the book), the context line the lesson. */}
         <p className="learning-reader-kicker">{header.moduleTitle}</p>
@@ -473,7 +473,7 @@ function renderBlock(block: ContentBlock, ctx: ActivityRenderContext): ReactNode
       return <UnitOpenerView block={block} />;
     case "practice": {
       const answer = (onVerdict: ActivityRenderContext["onVerdict"]) => <PracticeBlockView question={block.question} activityId={block.id} pageId={ctx.pageId} study={ctx.study} serverCheck={block.serverCheck === true} studyEligible={block.studyEligible !== false} reveal={block.reveal === true} onVerdict={onVerdict} />;
-      const view = block.reveal && ctx.drawings?.length ? <Suspense fallback={null}><DiagramAfterVerdict blocks={ctx.drawings} onVerdict={ctx.onVerdict}>{answer}</DiagramAfterVerdict></Suspense> : answer(ctx.onVerdict);
+      const view = block.reveal && ctx.drawings?.length ? <Suspense fallback={<p className="learning-reader-status" role="status">جارٍ تحميل السؤال…</p>}><DiagramAfterVerdict blocks={ctx.drawings} onVerdict={ctx.onVerdict}>{answer}</DiagramAfterVerdict></Suspense> : answer(ctx.onVerdict);
       // 899371 P9 (plan §22): «راجع في الكتاب» — the lesson page this exercise practises, when that page is in this Reader's book.
       const target = block.reviewPageId && ctx.bookPages ? ctx.bookPages.title(block.reviewPageId) : null;
       if (!target) return view;

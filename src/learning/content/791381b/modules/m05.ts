@@ -3468,7 +3468,7 @@ const m05: ContentModule = {
               "alt": "طوبولوجيا رقم 1: سحابة Internet موصولة بالراوتر R1، والراوتر R1 موصول بخط متقطّع بالمفتاح SW 1، والمفتاح SW 1 موصول بخط متقطّع بالمفتاح SW 2. المفتاح SW 2 موصول بثلاثة حواسيب في VLAN 10، الشبكة net 10.10.10.0/24، وهي: PC1 10.10.10.1، وPC2 10.10.10.2 عبر المنفذ fastEthernet 0/2، وPC3 10.10.10.3.",
               "origin": "book",
               "zoom": true,
-              "src": "/learning-assets/791381b/c38a30b28346f039.png"
+              "src": "/learning-assets/791381b/5febdc8de7db2211.png"
             },
             {
               "id": "m05-l03-p09-b03",
