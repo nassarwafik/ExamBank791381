@@ -1,47 +1,41 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Cell, Frame, Wire, Mid, Start, Stroke, Title } from "../../kit";
 
 /**
- * «Router on a Stick» (Book 791381, PDF 151) — one router connects to a switch by a SINGLE Trunk cable, and the router
- * splits that one physical port into sub-interfaces (g0/0.10 for VLAN 10, g0/0.20 for VLAN 20). Below the switch sit
- * the two VLAN groups (two PCs each). The goal drawn on the page is Inter-VLAN Routing: letting different VLANs talk
- * through one router. Static diagram (no motion): the topology is a still map. Book scope for THIS page: sub-interface
- * NAMES and the two VLAN groups only — no IP addresses (they arrive on PDF 154) and no `encapsulation dot1Q` command.
+ * «Router on a Stick» (Book 791381, PDF 151) — one router, a SINGLE Trunk cable to the switch, and on that one physical port the
+ * sub-interfaces g0/0.10 (VLAN 10) and g0/0.20 (VLAN 20); below the switch, two computers in each VLAN. The aim is Inter-VLAN
+ * Routing. Static map. No IP addresses or commands here (PDF 154).
  */
-const GROUPS = [{ vlan: 10, x: 96 }, { vlan: 20, x: 268 }];
-export default function RouterOnAStick({ ariaLabel, className }: LearningVisualProps) {
+export default function RouterOnAStick(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 240"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="20" textAnchor="middle">‏Router on a Stick — Inter-VLAN Routing</text>
-
-      {/* router on top with its two sub-interfaces */}
-      <g transform="translate(190 44)">
-        <rect className="eb-visual-router" x="-40" y="-16" width="80" height="32" rx="7" />
-        <text className="eb-visual-node-label is-inverse" x="0" y="0" textAnchor="middle" dominantBaseline="central">Router</text>
-      </g>
-      <text className="eb-visual-token" data-subif="g0/0.10" x="150" y="78" textAnchor="middle" fontSize="11">g0/0.10</text>
-      <text className="eb-visual-token" data-subif="g0/0.20" x="230" y="78" textAnchor="middle" fontSize="11">g0/0.20</text>
-
-      {/* the single Trunk cable down to the switch */}
-      <line className="eb-visual-link is-strong" x1="190" y1="60" x2="190" y2="112" strokeWidth="4" />
-      <text className="eb-visual-zone-label" x="200" y="92">Trunk</text>
-
-      {/* the switch */}
-      <rect className="eb-visual-switch-box" x="150" y="112" width="80" height="28" rx="6" />
-      <text className="eb-visual-node-label is-inverse" x="190" y="126" textAnchor="middle" dominantBaseline="central">Switch</text>
-
-      {/* two VLAN groups, two PCs each */}
-      {GROUPS.map(g => (
-        <g key={g.vlan} data-vlangroup={g.vlan}>
-          <line className="eb-visual-link" x1="190" y1="140" x2={g.x + 24} y2="176" />
-          <rect className="eb-visual-zone" x={g.x - 20} y="176" width="88" height="52" rx="10" />
-          <text className="eb-visual-zone-label" x={g.x + 24} y="190" textAnchor="middle">VLAN {g.vlan}</text>
-          {[0, 1].map(k => (
-            <rect key={k} className="eb-visual-node is-target" x={g.x - 12 + k * 44} y="200" width="32" height="20" rx="4" />
-          ))}
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 256">
+      <Title>Router on a Stick</Title>
+      <Cell c="router" x={110} y={32} w={160} h={28} r={7} t="node-label is-inverse">Router</Cell>
+      {["g0/0.10", "g0/0.20"].map((s, i) => (
+        <g key={s}>
+          <Box c="node is-target" x={112 + i * 80} y={62} w={76} h={24} r={5} />
+          <Mid c="token" data-subif={s} x={150 + i * 80} y={74} s={12.5}>{s}</Mid>
         </g>
       ))}
-      <text className="eb-visual-caption-svg" x="190" y="238" textAnchor="middle">‏كابل Trunk واحد + واجهتان فرعيّتان (g0/0.10 و g0/0.20) تربطان VLAN مختلفة عبر راوتر واحد</text>
-    </svg>
+      <Start c="caption-svg" x={278} y={75}>واجهتان فرعيتان</Start>
+      <Wire x1={190} y1={86} x2={190} y2={126} style={{ strokeWidth: 6 }} />
+      <Start x={202} y={107}>‏Trunk: كابل واحد</Start>
+      {[10, 20].map((v, i) => {
+        const x = 12 + i * 184;
+        return (
+          <g key={v} data-vlangroup={v}>
+            {[0, 1].map(k => <Stroke key={k} style={{ stroke: "var(--eb-muted)", strokeWidth: 2 }} d={`M ${i ? 230 : 150} 140 H ${x + (i ? 128 - k * 80 : 48 + k * 80 - (k ? 6 : 0))} V 206`} />)}
+            <Box c="zone" x={x} y={164} w={172} h={80} r={10} />
+            <Base c="zone-label" x={x + 86} y={182} s={13}>VLAN {v}</Base>
+            {[0, 1].map(k => (
+              <g key={k}>
+                <Cell c="node is-target" x={x + 10 + k * 78} y={206} w={74} h={28} r={5}>حاسوب</Cell>
+              </g>
+            ))}
+          </g>
+        );
+      })}
+      <Cell c="switch-box" x={146} y={126} w={88} h={28} r={6} t="node-label is-inverse">Switch</Cell>
+    </Frame>
   );
 }

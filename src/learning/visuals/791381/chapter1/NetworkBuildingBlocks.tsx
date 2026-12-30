@@ -1,43 +1,36 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Cell, Frame, Wire } from "../../kit";
 
 /**
  * «احتياجات بناء شبكة» (Book 791381, PDF 12) — three foundations build a working network: البنية التحتية،
- * عناوين IP، وبروتوكول الاتصال. Three pillars carry a «شبكة» bar on top (structure/assembly metaphor). Subtle
- * sequential highlight rises across the pillars. Reduced motion ⇒ no rising highlight (all pillars shown solid).
- * Technical tokens (IP, TCP/IP) render LTR inside their own tspans.
+ * عناوين IP، وبروتوكول الاتصال. Three pillars, each with the page's own example, carry a «شبكة تعمل» bar on top.
+ * Read from the right; each pillar rises in turn. Reduced motion ⇒ all pillars stand still.
  */
 const PILLARS = [
-  { x: 60, line1: "بنية تحتية", token: null as string | null },
-  { x: 170, line1: "عناوين", token: "IP" },
-  { x: 280, line1: "بروتوكول", token: "TCP/IP" },
+  { x: 256, lines: ["بنية تحتية"], eg: ["راوتر، سويتش", "كابلات"] },
+  { x: 138, lines: ["عناوين IP"], eg: ["رقم خاص", "لكل جهاز"] },
+  { x: 20, lines: ["بروتوكول", "اتصال"], eg: ["TCP/IP"] },
 ];
-const PW = 60;
+const PW = 104;
 
-export default function NetworkBuildingBlocks({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+export default function NetworkBuildingBlocks({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <svg
-      className={"eb-visual" + (className ? " " + className : "")}
-      viewBox="0 0 400 250" role="img" aria-label={ariaLabel}
-      xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"
-    >
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 222">
       {/* the network bar the foundations carry */}
-      <rect className="eb-visual-hub" x="40" y="34" width="320" height="46" rx="10" />
-      <text className="eb-visual-hub-label" x="200" y="57" textAnchor="middle" dominantBaseline="central">شبكة تعمل</text>
+      <Cell c="hub" x={12} y={14} w={356} h={46} r={10} t="hub-label" s={17}>شبكة تعمل</Cell>
 
       {/* three foundation pillars */}
       {PILLARS.map((p, i) => (
-        <g key={"p" + i}>
-          <rect className={"eb-visual-pillar" + (reducedMotion ? "" : " eb-visual-pillar-anim")}
-            x={p.x} y="100" width={PW} height="110" rx="8" style={{ animationDelay: `${i * 0.6}s` }} />
-          <text className="eb-visual-pillar-label" x={p.x + PW / 2} y="150" textAnchor="middle" dominantBaseline="central">{p.line1}</text>
-          {p.token && (
-            <text className="eb-visual-token" x={p.x + PW / 2} y="172" textAnchor="middle" dominantBaseline="central" direction="ltr">{p.token}</text>
-          )}
+        <g key={i}>
+          <Box c={"pillar" + (reducedMotion ? "" : " eb-visual-pillar-anim")} x={p.x} y={72} w={PW} h={126}
+            style={reducedMotion ? undefined : { animationDelay: `${i * 0.6}s` }} />
+          {p.lines.map((l, k) => <Base key={k} c="pillar-label" x={p.x + PW / 2} y={100 + k * 20} s={15}>{l}</Base>)}
+          {p.eg.map((l, k) => <Base key={k} c="caption-svg" x={p.x + PW / 2} y={154 + k * 20} s={13}>{l}</Base>)}
         </g>
       ))}
 
       {/* ground line */}
-      <line className="eb-visual-ground" x1="40" y1="214" x2="360" y2="214" />
-    </svg>
+      <Wire c="ground" x1={12} y1={208} x2={368} y2={208} />
+    </Frame>
   );
 }

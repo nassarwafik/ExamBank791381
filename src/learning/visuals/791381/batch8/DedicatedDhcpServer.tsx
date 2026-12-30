@@ -1,50 +1,37 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, Cell, Frame, Wire, Mid, Tip } from "../../kit";
 
 /**
- * «DHCP عن طريق Server» (Book 791381, PDF 176) — the same automatic-addressing idea, but a DEDICATED server (not the
- * router) hands out the settings to the switch/LAN clients: we name a network such as 192.168.10.0/24 and the server
- * distributes it automatically. Static diagram (no motion): the dedicated server → switch → LAN clients chain, complete
- * as a still frame. It draws only the network topology idea — it deliberately does NOT reproduce the Packet Tracer
- * configuration WINDOW (its Services / On·Off / Start IP / Add·Save fields are the PDF 177–179 step screens, not this
- * page's concept). Book scope for THIS page: a central dedicated server distributing settings on 192.168.10.0/24 — no
- * CLI commands and no simulator UI.
+ * «DHCP عن طريق Server» (Book 791381, PDF 176) — a DEDICATED server (not the router) hands out the settings, through
+ * the switch, to the devices of the network 192.168.10.0/24. Static: server → switch → devices, inside the network's
+ * frame. It deliberately does NOT redraw the Packet Tracer window (PDF 177–179) and shows no command.
  */
-export default function DedicatedDhcpServer({ ariaLabel, className }: LearningVisualProps) {
-  const CLIENTS = [268, 316];
+const CLIENTS = [46, 92, 138];
+export default function DedicatedDhcpServer(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 210"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="22" textAnchor="middle">‏خادم مخصّص يوزّع الإعدادات على الشبكة</text>
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
+      <Box c="zone" x={4} y={14} w={352} h={156} r={10} />
+      <Cell x={92} y={4} w={176} h={20} r={0} f="surface-2">‏الشبكة <tspan style={{ fontFamily: "var(--eb-font-mono)" }}>192.168.10.0/24</tspan></Cell>
 
-      {/* the dedicated server */}
       <g data-node="server">
-        <rect className="eb-visual-server" x="20" y="72" width="80" height="56" rx="7" />
-        <text className="eb-visual-node-label is-inverse" x="60" y="92" textAnchor="middle" dominantBaseline="central" fontSize="11">خادم Server</text>
-        <text className="eb-visual-meta is-inverse" x="60" y="114" textAnchor="middle">DHCP مركزي</text>
+        <Box c="server" x={14} y={66} w={88} h={52} r={7} />
+        <Mid c="node-label is-inverse" x={58} y={84} s={14}>Server</Mid>
+        <Mid c="node-label is-inverse" x={58} y={103} s={12}>‏خادم DHCP</Mid>
       </g>
-
-      {/* server → switch */}
-      <line className="eb-visual-link is-strong" x1="100" y1="100" x2="160" y2="100" />
+      <Wire x1={102} y1={92} x2={132} y2={92} />
+      <Tip x={140} y={92} />
       <g data-node="switch">
-        <rect className="eb-visual-switch-box" x="160" y="82" width="64" height="36" rx="6" />
-        <text className="eb-visual-node-label is-inverse" x="192" y="100" textAnchor="middle" dominantBaseline="central" fontSize="11">Switch</text>
+        <Cell c="switch-box" x={142} y={74} w={76} h={36} r={7} t="node-label is-inverse" s={14}>Switch</Cell>
       </g>
-
-      {/* switch → LAN clients */}
-      {CLIENTS.map((cx, i) => (
-        <g key={cx} data-node="client">
-          <line className="eb-visual-link" x1="224" y1="100" x2={cx} y2={i === 0 ? 76 : 124} />
-          <rect className="eb-visual-node is-target" x={cx - 22} y={(i === 0 ? 76 : 124) - 13} width="44" height="26" rx="5" />
-          <text className="eb-visual-node-label" x={cx} y={i === 0 ? 76 : 124} textAnchor="middle" dominantBaseline="central" fontSize="10">جهاز</text>
+      {CLIENTS.map((y, i) => (
+        <g key={y} data-node="client">
+          <Wire x1={218} y1={92} x2={262} y2={92 + (i - 1) * 40} />
+          <Tip x={270} y={y} deg={(i - 1) * 42} />
+          <Cell c="node is-target" x={272} y={y - 16} w={74} h={32} r={6}>{`جهاز ${i + 1}`}</Cell>
         </g>
       ))}
-
-      {/* the example network the server distributes */}
-      <rect className="eb-visual-seg is-v6" x="132" y="150" width="116" height="26" rx="6" />
-      <text className="eb-visual-token" x="190" y="163" textAnchor="middle" dominantBaseline="central" fontSize="11">192.168.10.0/24</text>
-      <text className="eb-visual-part-label" x="190" y="146" textAnchor="middle" fill="var(--eb-success)">توزيع تلقائي للإعدادات</text>
-
-      <text className="eb-visual-caption-svg" x="190" y="196" textAnchor="middle">‏نفس المبدأ: جهاز مركزي — هنا خادم مخصّص — يوزّع إعدادات شبكة 192.168.10.0/24 على الأجهزة</text>
-    </svg>
+      <Mid c="caption-svg" x={138} y={144}>توزيع تلقائي على كل الأجهزة</Mid>
+      <Mid c="caption-svg" x={180} y={184}>‏يوزّع عنوان IP والقناع و Gateway و DNS</Mid>
+    </Frame>
   );
 }
