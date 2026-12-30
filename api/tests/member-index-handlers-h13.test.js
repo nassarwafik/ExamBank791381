@@ -127,6 +127,20 @@ describe("H1-3 — the real writers keep the index EQUIVALENT with maintenance O
     expect(mem.getJson(MI.teacherEntryName(MI.UNOWNED_KEY)).classIds).toEqual(["old"]);
   });
 
+  it("the legacy owner is never resolved at write time: an unowned class stays under @unowned whatever LEGACY_DATA_OWNER says", async () => {
+    on();
+    process.env.LEGACY_DATA_OWNER = SARA;
+    try {
+      const mem = world();
+      await MI.repairMemberIndex(mem.container, { apply: true });
+      expect(mem.getJson(MI.teacherEntryName(MI.UNOWNED_KEY)).classIds).toEqual(["old"]);
+      expect(mem.getJson(MI.teacherEntryName(SARA)).classIds).toEqual(["c1", "c2"]);
+      const r = await classCall(mem, { action: "create", name: "صف بلا مالك", grade: "11", schoolYear: "2026-2027" });   // a pre-tenancy session
+      expect(mem.getJson(MI.teacherEntryName(MI.UNOWNED_KEY)).classIds).toContain(r.jsonBody.classroom.classId);
+      await expectExact(mem, "legacy owner");
+    } finally { delete process.env.LEGACY_DATA_OWNER; }
+  });
+
   it("owner-classes: the owner creates a class for a teacher", async () => {
     on();
     resetOperatorGateCache();

@@ -392,6 +392,26 @@ describe("H1-3 C — equivalence with the full scan after every storage step (50
     }
   });
 
+  it("a repair that ADDS missing ids to an entry while a writer's fresh add sits in it (add done, commit pending) keeps that add (a union)", async () => {
+    const { world, memory } = await freshWorld(500, 87);
+    const u = pickMember(memory), to = otherClass(world, u.classId);
+    const m = cloneMemory(memory), clock = startClock(), adapter = createH13Adapter({ clock });
+    const entry = m.getJson(MI.classEntryName(to));
+    expect(entry.memberIds.length).toBeGreaterThan(1);
+    m.setJson(MI.classEntryName(to), { ...entry, memberIds: entry.memberIds.slice(1) });   // a member missing: the repair must add it
+    const ops = [{ id: "op1", type: "move", userId: u.userId, to }, { id: "op2", type: "repair" }];
+    const phases = [{ op: "op1", until: { kind: "write", name: MI.classEntryName(to) } }, { op: "op2" }, { op: "op1" }];
+    const result = await runScenario({ name: "repair-adds-beside-a-writer", memory: m, adapter, ops, truthOptions: POP, clock, schedule: { kind: "phases", phases } });
+    expect(result.outcomes.op2.report.classMembers.added).toBe(1);
+    expect(result.outcomes.op1.outcome).toBe("applied");
+    // the damaged entry is a detected violation until the repair; after it, never a false negative (the writer's add survived)
+    const afterRepair = result.steps.findIndex(st => st.op === "op1" && st.kind === "write" && st.name === W.userBlob(u.userId));
+    expect(afterRepair).toBeGreaterThan(-1);
+    expect(result.steps.slice(afterRepair).every(st => st.falseNegatives === 0)).toBe(true);
+    expect(m.getJson(MI.classEntryName(to)).memberIds).toContain(u.userId);
+    await repairAndExpectExact(m, adapter, clock);
+  });
+
   it("a repair whose listing fails (503) part-way writes nothing and deletes nothing", async () => {
     const { memory, clock, adapter } = await freshWorld(500, 89);
     const m = cloneMemory(memory);
