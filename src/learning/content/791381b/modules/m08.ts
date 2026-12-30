@@ -3010,7 +3010,8 @@ const m08: ContentModule = {
               "type": "diagram",
               "alt": "مفتاحان SW1 وSW2 موصولان بخط متقطّع بين المنفذ Fa 0/1 في SW1 والمنفذ Fa 0/1 في SW2. في SW1: المنفذ Fa 0/2 موصول بالحاسوب PC0، والمنفذ Fa 0/3 بالحاسوب PC1، والمنفذ Fa 0/4 بالحاسوب PC2. في SW2: المنفذ Fa 0/2 موصول بالحاسوب PC3، والمنفذ Fa 0/3 بالحاسوب PC4، والمنفذ Fa 0/4 بالحاسوب PC5. كل الحواسيب من نوع PC-PT، وتحت الحاسوبين PC0 وPC5 سهم.",
               "origin": "book",
-              "src": "/learning-assets/791381b/2ff1a8fa1bd268b2.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/a544792b34599e15.png"
             },
             {
               "id": "m08-l03-p08-b03",
@@ -3923,7 +3924,8 @@ const m08: ContentModule = {
               "type": "diagram",
               "alt": "صفحة إعدادات راوتر لاسلكي Linksys من نوع Wireless-N Broadband Router، في القسم Wireless ثم Basic Wireless Settings. الحقول: Network Mode = Mixed، و⁦Network Name (SSID)⁩ = Tikshuv، وRadio Band = Standard - 20MHz Channel، وWide Channel = 3، وStandard Channel = 4 - 2.427GHz، وSSID Broadcast: الخيار Enabled مختار (وليس Disabled). في الأسفل الزرّان Save Settings وCancel Changes.",
               "origin": "book",
-              "src": "/learning-assets/791381b/12670cfea0e0fdf0.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/35e0430f8c388781.png"
             },
             {
               "id": "m08-l03-p12-h01",
@@ -4088,7 +4090,8 @@ const m08: ContentModule = {
               "type": "diagram",
               "alt": "ثلاثة راوترات في صفّ: R1 وR2 وR3. بين R1 وR2 خط تسلسلي في الشبكة 172.16.0.0/24، وبين R2 وR3 خط تسلسلي في الشبكة 172.16.1.0/24. الراوتر R3 موصول بسحابة WAN. تحت كل راوتر مفتاح وحاسوبان: شبكة R1 هي 192.168.0.0/24، وشبكة R2 هي 192.168.1.0/24، وشبكة R3 هي 192.168.2.0/24.",
               "origin": "book",
-              "src": "/learning-assets/791381b/88379992958c3028.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/0563b3c91444b8b8.png"
             },
             {
               "id": "m08-l03-p13-b03",
@@ -4441,7 +4444,8 @@ const m08: ContentModule = {
               "type": "diagram",
               "alt": "الراوتر R1 موصول بسحابة Internet، وبخط متقطّع بالمفتاح SW 1 في الوسط. المفتاح SW 1 موصول بخطوط متقطّعة بثلاثة مفاتيح: SW 2 في VLAN 10 ⁦net 10.10.10.0/24⁩ وفيه الحواسيب PC1 10.10.10.1، وPC2 10.10.10.2 على المنفذ 0/2، وPC3 10.10.10.3؛ وSW 3 في VLAN 20 ⁦net 10.10.20.0/24⁩ وفيه الحواسيب PC4 10.10.20.1، وPC5 10.10.20.2، وPC6 10.10.20.3؛ وSW 4 في VLAN 30 ⁦net 10.10.30.0/24⁩ وفيه الخادم WEB SERVER بالعنوان 10.10.30.100.",
               "origin": "book",
-              "src": "/learning-assets/791381b/dcb5f3dc28e9c006.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/7486f17049a76f4b.png"
             },
             {
               "id": "m08-l04-p01-b04",
@@ -4910,7 +4914,8 @@ const m08: ContentModule = {
               "type": "diagram",
               "alt": "الطوبولوجيا نفسها: الراوتر R1 والمفتاح SW 1 في الوسط؛ VLAN 10 ⁦net 10.10.10.0/24⁩ فيه PC1 10.10.10.1 وPC2 10.10.10.2 وPC3 10.10.10.3 على المفتاح SW 2؛ VLAN 20 ⁦net 10.10.20.0/24⁩ فيه PC4 10.10.20.1 وPC5 10.10.20.2 وPC6 10.10.20.3 على المفتاح SW 3؛ VLAN 30 ⁦net 10.10.30.0/24⁩ فيه WEB SERVER 10.10.30.100 على المفتاح SW 4.",
               "origin": "book",
-              "src": "/learning-assets/791381b/dcb5f3dc28e9c006.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/7486f17049a76f4b.png"
             },
             {
               "id": "m08-l04-p02-b03",
