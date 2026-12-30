@@ -25,11 +25,14 @@ describe("NET6b — the worksheet is loaded when a page has one", () => {
     expect(await screen.findByRole("combobox")).toBeTruthy();
     expect(screen.queryByText("جارٍ تحميل التمرين…")).toBeNull();
   });
-  it("a load that fails says so in the exercise's place and leaves the page", async () => {
-    vi.doMock("./PracticeTableView", () => { throw new Error("offline"); });
+  it("a load that fails says so in the exercise's place, leaves the page, and never reloads it", async () => {
+    vi.doMock("./PracticeTableView", () => { throw new TypeError("Failed to fetch dynamically imported module: /assets/PracticeTableView-old.js"); });
+    const reload = vi.spyOn(window.location, "reload").mockImplementation(() => {});
     await open();
     expect((await screen.findByRole("alert")).textContent).toContain("تعذّر تحميل التمرين");
     expect(screen.getByText("نصّ الصفحة")).toBeTruthy();
+    expect(reload).not.toHaveBeenCalled();   // a dropped connection must not cost the learner the open page
+    reload.mockRestore();
   });
   it("the Reader never imports it statically", () => {
     for (const f of ["LearningPageRenderer.tsx", "PracticeBlockView.tsx", "LearningReader.tsx"]) expect(readFileSync("src/learning/reader/" + f, "utf8"), f).not.toMatch(/^import[^\n]*PracticeTableView"/m);
