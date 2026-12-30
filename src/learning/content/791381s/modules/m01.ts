@@ -368,9 +368,9 @@ const m01: ContentModule = {
               id: "m01-l02-p01-q13", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
                 kind: "ordering", prompt: "رتّب أنواع الشبكات من الأصغر إلى الأكبر:",
-                items: [{ id: "wan", text: "WAN · شبكة واسعة" }, { id: "pan", text: "PAN · شبكة شخصية" }, { id: "man", text: "MAN · شبكة المدينة" }, { id: "lan", text: "LAN · شبكة محلية" }],
-                order: ["pan", "lan", "man", "wan"],
-                feedback: { explanation: "PAN الأصغر ‏←‏ LAN ‏←‏ MAN ‏←‏ WAN الأكبر (العالم كله): الفرق بين الأنواع هو الحجم والمسافة." },
+                items: [{ id: "wan", text: "WAN · شبكة واسعة" }, { id: "pan", text: "PAN · شبكة شخصية" }, { id: "lan", text: "LAN · شبكة محلية" }],
+                order: ["pan", "lan", "wan"],
+                feedback: { explanation: "PAN الأصغر ‏←‏ LAN ‏←‏ WAN الأكبر (العالم كله): الفرق بين الأنواع هو الحجم والمسافة." },
               },
             },
             {

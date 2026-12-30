@@ -198,7 +198,7 @@ const m04: ContentModule = {
               },
             },
             {
-              id: "m04-l01-p03-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "في الامتحان قد يُكتب جزء الجهاز بكلمة " }, { text: "host", style: "strong" }, { text: "، وعنوان الشبكة باسم «معرّف الشبكة» (Network ID). مثال: ما الجزء host في " }, { text: "192.168.7.200/24", style: "code" }, { text: " بالثنائي؟ القناع \u2066/24\u2069، إذن الجزء host هو القسم الأخير فقط: 200 = 128 + 64 + 8 = " }, { text: "11001000", style: "code" }, { text: "." }],
+              id: "m04-l01-p03-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "في الامتحان قد يُكتب جزء الجهاز بكلمة " }, { text: "host", style: "strong" }, { text: "، وعنوان الشبكة باسم «معرّف الشبكة» (Network ID). مثال: ما الجزء host في " }, { text: "192.168.7.200/24", style: "code" }, { text: " بالثنائي؟ القناع \u2066/24\u2069، إذن الجزء host هو القسم الأخير فقط: " }, { text: "200 = 128 + 64 + 8", style: "code" }, { text: "، أي " }, { text: "11001000", style: "code" }, { text: "." }],
             },
           ],
         },

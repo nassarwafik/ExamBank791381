@@ -293,7 +293,7 @@ const m16: ContentModule = {
               ].join("\n"),
             },
             {
-              id: "m16-l01-p05-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "هكذا نقرأ مخرج " }, { text: "show vlan brief", style: "code" }, { text: ": الرقم، ثم الاسم، ثم الحالة، ثم المنافذ التابعة." }],
+              id: "m16-l01-p05-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "هكذا نقرأ مخرج " }, { text: "show vlan brief", style: "code" }, { text: ": الرقم، ثم الاسم، ثم الحالة، ثم المنافذ التابعة. المثال مختصر: المنافذ من 13 تظهر أيضًا مع VLAN 1." }],
             },
             {
               // ENRICHMENT: CLI simulation — the page's «مثال: منفذ واحد فقط» box (interface f0/1 → mode access → access vlan 10)

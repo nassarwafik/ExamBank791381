@@ -290,7 +290,7 @@ const m28: ContentModule = {
               id: "m28-l01-p04-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "cli", dir: "ltr", code: [
                 "R1# show ip ospf neighbor",
                 "Neighbor ID  Pri  State    Address",
-                "2.2.2.2        1  FULL/DR  10.0.0.2",
+                "192.168.2.1    1  FULL/DR  10.0.0.2",
               ].join("\n"),
             },
             {

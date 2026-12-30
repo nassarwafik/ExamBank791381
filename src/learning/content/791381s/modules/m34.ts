@@ -570,7 +570,7 @@ const m34: ContentModule = {
             {
               id: "m34-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
                 { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l07-p05" },
-                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l03-p05" },
+                { id: "i2", text: [{ text: "أوامر عنوان السويتش (SVI)" }], pageId: "791381s-m40-l03-p05" },
                 { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l02-p04" },
                 { id: "i4", text: [{ text: "اقرأ الرسم: من هو Root Bridge؟" }], pageId: "791381s-m41-l08-p02" },
                 { id: "i5", text: [{ text: "أين الخطأ؟ السويتش" }], pageId: "791381s-m41-l03-p01" },
