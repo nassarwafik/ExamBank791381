@@ -141,6 +141,17 @@ describe("ACLs and NAT", () => {
     expect(pingOk(lab, "pc1", "192.168.2.80")).toBe(false);
     expect(out(run(lab, [{ type: "host.browse", deviceId: "pc1", url: "http://192.168.2.80" }]), "pc1")).toMatch(/HTTP\/1\.1 200 OK/);
   });
+  it("an inbound ACL also filters what is sent to the router's own address, near or far, and an outbound one does not", () => {
+    const deny = ["access-list 1 deny host 192.168.1.10", "access-list 1 permit any"];
+    const near = run(routed(), cli("r1", ...deny, "interface g0/0", "ip access-group 1 in"));
+    expect(pingOk(near, "pc1", "192.168.1.1")).toBe(false);                  // the gateway itself, on the PC's own subnet
+    const far = run(routed(), cli("r2", ...deny, "interface s0/0/0", "ip access-group 1 in"));
+    expect(pingOk(far, "pc1", "192.168.1.1")).toBe(true);
+    expect(pingOk(far, "pc1", "10.0.0.2")).toBe(false);                     // R2's own address, reached over R1
+    const outward = run(routed(), cli("r1", ...deny, "interface s0/0/0", "ip access-group 1 out"));
+    expect(pingOk(outward, "pc1", "192.168.1.1")).toBe(true);
+    expect(pingOk(outward, "pc1", "10.0.0.2")).toBe(false);
+  });
   it("PAT: the inside LAN reaches a network that has no route back to it, translated to R1's serial address", () => {
     const base = run(wan(), cli("r1", "ip route 0.0.0.0 0.0.0.0 10.0.0.2"));
     expect(pingOk(base, "pc1", "192.168.2.10")).toBe(false);                 // R2 has no route back to 192.168.1.0/24

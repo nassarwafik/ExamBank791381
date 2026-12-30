@@ -226,6 +226,7 @@ function aclAllows(entries, pkt) {
     return false;
 }
 const aclOn = (lr, iface, dir) => { const n = lr?.ifAcl[iface]?.[dir]; return n === undefined ? undefined : lr.acls[n] ?? undefined; };
+const refusedAt = (net, t, pkt) => kindOf(net, t.dev) === "router" && !aclAllows(aclOn(labRouter(net, t.dev), t.iface, "in"), pkt);
 const MAX_HOPS = 16;
 function routerHop(net, router, ingress, pkt, nat, routers, hops, gateway) {
     let at = router, inIf = ingress;
@@ -283,6 +284,8 @@ function routerHop(net, router, ingress, pkt, nat, routers, hops, gateway) {
         if (!t)
             return fail("DESTINATION_UNREACHABLE");
         const natHere = kindOf(net, t.dev) === "router" && !!labRouter(net, t.dev)?.nat.outside.includes(t.iface) && (nat.get(t.dev)?.has(pkt.dst) || labRouter(net, t.dev).nat.statics.some(x => x.global === pkt.dst));
+        if (nextHop === pkt.dst && !natHere && refusedAt(net, t, pkt))
+            return fail("ACL_DENIED");
         if (nextHop === pkt.dst && !natHere)
             return { ok: true, target: t, routers, hops, pkt, ...(gateway ? { gateway } : {}) };
         if (kindOf(net, t.dev) !== "router")
@@ -304,7 +307,11 @@ function leg(net, from, pkt, nat) {
         return routerHop(net, from.dev, null, pkt, nat, [], []);
     if ((0, net2Common_1.sameSubnet)(src.ip, pkt.dst, src.mask)) {
         const t = (0, net2Network_1.arpResolve)(net, from, pkt.dst);
-        return t ? { ok: true, target: t, routers: [], hops: [], pkt } : { ok: false, reason: "DESTINATION_UNREACHABLE", routers: [], hops: [] };
+        if (!t)
+            return { ok: false, reason: "DESTINATION_UNREACHABLE", routers: [], hops: [] };
+        if (refusedAt(net, t, pkt))
+            return { ok: false, reason: "ACL_DENIED", routers: [], hops: [] };
+        return { ok: true, target: t, routers: [], hops: [], pkt };
     }
     const gw = src.gateway;
     if (!gw)

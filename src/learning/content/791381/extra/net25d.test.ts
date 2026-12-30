@@ -284,7 +284,7 @@ describe("NET2 (d) — the experiments on the build exercises give what the text
   });
   it("m30 access lists: the place, the missing permit and the order of the lines", () => {
     const near = (as: Action[]) => swap("ip access-group 1 out", "ip access-group 1 in")(as).map((a, i, l) => (a.command === "interface g0/1" && l[i + 1]?.command === "ip access-group 1 in" ? { ...a, command: "interface g0/0" } : a));
-    expect(failed("m30-l02-p01-build-acl-standard", near)).toEqual([]);
+    expect(failed("m30-l02-p01-build-acl-standard", near)).toEqual(["gw2"]);
     expect(failed("m30-l02-p01-build-acl-standard", swap("access-list 1 permit any", null))).toEqual(["pc1"]);
     const reversed = (as: Action[]) => { const deny = as.findIndex(a => a.command?.startsWith("access-list 100 deny")); const out = [...as]; [out[deny], out[deny + 1]] = [out[deny + 1], out[deny]]; return out; };
     expect(failed("m30-l02-p02-build-acl-extended", reversed)).toEqual(["noping", "noping2"]);
