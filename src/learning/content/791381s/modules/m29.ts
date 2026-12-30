@@ -85,6 +85,9 @@ const m29: ContentModule = {
               ],
             },
             {
+              id: "m29-l01-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للمعرفة: نشرت Cisco وصف EIGRP سنة 2016، لكنه ما زال يُستعمل غالبًا على أجهزتها. في الامتحان نكتب: EIGRP من Cisco." }],
+            },
+            {
               id: "m29-l01-p01-v-eigrp", type: "visual", origin: "teacher-enrichment",
               visualId: "791381/m27/eigrp-metric-adaptation", motion: false,
               source: src(87),
@@ -321,6 +324,9 @@ const m29: ContentModule = {
               headers: ["الرمز", "C", "S", "R", "O", "D"],
               rows: [["احفظ", "متصلة", "ثابت", "RIP", "OSPF", "EIGRP"]],
             },
+            {
+              id: "m29-l01-p05-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "إذا ناسب الهدف أكثر من سطر، يختار الراوتر السطر صاحب القناع الأطول. مثال: \u2066/24\u2069 يفوز على \u2066/0\u2069." }],
+            },
           ],
         },
       ],
@@ -383,7 +389,7 @@ const m29: ContentModule = {
                   { id: "lan", text: "network 192.168.2.0" },
                 ],
                 order: ["as", "lan", "link"],
-                feedback: { explanation: "صندوق R2: ① router eigrp 100 (نفس رقم AS)، ② network 192.168.2.0 (شبكة R2)، ③ network 10.0.0.0 (الشبكة المشتركة)." },
+                feedback: { explanation: "صندوق R2: ① router eigrp 100 (نفس رقم AS)، ② network 192.168.2.0 (شبكة R2)، ③ network 10.0.0.0 (الشبكة المشتركة). في الراوتر الحقيقي يأتي router eigrp أولًا، وترتيب سطري network لا يغيّر النتيجة." },
               },
             },
             {
@@ -446,6 +452,15 @@ const m29: ContentModule = {
               },
             },
             { id: "m29-l02-p01-lib-t23", type: "library-training", origin: "teacher-enrichment", trainingId: "T23", label: "تدريب 23", requiredModuleId: "791381s-m29" },
+            {
+              id: "m29-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l06-p04" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l05-p03" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l04-p01" },
+                { id: "i4", text: [{ text: "مختبر: ابنِ الشبكة بنفسك" }], pageId: "791381s-m38-l01-p03" },
+                { id: "i5", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p05" },
+              ],
+            },
           ],
         },
       ],

@@ -32,8 +32,7 @@ export default function VlanAccessTrunk({ ariaLabel, className }: LearningVisual
       <g data-link="trunk">
         <line className="eb-visual-link is-strong" x1="224" y1="66" x2="288" y2="66" strokeWidth="4" />
         <text className="eb-visual-token" x="256" y="58" textAnchor="middle" fontSize="11">g0/1</text>
-        <text className="eb-visual-part-label" x="256" y="90" textAnchor="middle">Trunk</text>
-        <text className="eb-visual-meta" x="256" y="106" textAnchor="middle">‏كل الـ VLANs</text>
+        <text className="eb-visual-meta" x="256" y="90" textAnchor="middle">‏كل الـ VLANs</text>
       </g>
 
       {/* Switch-2 */}

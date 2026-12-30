@@ -94,6 +94,12 @@ const m20: ContentModule = {
               id: "m20-l01-p01-example", type: "callout", origin: "book", kind: "tip", title: "مثال",
               spans: [{ text: "نضع خادم موقع المدرسة في DMZ، وليس داخل شبكة الموظفين. هكذا يستطيع الجميع فتح الموقع، وتبقى ملفات الموظفين محمية." }],
             },
+            {
+              id: "m20-l01-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للتطبيق: في الوحدة 37 تمرين «خادم ويب في المنطقة العازلة DMZ». تبنيه بنفسك، والمختبر يفحصه." }],
+            },
+            {
+              id: "m20-l01-p01-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "جدار الحماية (Firewall) يفحص البيانات، ويسمح بها أو يمنعها حسب قواعد. الأول يسمح للزائر بالوصول إلى خوادم DMZ فقط. الثاني يمنعه من دخول الشبكة الداخلية." }],
+            },
           ],
         },
         {
@@ -427,10 +433,10 @@ const m20: ContentModule = {
               id: "m20-l02-p01-q08", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
                 kind: "wordBank", prompt: "أكمل نقاط SSID من مخزن الكلمات:",
-                segments: ["SSID هو ", { blank: "b1" }, " الشبكة اللاسلكية. يبثّه الراوتر أو ", { blank: "b2" }, " حتى تكون الشبكة مرئية. يمكن إخفاؤه لزيادة الحماية، لكن ", { blank: "b3" }, " تبقى الأهم."],
+                segments: ["SSID هو ", { blank: "b1" }, " الشبكة اللاسلكية. يبثّه الراوتر أو ", { blank: "b2" }, " حتى تكون الشبكة مرئية. إخفاؤه لا يمنع الدخول، والحماية الحقيقية هي WPA2 أو WPA3 مع ", { blank: "b3" }, " القوية."],
                 bank: ["كلمة المرور", "اسم", "جدار الحماية", "نقطة الوصول", "عنوان IP"],
                 answers: { b1: "اسم", b2: "نقطة الوصول", b3: "كلمة المرور" },
-                feedback: { explanation: "SSID هو اسم الشبكة اللاسلكية. يبثّه الراوتر أو نقطة الوصول (Access Point) حتى تكون الشبكة مرئية. يمكن إخفاؤه لزيادة الحماية، لكن كلمة المرور تبقى الأهم." },
+                feedback: { explanation: "SSID هو اسم الشبكة اللاسلكية، ويبثّه الراوتر أو نقطة الوصول (Access Point). إخفاء الاسم يجعل الشبكة أقل ظهورًا فقط. الحماية تأتي من WPA2 أو WPA3 مع كلمة مرور قوية." },
               },
             },
             {
@@ -465,6 +471,15 @@ const m20: ContentModule = {
             {
               id: "m20-l02-p01-q12", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: { kind: "trueFalse", prompt: "يمكن ترك شبكة Wi-Fi مفتوحة بدون كلمة مرور إذا كان SSID مخفيًا.", answer: false, feedback: { explanation: "القاعدة: لا تترك شبكة Wi-Fi مفتوحة بدون كلمة مرور أبدًا. وإخفاء SSID يخفي الاسم من القائمة فقط، ولا يمنع الدخول." } },
+            },
+            {
+              id: "m20-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l05-p01" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l08-p02" },
+                { id: "i3", text: [{ text: "مختبر: ابنِ الشبكة بنفسك" }], pageId: "791381s-m37-l03-p02" },
+                { id: "i4", text: [{ text: "أسئلة قصيرة: عناوين وأوامر وأمان" }], pageId: "791381s-m41-l08-p04" },
+                { id: "i5", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p04" },
+              ],
             },
           ],
         },

@@ -182,6 +182,9 @@ const m27: ContentModule = {
               id: "m27-l01-p03-when", type: "callout", origin: "book", kind: "summary", title: "متى نستعمل Static؟",
               spans: [{ text: "في " }, { text: "الشبكات الصغيرة الثابتة", style: "strong" }, { text: " التي لا تتغيّر كثيرًا." }],
             },
+            {
+              id: "m27-l01-p03-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "المسار الافتراضي، لكل شبكة غير معروفة: " }, { text: "ip route 0.0.0.0 0.0.0.0 10.0.0.2", style: "code" }, { text: ". للتطبيق: في الوحدة 38 تمرين «ثلاثة راوترات — توجيه ثابت ومسار افتراضي»." }],
+            },
           ],
         },
         {
@@ -249,7 +252,7 @@ const m27: ContentModule = {
             },
             {
               id: "m27-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "كلما زادت سرعة الخط " }, { text: "صغرت", style: "strong" }, { text: " الكلفة (Cost)، والأصغر أفضل. إذن يختار OSPF الخط الأسرع." }],
+              spans: [{ text: "كلما زادت سرعة الخط " }, { text: "صغرت", style: "strong" }, { text: " كلفته (Cost). يجمع OSPF كلفة كل الخطوط في الطريق، ويختار الطريق ذا المجموع " }, { text: "الأصغر", style: "strong" }, { text: ". مثال: طريق كلفته 1 + 1 أفضل من خط واحد كلفته 64." }],
             },
           ],
         },
@@ -436,6 +439,15 @@ const m27: ContentModule = {
                 options: [{ id: "a", text: "OSPF، لأن AD له 110 وهو الأكبر" }, { id: "b", text: "EIGRP، لأن AD له 90 وهو الأصغر", correct: true }, { id: "c", text: "يختار الاثنين معًا" }],
                 feedback: { explanation: "إذا عرف الراوتر نفس الشبكة من مصدرين مختلفين (مثلًا من OSPF ومن EIGRP)، يختار المصدر صاحب AD الأصغر: EIGRP 90 أصغر من OSPF 110." },
               },
+            },
+            {
+              id: "m27-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l06-p02" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l05-p01" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l07-p03" },
+                { id: "i4", text: [{ text: "مختبر: ابنِ الشبكة بنفسك" }], pageId: "791381s-m38-l01-p01" },
+                { id: "i5", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p05" },
+              ],
             },
           ],
         },
