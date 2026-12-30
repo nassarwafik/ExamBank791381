@@ -30,7 +30,7 @@ export default function SshVsTelnet({ reducedMotion, ...svg }: LearningVisualPro
     );
   };
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 240">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 240">
       {row(0, "SSH", "قناة مشفّرة", "x7#Q!9vK2@", true)}
       <Wire c="divider" x1={4} y1={117} x2={376} y2={117} />
       {row(124, "Telnet", "نص صريح مكشوف", "password: 1234", false)}

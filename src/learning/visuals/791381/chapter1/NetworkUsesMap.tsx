@@ -16,7 +16,7 @@ const HUB = { x: 190, y: 120 };
 
 export default function NetworkUsesMap({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 240">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 240">
       {USES.map((u, i) => (
         <Wire key={"sp" + i} x1={HUB.x} y1={HUB.y} x2={u.x} y2={u.y} />
       ))}

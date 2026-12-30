@@ -9,7 +9,7 @@ import { Box, Cell, End, Frame, Wire, Mid, Start } from "../../kit";
 const DOWNLINKS: [string, number][] = [["F0/22", 60], ["F0/23", 180], ["F0/24", 300]];
 export default function Sw6RouterTrunk(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 232">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 232">
       <g data-node="router">
         <Cell c="router" x={122} y={4} w={116} h={36} r={7} t="node-label is-inverse" s={14}>الراوتر</Cell>
       </g>

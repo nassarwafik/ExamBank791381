@@ -21,7 +21,7 @@ const lane = (id: string, y: number, dash?: string) => (
 );
 export default function MetroVlanSummary(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
       <Mid x={180} y={14} s={14}>‏ألياف Metro-Ethernet</Mid>
       <g data-infra="metro-ethernet">
         <Box c="seg is-v6" x={60} y={32} w={240} h={110} r={16} style={{ strokeWidth: 2.5 }} />

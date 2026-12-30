@@ -9,7 +9,7 @@ import { Base, Box, Cell, End, Frame, Group, Wire, Mid, Show, Start, Stroke, Tit
 const STEPS = [{ x: 64, y: 166 }, { x: 96, y: 74 }, { x: 284, y: 74 }, { x: 316, y: 166 }];
 export default function InterVlanFlow({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 252">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 252">
       <Title>‏رحلة الحزمة من VLAN 10 إلى VLAN 20</Title>
       <Wire x1={190} y1={86} x2={190} y2={126} style={{ strokeWidth: 6 }} />
       <End x={178} y={107}>Tag 10 ↑</End>

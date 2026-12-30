@@ -10,7 +10,7 @@ import { Box, Frame, Wire, Mid, Stroke, Tip } from "../../kit";
 const AREAS: [string, string][] = [["console", "Console"], ["vty", "VTY"], ["enable", "Enable"]];
 export default function DeviceSecurityLayers(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
       {AREAS.map(([key, label], i) => {
         const x = 58 + i * 122;
         return (

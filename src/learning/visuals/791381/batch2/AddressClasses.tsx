@@ -17,7 +17,7 @@ const BANDS = [
 
 export default function AddressClasses({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 186">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 186">
       <Base c="caption-svg" x={190} y={20} s={14}>ننظر إلى الرقم الأول من اليسار فقط</Base>
       {/* the example address: its first octet stands over its place on the line */}
       <Txt c="token" x={px(172) + 16} y={54} textAnchor="end" s={17}>172</Txt>

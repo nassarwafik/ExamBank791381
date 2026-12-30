@@ -11,7 +11,7 @@ import { Base, Box, Cell, End, Fade, Frame, Group, Wire, Msg, Stroke } from "../
 const Y = 62;
 export default function SecureTwoPillars({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 190">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 190">
       {/* pillar 1 — protected/encrypted channel band */}
       <Base x={190} y={26} s={15}>قناة مشفّرة</Base>
       <Box data-encrypted="1" c="seg is-v4" x={76} y={Y - 20} w={228} h={40} r={6} style={{ strokeWidth: 2.5 }} />

@@ -12,7 +12,7 @@ const CMDS = [["interface vlan 10"], ["ip address 192.168.10.254", "255.255.255.
 const CMD_Y = [96, 118, 156];
 export default function SviInterface({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 232">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 232">
       <Title>‏SVI: واجهة منطقية داخل السويتش</Title>
       <g data-vlan="10">
         <Box c="zone" x={8} y={34} w={86} h={162} r={12} />

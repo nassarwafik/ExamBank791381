@@ -38,7 +38,7 @@ const section = (y: number, attr: "data-cmd" | "data-show", where: string, tag: 
 );
 export default function TroubleshootingCommandMap(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 362">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 362">
       {section(2, "data-cmd", "على الحاسوب", "CMD", "eb-visual-router", CMD)}
       {section(184, "data-show", "على السويتش أو الراوتر", "Show", "eb-visual-server", SHOW)}
     </Frame>

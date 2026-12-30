@@ -12,7 +12,7 @@ const px = (i: number) => 21 + Math.floor((i - 1) / 2) * 23.5;
 const py = (i: number) => (i % 2 ? 54 : 80);
 export default function SwitchPortsMap({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 212">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 212">
       <Title>‏واجهة السويتش من الأمام: لكل منفذ اسم</Title>
       <Box c="switch-box" x={12} y={46} w={356} h={62} />
       {Array.from({ length: 24 }, (_, k) => k + 1).map(i => (

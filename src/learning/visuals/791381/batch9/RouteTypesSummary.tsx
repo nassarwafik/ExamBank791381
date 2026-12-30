@@ -19,7 +19,7 @@ const PARTS: [string, string, number, number][] = [
 ];
 export default function RouteTypesSummary(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 210">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 210">
       {TYPES.map(([k, a, b], i) => {
         const x = 4 + i * 119;
         return (

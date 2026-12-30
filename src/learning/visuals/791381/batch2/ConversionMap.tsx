@@ -22,7 +22,7 @@ export default function ConversionMap({ reducedMotion, ...svg }: LearningVisualP
     <Txt key={l} c="caption-svg" x={x} y={y + k * 18} textAnchor={anchor} s={13.5}>{l}</Txt>
   ));
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 220">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 220">
       <Link d={both(DEC, BIN)} />
       <Link d={both(HEX, BIN)} />
       <Wire c="ring" x1={DEC.x + 42} y1={DEC.y} x2={HEX.x - 42} y2={HEX.y} style={{ stroke: "var(--eb-muted)" }} />

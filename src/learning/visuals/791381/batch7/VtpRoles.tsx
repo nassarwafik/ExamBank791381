@@ -10,7 +10,7 @@ import { Base, Box, Frame, Wire, Mid, Tip, Txt } from "../../kit";
 const CLIENTS = [{ x: 80, from: 140, deg: 137 }, { x: 280, from: 220, deg: 43 }];
 export default function VtpRoles(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 204">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 204">
       <Base c="token" x={180} y={16} s={13}>VTP = VLAN Trunking Protocol</Base>
       <Base c="caption-svg" x={180} y={36}>‏بروتوكول من Cisco لإدارة VLAN على عدة سويتشات</Base>
 

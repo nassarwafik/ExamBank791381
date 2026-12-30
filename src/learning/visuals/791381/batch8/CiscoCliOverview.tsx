@@ -14,7 +14,7 @@ const IDEAS = [
 ];
 export default function CiscoCliOverview(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
       <g data-node="cli">
         <Box c="seg is-v4" x={4} y={6} w={116} h={56} />
         <Mid x={62} y={25} s={16}>CLI</Mid>

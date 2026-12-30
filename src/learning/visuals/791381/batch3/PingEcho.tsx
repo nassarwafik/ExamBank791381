@@ -14,7 +14,7 @@ export default function PingEcho({ reducedMotion, ...svg }: LearningVisualProps)
     </g>
   );
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 168">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 168">
       <Base c="row-label" x={190} y={22} s={17}>ping</Base>
       {/* request leg (top) and reply leg (bottom), each with its own direction */}
       <Base c="caption-svg" x={190} y={48} s={14}>طلب Echo Request</Base>

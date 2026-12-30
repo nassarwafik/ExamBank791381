@@ -9,7 +9,7 @@ import { Cell, Frame, Wire, Mid, Stroke } from "../../kit";
 const DEVICES: [string, number][] = [["هاتف", 40], ["حاسوب", 84], ["لوحي", 128]];
 export default function AccessPointBridge(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
       <Mid x={308} y={11}>الأجهزة</Mid>
       <g data-leg="wired">
         <Wire x1={86} y1={84} x2={142} y2={84} style={{ strokeWidth: 5 }} />

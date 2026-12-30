@@ -13,7 +13,7 @@ const LINKS = [
 ];
 export default function VtpPropagation({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 232">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 232">
       <Title>‏VTP: نعرّف VLAN مرّة واحدة</Title>
       <g data-role="server">
         <Box c="server" x={110} y={32} w={160} h={46} r={7} />
