@@ -19,7 +19,7 @@ const say = (text: string) => isolateLtr(text, LTR);
  */
 type Speed = "slow" | "normal" | "fast";
 const SPEEDS: [Speed, string][] = [["slow", "بطيء"], ["normal", "عادي"], ["fast", "سريع"]];
-/** A step of the network is read, not only seen: three times a program step's pace. */
+/** A step of the network is read, not only seen: eight times a program step's pace. */
 const stepMs = (s: Speed) => PLAY_SPEEDS[s] * 8;
 type Run = { epoch: number; scenario: number; at: number; playing: boolean; asked: boolean; chosen: number | null; answers: ReadonlyMap<string, boolean> };
 const begin = (epoch: number, scenario = 0, answers: Run["answers"] = new Map()): Run => ({ epoch, scenario, at: -1, playing: false, asked: false, chosen: null, answers });
