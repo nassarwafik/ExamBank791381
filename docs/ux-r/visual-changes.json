@@ -2645,6 +2645,16 @@
       "page": "project-profile",
       "viewport": "all",
       "reason": "Project notices PN1 (owner request 2026-12-18) — the student profile's head gains «ذكّر بالمشروع» (this student's reminder) before the previous / next student navigation; nothing else on the page moves."
+    },
+    {
+      "page": "learning",
+      "viewport": "all",
+      "reason": "BNET5 (docs/enterprise-bnet-excellence.md §4) — the book «791381 حلول امتحانات بجروت» (791381b) gains one section, «تدريب حسب النمط» (m12), so the section count on its card is one higher; only that number changes, nothing on the page moves."
+    },
+    {
+      "page": "learning-search",
+      "viewport": "all",
+      "reason": "BNET5 (docs/enterprise-bnet-excellence.md §4) — the pages of 791381b are also found by their topic, and its new module m12 «تدريب حسب النمط» has VLAN pages: the search for «VLAN» lists 90 results instead of 75, all the new ones in 791381b, whose page totals grow, and the book's card counts one more section; the result list is taller, nothing else on the page moves."
     }
   ]
 }
