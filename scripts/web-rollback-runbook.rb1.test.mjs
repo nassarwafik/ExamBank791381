@@ -54,6 +54,10 @@ describe("the web rollback runbook", () => {
 
   it("names the off switches as the first resort and the storage-shape check", () => {
     for (const s of ["`MEMBER_INDEX_READS`", "`MEMBER_INDEX_MAINTENANCE`", "`CODING_RUNNER_ENABLED=false`", "scripts/lib/restore-verify/inventory.mjs", "**التراجع لا يلمس البيانات.**"]) expect(doc, s).toContain(s);
+    // Review Fix 1 (L-3, L-4): each switch's exact meaning (unset = ON for the Runner), the index repair before trusting reads again,
+    // the revert's conflicts and re-merge trap, and option B's wider shape diff.
+    for (const s of ["**غيابه = مفعّل**", "docs/enterprise-h1-4-index-reads.md", "`git revert <إيداع-العكس>`", "**تعارض العكس:**", "git diff <إيداع-سليم>..origin/main", "**حالة المتصفح:**", "**انزياح في أدوات البناء**"]) expect(doc, s).toContain(s);
+    expect(doc).not.toContain("كل قيمة غير القيمة المفعِّلة");
   });
 
   it("keeps the verification: health, the drill tool and its production refusal, and the DR1 tool", () => {

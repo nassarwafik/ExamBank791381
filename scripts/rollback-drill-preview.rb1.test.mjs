@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { checkTarget, DrillRefused, entryAssets, fingerprint, readLiveBuild, readLocalBuild, main, previewHostPattern, cleanMarker, DRILL_PATHS } from "./rollback-drill-preview.mjs";
 import { DEFAULT_PRODUCTION_BASE_URL } from "./production-health-check.mjs";
 
@@ -44,10 +45,13 @@ describe("the target: a pull request preview of this app, never production", () 
     expect(() => checkTarget("http://localhost:4173", { env: { PRODUCTION_BASE_URL: "http://localhost:9999" } })).toThrow(/production/);
   });
   it("refuses every host that is not a PR preview of this app, http previews and URLs with credentials", () => {
-    for (const u of ["https://example.org", "https://white-grass-0ce642c10.centralus.7.azurestaticapps.net", "https://other-app-12.centralus.7.azurestaticapps.net", "https://white-grass-0ce642c10-12.centralus.7.azurestaticapps.net.evil.example", "http://white-grass-0ce642c10-12.centralus.7.azurestaticapps.net", "https://u:p@white-grass-0ce642c10-12.centralus.7.azurestaticapps.net", "not a url"]) {
+    for (const u of ["https://example.org", "https://white-grass-0ce642c10.centralus.7.azurestaticapps.net", "https://other-app-12.centralus.7.azurestaticapps.net", "https://white-grass-0ce642c10-12.centralus.7.azurestaticapps.net.evil.example", "https://evil-white-grass-0ce642c10-12.centralus.7.azurestaticapps.net", "https://xwhite-grass-0ce642c10-12.centralus.7.azurestaticapps.net", "http://white-grass-0ce642c10-12.centralus.7.azurestaticapps.net", "https://u:p@white-grass-0ce642c10-12.centralus.7.azurestaticapps.net", "not a url"]) {
       expect(() => checkTarget(u), u).toThrow(DrillRefused);
     }
     expect(previewHostPattern().test("white-grass-0ce642c10.7.azurestaticapps.net")).toBe(false);
+    // Review Fix 1 (L-1): the pattern is anchored at both ends; another tenant's app whose name ENDS with this app's label is refused.
+    expect(previewHostPattern().source.startsWith("^")).toBe(true);
+    expect(previewHostPattern().test("evil-white-grass-0ce642c10-12.centralus.7.azurestaticapps.net")).toBe(false);
   });
   it("the production host is the one the production deploy workflow is named after", () => {
     const label = new URL(DEFAULT_PRODUCTION_BASE_URL).hostname.split(".")[0];
@@ -66,6 +70,11 @@ describe("the fingerprint", () => {
     expect(xAgain).toEqual(x);
     expect(y.marker).toBe("RB1 drill marker Y");
     expect(fingerprint({ indexHtml: HTML_X.replace("aaaa1111", "dddd4444"), offlineLab: LAB, marker: null }).buildId).not.toBe(x.buildId);
+    // Review Fix 1 (L-1): only the offline lab pack list changes (e.g. the C# lab rebuilt with a newer .NET patch) → another build.
+    const labOnly = fingerprint({ indexHtml: HTML_X, offlineLab: LAB.replace("cccc3333", "eeee5555"), marker: null });
+    expect(labOnly.buildId).not.toBe(x.buildId);
+    expect(labOnly.offlineLabSha256).not.toBe(x.offlineLabSha256);
+    expect(fingerprint({ indexHtml: HTML_X, offlineLab: null, marker: null }).buildId).not.toBe(x.buildId);
   });
   it("refuses a page that is not the app shell or names no entry file", () => {
     expect(() => fingerprint({ indexHtml: "<html>maintenance</html>" })).toThrow(/app shell/);
@@ -131,5 +140,58 @@ describe("the script's shape", () => {
     const src = fs.readFileSync(path.join(repo, "scripts/rollback-drill-preview.mjs"), "utf8");
     expect(src).not.toMatch(/process\.env\.[A-Z_]+/);
     expect(src).not.toMatch(/writeFile|appendFile|unlink|rmSync|mkdir|method:\s*"(POST|PUT|PATCH|DELETE)"/);
+  });
+});
+
+describe("run directly from any folder (Review Fix 1, M-1)", () => {
+  // The CLI once compared a percent-encoded URL path with the raw argv path: from a folder with a space, Arabic letters or a symlink it
+  // did nothing and exited 0 (a false MATCH with --expect). These runs copy the script to such folders and spawn it for real.
+  const copyTo = root => {
+    const dir = path.join(root, "مجلد تمرين التراجع", "scripts");
+    fs.mkdirSync(dir, { recursive: true });
+    for (const f of ["rollback-drill-preview.mjs", "production-health-check.mjs"]) fs.copyFileSync(path.join(repo, "scripts", f), path.join(dir, f));
+    const dist = path.join(root, "بناء محلي", "dist");
+    fs.mkdirSync(dist, { recursive: true });
+    fs.writeFileSync(path.join(dist, "index.html"), HTML_X);
+    fs.writeFileSync(path.join(dist, "offline-lab.json"), LAB);
+    return { script: path.join(dir, "rollback-drill-preview.mjs"), dist };
+  };
+  const run = (args, opts = {}) => spawnSync(process.execPath, args, { encoding: "utf8", timeout: 30000, env: { PATH: process.env.PATH }, ...opts });
+
+  it("from a folder whose name has a space and Arabic letters: it runs, prints its result and its exit code is real", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "rb1 run "));
+    try {
+      const { script, dist } = copyTo(root);
+      const ok = run([script, "--dist", dist]);
+      expect(ok.status, ok.stderr).toBe(0);
+      expect(ok.stdout).toMatch(/^buildId: +[0-9a-f]{16}$/m);
+      const id = /^buildId: +([0-9a-f]{16})$/m.exec(ok.stdout)[1];
+      const match = run([script, "--dist", dist, "--expect", id]);
+      expect([match.status, /MATCH/.test(match.stdout)]).toEqual([0, true]);
+      const differs = run([script, "--dist", dist, "--expect", "0123456789abcdef"]);
+      expect([differs.status, /DIFFERS/.test(differs.stdout)]).toEqual([1, true]);
+      const refused = run([script, "--url", DEFAULT_PRODUCTION_BASE_URL]);
+      expect([refused.status, /production/.test(refused.stderr)]).toEqual([2, true]);
+    } finally { fs.rmSync(root, { recursive: true, force: true }); }
+  });
+
+  it("through a symlinked folder: it runs", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "rb1-link-"));
+    try {
+      const { script, dist } = copyTo(root);
+      const link = path.join(root, "link to scripts");
+      fs.symlinkSync(path.dirname(script), link, "dir");
+      const r = run([path.join(link, "rollback-drill-preview.mjs"), "--dist", dist]);
+      expect(r.status, r.stderr).toBe(0);
+      expect(r.stdout).toMatch(/^buildId: +[0-9a-f]{16}$/m);
+    } finally { fs.rmSync(root, { recursive: true, force: true }); }
+  });
+
+  it("when it cannot confirm it was run directly, it says so and never exits 0", () => {
+    // `node -e` puts the first extra argument in argv[1]: a path named like the tool that is not this file. The module is imported,
+    // its entry check fails, and the run must end non-zero with a message, never as a silent success.
+    const r = run(["--input-type=module", "-e", "await import(process.env.RB1_SCRIPT)", path.join(os.tmpdir(), "missing folder", "rollback-drill-preview.mjs"), "--dist", "x"], { env: { PATH: process.env.PATH, RB1_SCRIPT: new URL("file://" + path.join(repo, "scripts/rollback-drill-preview.mjs")).href } });
+    expect(r.status).toBe(3);
+    expect(r.stderr).toMatch(/could not confirm/);
   });
 });

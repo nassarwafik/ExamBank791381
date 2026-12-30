@@ -15,6 +15,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { DEFAULT_PRODUCTION_BASE_URL } from "./production-health-check.mjs";
 
 export const DRILL_PATHS = Object.freeze({ index: "/", offlineLab: "/offline-lab.json", marker: "/rollback-drill.txt" });
@@ -171,6 +172,20 @@ export async function main(argv, { env = process.env, fetchImpl = fetch, out = s
   return args.expect && fp.buildId !== args.expect ? 1 : 0;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
-  process.exit(await main(process.argv.slice(2)));
+// Run directly? Both sides are real file-system paths (a folder with a space, Arabic letters or a symlink compares equal), and a run that
+// cannot confirm it was invoked never ends as a silent exit 0 — with --expect, 0 means MATCH (Review Fix 1, M-1).
+const SELF = fileURLToPath(import.meta.url);
+export function invokedDirectly(argv1, self = SELF) {
+  if (!argv1) return false;
+  try { return fs.realpathSync(path.resolve(argv1)) === fs.realpathSync(self); } catch { return false; }
+}
+
+if (invokedDirectly(process.argv[1])) {
+  main(process.argv.slice(2)).then(
+    code => process.exit(code),
+    e => { console.error("rollback-drill-preview: failed: " + (e && e.message)); process.exit(3); }
+  );
+} else if (process.argv[1] && path.basename(process.argv[1]).startsWith("rollback-drill-preview")) {
+  console.error("rollback-drill-preview: could not confirm it was run directly (" + process.argv[1] + "); nothing was read");
+  process.exitCode = 3;
 }
