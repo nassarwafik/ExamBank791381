@@ -196,6 +196,14 @@
 /* Figure / diagram */
 .learning-reader-figure{ margin:0; display:flex; flex-direction:column; gap:var(--eb-space-1); }
 .learning-reader-image{ max-width:100%; height:auto; border-radius:var(--eb-r); }
+/* BNET4 — the drawing of a question: a button that enlarges it, the enlarged one in its own scrolling box, and the drawing again under an answer. */
+.learning-reader-zoombtn{ align-self:flex-start; display:inline-flex; align-items:center; gap:6px; min-block-size:44px; padding:0 var(--eb-space-2); border:1px solid var(--eb-border); border-radius:var(--eb-r); background:none; font:inherit; font-size:var(--eb-read-fs-small); color:var(--eb-read-accent-strong); cursor:pointer; }
+.learning-reader-zoombtn:focus-visible, .learning-reader-zoombox:focus-visible, .learning-reader-recall > summary:focus-visible{ outline:2px solid var(--eb-read-accent, currentColor); outline-offset:2px; }
+.learning-reader-zoombox{ overflow:auto; max-block-size:65vh; border-radius:var(--eb-r); }
+.learning-reader-zoombox img{ display:block; max-width:none; height:auto; }
+.learning-reader-zoomstep{ align-self:center; }
+.learning-reader-zoom .eb-button[aria-disabled="true"]{ opacity:.55; cursor:default; }
+.learning-reader-recall > summary{ min-block-size:44px; display:flex; align-items:center; cursor:pointer; font-size:var(--eb-read-fs-small); color:var(--eb-read-accent-strong); text-decoration:underline; text-underline-offset:3px; }
 .learning-reader-caption{ color:var(--eb-muted); font-size:var(--eb-read-fs-small); }
 .learning-reader-diagram-missing{ display:flex; align-items:center; gap:var(--eb-space-2); padding:var(--eb-space-4); color:var(--eb-text-secondary); background:var(--eb-surface-2); border:1px dashed var(--eb-line-2); border-radius:var(--eb-r); font-size:var(--eb-read-fs-small); }
 

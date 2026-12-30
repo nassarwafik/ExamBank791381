@@ -63,7 +63,9 @@ export const COURSE = {
 // are revision pages: the assistant points to the exam's own page, not to the question written on its pattern.
 const official = u => ({ ...u, exam: { kind: "official", source: "امتحان " + u.title + "، نموذج 791381 (الترجمة إلى العربية)" } });
 const practice = u => ({ ...u, practice: true, lessons: u.lessons.map(l => ({ ...l, pages: l.pages.map(({ from, ...p }) => ({ ...p, ...(from?.startsWith("بجروت ") ? { from } : {}), own: true, revision: true, blocks: p.blocks.map(b => (b.origin === "book" ? { ...b, origin: "teacher-enrichment" } : b)) })) })) });
-export const UNITS = withPremium([...[e2026, e2025, e2024, e2023, e2022, e2021, e2021b, e2020, e2019].map(official), ...[p1, p2].map(practice)], HELP);
+// BNET4 — every drawing of an exam can be enlarged, and shown again beside the solution
+const zoomable = units => units.map(u => ({ ...u, lessons: u.lessons.map(l => ({ ...l, pages: l.pages.map(p => ({ ...p, blocks: p.blocks.map(b => (b?._fig ? { ...b, zoom: true } : b)) })) })) }));
+export const UNITS = withPremium(zoomable([...[e2026, e2025, e2024, e2023, e2022, e2021, e2021b, e2020, e2019].map(official), ...[p1, p2].map(practice)]), HELP);
 
 /** BGB3 — the near-miss networks of the «جرّب في المختبر» exercises (lab*.mjs), judged by the course test with the real judge. */
 export const LAB_PROOFS = [...LAB2026, ...LAB2025, ...LAB2024, ...LAB2023, ...LAB2022, ...LAB2021, ...LAB2021B, ...LAB2020, ...LAB2019, ...LABP1, ...LABP2];

@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useState, type ReactNode } from "react";
 import { IconWarning, IconBook, IconSparkles, IconCheck, IconInfo } from "../../icons";
 import AddressText from "./AddressText";
 import RichTextRenderer from "./RichTextRenderer";
-import { isActivityBlock, isServerJudgedSimulation, type ContentBlock, type ContentPage, type ContentSource, type CalloutKind, type ListBlock, type UnitOpenerBlock, type LibraryTrainingBlock, type ExamItemBlock } from "../content/types";
+import { isActivityBlock, isServerJudgedSimulation, type ContentBlock, type ContentPage, type ContentSource, type CalloutKind, type DiagramBlock, type ListBlock, type UnitOpenerBlock, type LibraryTrainingBlock, type ExamItemBlock } from "../content/types";
 import type { ExamItemHost, LibraryTrainingHost } from "../training/types";
 import type { StudyHost } from "../study/types";
 import type { CodeRunAccess } from "../run/runClient";
@@ -10,6 +10,7 @@ import { studyActivityIds } from "../study/eligibility";
 import CalloutToneIcon from "../themes/CalloutToneIcon";
 import { calloutTone, type PageTheme } from "../themes/courseTheme";
 import LearningActivityHost from "../activities/LearningActivityHost";
+import type { DiagramAfterVerdictProps } from "./DiagramFigure";
 import PracticeTableView from "./PracticeTableView";
 import PracticeBlockView from "./PracticeBlockView";
 import CodeBlockView from "./CodeBlockView";
@@ -44,6 +45,8 @@ export type ActivityRenderContext = {
   bookDraftOwner?: string;
   /** The course's visual skin for this page (null/absent → the established Reader look, unchanged DOM). */
   theme?: PageTheme | null;
+  /** BNET4 — the enlargeable drawings of the page, offered again under each answer (absent: none). */
+  drawings?: readonly DiagramBlock[];
   /** A practice page's running score: each exercise reports the verdict on screen (absent elsewhere). */
   onVerdict?: (activityId: string, verdict: "right" | "wrong" | null) => void;
 };
@@ -74,6 +77,19 @@ export type ReaderPageBody =
   | { kind: "missing" }
   | { kind: "ready"; page: ContentPage };
 
+// BNET4 — loaded only for a page with an enlargeable drawing, so the Reader's first load does not grow. A failed load keeps the plain picture and the answer.
+const plainFigure = (block: DiagramBlock) => (
+  <figure className="learning-reader-figure">
+    <img className="learning-reader-image" src={block.src} alt={block.decorative ? "" : block.alt} aria-hidden={block.decorative || undefined} loading="lazy" />
+    {block.caption && <figcaption className="learning-reader-caption">{block.caption}</figcaption>}
+  </figure>
+);
+const DiagramFigure = lazy(() => import("./DiagramFigure").catch(() => ({ default: ({ block }: { block: DiagramBlock }) => plainFigure(block) })));
+const DiagramAfterVerdict = lazy(() => import("./DiagramFigure").then(m => ({ default: m.DiagramAfterVerdict }), () => ({ default: ({ children, onVerdict }: DiagramAfterVerdictProps) => <>{children(onVerdict)}</> })));
+
+/** BNET4 — the drawings the learner may enlarge (`zoom`), offered again under each answer of the page. */
+const drawingsOf = (page: ContentPage) => page.blocks.filter((b): b is DiagramBlock => b.type === "diagram" && b.zoom === true && Boolean(b.src));
+
 /**
  * Renders one interactive learning page: a manifest-derived header (title, lesson context, reader position and a
  * visually-quiet source reference) plus a body. Book content is the dominant surface; teacher-enrichment blocks
@@ -96,7 +112,7 @@ export default function LearningPageRenderer({ header, body, activity, training,
   bookPages?: ActivityRenderContext["bookPages"];
   bookDraftOwner?: string;
 }) {
-  const ctx: ActivityRenderContext = { courseId: header.courseId, registry: activity?.registry, emit: activity?.emit, training, examItems, study, codeRun, bookPages, pageId: body.kind === "ready" ? body.page.id : undefined, theme: header.theme, bookDraftOwner };
+  const ctx: ActivityRenderContext = { courseId: header.courseId, registry: activity?.registry, emit: activity?.emit, training, examItems, study, codeRun, bookPages, pageId: body.kind === "ready" ? body.page.id : undefined, drawings: body.kind === "ready" ? drawingsOf(body.page) : undefined, theme: header.theme, bookDraftOwner };
   // Undefined attributes are omitted by React, so an unthemed course renders exactly the markup it always had.
   const themeAttrs = { "data-course-theme": header.theme?.id, "data-theme-tone": header.theme?.tone };
 
@@ -445,12 +461,7 @@ function renderBlock(block: ContentBlock, ctx: ActivityRenderContext): ReactNode
       return <CodeBlockView block={block} run={ctx.codeRun && ctx.pageId ? { access: ctx.codeRun, courseId: ctx.courseId, pageId: ctx.pageId } : undefined} pageId={ctx.pageId} />;
     case "diagram":
       return block.src
-        ? (
-          <figure className="learning-reader-figure">
-            <img className="learning-reader-image" src={block.src} alt={block.decorative ? "" : block.alt} aria-hidden={block.decorative || undefined} loading="lazy" />
-            {block.caption && <figcaption className="learning-reader-caption">{block.caption}</figcaption>}
-          </figure>
-        )
+        ? (block.zoom ? <Suspense fallback={plainFigure(block)}><DiagramFigure block={block} /></Suspense> : plainFigure(block))
         : (
           <div className="learning-reader-diagram-missing" role="img" aria-label={block.alt}>
             <IconWarning size={18} aria-hidden="true" />
@@ -462,7 +473,8 @@ function renderBlock(block: ContentBlock, ctx: ActivityRenderContext): ReactNode
     case "unit-opener":
       return <UnitOpenerView block={block} />;
     case "practice": {
-      const view = <PracticeBlockView question={block.question} activityId={block.id} pageId={ctx.pageId} study={ctx.study} serverCheck={block.serverCheck === true} studyEligible={block.studyEligible !== false} reveal={block.reveal === true} onVerdict={ctx.onVerdict} />;
+      const answer = (onVerdict: ActivityRenderContext["onVerdict"]) => <PracticeBlockView question={block.question} activityId={block.id} pageId={ctx.pageId} study={ctx.study} serverCheck={block.serverCheck === true} studyEligible={block.studyEligible !== false} reveal={block.reveal === true} onVerdict={onVerdict} />;
+      const view = block.reveal && ctx.drawings?.length ? <Suspense fallback={<p className="learning-reader-status" role="status">جارٍ تحميل السؤال…</p>}><DiagramAfterVerdict blocks={ctx.drawings} onVerdict={ctx.onVerdict}>{answer}</DiagramAfterVerdict></Suspense> : answer(ctx.onVerdict);
       // 899371 P9 (plan §22): «راجع في الكتاب» — the lesson page this exercise practises, when that page is in this Reader's book.
       const target = block.reviewPageId && ctx.bookPages ? ctx.bookPages.title(block.reviewPageId) : null;
       if (!target) return view;
