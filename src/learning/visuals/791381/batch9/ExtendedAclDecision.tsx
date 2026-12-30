@@ -26,7 +26,7 @@ const outcome = (key: string, y1: number, y: number, tone: string, label: string
 };
 export default function ExtendedAclDecision({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 192">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 192">
       {FIELDS.map(([key, label, detail], i) => {
         const y = 4 + i * 47;
         return (

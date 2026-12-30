@@ -17,7 +17,7 @@ const SW = (y: number, h: number) => [1, 2].map(n => (
 ));
 export default function TrunkMultiVlan({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 230">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 230">
       <Title>‏Trunk: كابل واحد يحمل عدة VLAN</Title>
       <g data-trunk="1">
         <Wire x1={78} y1={LANE_Y} x2={302} y2={LANE_Y} style={{ strokeWidth: 5 }} />

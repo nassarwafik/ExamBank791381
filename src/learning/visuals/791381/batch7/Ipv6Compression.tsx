@@ -16,7 +16,7 @@ const PAIRS = [
 const GONE = { fill: "var(--eb-danger-tx)", textDecoration: "line-through" };
 export default function Ipv6Compression({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 208">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 208">
       <Mid c="caption-svg" x={180} y={10}>
         الأصفار <tspan style={GONE}>المشطوبة</tspan> تُحذف، والمقاطع الصفرية تصبح <tspan style={{ fontWeight: 700, fill: "var(--eb-success-tx)" }}>::</tspan> مرة واحدة
       </Mid>

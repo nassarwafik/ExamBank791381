@@ -38,7 +38,7 @@ export default function DosVsDdos({ reducedMotion, ...svg }: LearningVisualProps
     );
   };
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 222">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 222">
       {panel(4, "DoS", [Y], 3, "مصدر واحد يُغرق الخادم", "بطلبات كثيرة")}
       <Wire c="divider" x1={190} y1={8} x2={190} y2={214} />
       {panel(196, "DDoS", [48, Y, 152], 2, "أجهزة كثيرة تُغرقه معًا", "في الوقت نفسه")}

@@ -13,7 +13,7 @@ const FIELD = (x: number, y: number, w: number, label: string) => (
 );
 export default function Dot1qTagFrame({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 204">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 204">
       <Title>‏Dot1Q يضع Tag يحمل رقم VLAN</Title>
       <Base c="caption-svg" x={190} y={44}>الإطار قبل الإضافة</Base>
       {FIELD(84, 52, 104, "MAC")}

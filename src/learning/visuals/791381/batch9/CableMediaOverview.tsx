@@ -39,7 +39,7 @@ const section = (kind: string, y: number) => (
 );
 export default function CableMediaOverview(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 330">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 330">
       {head(10, "أ · أنواع الكوابل")}
       {CABLES.map(([k, d], i) => (
         <g key={k} data-cable={k}>

@@ -13,7 +13,7 @@ const SW2 = { x: 66, y: 156 };
 const SW3 = { x: 314, y: 156 };
 export default function StpLoopBlocking({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 222">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 222">
       {/* the active links */}
       {[SW2, SW3].map(p => <Wire key={p.x} x1={SW1.x} y1={SW1.y} x2={p.x} y2={p.y} style={{ strokeWidth: 3.5 }} />)}
       <Base c="caption-svg" x={190} y={112} s={14}>الطريق الفعّال</Base>

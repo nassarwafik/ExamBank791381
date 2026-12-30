@@ -17,7 +17,7 @@ const X = 62, W = 312, H = 44, GAP = 8, Y0 = 6;
 export default function TcpIpLayers({ reducedMotion, ...svg }: LearningVisualProps) {
   const yOf = (i: number) => Y0 + i * (H + GAP);
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 212">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 212">
       {LAYERS.map((l, i) => (
         <g key={l.en}>
           <Box c="seg is-v4" x={X} y={yOf(i)} w={W} h={H} r={7} />

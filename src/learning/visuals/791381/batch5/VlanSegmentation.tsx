@@ -14,7 +14,7 @@ const GROUPS = [
 const YS = [88, 168];
 export default function VlanSegmentation({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 234">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 234">
       <Title>‏سويتش واحد مقسّم منطقيًا إلى شبكتين</Title>
       <Wire c="divider" x1={190} y1={38} x2={190} y2={198} style={{ stroke: "var(--eb-muted)" }} />
       {GROUPS.map(g => (

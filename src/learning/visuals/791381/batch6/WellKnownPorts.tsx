@@ -14,7 +14,7 @@ const PORTS = [
 const CW = 118, CH = 54, NUM_W = 44, NUM_H = 24;
 export default function WellKnownPorts(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 214">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 214">
       <Title>‏لكل خدمة رقم منفذ (Port)</Title>
       {PORTS.map((it, i) => {
         const x = 7 + (i % 3) * 124, y = 32 + Math.floor(i / 3) * 60;

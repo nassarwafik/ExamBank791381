@@ -12,7 +12,7 @@ const R = [
 ];
 export default function OspfTopology(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 246">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 246">
       <Title>‏مثال OSPF: راوتران وثلاث شبكات</Title>
       <Box c="zone" x={8} y={32} w={364} h={152} r={14} />
       <Base c="zone-label" x={190} y={50} s={13}>area 0</Base>

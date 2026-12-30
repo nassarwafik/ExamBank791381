@@ -14,7 +14,7 @@ const TYPES: [string, string, string, number][] = [
 ];
 export default function WirelessNetworkTypes(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 204">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 204">
       <Start x={72} y={10} s={12}>المدى: من الأقرب إلى الأوسع</Start>
       {TYPES.map(([name, idea, ex, range], i) => {
         const y = 22 + i * 45;

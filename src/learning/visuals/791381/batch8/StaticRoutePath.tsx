@@ -9,7 +9,7 @@ import { Box, Frame, Group, Wire, Mid, Msg, Tip } from "../../kit";
  */
 export default function StaticRoutePath({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 204">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 204">
       <g data-role="admin">
         <Box c="node is-target" x={4} y={4} w={352} h={52} />
         <Mid x={180} y={19}>مدير الشبكة يكتب المسار يدويًا على الراوتر:</Mid>

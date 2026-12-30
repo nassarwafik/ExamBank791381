@@ -19,7 +19,7 @@ const verdict = (y: number, tone: string, word: string) => (
 );
 export default function PortSecurityConcept({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 184">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 184">
       <Mid c="caption-svg" x={180} y={10} s={13}>‏المنفذ يقرّر حسب عنوان MAC</Mid>
       <g data-node="switch">
         <Box c="switch-box" x={202} y={62} w={72} h={72} r={7} />

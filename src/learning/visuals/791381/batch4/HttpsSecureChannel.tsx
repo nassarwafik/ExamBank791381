@@ -15,7 +15,7 @@ export default function HttpsSecureChannel({ reducedMotion, ...svg }: LearningVi
   );
   const sign = (x: number, s: string) => <Mid c="row-label" x={x} y={124} s={20}>{s}</Mid>;
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 152">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 152">
       {/* secure channel */}
       <Base x={190} y={22} s={15}>قناة محميّة (SSL/TLS)</Base>
       <Box data-secure="1" c="seg is-v4" x={76} y={Y - 20} w={228} h={40} r={6} style={{ strokeWidth: 2.5 }} />
