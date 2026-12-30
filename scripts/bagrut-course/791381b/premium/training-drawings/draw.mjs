@@ -13,6 +13,7 @@ const INK = "#1f2937", FILL = { pc: "#e5edf7", server: "#e5edf7", router: "#fde7
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const text = (x, y, s, { size = 22, bold = false, halo = false } = {}) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" direction="${/[\u0600-\u06ff]/.test(s) ? "rtl" : "ltr"}" fill="${INK}"${bold ? ' font-weight="700"' : ""}${halo ? ' stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke"' : ""}>${esc(s)}</text>`;
 const SHAPES = {
+  label: () => "",
   pc: (x, y) => `<rect x="${x - 27}" y="${y - 24}" width="54" height="36" rx="4"/><path d="M${x} ${y + 12}v9M${x - 16} ${y + 22}h32"/>`,
   server: (x, y) => `<rect x="${x - 20}" y="${y - 30}" width="40" height="54" rx="4"/><path d="M${x - 11} ${y - 17}h22M${x - 11} ${y - 6}h22"/>`,
   router: (x, y) => `<circle cx="${x}" cy="${y}" r="29"/><path d="M${x - 17} ${y}h34M${x} ${y - 17}v34M${x + 11} ${y - 6}l6 6-6 6M${x - 11} ${y - 6}l-6 6 6 6M${x - 6} ${y - 11}l6-6 6 6M${x - 6} ${y + 11}l6 6 6-6"/>`,
@@ -20,7 +21,7 @@ const SHAPES = {
   hub: (x, y) => `<rect x="${x - 46}" y="${y - 21}" width="92" height="42" rx="5"/><path d="M${x - 26} ${y}h52M${x + 19} ${y - 6}l7 6-7 6M${x - 19} ${y - 6}l-7 6 7 6"/>`,
   cloud: (x, y) => `<path d="M${x - 45} ${y + 24}a22 22 0 0 1 2-43 30 30 0 0 1 56-8 25 25 0 0 1 32 25 17 17 0 0 1-3 26z"/>`,
 };
-const HALF = { pc: 26, server: 32, router: 30, switch: 22, hub: 22, cloud: 26 };
+const HALF = { label: -18, pc: 26, server: 32, router: 30, switch: 22, hub: 22, cloud: 26 };
 export function svg({ h, nodes, links }) {
   const lines = [], labels = [], body = [];
   for (const [a, b, mid, atA, atB] of links) {

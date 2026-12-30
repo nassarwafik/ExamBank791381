@@ -935,7 +935,7 @@ const m10: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l10-p02",
+              "reviewPageId": "791381b-m12-l10-p01",
               "reviewAfter": true
             }
           ]
@@ -4413,7 +4413,7 @@ const m10: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l05-p02",
+              "reviewPageId": "791381b-m12-l04-p02",
               "reviewAfter": true
             }
           ]

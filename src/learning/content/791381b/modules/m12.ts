@@ -1876,7 +1876,7 @@ const m12: ContentModule = {
               "origin": "teacher-enrichment",
               "revision": true,
               "zoom": true,
-              "src": "/learning-assets/791381b/6739510f3db4516d.png"
+              "src": "/learning-assets/791381b/2983a3de2a86f70f.png"
             },
             {
               "id": "m12-l04-p03-b02",
@@ -2571,7 +2571,7 @@ const m12: ContentModule = {
                     "text": "سؤالان عن مكانين مختلفين في الطريق: عند الخروج من الحاسوب، وعند الوصول إلى الخادم. في كل مكان نسأل: بين أيّ جهازين يسير الإطار الآن؟"
                   },
                   {
-                    "text": "اكتب عنوان شبكة الحاسوب وعنوان شبكة الخادم بحسب ⁦/24⁩، وقارن بينهما. ثم ارسم الطريق كقطعتين، واكتب في طرفي كل قطعة من يرسل ومن يستقبل."
+                    "text": "اكتب عنوان شبكة الحاسوب وعنوان شبكة الخادم بحسب ⁦/24⁩، وقارن بينهما. ثم انظر إلى الرسم: الطريق قطعتان. اكتب على ورقة في طرفي كل قطعة من يرسل ومن يستقبل."
                   }
                 ],
                 "why": {
@@ -8986,7 +8986,7 @@ const m12: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر ping»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "أوراق التلخيص 791381s: «الأمر ipconfig»، في وحدة «أوامر فحص الشبكة»"
                   },
                   {
                     "label": "تدرّب",
@@ -14240,7 +14240,7 @@ const m12: ContentModule = {
               "origin": "teacher-enrichment",
               "revision": true,
               "zoom": true,
-              "src": "/learning-assets/791381b/4b632a36745c6661.png"
+              "src": "/learning-assets/791381b/b8c8d253bc2a9b4c.png"
             },
             {
               "id": "m12-l26-p02-b02",
@@ -14441,7 +14441,7 @@ const m12: ContentModule = {
               "origin": "teacher-enrichment",
               "revision": true,
               "zoom": true,
-              "src": "/learning-assets/791381b/ceeca9f1ac9c5de2.png"
+              "src": "/learning-assets/791381b/2f0312be8ae2b6b5.png"
             },
             {
               "id": "m12-l26-p03-b02",
@@ -15770,7 +15770,7 @@ const m12: ContentModule = {
               "origin": "teacher-enrichment",
               "revision": true,
               "zoom": true,
-              "src": "/learning-assets/791381b/26b9d6453c26ccd6.png"
+              "src": "/learning-assets/791381b/eabfc0aded7673c3.png"
             },
             {
               "id": "m12-l28-p03-b02",
@@ -16409,7 +16409,7 @@ const m12: ContentModule = {
               "origin": "teacher-enrichment",
               "revision": true,
               "zoom": true,
-              "src": "/learning-assets/791381b/3bc9bb0dd3ff30a1.png"
+              "src": "/learning-assets/791381b/30b099ebe961a463.png"
             },
             {
               "id": "m12-l29-p03-b02",

@@ -246,7 +246,7 @@ export default {
     after: { b01: { trap: "النظر إلى السطر الثاني فقط. الفرق بين ج و د هو رقم العمليّة في السطر الأوّل.", check: "نكتب `show ip protocols`، ونرى تحت `Routing for Networks` الشبكة، والـ wildcard وarea 0." } },
   },
   "l04-p03": {
-    topic: "ping-troubleshoot", read: "m15-l01-p02", level: 1, skill: "فهم هدف أمرين متتاليين",
+    sheet: "m11-l01-p02", topic: "ping-troubleshoot", read: "m15-l01-p02", level: 1, skill: "فهم هدف أمرين متتاليين",
     hint: "الكلمتان الإنجليزيّتان release وrenew تصفان عملين متعاكسين تقريبًا.",
     asked: "الأمران كُتبا في الحاسوب واحدًا بعد الآخر. في كل خيار شيئان: ماذا نعيد، ومن أيّ خادم نطلب. نفحص الاثنين.",
     first: "ترجم release وrenew. ثم اسأل: ماذا يأخذ الحاسوب من خادم في الشبكة عندما يبدأ العمل؟ وأيّ خادم يعطيه ذلك؟",

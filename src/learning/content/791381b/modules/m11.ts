@@ -2606,7 +2606,7 @@ const m11: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر ping»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "أوراق التلخيص 791381s: «الأمر ipconfig»، في وحدة «أوامر فحص الشبكة»"
                   },
                   {
                     "label": "تدرّب",
@@ -2676,7 +2676,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l17-p02",
+              "reviewPageId": "791381b-m12-l17-p03",
               "reviewAfter": true
             },
             {

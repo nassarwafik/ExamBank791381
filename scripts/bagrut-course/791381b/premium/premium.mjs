@@ -17,8 +17,8 @@ const inTeach = id => "كتاب 791381: " + at(TEACH[id]), inSheets = id => "أ�
 export const NOTEBOOK = "notebook";
 
 /** The pages of the two books for a topic, in the order to use them; empty for a topic the books have no page on. */
-export function pathOf(topic, read, only = false) {
-  const [, , concept, d, s, train, lab] = TOPICS[topic], [detail, sheet] = only ? [] : [d, s];   // `only`: the topic's other pages teach another command
+export function pathOf(topic, read, only = false, sheetOf) {
+  const [, , concept, d, s, train, lab] = TOPICS[topic], [detail, sheet] = only ? [] : [d, sheetOf ?? s];   // `only`: the topic's other pages teach another command; `sheet`: the summary sheet of THIS question
   return [
     read !== NOTEBOOK && (read ?? concept) && ["افهم الفكرة", inTeach(read ?? concept)], detail && detail !== read && ["التفاصيل أو مثال", inTeach(detail)], sheet && ["راجع بسرعة", inSheets(sheet)],
     train && ["تدرّب", inSheets(train)], lab && ["جرّب في المختبر", inTeach(lab)],
@@ -36,7 +36,7 @@ export function helpBlock(e) {
     _own: "h", type: "guided", revision: true, guidedType: "staged-help", version: 1, origin: "teacher-enrichment", title: "مساعدة على مراحل",
     steps: [{ id: "s1", text: [{ text: "تلميح" }] }], capabilities: { reset: true, interactive: true },
     config: { kind: "short", stages: [e.hint, e.asked, e.first].map(t => ({ text: plain(t) })), why: { text: plain(e.why) },
-      lesson: { text: concept ? inTeach(concept) : "دفتر الصفّ: هذا الموضوع ليس في كتاب 791381" }, path: pathOf(e.topic, e.read, e.only), book: "شبكات الاتصال 791381» أو «أوراق تلخيص شبكات الاتصال" },
+      lesson: { text: concept ? inTeach(concept) : "دفتر الصفّ: هذا الموضوع ليس في كتاب 791381" }, path: pathOf(e.topic, e.read, e.only, e.sheet), book: "شبكات الاتصال 791381» أو «أوراق تلخيص شبكات الاتصال" },
     fallback: { text: "المساعدة غير متوفرة الآن." },
   };
 }

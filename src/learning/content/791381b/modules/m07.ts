@@ -1810,7 +1810,7 @@ const m07: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر ping»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "أوراق التلخيص 791381s: «الأمر ipconfig»، في وحدة «أوامر فحص الشبكة»"
                   },
                   {
                     "label": "تدرّب",
@@ -1854,7 +1854,7 @@ const m07: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l17-p03",
+              "reviewPageId": "791381b-m12-l16-p03",
               "reviewAfter": true
             }
           ]
@@ -5275,12 +5275,12 @@ const m07: ContentModule = {
                   "text": "الفصل بين الأمر والقيمة يكشف الكلمات الزائدة."
                 },
                 "lesson": {
-                  "text": "كتاب 791381: «طرق الدخول إلى أجهزة Cisco»، في وحدة «حماية أجهزة Cisco»"
+                  "text": "كتاب 791381: «تشفير كلمات المرور»، في وحدة «حماية أجهزة Cisco»"
                 },
                 "path": [
                   {
                     "label": "افهم الفكرة",
-                    "text": "كتاب 791381: «طرق الدخول إلى أجهزة Cisco»، في وحدة «حماية أجهزة Cisco»"
+                    "text": "كتاب 791381: «تشفير كلمات المرور»، في وحدة «حماية أجهزة Cisco»"
                   },
                   {
                     "label": "التفاصيل أو مثال",
@@ -5630,7 +5630,7 @@ const m07: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l20-p01",
+              "reviewPageId": "791381b-m12-l20-p03",
               "reviewAfter": true
             }
           ]

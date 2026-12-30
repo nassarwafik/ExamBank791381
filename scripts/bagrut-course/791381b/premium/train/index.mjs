@@ -95,22 +95,27 @@ export const trainingFor = (exams, help) => {
 /** Exam questions without a training on their own pattern for which another one is closer than the first of the topic on their card: that training
  *  (topic/number) → the questions, by exam. */
 const SENT = {
-  "topology/1": "m01-l02-p14", "devices/2": "m01-l02-p21", "devices/3": "m03-l02-p06 m01-l02-p24 m07-l02-p09 m09-l02-p07 m10-l02-p10",
-  "ethernet-mac/1": "m03-l02-p14", "ethernet-mac/2": "m02-l03-p04 m01-l03-p05 m06-l03-p13 m10-l03-p06", "ethernet-mac/3": "m03-l03-p13",
+  "topology/1": "m01-l02-p14", "devices/2": "m01-l02-p21 m02-l03-p04 m01-l03-p05 m06-l03-p13 m10-l03-p06", "devices/3": "m03-l02-p06 m01-l02-p24 m07-l02-p09 m09-l02-p07 m10-l02-p10",
+  "ethernet-mac/1": "m03-l02-p14", "ethernet-mac/3": "m03-l03-p13",
   "osi/2": "m04-l03-p02 m06-l03-p07 m11-l02-p07", "arp-icmp/1": "m03-l02-p02 m07-l02-p11 m09-l02-p05", "arp-icmp/2": "m07-l03-p12 m08-l02-p02",
-  "tcp-udp/2": "m05-l04-p01 m09-l03-p20 m06-l03-p06 m07-l03-p10 m10-l02-p12", "ports-services/2": "m09-l03-p14 m11-l02-p11 m10-l02-p04",
-  "dns/1": "m01-l02-p08 m05-l02-p03 m07-l02-p01", "binary/2": "m03-l02-p10 m05-l02-p12 m06-l03-p08 m10-l02-p09", "binary/3": "m01-l03-p02 m06-l02-p09",
-  "ip-class/2": "m03-l02-p07 m03-l02-p21 m02-l02-p09 m01-l02-p10 m01-l03-p03 m04-l02-p10 m04-l03-p05 m05-l02-p02 m07-l02-p04 m08-l02-p09 m09-l03-p02 m10-l02-p03",
-  "ip-class/3": "m02-l02-p06 m01-l02-p04 m01-l02-p12 m04-l03-p07 m06-l02-p04 m07-l02-p02 m07-l03-p05 m09-l03-p08 m10-l02-p06",
+  "tcp-udp/2": "m05-l04-p01 m09-l03-p20 m06-l03-p06 m07-l03-p10 m10-l02-p12", "ports-services/2": "m09-l03-p14 m11-l02-p11",
+  "dns/1": "m01-l02-p08 m05-l02-p03 m07-l02-p01", "binary/2": "m05-l02-p12 m06-l03-p08 m10-l02-p09", "binary/3": "m03-l02-p10 m01-l02-p07 m09-l03-p04 m01-l03-p02 m06-l02-p09",
+  "ip-class/2": "m01-l02-p12 m03-l02-p07 m03-l02-p21 m02-l02-p09 m01-l02-p10 m01-l03-p03 m04-l02-p10 m04-l03-p05 m05-l02-p02 m07-l02-p04 m08-l02-p09 m09-l03-p02 m10-l02-p03",
+  "ip-class/3": "m02-l02-p06 m01-l02-p04 m04-l03-p07 m06-l02-p04 m07-l02-p02 m07-l03-p05 m09-l03-p08 m10-l02-p06",
   "subnet/2": "m01-l02-p22 m01-l03-p14 m09-l03-p11 m10-l02-p13 m11-l02-p12", "subnet/3": "m03-l02-p18", "ipv6/2": "m07-l03-p13 m08-l03-p06 m11-l02-p06",
   "dhcp/2": "m03-l03-p08 m06-l03-p11", "ping-troubleshoot/1": "m05-l02-p11 m07-l02-p08 m07-l03-p01 m08-l03-p01 m09-l02-p02 m09-l02-p04",
-  "ping-troubleshoot/2": "m05-l02-p08 m05-l02-p09 m08-l02-p06 m11-l02-p09 m11-l03-p01", "ping-troubleshoot/3": "m07-l02-p10",
+  "ping-troubleshoot/2": "m05-l02-p08 m05-l02-p09 m08-l02-p06 m11-l02-p09",
   "router-cli/2": "m07-l04-p02 m08-l03-p03 m10-l03-p04", "router-cli/3": "m03-l02-p19 m02-l02-p05 m09-l03-p12 m10-l02-p14",
-  "passwords-ssh/2": "m02-l03-p03 m04-l03-p08 m01-l03-p07 m06-l02-p01 m07-l04-p05 m07-l04-p06", "vlan/1": "m07-l03-p23", "vlan/2": "m10-l03-p01",
+  "passwords-ssh/2": "m02-l03-p03 m04-l03-p08 m01-l03-p07 m06-l02-p01 m07-l04-p05 m07-l04-p06", "vlan/2": "m10-l03-p01",
   "trunk/1": "m02-l03-p02 m05-l03-p11 m06-l03-p12 m06-l03-p15 m10-l03-p05", "vtp/1": "m06-l02-p08", "stp/1": "m03-l02-p20 m02-l02-p19 m04-l02-p11 m11-l02-p08 m11-l02-p10",
-  "routing-general/1": "m09-l02-p06 m10-l02-p01", "routing-general/2": "m11-l03-p03", "static-route/2": "m02-l03-p11 m06-l03-p22",
+  "routing-general/1": "m09-l02-p06 m10-l02-p01", "routing-general/2": "m11-l03-p03", "static-route/2": "m02-l03-p11",
   "rip/2": "m03-l03-p09 m07-l03-p02 m11-l03-p05", "ospf/2": "m03-l03-p11 m04-l04-p02 m05-l04-p03", "eigrp/2": "m05-l03-p12 m06-l03-p21", "wan/3": "m07-l03-p16",
   "acl/2": "m04-l04-p01 m05-l04-p04 m06-l04-p04", "acl/3": "m04-l04-p07 m08-l04-p02 m08-l04-p03",
+  "dns/3": "m07-l02-p10",
+  "vlan/3": "m07-l03-p23",
+  "static-route/1": "m06-l03-p22",
+  "ping-troubleshoot/3": "m11-l03-p01",
+  "ports-services/1": "m10-l02-p04",
 };
 export const SENT_TO = Object.fromEntries(Object.entries(SENT).flatMap(([to, ids]) => ids.split(" ").map(id => [id, to])));
 export const sentTo = id => { const [topic, n] = SENT_TO[id].split("/"); return trainPageId(topic, n - 1); };
