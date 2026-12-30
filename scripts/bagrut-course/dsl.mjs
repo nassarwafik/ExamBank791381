@@ -36,6 +36,10 @@ export const NET = (visualId, alt, caption) => {
 };
 /** A listing printed in the exam (router commands, an output): left-to-right, untouched. */
 export const LISTING = code => book({ type: "code", language: "cli", dir: "ltr", code: dedent(code) });
+/** BNET1 — a drawing, listing or table the exam prints once for several items, printed again on the page of an item that needs it: an id of its
+ *  own (`-gNN`), so no block number — and no learner's recorded answer — moves. The paper does not print it there, so it is an added block; and
+ *  a revision one: the assistant reads the givens once, on the page where the exam prints them. */
+export const AGAIN = b => ({ _own: "g", ...b, origin: "teacher-enrichment", revision: true });
 /** A table printed in the exam (`ltr`: the indexes of its left-to-right columns). BGB-C1: `solver: true` — a table the solver adds
  *  (an example to trace), origin "teacher-enrichment". */
 export const TABLE = (headers, rows, opts = {}) => (opts.solver ? enr : book)({
@@ -50,7 +54,7 @@ const solution = text => {
   return plain(t);
 };
 /**
- * A multiple-choice question as printed: `options` in the exam's order (lettered أ ب ج د, or numbered 1–4 when `numbered`),
+ * A multiple-choice question as printed: `options` in the exam's order (lettered أ ب ج د, numbered 1–4 when `numbered`, or I–IV when `roman`),
  * `right` the 0-based index of the right one, `why` the worked solution shown after any answer.
  */
 export const MC = (prompt, options, right, why, opts = {}) => {
@@ -59,7 +63,7 @@ export const MC = (prompt, options, right, why, opts = {}) => {
     type: "practice", reveal: true,
     question: {
       kind: "multipleChoice", prompt: plain(prompt),
-      options: options.map((o, i) => ({ id: "o" + (i + 1), text: (opts.numbered ? i + 1 + ". " : letters[i] + ". ") + plain(o), ...(i === right ? { correct: true } : {}) })),
+      options: options.map((o, i) => ({ id: "o" + (i + 1), text: (opts.roman ? ["I", "II", "III", "IV", "V", "VI"][i] + ". " : opts.numbered ? i + 1 + ". " : letters[i] + ". ") + plain(o), ...(i === right ? { correct: true } : {}) })),
       feedback: { explanation: solution(why) },
     },
   });

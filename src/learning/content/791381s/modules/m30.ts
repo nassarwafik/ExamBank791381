@@ -220,6 +220,10 @@ const m30: ContentModule = {
               columnDirs: ["ltr", "rtl"],
             },
             {
+              id: "m30-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الترتيب يحسم:", style: "strong" }, { text: " يقرأ الراوتر القائمة من الأعلى إلى الأسفل ويتوقف عند أول سطر مطابق. لذلك نكتب الحالة الخاصة أولًا ثم العامة. ولجهاز واحد صيغتان متساويتان: " }, { text: "host 192.168.1.10", style: "code" }, { text: " أو " }, { text: "192.168.1.10 0.0.0.0", style: "code" }, { text: "." }],
+            },
+            {
               id: "m30-l01-p04-sim", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "تحدّي الأمر: أربع قواعد Standard",
@@ -253,6 +257,10 @@ const m30: ContentModule = {
                 { text: "permit any", style: "strong" },
                 { text: " حتى لا نمنع الجميع." },
               ],
+            },
+            {
+              id: "m30-l01-p04-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "هذه الصيغة للقائمة Standard. " }, { text: "في القائمة Extended نكتب:", style: "strong" }, { text: " " }, { text: "access-list 100 permit ip any any", style: "code" }, { text: "، لأنها تطلب البروتوكول ثم المصدر ثم الوجهة." }],
             },
           ],
         },
@@ -300,6 +308,10 @@ const m30: ContentModule = {
                 { text: "يسمح لأجهزة الشبكة 192.168.1.0/24 بتصفّح المواقع (HTTP) إلى أي وجهة. ثم نطبّقها قرب المصدر: " },
                 { text: "ip access-group 100 in", style: "code" },
               ],
+            },
+            {
+              id: "m30-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "هذا السطر يسمح بـ HTTP " }, { text: "فقط", style: "strong" }, { text: "، وكل الباقي ممنوع بسبب المنع المخفي في آخر القائمة. للتصفّح العادي نضيف DNS (المنفذ 53) وHTTPS (المنفذ 443)." }],
             },
             {
               id: "m30-l01-p05-sim", type: "simulation", origin: "teacher-enrichment",
@@ -437,7 +449,7 @@ const m30: ContentModule = {
             {
               id: "m30-l02-p01-q08", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
-                kind: "multipleChoice", prompt: "قائمة فيها سطر واحد فقط: access-list 20 deny 192.168.2.0 0.0.0.255. ماذا يحدث لجهاز من شبكة أخرى لم تُذكر في القائمة؟",
+                kind: "multipleChoice", prompt: "قائمة مربوطة بواجهة الراوتر، وفيها سطر واحد فقط: access-list 20 deny 192.168.2.0 0.0.0.255. ماذا يحدث لجهاز من شبكة أخرى تصل حزمه إلى هذه الواجهة؟",
                 options: [{ id: "a", text: "يُسمح له تلقائيًا" }, { id: "b", text: "تتوقّف القائمة عن العمل" }, { id: "c", text: "يُسمح له فقط إذا كانت القائمة out" }, { id: "d", text: "يُمنع تلقائيًا بسبب deny any الضمني", correct: true }],
                 feedback: { explanation: "كل ACL تنتهي ضمنيًا بـ deny any غير مكتوب؛ أي عنوان لا تسمح له صراحةً يُمنع تلقائيًا. لذلك بعد deny نكتب permit any حتى لا نمنع الجميع." },
               },

@@ -149,6 +149,10 @@ const m01: ContentModule = {
               ],
             },
             {
+              id: "m01-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "بين الشبكة المحلية LAN والشبكة الواسعة WAN توجد شبكة المدينة " }, { text: "MAN", style: "strong" }, { text: ": تغطي مدينة واحدة. والترتيب من الأصغر إلى الأكبر: PAN ثم LAN ثم MAN ثم WAN. أما " }, { text: "WLAN", style: "strong" }, { text: " فهي شبكة محلية بلا كوابل (Wi-Fi)." }],
+            },
+            {
               // ENRICHMENT: interactive scope explorer PAN → LAN → WAN; every text in config is the booklet's own wording
               // (the drawing's labels and the three cards above). The booklet drawing above stays unchanged.
               id: "m01-l01-p03-scope", type: "interactive-diagram", origin: "teacher-enrichment",
@@ -340,9 +344,9 @@ const m01: ContentModule = {
               id: "m01-l02-p01-q11", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
                 kind: "wordBank", prompt: "أكمل الفراغات من مخزن الكلمات:",
-                segments: ["الفرق بين أنواع الشبكات هو ", { blank: "b1" }, " و", { blank: "b2" }, ": ", { blank: "b3" }, " الأصغر \u200F←\u200F LAN \u200F←\u200F ", { blank: "b4" }, " الأكبر (العالم كله)."],
-                bank: ["المسافة", "WAN", "السرعة", "الحجم", "PAN"],
-                answers: { b1: "الحجم", b2: "المسافة", b3: "PAN", b4: "WAN" },
+                segments: ["الفرق بين أنواع الشبكات هو الحجم و", { blank: "b2" }, ": ", { blank: "b3" }, " الأصغر \u200F←\u200F LAN \u200F←\u200F ", { blank: "b4" }, " الأكبر (العالم كله)."],
+                bank: ["المسافة", "WAN", "السرعة", "PAN"],
+                answers: { b2: "المسافة", b3: "PAN", b4: "WAN" },
                 feedback: { explanation: "الفرق بين الأنواع هو الحجم والمسافة: PAN الأصغر ‏←‏ LAN ‏←‏ WAN الأكبر (العالم كله)." },
               },
             },
@@ -373,9 +377,9 @@ const m01: ContentModule = {
                 items: [
                   { id: "i1", text: "مشاركة الملفات والصور بين الأجهزة" },
                   { id: "i2", text: "ضبط الأجهزة وكلمات المرور" },
-                  { id: "i3", text: "بريد إلكتروني ورسائل ومحادثات" },
+                  { id: "i3", text: "محادثة فيديو مع صديق" },
                   { id: "i4", text: "فحص الاتصال وحلّ الأعطال" },
-                  { id: "i5", text: "طابعة واحدة لعدة حواسيب" },
+                  { id: "i5", text: "دراسة عن بُعد مع زملاء الصف" },
                   { id: "i6", text: "حمايتها من الدخول غير المسموح" },
                 ],
                 assign: { i1: "use", i2: "admin", i3: "use", i4: "admin", i5: "use", i6: "admin" },

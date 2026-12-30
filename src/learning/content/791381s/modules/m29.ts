@@ -241,6 +241,10 @@ const m29: ContentModule = {
               ],
             },
             {
+              id: "m29-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "في EIGRP كتابة Wildcard اختيارية. بدونها تدخل الشبكة الرئيسية كلها، ومعها نحدّد بدقة: " }, { text: "network 10.0.0.0 0.0.0.3", style: "code" }, { text: "." }],
+            },
+            {
               id: "m29-l01-p04-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [{ text: "في EIGRP " }, { text: "لا نكتب area", style: "strong" }, { text: "؛ نكتب رقم AS ثم الشبكات." }],
             },
@@ -281,6 +285,10 @@ const m29: ContentModule = {
               ],
             },
             {
+              id: "m29-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "ستقابل أيضًا: " }, { text: "L", style: "strong" }, { text: " عنوان واجهة الراوتر نفسها، و" }, { text: "*", style: "code" }, { text: " المسار الافتراضي، مثل " }, { text: "S*", style: "code" }, { text: ". والحرف D من اسم خوارزمية EIGRP، وهي DUAL." }],
+            },
+            {
               id: "m29-l01-p05-parts", type: "list", origin: "book", variant: "plain",
               items: [
                 {
@@ -306,7 +314,7 @@ const m29: ContentModule = {
               source: src(89, 90),
               title: "مخطط: قراءة سطر من جدول التوجيه",
               alt: "مخطط يقسّم السطر «R 192.168.2.0/24 [120/1] via 192.168.1.1» إلى أجزاء: الكود R = RIP، والقوسان [AD / Metric] حيث 120 المسافة الإدارية و1 المقياس، و via عنوان الراوتر التالي؛ وتحته الرموز C و O و D و R.",
-              caption: "‏الرمز يدلّ على مصدر الطريق، و[120/1] = AD / Metric، و via = الراوتر التالي.",
+              caption: "‏الرمز يدلّ على مصدر الطريق، و[120/1] = AD / Metric، و via = الراوتر التالي. والرمز S = مسار ثابت (Static).",
             },
             {
               id: "m29-l01-p05-memorize", type: "table", origin: "book",

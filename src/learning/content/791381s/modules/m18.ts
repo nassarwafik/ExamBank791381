@@ -124,6 +124,10 @@ const m18: ContentModule = {
               ],
             },
             {
+              id: "m18-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "ينقل VTP " }, { text: "رقم VLAN واسمها فقط", style: "strong" }, { text: "، ولا يربط المنافذ. لذلك نكتب على كل سويتش: " }, { text: "switchport mode access", style: "code" }, { text: " ثم " }, { text: "switchport access vlan 10", style: "code" }, { text: "." }],
+            },
+            {
               id: "m18-l01-p02-benefit", type: "callout", origin: "book", kind: "summary", title: "الفائدة",
               spans: [{ text: "توفير الوقت، وتقليل أخطاء تكرار الإعدادات على كل سويتش." }],
             },
@@ -221,6 +225,10 @@ const m18: ContentModule = {
                 { text: " متطابقين في كل السويتشات، وإلا لن تصل التحديثات." },
               ],
             },
+            {
+              id: "m18-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الشروط ثلاثة: الوصلة بين السويتشات Trunk، ونفس الـ Domain، ونفس كلمة المرور. والحروف الكبيرة والصغيرة مهمة: " }, { text: "HFA", style: "code" }, { text: " ليس " }, { text: "hfa", style: "code" }, { text: ". وللفحص نكتب " }, { text: "show vtp status", style: "code" }, { text: "." }],
+            },
           ],
         },
         {
@@ -254,6 +262,10 @@ const m18: ContentModule = {
                 { text: "Client", style: "strong" },
                 { text: " (يستقبل)، ووظيفة كل منهما." },
               ],
+            },
+            {
+              id: "m18-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "في امتحانات سابقة طُلبت أيضًا الأوامر الثلاثة: " }, { text: "vtp mode server", style: "code" }, { text: " ثم " }, { text: "vtp domain", style: "code" }, { text: " ثم " }, { text: "vtp password", style: "code" }, { text: ". وظهر وضع ثالث اسمه " }, { text: "Transparent", style: "strong" }, { text: ": يحتفظ بـ VLAN الخاصة به، ويمرّر التحديثات دون أن يطبّقها." }],
             },
           ],
         },
