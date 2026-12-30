@@ -14,4 +14,15 @@ describe("NET2 — added blocks and the assistant's index", () => {
     }
     expect(withAdded).toBeGreaterThan(200);
   });
+  it("an added block between a question and its answer window does not put the answer in the index", () => {
+    const added = { id: "e", type: "callout", tone: "info", title: "ملاحظة", content: "نصّ مضاف", revision: true };
+    const page = { id: "X-m1-p1", title: "تمرين", blocks: [
+      { id: "t", type: "text", spans: [{ text: "شرح الصفحة نفسها قبل السؤال." }] },
+      { id: "q", type: "practice", question: { kind: "trueFalse", prompt: "سؤال الصفحة؟" } },
+      added,
+      { id: "r", type: "guided", guidedType: "reveal", title: "البند", steps: ["SECRETANSWER"] }] };
+    expect(JSON.stringify(pagePassages(page))).not.toContain("SECRETANSWER");
+    expect(texts(page)).toEqual(texts({ ...page, blocks: page.blocks.filter(b => b !== added) }));
+    expect(texts(page).join(" ")).toContain("شرح الصفحة");
+  });
 });
