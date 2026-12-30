@@ -84,6 +84,9 @@ const m15: ContentModule = {
                 { text: " — لا تحفظ النص الطويل بدون فهم." },
               ],
             },
+            {
+              id: "m15-l01-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "CLI:", style: "strong" }, { text: " نتحكّم بالجهاز بكتابة أوامر. " }, { text: "GUI:", style: "strong" }, { text: " نتحكّم به بنوافذ وأزرار بالفأرة. كلاهما يغيّر إعدادات الجهاز نفسها." }],
+            },
           ],
         },
         {
@@ -157,6 +160,9 @@ const m15: ContentModule = {
                 ],
                 completion: "✓ أحسنت — صعدت من \u2066Switch>\u2069 إلى \u2066Switch#\u2069 ثم \u2066Switch(config)#\u2069 ثم \u2066Switch(config-vlan)#\u2069. للرجوع خطوة إلى الوراء نكتب exit.",
               },
+            },
+            {
+              id: "m15-l01-p02-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "يمكن اختصار الأمر: " }, { text: "conf t", style: "code" }, { text: " بدل " }, { text: "configure terminal", style: "code" }, { text: ". وفي النهاية نحفظ من " }, { text: "Switch#", style: "code" }, { text: " بالأمر " }, { text: "copy running-config startup-config", style: "code" }, { text: "، وإلا تضيع الإعدادات بعد إعادة التشغيل." }],
             },
           ],
         },
@@ -346,6 +352,15 @@ const m15: ContentModule = {
                 assign: { i1: "access", i2: "trunk", i3: "access", i4: "trunk" },
                 feedback: { explanation: "Access: منفذ يخدم جهازًا واحدًا (حاسوب، طابعة). Trunk: منفذ يكون وصلة بين السويتشات (أو بين سويتش وراوتر)." },
               },
+            },
+            {
+              id: "m15-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l04-p01" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l02-p01" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l02-p01" },
+                { id: "i4", text: [{ text: "أسئلة قصيرة: عناوين وأوامر وأمان" }], pageId: "791381s-m41-l08-p04" },
+                { id: "i5", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p03" },
+              ],
             },
           ],
         },

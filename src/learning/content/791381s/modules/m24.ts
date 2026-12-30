@@ -197,7 +197,7 @@ const m24: ContentModule = {
             },
             {
               id: "m24-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "في السويتش 16 خطًا، لذلك نرى أحيانًا " }, { text: "line vty 0 15", style: "code" }, { text: ". وحتى نصل إلى السويتش من بعيد يجب أن يكون له عنوان IP على " }, { text: "interface vlan 1", style: "code" }, { text: "." }],
+              spans: [{ text: "في السويتش 16 خطًا، لذلك نرى أحيانًا " }, { text: "line vty 0 15", style: "code" }, { text: ". وحتى نصل إلى السويتش من بعيد يجب أن يكون له عنوان IP على واجهة افتراضية (SVI)، مثل " }, { text: "interface vlan 1", style: "code" }, { text: " أو VLAN الإدارة كما في الوحدة 16." }],
             },
             {
               id: "m24-l01-p04-sim-vty", type: "simulation", origin: "teacher-enrichment",
@@ -232,6 +232,9 @@ const m24: ContentModule = {
             {
               id: "m24-l01-p04-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "password", style: "code" }, { text: " مع " }, { text: "login", style: "code" }, { text: " يكفيان لـ Telnet. " }, { text: "أما SSH فيحتاج أوامر أخرى:", style: "strong" }, { text: " اسم للجهاز واسم مجال ومفتاح واسم مستخدم، ثم " }, { text: "login local", style: "code" }, { text: " و" }, { text: "transport input ssh", style: "code" }, { text: "." }],
+            },
+            {
+              id: "m24-l01-p04-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "وحتى نصل بعد Telnet إلى الوضع المتقدّم " }, { text: "Router#", style: "code" }, { text: " يجب أن تكون " }, { text: "enable secret", style: "code" }, { text: " موجودة على الجهاز." }],
             },
           ],
         },
@@ -272,7 +275,7 @@ const m24: ContentModule = {
             },
             {
               id: "m24-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "إذا كتبنا " }, { text: "enable password", style: "code" }, { text: " و" }, { text: "enable secret", style: "code" }, { text: " معًا، " }, { text: "يطلب الجهاز كلمة ", style: "strong" }, { text: "enable secret", style: "code" }, { text: " فقط", style: "strong" }, { text: "." }],
+              spans: [{ text: "إذا كتبنا " }, { text: "enable password", style: "code" }, { text: " و " }, { text: "enable secret", style: "code" }, { text: " معًا، " }, { text: "يطلب الجهاز كلمة", style: "strong" }, { text: " " }, { text: "enable secret", style: "code" }, { text: " " }, { text: "فقط", style: "strong" }, { text: ". وإذا حذفناها بالأمر " }, { text: "no enable secret", style: "code" }, { text: "، تعود كلمة " }, { text: "enable password", style: "code" }, { text: " إلى العمل." }],
             },
             {
               id: "m24-l01-p05-sim-encrypt", type: "simulation", origin: "teacher-enrichment",
@@ -350,6 +353,9 @@ const m24: ContentModule = {
             {
               id: "m24-l01-p06-save", type: "callout", origin: "book", kind: "summary", title: "لا تنسَ الحفظ",
               spans: [{ text: "الإعدادات الحالية (running) تضيع إذا أُطفئ الجهاز. بعد البرمجة احفظها دائمًا بالأمر copy running-config startup-config." }],
+            },
+            {
+              id: "m24-l01-p06-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "أين تُحفظ الإعدادات؟", style: "strong" }, { text: " " }, { text: "running-config", style: "code" }, { text: " في ذاكرة RAM، وتضيع عند إطفاء الجهاز. " }, { text: "startup-config", style: "code" }, { text: " في ذاكرة NVRAM، وتبقى. إذن أمر الحفظ ينسخ من RAM إلى NVRAM." }],
             },
           ],
         },
@@ -507,6 +513,15 @@ const m24: ContentModule = {
             { id: "m24-l02-p01-lib-t20", type: "library-training", origin: "teacher-enrichment", trainingId: "T20", label: "تدريب 20", requiredModuleId: "791381s-m24" },
             { id: "m24-l02-p01-lib-t25", type: "library-training", origin: "teacher-enrichment", trainingId: "T25", label: "تدريب 25", requiredModuleId: "791381s-m24" },
             { id: "m24-l02-p01-lib-t26", type: "library-training", origin: "teacher-enrichment", trainingId: "T26", label: "تدريب 26", requiredModuleId: "791381s-m24" },
+            {
+              id: "m24-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l05-p05" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l02-p02" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l08-p03" },
+                { id: "i4", text: [{ text: "مختبر: ابنِ الشبكة بنفسك" }], pageId: "791381s-m37-l02-p02" },
+                { id: "i5", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p04" },
+              ],
+            },
           ],
         },
       ],

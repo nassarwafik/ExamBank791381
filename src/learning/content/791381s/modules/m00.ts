@@ -61,6 +61,9 @@ const m00: ContentModule = {
               ],
             },
             {
+              id: "m00-l01-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "الدفعة الأولى: الوحدات 1–4. الثانية: 5–8. الثالثة: 9–14. الرابعة: 15–19. الخامسة: 20–25. السادسة: 26–30. وبعدها الوحدات 31–36 تلخيص شامل." }],
+            },
+            {
               id: "m00-l01-p01-final", type: "text", origin: "book",
               spans: [{ text: "+ الملخّص الشامل: مراجعة نهائية لكل الوحدات في جداول", style: "strong" }],
             },
@@ -92,6 +95,17 @@ const m00: ContentModule = {
                 { id: "m00-l01-p02-s3", text: [{ text: "احفظ صندوق " }, { text: "تذكّر", style: "strong" }] },
                 { id: "m00-l01-p02-s4", text: [{ text: "راجع " }, { text: "الجداول", style: "strong" }, { text: " قبل الامتحان" }] },
               ],
+            },
+            {
+              id: "m00-l01-p02-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "من أين أبدأ؟", items: [
+                { id: "i1", text: [{ text: "مراجعة موضوع واحد بسرعة: ابدأ بأول بطاقة" }], pageId: "791381s-m39-l01-p01" },
+                { id: "i2", text: [{ text: "أوامر Cisco جاهزة للنسخ" }], pageId: "791381s-m40-l01-p01" },
+                { id: "i3", text: [{ text: "بطاقات تذكّر وتدريب سريع" }], pageId: "791381s-m41-l01-p01" },
+                { id: "i4", text: [{ text: "مسار حسب وقتك قبل الامتحان" }], pageId: "791381s-m42-l01-p01" },
+              ],
+            },
+            {
+              id: "m00-l01-p02-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "ترتيب مقترح لكل وحدة:", style: "strong" }, { text: " اقرأ بطاقة المراجعة السريعة، ثم حلّ تدريبات الوحدة، ثم افتح سؤال البجروت. إذا أخطأت، ارجع إلى درس الوحدة." }],
             },
           ],
         },

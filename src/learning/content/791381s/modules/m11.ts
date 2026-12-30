@@ -80,6 +80,9 @@ const m11: ContentModule = {
               id: "m11-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "والعكس صحيح أيضًا: فشل " }, { text: "ping", style: "code" }, { text: " لا يعني دائمًا أن الجهاز معطّل، فقد يمنع الجدار الناري رسائل الفحص. افحص بالترتيب: " }, { text: "127.0.0.1", style: "code" }, { text: " ثم البوابة ثم " }, { text: "8.8.8.8", style: "code" }, { text: " ثم اسم موقع." }],
             },
+            {
+              id: "m11-l01-p01-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "رسالتا الفشل: " }, { text: "Request timed out", style: "code" }, { text: " تعني أن الجواب لم يصل في الوقت. و " }, { text: "Destination host unreachable", style: "code" }, { text: " تعني أنه لا يوجد طريق إلى الهدف، أو أن الجهاز لم يُعثر عليه في الشبكة." }],
+            },
           ],
         },
         {
@@ -111,6 +114,16 @@ const m11: ContentModule = {
             {
               id: "m11-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "الأمر " }, { text: "ipconfig", style: "code" }, { text: " وحده يعرض العنوان والقناع والبوابة فقط. " }, { text: "لرؤية عنوان MAC", style: "strong" }, { text: " وخادم DNS نكتب " }, { text: "ipconfig /all", style: "code" }, { text: ". ولتجديد العنوان نكتب " }, { text: "ipconfig /release", style: "code" }, { text: " ثم " }, { text: "ipconfig /renew", style: "code" }, { text: "." }],
+            },
+            {
+              id: "m11-l01-p02-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "IPv4 Address    : 192.168.1.20",
+                "Subnet Mask     : 255.255.255.0",
+                "Default Gateway : 192.168.1.1",
+              ].join("\n"),
+            },
+            {
+              id: "m11-l01-p02-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "هكذا نقرأ المخرج: عنوان جهازي، ثم القناع، ثم عنوان الراوتر. إذا بدأ العنوان بـ 169.254 فالجهاز لم يجد خادم DHCP." }],
             },
           ],
         },
@@ -313,6 +326,13 @@ const m11: ContentModule = {
               },
             },
             { id: "m11-l02-p01-lib-t12", type: "library-training", origin: "teacher-enrichment", trainingId: "T12", label: "تدريب 12", requiredModuleId: "791381s-m11" },
+            {
+              id: "m11-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l03-p03" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l04-p03" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p02" },
+              ],
+            },
           ],
         },
       ],

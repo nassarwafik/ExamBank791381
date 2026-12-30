@@ -85,6 +85,9 @@ const m32: ContentModule = {
               spans: [{ text: "كل كلمة تبدأ بحرف طبقة: نبدأ من الأعلى (الطبقة 7) إلى الأسفل (الطبقة 1)، وهذا اتجاه الإرسال." }],
             },
             {
+              id: "m32-l01-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "النموذج العملي TCP/IP له 4 طبقات: Application (تقابل 5 و 6 و 7)، ثم Transport (4)، ثم Internet (3)، ثم Network Access (1 و 2)." }],
+            },
+            {
               // ENRICHMENT — interactive-diagram / osi-layers / v1 (as in 791381s m09): the table's seven layers with its own
               // Arabic names and examples, and the «للحفظ» direction (7 → 1 when sending; the reverse when receiving, p04).
               id: "m32-l01-p01-osi-explorer", type: "interactive-diagram", origin: "teacher-enrichment",
@@ -179,6 +182,9 @@ const m32: ContentModule = {
             {
               id: "m32-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "أضف إلى عمود TCP: POP3 وIMAP وTelnet. وDNS يستعمل UDP للأسئلة العادية، وTCP للإجابات الكبيرة." }],
+            },
+            {
+              id: "m32-l01-p03-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "منافذ للمعرفة: RIP هو 520، و SNMP هو 161 و 162، وكلها UDP." }],
             },
           ],
         },
@@ -406,6 +412,14 @@ const m32: ContentModule = {
                 options: [{ id: "a", text: "موثوق — يضمن الوصول" }, { id: "b", text: "يرسل تأكيد استلام ACK" }, { id: "c", text: "يتصل أولًا (Connection-Oriented)" }, { id: "d", text: "سريع جدًا", correct: true }],
                 feedback: { explanation: "UDP بدون اتصال، لا يرسل تأكيدًا، وقد تضيع البيانات، لكنه سريع جدًا؛ والصفات الثلاث الأخرى صفات TCP." },
               },
+            },
+            {
+              id: "m32-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l08-p01" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l01-p02" },
+                { id: "i3", text: [{ text: "بطاقة: نموذج OSI ونموذج TCP/IP" }], pageId: "791381s-m39-l03-p01" },
+                { id: "i4", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p06" },
+              ],
             },
           ],
         },

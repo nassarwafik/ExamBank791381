@@ -85,6 +85,9 @@ const m09: ContentModule = {
               id: "m09-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "وحدة البيانات في الطبقة الفيزيائية (1) هي " }, { text: "البتّات (Bits)", style: "strong" }, { text: ": 0 و1 تتحوّل إلى كهرباء أو ضوء أو موجات. والجهاز Hub يعمل في هذه الطبقة." }],
             },
+            {
+              id: "m09-l01-p01-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "مثال للطبقة 6: شكل الصورة JPEG، وتشفير البيانات. مثال للطبقة 5: جلسة دخول إلى موقع تُفتح ثم تُغلق." }],
+            },
             { id: "m09-l01-p01-memo-h", type: "heading", origin: "book", level: 4, text: "للحفظ" },
             {
               id: "m09-l01-p01-memo-1", type: "text", origin: "book",
@@ -146,6 +149,9 @@ const m09: ContentModule = {
                 ["3 الشبكة", "2 · الإنترنت Internet", "توجيه البيانات باستخدام IP لاختيار الطريق."],
                 ["2 ربط البيانات · 1 الفيزيائية", "1 · الربط Link", "التعامل مع الكابل أو الواي فاي و MAC."],
               ],
+            },
+            {
+              id: "m09-l01-p02-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "الطبقة 1 في TCP/IP لها أكثر من اسم: Link أو Network Access. المقصود نفس الطبقة: الكابل وعنوان MAC." }],
             },
             {
               // ENRICHMENT: SVG — the table above as two aligned columns: OSI 7·6·5 → one Application, 4 → Transport,
@@ -375,6 +381,13 @@ const m09: ContentModule = {
             // Phase 8C-3 — an advanced exam item (private store api/src/data/learning-exam-items/791381s.json; the official grader judges it).
             { id: "m09-l02-p01-x-adv-osi", type: "exam-item", origin: "teacher-enrichment", itemId: "m09-adv-osi", label: "تدريب متقدّم: طبقات OSI" },
             { id: "m09-l02-p01-lib-t10", type: "library-training", origin: "teacher-enrichment", trainingId: "T10", label: "تدريب 10", requiredModuleId: "791381s-m09" },
+            {
+              id: "m09-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l03-p01" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l05-p01" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p02" },
+              ],
+            },
           ],
         },
       ],
