@@ -778,4 +778,19 @@ describe("H1-2 D — the oracle's memo changes no answer (hotfix H1-3 test cost)
     memory.store.set(name, entry);
     expect(check().ok).toBe(true);
   });
+
+  // Follow-up FU1 (independent review of the test-cost hotfix, F4): an entry changed IN PLACE (its object given new bytes without the
+  // store's set, as api/tests/analytics-read-cache-pa.test.js does) is seen by the default memo, exactly as by a fresh checker.
+  it("a checker sees an entry whose bytes were replaced in place, without the store's set", async () => {
+    const { memory } = await freshWorld(500, 35);
+    const check = createChecker(memory, adapter);
+    expect(check().ok).toBe(true);
+    const name = R.classEntryName(pickMember(memory).classId), entry = memory.store.get(name), good = entry.content, version = memory.store.version;
+    entry.content = Buffer.from("{\"memberIds\":[", "utf8");                                   // in place: the change counter does not move
+    expect(memory.store.version).toBe(version);
+    expect(kindsOf(createChecker(memory, adapter)())).toContain("unreadable");
+    expect(kindsOf(check())).toContain("unreadable");
+    entry.content = good;
+    expect(check().ok).toBe(true);
+  });
 });

@@ -169,11 +169,12 @@ const recordCaches = new WeakMap();
  *   - the verdict is a pure function of the truth and the candidate (compareMembershipIndex changes neither); an adapter whose
  *     loadCandidate parses once per ETag (candidate-loader.js; reference-index.js) hands the SAME entry objects for unchanged blobs, so the same truth and
  *     the same entries in the same order give the same verdict, and it is reused. An adapter that builds new objects never matches.
- *   - when NOTHING was stored since the last check (the in-memory store's change counter, `memory.store.version`, which every set,
- *     delete and clear advances), the last verdict is given again without scanning: the truth and the candidate are functions of the
- *     store alone (the adapter contract: loadCandidate(memory)), and no stored entry is ever changed in place (the container, the
- *     runner's external events and the tests always store a new value).
- * Otherwise every call scans the store, loads the candidate and decides afresh whether anything changed. `{ memo: false }` computes
+ *   - follow-up FU1 (review F4): every call scans the store and loads the candidate, even when NOTHING was stored since the last check
+ *     (the in-memory store's change counter, `memory.store.version`). A shortcut on that counter alone would miss an entry changed in
+ *     place, without the store's set (api/tests/analytics-read-cache-pa.test.js does that); the scan compares each entry by identity
+ *     (its ETag and its content buffer) and parses nothing that did not change, so it costs a walk of the store and no parse. The
+ *     counter is still read, only to count such checks (stats.unchangedStore).
+ * Every call decides afresh whether anything changed. `{ memo: false }` computes
  * every call from scratch; `{ memo: "verify" }` computes every call from scratch AND checks that what the memo would have answered
  * (each of the three reuses) is deep-equal to it (the proof test).
  */
@@ -207,10 +208,9 @@ function createChecker(memory, adapter, truthOptions, { memo = true } = {}) {
   const checker = (options = truthOptions) => {
     stats.calls++;
     const version = versionOf();
-    // nothing stored since the last check (the store's change counter, memory-container.js): the same store gives the same answer
+    // nothing stored since the last check (the store's change counter, memory-container.js): only counted (FU1, review F4)
     const unchangedStore = !!last && version !== null && last.version === version && last.options === options;
     if (unchangedStore) stats.unchangedStore++;
-    if (memo === true && unchangedStore) return last.report;
     const scan = { users: records(USER_PREFIX), classes: records(CLASS_PREFIX) };
     const candidate = adapter.loadCandidate(memory);
     if (memo === false) return fresh(scan, options, candidate).report;
@@ -222,7 +222,7 @@ function createChecker(memory, adapter, truthOptions, { memo = true } = {}) {
     const report = sameCandidate ? last.report : compareMembershipIndex(truth, candidate);
     if (memo === "verify") {
       const check = fresh(scan, options, candidate);
-      if (!isDeepStrictEqual(check.truth, truth) || !isDeepStrictEqual(check.report, report) || (unchangedStore && !isDeepStrictEqual(check.report, last.report)))
+      if (!isDeepStrictEqual(check.truth, truth) || !isDeepStrictEqual(check.report, report))
         throw new Error("scenario checker: a remembered answer differs from the computed one");
     }
     last = { version, users: scan.users, classes: scan.classes, options, truth, candidate, report };
