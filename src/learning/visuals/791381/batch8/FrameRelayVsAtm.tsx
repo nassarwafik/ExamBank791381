@@ -1,39 +1,46 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, Cell, Frame, Wire, Mid, Tip } from "../../kit";
 
 /**
- * «تقنيات WAN القديمة» (Book 791381, PDF 208) — the page's side-by-side of two older WAN technologies used to move
- * data between remote sites: Frame Relay carries data as Frames and relies on Packet Switching; ATM carries voice,
- * video and data together. Static diagram (no motion): the two labelled cards, complete as a still frame. It reproduces
- * ONLY the book's own comparison at the book's level — it does not modernize, correct or add attributes beyond the two
- * facts printed for each. Book scope for THIS page: Frame Relay (Frames · Packet Switching) vs ATM (voice + video +
- * data).
+ * «تقنيات WAN القديمة» (Book 791381, PDF 208) — the page's two older technologies between two remote sites: Frame
+ * Relay carries the data as separate Frames (Packet Switching); ATM carries voice, video and data together on one
+ * link. Static. ONLY the book's own facts — nothing modernised, nothing of PDF 209.
  */
-export default function FrameRelayVsAtm({ ariaLabel, className }: LearningVisualProps) {
+const box = (x: number, y: number, w: number, label: string, cls = "eb-visual-router", inverse = true) => (
+  <g>
+    <rect className={cls} x={x} y={y} width={w} height={30} rx={6} />
+    <Mid c={"node-label" + (inverse ? " is-inverse" : "")} x={x + w / 2} y={y + 15}>{label}</Mid>
+  </g>
+);
+const unit = (x: number, y: number, label: string, cls: string) => (
+  <g key={x}>
+    <Cell c={"seg " + cls} x={x} y={y} w={50} h={24} r={4} s={12}>{label}</Cell>
+  </g>
+);
+const link = (y: number, units: string[], cls: string) => (
+  <>
+    <Wire x1={80} y1={y + 15} x2={270} y2={y + 15} />
+    <Tip x={279} y={y + 15} />
+    {box(14, y, 66, "موقع 1")}
+    {box(280, y, 66, "موقع 2")}
+    {units.map((u, i) => unit(92 + i * 58, y + 3, u, cls))}
+  </>
+);
+export default function FrameRelayVsAtm(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 200"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="20" textAnchor="middle">‏تقنيات WAN قديمة لنقل البيانات بين المواقع</text>
-
-      {/* Frame Relay */}
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 212">
       <g data-tech="frame-relay">
-        <rect className="eb-visual-seg is-v4" x="20" y="40" width="160" height="118" rx="8" />
-        <text className="eb-visual-node-label" x="100" y="62" textAnchor="middle" fontSize="12">Frame Relay</text>
-        <rect className="eb-visual-token is-octet" x="46" y="80" width="108" height="22" rx="4" />
-        <text className="eb-visual-token" x="100" y="91" textAnchor="middle" dominantBaseline="central" fontSize="9.5">Frames</text>
-        <text className="eb-visual-meta" x="100" y="120" textAnchor="middle">ينقل البيانات على شكل Frames</text>
-        <text className="eb-visual-meta" x="100" y="138" textAnchor="middle">يعتمد على Packet Switching</text>
+        <Box c="seg" x={4} y={4} w={352} h={98} />
+        <Mid x={180} y={20} s={14}>Frame Relay</Mid>
+        {link(36, ["Frame", "Frame", "Frame"], "is-v4")}
+        <Mid c="caption-svg" x={180} y={86}>‏البيانات على شكل Frames، بطريقة Packet Switching</Mid>
       </g>
-
-      {/* ATM */}
       <g data-tech="atm">
-        <rect className="eb-visual-seg is-v6" x="200" y="40" width="160" height="118" rx="8" />
-        <text className="eb-visual-node-label" x="280" y="62" textAnchor="middle" fontSize="12">ATM</text>
-        <text className="eb-visual-token" x="280" y="88" textAnchor="middle" fontSize="10">Voice · Video · Data</text>
-        <text className="eb-visual-meta" x="280" y="112" textAnchor="middle">ينقل صوتًا وفيديو</text>
-        <text className="eb-visual-meta" x="280" y="130" textAnchor="middle">وبيانات معًا</text>
+        <Box c="seg" x={4} y={110} w={352} h={98} />
+        <Mid x={180} y={126} s={14}>ATM</Mid>
+        {link(142, ["صوت", "فيديو", "بيانات"], "is-v6")}
+        <Mid c="caption-svg" x={180} y={192}>الصوت والفيديو والبيانات معًا على الوصلة نفسها</Mid>
       </g>
-
-      <text className="eb-visual-caption-svg" x="190" y="186" textAnchor="middle">‏Frame Relay ينقل Frames بـ Packet Switching · ATM يجمع الصوت والفيديو والبيانات</text>
-    </svg>
+    </Frame>
   );
 }

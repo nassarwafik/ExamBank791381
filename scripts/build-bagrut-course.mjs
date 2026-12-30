@@ -124,7 +124,8 @@ export function buildCourse({ COURSE, UNITS }) {
           // BGB-P1 — a page of a practice exam names the Bagrut question it builds on (`from`), and the practice exam it belongs to
           const note = p.from !== undefined ? plain(p.from) + " — " + plain(u.title) : plain(u.title);
           // EDU-17 — a course that asks for it (`COURSE.synonyms`, 899271b) is found by the teaching book's name of a term too
-          const keywords = COURSE.synonyms ? withSynonymKeywords(plain(p.title)) : [];
+          // BNET5 — or by the words the authored page names (its topic, level, year)
+          const keywords = COURSE.synonyms ? withSynonymKeywords(plain(p.title)) : (p.keywords ?? []);
           return {
             id: COURSE.id + "-" + pid, title: plain(p.title), order: pi + 1, ...(p.revision ? { revision: true } : {}),
             source: { kind: "book", sourceId: COURSE.id, pdfPageStart: p.pdf, ...(COURSE.examSources ? examSource(u, p, blocks) : { sourceNote: COURSE.sourceNote + " — " + note }) },
@@ -133,7 +134,7 @@ export function buildCourse({ COURSE, UNITS }) {
         }),
       };
     });
-    if (COURSE.examMap) addExamMap(lessons);
+    if (COURSE.examMap && u.map !== false) addExamMap(lessons);   // BNET5 — a training module is no exam: it has a guide of its own
     if (COURSE.examSources && COURSE.examSources !== "pages") addSourceMap(u, lessons);   // CS4 — "pages": the source of every page only, no map
     if (COURSE.synonyms) addSynonyms(lessons);
     modules.push({ id: COURSE.id + "-" + mid, title: plain(u.title), ...(u.short ? { shortTitle: plain(u.short) } : {}), ...(u.description ? { description: plain(u.description) } : {}), order: ui + 1, lessons });

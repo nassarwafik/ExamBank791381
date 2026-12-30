@@ -104,7 +104,12 @@ export default function MessageDeliverySimulation({ block, reducedMotion, comman
   // the Router boundary at the far right (drawn in every mode; marked "stops here" only in a broadcast run).
   const rx = 216;
   const ry = cfg.receivers.map((_, i) => 40 + i * (120 / Math.max(1, cfg.receivers.length - 1)));
-  const packet = !liveRun.started ? null : step === 0 ? { x: 44, y: 100 } : step === 1 ? { x: 140, y: 100 } : step === 2 ? { x: rx, y: ry[wanted.length === 1 ? cfg.receivers.indexOf(wanted[0]) : Math.floor(cfg.receivers.length / 2)] } : { x: 296, y: 100 };
+  // One dot per device that really gets a copy: the target (Unicast), the group members only (Multicast), every local
+  // device (Broadcast) — whose last hop adds the copy that reaches the Router and stops there.
+  const packets: { x: number; y: number }[] = !liveRun.started ? []
+    : step === 0 ? [{ x: 44, y: 100 }]
+      : step === 1 ? [{ x: 140, y: 100 }]
+        : [...wanted.map(d => ({ x: rx, y: ry[cfg.receivers.indexOf(d)] })), ...(step >= 3 ? [{ x: 296, y: 100 }] : [])];
 
   return (
     <div className="learning-msg" data-reduced-motion={reducedMotion || undefined} data-mode={liveMode}>
@@ -153,7 +158,7 @@ export default function MessageDeliverySimulation({ block, reducedMotion, comman
           </>}
           <text x="302" y="188" textAnchor="middle" className="learning-msg-lanlabel">{cfg.broadcast.router.outside}</text>
         </g>
-        {packet && <circle cx={packet.x} cy={packet.y - 20} r="6" className="learning-msg-packet" />}
+        {packets.map((p, i) => <circle key={i} cx={p.x} cy={p.y - 20} r="6" className="learning-msg-packet" />)}
       </svg>
 
       <ol className="learning-msg-steps" aria-label="خطوات الإرسال" aria-live="polite">

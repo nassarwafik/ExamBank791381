@@ -9,6 +9,7 @@
 // The production bundle is checked to carry no module body (scripts/check-bundle-budget.mjs).
 import type { ContentModule } from "./types";
 import { LearningContentError } from "./registry";
+import { withExtras } from "./791381/extra";
 
 type ModuleLoader = () => Promise<{ default: ContentModule }>;
 
@@ -52,36 +53,36 @@ export const COURSE_MODULE_LOADERS: Record<string, Record<string, ModuleLoader>>
   //         order 28, the LAST module (fills the manifest's «summary» batch).
   // Every skeleton module of the Phase-2 manifest now has a body; nothing is shown as «قيد الإعداد».
   "791381": {
-    "791381-m01": () => import("./791381/modules/m01"),
-    "791381-m02": () => import("./791381/modules/m02"),
-    "791381-m07": () => import("./791381/modules/m07"),
-    "791381-m08": () => import("./791381/modules/m08"),
-    "791381-m09": () => import("./791381/modules/m09"),
-    "791381-m10": () => import("./791381/modules/m10"),
-    "791381-m11": () => import("./791381/modules/m11"),
-    "791381-m12": () => import("./791381/modules/m12"),
-    "791381-m13": () => import("./791381/modules/m13"),
-    "791381-m14": () => import("./791381/modules/m14"),
-    "791381-m15": () => import("./791381/modules/m15"),
-    "791381-m16": () => import("./791381/modules/m16"),
-    "791381-m17": () => import("./791381/modules/m17"),
-    "791381-m18": () => import("./791381/modules/m18"),
-    "791381-m03": () => import("./791381/modules/m03"),
-    "791381-m19": () => import("./791381/modules/m19"),
-    "791381-m04": () => import("./791381/modules/m04"),
-    "791381-m20": () => import("./791381/modules/m20"),
-    "791381-m21": () => import("./791381/modules/m21"),
-    "791381-m22": () => import("./791381/modules/m22"),
-    "791381-m23": () => import("./791381/modules/m23"),
-    "791381-m24": () => import("./791381/modules/m24"),
-    "791381-m05": () => import("./791381/modules/m05"),
-    "791381-m25": () => import("./791381/modules/m25"),
-    "791381-m26": () => import("./791381/modules/m26"),
-    "791381-m27": () => import("./791381/modules/m27"),
-    "791381-m06": () => import("./791381/modules/m06"),
-    "791381-m28": () => import("./791381/modules/m28"),
-    "791381-m29": () => import("./791381/modules/m29"),
-    "791381-m30": () => import("./791381/modules/m30"),
+    "791381-m01": () => withExtras(import("./791381/modules/m01")),
+    "791381-m02": () => withExtras(import("./791381/modules/m02")),
+    "791381-m07": () => withExtras(import("./791381/modules/m07")),
+    "791381-m08": () => withExtras(import("./791381/modules/m08")),
+    "791381-m09": () => withExtras(import("./791381/modules/m09")),
+    "791381-m10": () => withExtras(import("./791381/modules/m10")),
+    "791381-m11": () => withExtras(import("./791381/modules/m11")),
+    "791381-m12": () => withExtras(import("./791381/modules/m12")),
+    "791381-m13": () => withExtras(import("./791381/modules/m13")),
+    "791381-m14": () => withExtras(import("./791381/modules/m14")),
+    "791381-m15": () => withExtras(import("./791381/modules/m15")),
+    "791381-m16": () => withExtras(import("./791381/modules/m16")),
+    "791381-m17": () => withExtras(import("./791381/modules/m17")),
+    "791381-m18": () => withExtras(import("./791381/modules/m18")),
+    "791381-m03": () => withExtras(import("./791381/modules/m03")),
+    "791381-m19": () => withExtras(import("./791381/modules/m19")),
+    "791381-m04": () => withExtras(import("./791381/modules/m04")),
+    "791381-m20": () => withExtras(import("./791381/modules/m20")),
+    "791381-m21": () => withExtras(import("./791381/modules/m21")),
+    "791381-m22": () => withExtras(import("./791381/modules/m22")),
+    "791381-m23": () => withExtras(import("./791381/modules/m23")),
+    "791381-m24": () => withExtras(import("./791381/modules/m24")),
+    "791381-m05": () => withExtras(import("./791381/modules/m05")),
+    "791381-m25": () => withExtras(import("./791381/modules/m25")),
+    "791381-m26": () => withExtras(import("./791381/modules/m26")),
+    "791381-m27": () => withExtras(import("./791381/modules/m27")),
+    "791381-m06": () => withExtras(import("./791381/modules/m06")),
+    "791381-m28": () => withExtras(import("./791381/modules/m28")),
+    "791381-m29": () => withExtras(import("./791381/modules/m29")),
+    "791381-m30": () => withExtras(import("./791381/modules/m30")),
   },
   // 791381s — the summary booklet «أوراق تلخيص للمراجعة»: module mNN = the booklet's section NN (m00 = its cover / introduction),
   // a verbatim, book-only conversion of booklet PDF pages 1 and 4–112 (the contents pages 2–3 and the blank note pages 113–122 are not
@@ -126,6 +127,10 @@ export const COURSE_MODULE_LOADERS: Record<string, Record<string, ModuleLoader>>
     "791381s-m36": () => import("./791381s/modules/m36"),
     "791381s-m37": () => import("./791381s/modules/m37"),
     "791381s-m38": () => import("./791381s/modules/m38"),
+    "791381s-m39": () => import("./791381s/modules/m39"),
+    "791381s-m40": () => import("./791381s/modules/m40"),
+    "791381s-m41": () => import("./791381s/modules/m41"),
+    "791381s-m42": () => import("./791381s/modules/m42"),
   },
   // 899371 — «أسس علم الحاسوب»: module mNN = chapter NN (m00 = the opening), generated from the owner's Word source
   // (scripts/convert-899371.mjs). P2: m00–m04 · P3: m05–m12.
@@ -221,6 +226,7 @@ export const COURSE_MODULE_LOADERS: Record<string, Record<string, ModuleLoader>>
     "791381b-m09": () => import("./791381b/modules/m09"),
     "791381b-m10": () => import("./791381b/modules/m10"),
     "791381b-m11": () => import("./791381b/modules/m11"),
+    "791381b-m12": () => import("./791381b/modules/m12"),
   },
   // END 791381b
   // BEGIN 899371b (generated by scripts/build-bagrut-course.mjs — do not edit by hand)

@@ -259,8 +259,12 @@ function solutionBlocks(blocks, examPage = false) {
 /** The solution blocks of a whole page: every block of a solution page (SOLUTION_PAGE_LABELS), else solutionBlocks. */
 function pageSolutionBlocks(page) {
   const blocks = Array.isArray(page?.blocks) ? page.blocks : [];
-  return isSolutionLabel(page?.title, SOLUTION_PAGE_LABELS) ? new Map(blocks.map((_, i) => [i, "solutionPage"]))
-    : solutionBlocks(blocks, isSolutionLabel(page?.title, EXAM_PAGE_LABELS));
+  if (isSolutionLabel(page?.title, SOLUTION_PAGE_LABELS)) return new Map(blocks.map((_, i) => [i, "solutionPage"]));
+  // A revision block (added beside the page's own material, never a source) neither opens, continues, closes nor separates a solution:
+  // the page's own blocks are read as if it were not there (NET2).
+  const own = blocks.map((_, i) => i).filter(i => blocks[i]?.revision !== true);
+  const found = solutionBlocks(own.map(i => blocks[i]), isSolutionLabel(page?.title, EXAM_PAGE_LABELS));
+  return new Map([...found].map(([i, reason]) => [own[i], reason]));
 }
 
 /**

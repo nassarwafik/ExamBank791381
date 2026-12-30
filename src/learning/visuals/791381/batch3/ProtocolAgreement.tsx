@@ -1,50 +1,44 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Cell, Frame, Group, Wire, Link, Mid, Msg, Txt } from "../../kit";
 
 /**
  * «أهم البروتوكولات — الفكرة» (Book 791381, PDF 87) — this page introduces only the IDEA of a protocol: a set of
  * agreed rules (a shared language) that two devices both follow so they understand each other; every network service
- * has a protocol with a clear job. The specific protocol NAMES (HTTP, DNS, DHCP, …) are taught on later pages and are
- * deliberately NOT shown here. Motion: a message travels from Device A through the shared rulebook to Device B and is
- * understood. Below, the generic job categories the page mentions (نقل/تصفح/بريد/أمان). Reduced motion ⇒ still.
+ * has a protocol with a clear job. The specific protocol NAMES are taught on later pages and are deliberately NOT shown
+ * here. Motion: a message travels from device 1 through the shared rules to device 2. Below, the generic job categories the
+ * page mentions (نقل/تصفح/بريد/أمان). Reduced motion ⇒ still.
  */
-const A = { x: 56, y: 60 };
-const B = { x: 324, y: 60 };
 const JOBS = ["نقل", "تصفّح", "بريد", "أمان"];
-export default function ProtocolAgreement({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
-  const device = (p: { x: number; y: number }, label: string) => (
+export default function ProtocolAgreement({ reducedMotion, ...svg }: LearningVisualProps) {
+  const device = (x: number, label: string) => (
     <g>
-      <rect className="eb-visual-node" x={p.x - 30} y={p.y - 22} width="60" height="44" rx="8" />
-      <text className="eb-visual-node-label" x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" direction="ltr">{label}</text>
+      <Cell c="node" x={x - 40} y={10} w={80} h={60} s={16}>{label}</Cell>
     </g>
   );
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 178"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <line className="eb-visual-link" x1={A.x + 30} y1={A.y} x2={B.x - 30} y2={B.y} />
-      {/* the shared agreed-rules band in the middle (the protocol) */}
-      <rect className="eb-visual-seg is-v4" x="130" y={A.y - 20} width="120" height="40" rx="9" />
-      <text className="eb-visual-part-label" x="190" y={A.y - 4} textAnchor="middle">قواعد متّفق عليها</text>
-      <text className="eb-visual-token" x="190" y={A.y + 12} textAnchor="middle">بروتوكول</text>
-      {device(A, "جهاز A")}
-      {device(B, "جهاز B")}
-      <path id="pa-flow" className="eb-visual-route" d={`M ${A.x + 30} ${A.y} L ${B.x - 30} ${B.y}`} />
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 190">
+      <Link d="M 88 40 H 118 m -9 -5 l 9 5 l -9 5" />
+      <Link d="M 260 40 H 290 m -9 -5 l 9 5 l -9 5" />
       {!reducedMotion ? (
-        <g className="eb-visual-packet"><rect x="-7" y="-6" width="14" height="12" rx="3" /><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#pa-flow" /></animateMotion></g>
+        <Group c="packet"><Msg /><animateMotion dur="3.4s" repeatCount="indefinite" path="M 74 40 L 306 40" /></Group>
       ) : (
-        <rect className="eb-visual-packet-static" x={A.x + 30} y={A.y - 6} width="14" height="12" rx="3" />
+        <Box c="packet-static" x={90} y={33} w={18} h={14} r={3} />
       )}
-      <text className="eb-visual-part-label" x="190" y={A.y + 40} textAnchor="middle">يفهم الجهازان بعضهما لأنهما يتّبعان القواعد نفسها</text>
+      {/* the shared agreed-rules band in the middle (the protocol) */}
+      <Box c="seg is-v4" x={120} y={10} w={140} h={60} r={9} style={{ strokeWidth: 2.5 }} />
+      <Mid x={190} y={30} s={17}>بروتوكول</Mid>
+      <Mid c="caption-svg" x={190} y={54} s={14}>قواعد متّفق عليها</Mid>
+      {device(46, "جهاز 1")}
+      {device(334, "جهاز 2")}
+      <Base c="caption-svg" x={190} y={96} s={14}>يفهم كلٌّ منهما الآخر لأنهما يتّبعان القواعد نفسها</Base>
+      <Wire c="divider" x1={6} y1={110} x2={374} y2={110} />
       {/* generic job categories the page mentions — NOT specific protocol names */}
-      {JOBS.map((j, i) => {
-        const w = 78, gap = 8, total = JOBS.length * w + (JOBS.length - 1) * gap, x = (380 - total) / 2 + i * (w + gap);
-        return (
-          <g key={j}>
-            <rect className="eb-visual-node" x={x} y="128" width={w} height="28" rx="7" />
-            <text className="eb-visual-part-label" x={x + w / 2} y="143" textAnchor="middle">{j}</text>
-          </g>
-        );
-      })}
-      <text className="eb-visual-caption-svg" x="190" y="172" textAnchor="middle">لكل خدمة بروتوكول بمهمة واضحة · القواعد المتّفق عليها تُنجح الاتصال</text>
-    </svg>
+      <Txt c="caption-svg" x={374} y={132} textAnchor="end" s={14}>لكل خدمة بروتوكول بمهمة واضحة:</Txt>
+      {JOBS.map((j, i) => (
+        <g key={j}>
+          <Cell c="node" x={290 - i * 95} y={144} w={84} h={36} r={7} s={15}>{j}</Cell>
+        </g>
+      ))}
+    </Frame>
   );
 }

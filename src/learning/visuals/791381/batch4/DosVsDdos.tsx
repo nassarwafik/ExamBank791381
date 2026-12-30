@@ -1,4 +1,5 @@
 import type { LearningVisualProps } from "../../types";
+import { Arrow, Base, Box, Cell, Frame, Group, Wire, Msg } from "../../kit";
 
 /**
  * «DoS / DDoS» (Book 791381, PDF 109) — DoS floods a server with many requests from ONE source; DDoS floods the same
@@ -6,40 +7,41 @@ import type { LearningVisualProps } from "../../types";
  * labels: the DoS panel streams packets from a single source, the DDoS panel streams from several independent sources
  * simultaneously toward one server. Reduced motion ⇒ still packets. This does not teach any attack implementation.
  */
-const DOS_SRC = { x: 40, y: 96 };
-const DOS_SRV = { x: 150, y: 96 };
-const DDOS_SRV = { x: 356, y: 96 };
-const DDOS_SRC = [{ x: 210, y: 40 }, { x: 210, y: 96 }, { x: 210, y: 152 }];
-export default function DosVsDdos({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
-  const server = (x: number, y: number) => (
-    <><rect className="eb-visual-node is-target" x={x - 20} y={y - 22} width="40" height="44" rx="6" /><text className="eb-visual-part-label" x={x} y={y + 36} textAnchor="middle">خادم</text></>
-  );
-  const src = (x: number, y: number, k: number) => (
-    <rect key={k} data-src="1" className="eb-visual-node" x={x - 18} y={y - 12} width="36" height="24" rx="5" />
-  );
+const Y = 100;
+export default function DosVsDdos({ reducedMotion, ...svg }: LearningVisualProps) {
+  // one panel: `ys` are the sources; `per` requests stream from each of them
+  const panel = (ox: number, name: string, ys: number[], per: number, a: string, b: string) => {
+    const x1 = ox + 28, x2 = ox + 122, end = (y: number) => Y + (y - Y) * 0.25;
+    return (
+      <g>
+        <Base c="row-label" x={ox + 90} y={18} s={18}>{name}</Base>
+        {ys.map(y => <Arrow key={y} x1={x1} y1={y} x2={x2} y2={end(y)} size={9} />)}
+        {ys.map((y, i) => Array.from({ length: per }, (_, k) => {
+          const sx = x1 + 28 + (x2 - x1 - 34) * (k + 1) / (per + 1), sy = y + (end(y) - y) * ((sx - x1) / (x2 - x1));
+          return reducedMotion
+            ? <Box key={y + "-" + k} c="packet-static" x={sx - 5} y={sy - 5} w={10} h={10} r={2} />
+            : (
+              <Group key={y + "-" + k} c="packet"><Msg w={10} h={10} r={2} />
+                <animateMotion begin={`${-(k * (1.8 / per) + i * 0.25)}s`} dur="1.8s" repeatCount="indefinite" path={`M ${x1} ${y} L ${x2 + 12} ${end(y)}`} />
+              </Group>
+            );
+        }))}
+        {ys.map(y => (
+          <g key={"s" + y} data-src="1">
+            <Cell c="node" x={ox} y={y - 17} w={56} h={34} r={7} s={15}>جهاز</Cell>
+          </g>
+        ))}
+        <Cell c="node is-target" x={ox + 124} y={Y - 34} w={56} h={68} s={15}>خادم</Cell>
+        <Base c="caption-svg" x={ox + 90} y={194} s={14}>{a}</Base>
+        <Base c="caption-svg" x={ox + 90} y={214} s={14}>{b}</Base>
+      </g>
+    );
+  };
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 210"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      {/* ── DoS: ONE source ── */}
-      <text className="eb-visual-row-label" x="95" y="22" textAnchor="middle" direction="ltr">DoS</text>
-      {src(DOS_SRC.x, DOS_SRC.y, 0)}
-      {server(DOS_SRV.x, DOS_SRV.y)}
-      <line className="eb-visual-link is-strong" x1={DOS_SRC.x + 18} y1={DOS_SRC.y} x2={DOS_SRV.x - 20} y2={DOS_SRV.y} />
-      {!reducedMotion ? [0, 0.4, 0.8].map((b, i) => (
-        <g key={i} className="eb-visual-packet"><rect x="-5" y="-4" width="10" height="8" rx="2" /><animateMotion begin={`${b}s`} dur="1.2s" repeatCount="indefinite" path={`M ${DOS_SRC.x + 18} ${DOS_SRC.y} L ${DOS_SRV.x - 20} ${DOS_SRV.y}`} /></g>
-      )) : <rect className="eb-visual-packet-static" x="92" y="92" width="10" height="8" rx="2" />}
-      <text className="eb-visual-part-label" x="95" y="184" textAnchor="middle">مصدر واحد يُغرق الخادم</text>
-
-      {/* ── DDoS: MANY sources ── */}
-      <text className="eb-visual-row-label" x="290" y="22" textAnchor="middle" direction="ltr">DDoS</text>
-      {DDOS_SRC.map((s, i) => src(s.x, s.y, i + 1))}
-      {server(DDOS_SRV.x, DDOS_SRV.y)}
-      {DDOS_SRC.map((s, i) => <line key={i} className="eb-visual-link is-strong" x1={s.x + 18} y1={s.y} x2={DDOS_SRV.x - 20} y2={DDOS_SRV.y} />)}
-      {!reducedMotion ? DDOS_SRC.map((s, i) => (
-        <g key={i} className="eb-visual-packet"><rect x="-5" y="-4" width="10" height="8" rx="2" /><animateMotion begin={`${i * 0.3}s`} dur="1.2s" repeatCount="indefinite" path={`M ${s.x + 18} ${s.y} L ${DDOS_SRV.x - 20} ${DDOS_SRV.y}`} /></g>
-      )) : DDOS_SRC.map((s, i) => <rect key={i} className="eb-visual-packet-static" x={s.x + 40} y={s.y - 4} width="10" height="8" rx="2" />)}
-      <text className="eb-visual-part-label" x="288" y="184" textAnchor="middle">أجهزة كثيرة تُغرقه معًا</text>
-      <text className="eb-visual-caption-svg" x="190" y="204" textAnchor="middle">DoS: مصدر واحد · DDoS: مصادر كثيرة في آن واحد</text>
-    </svg>
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 222">
+      {panel(4, "DoS", [Y], 3, "مصدر واحد يُغرق الخادم", "بطلبات كثيرة")}
+      <Wire c="divider" x1={190} y1={8} x2={190} y2={214} />
+      {panel(196, "DDoS", [48, Y, 152], 2, "أجهزة كثيرة تُغرقه معًا", "في الوقت نفسه")}
+    </Frame>
   );
 }

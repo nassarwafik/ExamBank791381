@@ -512,6 +512,14 @@ export const productionActivityRegistry: LearningActivityRegistry = createActivi
     capabilities: { reset: true, interactive: true },
   },
   {
+    // SNET4 — «بطاقات التذكّر»: say the answer, turn the card, and the cards not known come back. A self-check: nothing judged, kept or sent.
+    kind: "guided",
+    key: "flashcards",
+    versions: [1],
+    load: () => import("./FlashcardsActivity"),
+    capabilities: { reset: true, interactive: true },
+  },
+  {
     // HW-A1 (docs/enterprise-791283-course.md) — a computer PART as a 3D model (the platform's own Interactive3DSceneSpecV1 and SVG
     // renderer): the learner turns and zooms it and chooses a piece to read its name and job. Data only; the choice is never an
     // answer, never stored or sent. Its own lazy chunk; no timers, no network.
@@ -554,6 +562,24 @@ export const productionActivityRegistry: LearningActivityRegistry = createActivi
     key: "regex-tester",
     versions: [1],
     load: () => import("../webLab/RegexTesterActivity"),
+    capabilities: { fullscreen: true, reset: true, interactive: true },
+  },
+  {
+    // NET4 (docs/enterprise-net4-simulators.md) — «تتبّع الرزمة»: one message followed through a drawn network, step by step, with the
+    // reason of each step, a prediction before it and the repair of a fault. The flow is data written by the author; nothing is run,
+    // sent, stored or marked. Its own lazy chunk.
+    kind: "simulation",
+    key: "net-flow",
+    versions: [1],
+    load: () => import("./NetFlowActivity"),
+    capabilities: { fullscreen: true, reset: true, animated: true, pause: true, speed: true, interactive: true },
+  },
+  {
+    // NET4 — «مختبر الشبكات الفرعية»: an address and its mask solved one reasoned step at a time, then new numbers to solve alone. Local.
+    kind: "simulation",
+    key: "subnet-lab",
+    versions: [1],
+    load: () => import("./SubnetLabActivity"),
     capabilities: { fullscreen: true, reset: true, interactive: true },
   },
 ]);

@@ -55,7 +55,7 @@ export default function Ipv6CompressSimulator({ block, commands, emit }: Learnin
         <button type="button" className="eb-button is-quiet" aria-pressed={live.hint1} onClick={() => patch({ hint1: !live.hint1 }, "ipv6c-hint", { n: 1 })}>تلميح ١</button>
         <button type="button" className="eb-button is-quiet" aria-pressed={live.hint2} onClick={() => patch({ hint2: !live.hint2 }, "ipv6c-hint", { n: 2 })}>تلميح ٢</button>
       </div>
-      {live.hint1 && <p className="learning-ipv6c-hint" role="note">احذف الأصفار في بداية كل Hextet.</p>}
+      {live.hint1 && <p className="learning-ipv6c-hint" role="note">احذف الأصفار في بداية كل مقطع.</p>}
       {live.hint2 && <p className="learning-ipv6c-hint" role="note">استبدل المجموعات الصفرية المتتالية بـ «::» مرة واحدة.</p>}
 
       {right && examples.length > 1 && (

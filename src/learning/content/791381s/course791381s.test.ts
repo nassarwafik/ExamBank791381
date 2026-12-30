@@ -34,6 +34,8 @@ const ENRICHMENT_BLOCKS = new Set(["practice", "practice-table", "visual", "simu
   "library-training",
   // Phase 8C-3 (§11.4): a metadata-only pointer to an advanced exam item in the API's private store.
   "exam-item"]);
+/** The ordinary blocks a `revision` page is also written from (SNET2). */
+const REVISION_BLOCKS = new Set(["text", "heading", "list", "table", "code"]);
 const DIAGRAM_SRC = /^\/learning-assets\/791381s\/[0-9a-f]{16}\.png$/;
 
 async function loadAll(): Promise<ContentModule[]> {
@@ -56,10 +58,10 @@ describe("791381s — identity and registration", () => {
     expect(registeredCourseIds()).toEqual(["791283", "791381", "899271", "899371", "9899271", CID, "899271d", "883589w", "791381b", "899371b", "899271b"]);   // integer-like keys first, in numeric order (BGB-D1: the owner's id 9899271 is one); then the lettered ids as registered
   });
 
-  it("modules m00–m36 in section order, then the practice modules m37 «ابنِ الشبكة» and m38 «ابنِ الشبكة: التوجيه والأمان»; every batch module exists and each module is in exactly one batch", () => {
+  it("modules m00–m36 in section order, then the practice modules m37 «ابنِ الشبكة» and m38 «ابنِ الشبكة: التوجيه والأمان» and the added revision modules (m39 …); every batch module exists and each module is in exactly one batch", () => {
     const ids = manifest.modules.map(m => m.id);
-    expect(ids).toEqual(Array.from({ length: 39 }, (_, n) => CID + "-m" + String(n).padStart(2, "0")));
-    expect(manifest.modules.map(m => m.order)).toEqual(Array.from({ length: 39 }, (_, n) => n));
+    expect(ids).toEqual(Array.from({ length: 43 }, (_, n) => CID + "-m" + String(n).padStart(2, "0")));
+    expect(manifest.modules.map(m => m.order)).toEqual(Array.from({ length: 43 }, (_, n) => n));
     const inBatches = manifest.batches!.flatMap(b => b.moduleIds);
     expect([...inBatches].sort()).toEqual([...ids].sort());
     expect(new Set(inBatches).size).toBe(inBatches.length);
@@ -105,13 +107,16 @@ describe("791381s — the bodies", () => {
   }, 30000);
 
   it("every book block is of a faithful type and adds no wording of its own; enrichment is only ever an added, marked block", async () => {
-    const all = blocksOf(await loadAll());
+    const mods = await loadAll();
+    const all = blocksOf(mods);
+    const revisionPages = new Set(mods.flatMap(m => m.lessons.flatMap(l => l.pages)).filter(p => p.revision).map(p => p.id));
     expect(all.filter(x => x.b.origin === "book").length).toBeGreaterThan(500);
     for (const { page, b } of all) {
       const where = page + " / " + b.id;
       expect(["book", "teacher-enrichment"], where).toContain(b.origin);
       if (b.origin === "teacher-enrichment") {
-        expect(ENRICHMENT_BLOCKS.has(b.type), where + " enrichment type " + b.type).toBe(true);
+        // SNET2: a `revision` page (a quick-revision card, a comparison, a reference) is written from ordinary blocks too; never a page of the book
+        expect(ENRICHMENT_BLOCKS.has(b.type) || (revisionPages.has(page) && REVISION_BLOCKS.has(b.type)), where + " enrichment type " + b.type).toBe(true);
         if (b.type === "callout") expect((b as Extract<ContentBlock, { type: "callout" }>).kind, where).toBe("clarification");
         expect(b.id.startsWith(page.slice(CID.length + 1) + "-"), where).toBe(true);
         continue;

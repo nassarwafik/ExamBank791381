@@ -18,6 +18,9 @@ const { schoolStampForAccount } = require("../lib/school-stamp");   // Tadris+ S
 const { buildNewClassroomDocument, classIdForRequestKey, normalizeClassFields, updateClassLabels, changeClassLifecycle, CLASS_PREFIX } = require("./manage-classrooms");
 const { addStudentToClass, importStudentsToClass, updateStudentProfile, studentErrorReply, normalizeBulkStudents, buildImportPreview, MAX_IMPORT_ROWS } = require("./manage-students");
 const { addToRosterIndex, removeFromRosterIndex } = require("../lib/class-roster-index");
+// Phase H1-3 — the teacher index's maintenance at a homeroom's creation and at the rollback that deletes it. OFF unless the server
+// setting MEMBER_INDEX_MAINTENANCE is "on": each call is then exactly the plain create-only write / conditional delete.
+const memberIndex = require("../lib/member-index");
 const { previewStudentTransfer, transferStudent, TransferRefusal, ownerOfStudent } = require("../lib/teacher-transfer");
 const { applyClassLifecycleAction } = require("../lib/class-lifecycle");
 
@@ -281,7 +284,8 @@ async function handler(request, deps = {}, obs = null) {
       return await change(event("class-created", { targetType: "class", targetId: classId, targetLabel: fields.value.name }, { accountId }), async () => {
         const createOnly = async (name, doc) => { try { return (await storage.uploadJsonConditional(container, name, doc, null)) || true; } catch (e) { if (!storage.isConcurrencyConflict(e)) throw e; return false; } };
         // Each step is create-only or a set insertion, so the same request repeated finishes an interrupted one and doubles nothing.
-        const created = await createOnly(CLASS_PREFIX + classId + ".json", { ...buildNewClassroomDocument({ ...fields.value, programCode: "" }, iso, accountId, classId, schoolStamp), bagrutBuild: { cohortId } });
+        const classDoc = { ...buildNewClassroomDocument({ ...fields.value, programCode: "" }, iso, accountId, classId, schoolStamp), bagrutBuild: { cohortId } };
+        const created = await memberIndex.createClass(container, classId, classDoc, () => createOnly(CLASS_PREFIX + classId + ".json", classDoc), { deps, created: r => r !== false });
         const doc = created ? null : await dl(CLASS_PREFIX + classId + ".json");
         if (!created && (!doc || doc.ownerId !== accountId || (doc.bagrutBuild?.cohortId !== cohortId && !cohort.homerooms.some(h => h.classId === classId))))
           return reply(409, { ok: false, code: "CLASS_REQUEST_USED", error: "أُنشئ هذا الصف من قبل ثم خرج من الطبقة. حدّث الصفحة لتنشئ صفًا جديدًا." });
@@ -301,7 +305,7 @@ async function handler(request, deps = {}, obs = null) {
             // … unless a repeat of the same request finished it meanwhile: the class changed since, or the layer lists it.
             const now = await readCohort(container, cohortId).catch(() => null);   // unknown: nothing is deleted
             const gone = typeof created === "string" && now && !now.homerooms.some(h => h.classId === classId)
-              && await storage.deleteBlobConditional(container, CLASS_PREFIX + classId + ".json", created).then(r => !r || r.succeeded !== false, () => false);
+              && await memberIndex.deleteClass(container, classId, () => storage.deleteBlobConditional(container, CLASS_PREFIX + classId + ".json", created), { deps }).then(r => !r || r.succeeded !== false, () => false);
             if (gone && pointed) await storage.deleteBlob(container, homeroomPointerName(classId));
           }
           throw e;

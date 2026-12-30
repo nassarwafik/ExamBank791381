@@ -2645,6 +2645,46 @@
       "page": "project-profile",
       "viewport": "all",
       "reason": "Project notices PN1 (owner request 2026-12-18) — the student profile's head gains «ذكّر بالمشروع» (this student's reminder) before the previous / next student navigation; nothing else on the page moves."
+    },
+    {
+      "page": "learning-search",
+      "viewport": "all",
+      "reason": "«تدرّب واسترجع» in the summary booklet (docs/enterprise-snet4-active-recall.md) — the search for «الشبكة» also lists the pages of the booklet's added revision module 791381s-m41, and the total of pages grows; the result list is taller, nothing else on the page moves."
+    },
+    {
+      "page": "learning-search",
+      "viewport": "all",
+      "reason": "«الاستعداد للامتحان» in the summary booklet (docs/enterprise-snet5-exam-preparation.md) — the search for «الشبكة» also lists the pages of the booklet's added revision module 791381s-m42, and the total of pages grows; the result list is taller, nothing else on the page moves."
+    },
+    {
+      "page": "learning-search",
+      "viewport": "all",
+      "reason": "«مرجع أوامر Cisco» in the summary booklet (docs/enterprise-snet3-cisco-reference.md) — the search for «الشبكة» also lists the pages of the booklet's added revision module 791381s-m40, and the total of pages grows; the result list is taller, nothing else on the page moves."
+    },
+    {
+      "page": "learning-search",
+      "viewport": "all",
+      "reason": "«المراجعة السريعة» in the summary booklet (docs/enterprise-snet2-quick-revision.md) — the search for «الشبكة» also lists the pages of the booklet's added revision module 791381s-m39 (one more module group of results); the result list is taller, nothing else on the page moves."
+    },
+    {
+      "page": "learning",
+      "viewport": "all",
+      "reason": "«المراجعة السريعة» in the summary booklet (docs/enterprise-snet2-quick-revision.md) — the booklet 791381s has one more section, so its library card reads «10 أقسام» instead of «9 أقسام»; nothing else on the page moves."
+    },
+    {
+      "page": "learning-reader",
+      "viewport": "all",
+      "reason": "NET3 (docs/enterprise-net3-visuals.md) — the drawings of book 791381 are redrawn, the one on the captured page of unit 1 among them; the rest of the page keeps its place."
+    },
+    {
+      "page": "learning",
+      "viewport": "all",
+      "reason": "BNET5 (docs/enterprise-bnet-excellence.md §4) — the book «791381 حلول امتحانات بجروت» (791381b) gains one section, «تدريب حسب النمط» (m12), so the section count on its card is one higher; only that number changes, nothing on the page moves."
+    },
+    {
+      "page": "learning-search",
+      "viewport": "all",
+      "reason": "BNET5 (docs/enterprise-bnet-excellence.md §4) — the pages of 791381b are also found by their topic, and its new module m12 «تدريب حسب النمط» has VLAN pages: the search for «VLAN» lists 90 results instead of 75, all the new ones in 791381b, whose page totals grow, and the book's card counts one more section; the result list is taller, nothing else on the page moves."
     }
   ]
 }

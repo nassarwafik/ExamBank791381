@@ -1,43 +1,42 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Cell, Frame, Group, Wire, Mid, Msg, Title, Txt } from "../../kit";
 
 /**
- * «فكرة SVI و Gateway» (Book 791381, PDF 134) — each VLAN can have its own Gateway: the Default Gateway is the door a
- * device leaves through to reach OTHER networks. The page's exact example value is 192.168.1.254. Without a Gateway a
- * VLAN works internally but cannot reach other networks. Motion TEACHES the exit path: a VLAN device's traffic reaches
- * the Default Gateway and only through it leaves toward other networks (a repeating flow — no cumulative frozen state).
- * Reduced motion ⇒ the static exit path. This page's SVI-command detail (interface vlan 10 / 192.168.10.254) belongs to
- * PDF 133; here the featured address is the Gateway 192.168.1.254.
+ * «فكرة SVI و Gateway» (Book 791381, PDF 134) — the Default Gateway (the page's example value 192.168.1.254) is the door a
+ * VLAN's devices leave through to reach OTHER networks; the VLAN drawn is therefore the matching network 192.168.1.0/24. Motion:
+ * a device's packet passes through the gateway and only then reaches the other networks. Reduced motion ⇒ the labelled exit
+ * path. The SVI commands themselves belong to PDF 133.
  */
-const GW = { x: 196, y: 96 };
-const DEVS = [{ x: 46, y: 62 }, { x: 46, y: 130 }];
-export default function SviGateway({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+const DEVS = [88, 138];
+export default function SviGateway({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 196"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="20" textAnchor="middle">‏Gateway: باب خروج VLAN إلى الشبكات الأخرى</text>
-      {/* VLAN devices */}
-      <g data-vlan="10"><rect className="eb-visual-zone" x="14" y="36" width="86" height="124" rx="12" stroke="var(--eb-primary)" /><text className="eb-visual-zone-label" x="24" y="52" fill="var(--eb-primary-strong)">VLAN</text></g>
-      {DEVS.map((d, i) => (
-        <g key={i}><line className="eb-visual-link is-strong" x1={GW.x - 44} y1={GW.y} x2={d.x + 18} y2={d.y} /><rect className="eb-visual-node is-target" x={d.x - 18} y={d.y - 12} width="36" height="24" rx="5" /><text className="eb-visual-node-label" x={d.x} y={d.y} textAnchor="middle" dominantBaseline="central" fontSize="10">جهاز</text></g>
-      ))}
-      {/* the Default Gateway — the exit door */}
-      <g data-gateway="1">
-        <rect className="eb-visual-router" x={GW.x - 44} y={GW.y - 22} width="88" height="44" rx="8" />
-        <text className="eb-visual-node-label is-inverse" x={GW.x} y={GW.y - 6} textAnchor="middle" dominantBaseline="central" fontSize="11">Default Gateway</text>
-        <text className="eb-visual-token" x={GW.x} y={GW.y + 12} textAnchor="middle" dominantBaseline="central" direction="ltr" fontSize="12" fill="#fff">192.168.1.254</text>
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 212">
+      <Title>‏Gateway: باب الخروج إلى الشبكات الأخرى</Title>
+      <g data-vlan="10">
+        <Box c="zone" x={10} y={34} w={116} h={140} r={12} />
+        <Base c="zone-label" x={68} y={50} s={13}>VLAN</Base>
+        <Base c="token" x={68} y={66} s={11.5}>192.168.1.0/24</Base>
       </g>
-      {/* exit to other networks */}
-      <line className="eb-visual-link" x1={GW.x + 44} y1={GW.y} x2="332" y2={GW.y} strokeDasharray="4 3" />
-      <g transform={`translate(348 ${GW.y})`}><path className="eb-visual-cloud" d="M-16 6 a10 10 0 0 1 2 -19 a12 12 0 0 1 22 -2 a9 9 0 0 1 4 21 z" /></g>
-      <text className="eb-visual-part-label" x="348" y={GW.y + 26} textAnchor="middle">شبكات أخرى</text>
-      {/* motion: device traffic leaves only through the gateway (repeating flow) */}
-      {!reducedMotion ? (
-        <g className="eb-visual-packet"><rect x="-5" y="-5" width="10" height="10" rx="2" />
-          <animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="0;0.5;1" keyTimes="0;0.5;1" calcMode="linear" path={`M ${DEVS[0].x + 18} ${DEVS[0].y} L ${GW.x} ${GW.y} L 332 ${GW.y}`} /></g>
-      ) : (
-        <rect className="eb-visual-packet-static" x={GW.x + 60} y={GW.y - 5} width="10" height="10" rx="2" />
+      {DEVS.map(y => <Wire key={y} x1={98} y1={y} x2={200} y2={113} />)}
+      <path d="M 280 113 H 306 m 0 -6 v 12 l 10 -6 z" style={{ fill: "var(--eb-primary)", stroke: "var(--eb-primary)", strokeWidth: 2.5 }} />
+      {/* the packet passes UNDER the gateway box — through the door — and out to the other networks */}
+      {reducedMotion ? <Box c="packet-static" x={287} y={108} w={10} h={10} r={2} /> : (
+        <Group c="packet"><Msg w={12} h={12} r={2} />
+          <animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;0.5;1" keyTimes="0;0.5;1" calcMode="linear" path={`M 98 ${DEVS[0]} L 200 113 L 312 113`} /></Group>
       )}
-      <text className="eb-visual-caption-svg" x="190" y="184" textAnchor="middle">‏بدون Gateway تعمل VLAN داخليًا لكن لا تصل إلى الشبكات الأخرى</text>
-    </svg>
+      {DEVS.map(y => (
+        <g key={y}>
+          <Cell c="node is-target" x={38} y={y - 14} w={60} h={28} r={5}>جهاز</Cell>
+        </g>
+      ))}
+      <g data-gateway="1">
+        <Box c="router" x={156} y={86} w={124} h={54} />
+        <Mid c="node-label is-inverse" x={218} y={103}>Default Gateway</Mid>
+        <Mid c="token is-inverse" x={218} y={124} s={13}>192.168.1.254</Mid>
+      </g>
+      <path className="eb-visual-cloud" transform="translate(350 116) scale(1.15)" d="M-16 6 a10 10 0 0 1 2 -19 a12 12 0 0 1 22 -2 a9 9 0 0 1 4 21 z" />
+      <Txt x={368} y={146} textAnchor="end" s={12}>الشبكات الأخرى</Txt>
+      <Base c="caption-svg" x={190} y={200}>‏بدون Gateway تتواصل أجهزة VLAN داخليًا فقط</Base>
+    </Frame>
   );
 }

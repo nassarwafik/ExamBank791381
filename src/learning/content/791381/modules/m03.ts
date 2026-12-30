@@ -111,7 +111,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/cli-interface", motion: true,
               source: src(121),
               title: "مخطط: CLI — واجهة الأوامر",
@@ -149,7 +149,7 @@ const m03: ContentModule = {
             },
             {
               id: "m03-l01-p04-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("الموجّه هو النص الذي يظهر قبل مكان الكتابة. ثلاثة أوضاع في هذه الصفحة: "), L("Switch>"), T(" قبل أي شيء، ثم "), L("Switch#"), T(" بعد الأمر "), L("enable"), T("، ثم "), L("Switch(config)#"), T(" بعد الأمر "), L("configure terminal"), T(". السطر الثالث "), L("vlan 10"), T(" مثال على أوّل أمر إعداد يمكن كتابته بعد الدخول؛ معناه الكامل يأتي في صفحة إنشاء VLAN.")],
+              spans: [T("الموجّه (Prompt) هو النص الذي يظهر قبل مكان الكتابة، وليس المقصود به جهاز الراوتر. ثلاثة أوضاع في هذه الصفحة: "), L("Switch>"), T(" قبل أي شيء، ثم "), L("Switch#"), T(" بعد الأمر "), L("enable"), T("، ثم "), L("Switch(config)#"), T(" بعد الأمر "), L("configure terminal"), T(". السطر الثالث "), L("vlan 10"), T(" مثال على أوّل أمر إعداد: هو نفسه يُنشئ "), L("VLAN"), T(" رقم 10 ويدخلنا إلى "), L("Switch(config-vlan)#"), T(". أما المنافذ فنعدّها بالأمر "), L("interface"), T(" من "), L("Switch(config)#"), T(". الشرح الكامل يأتي في الصفحات التالية.")],
             },
             {
               id: "m03-l01-p04-q1", type: "practice", origin: "teacher-enrichment",
@@ -180,11 +180,11 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l01-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l01-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/cli-mode-ladder", motion: true,
               source: src(122),
               title: "مخطط: الدخول إلى وضع البرمجة",
-              alt: "المخطط نفسه لأوضاع CLI: enable ينقل إلى وضع الأوامر المتقدّم، وconfigure terminal إلى وضع الإعدادات، ثم vlan 10 إلى وضع إعداد VLAN.",
+              alt: "المخطط نفسه لأوضاع CLI: enable ينقل إلى وضع الأوامر المتقدّم، وconfigure terminal إلى وضع الإعدادات، وعند Switch(config)# يظهر vlan 10 مثالًا على أول أمر إعداد.",
               caption: "‏enable ثم configure terminal ثم vlan 10 · الرمز يتغيّر بعد كل أمر.",
             },
           ],
@@ -250,7 +250,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/switch-ports-map", motion: true,
               source: src(123),
               title: "مخطط: منافذ السويتش من الأمام",
@@ -285,7 +285,7 @@ const m03: ContentModule = {
             },
             {
               id: "m03-l01-p02-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("هذه الصفحة تعطي الخطوات الثلاث بالكلام قبل الأوامر: أولًا اسم المنفذ (تعلّمته في الصفحة السابقة)، ثانيًا نوعه، ثالثًا الـ "), L("VLAN"), T(" التي يتبعها. الأوامر الفعلية لكل خطوة تأتي لاحقًا في هذا القسم بعد أن يشرح الكتاب ما هي "), L("VLAN"), T(".")],
+              spans: [T("هذه الصفحة تعطي الخطوات الثلاث بالكلام قبل الأوامر: أولًا اسم المنفذ (تعلّمته في الصفحة السابقة)، ثانيًا نوعه، ثالثًا الـ "), L("VLAN"), T(" التي يتبعها. الأوامر الفعلية لكل خطوة تأتي لاحقًا في هذا القسم بعد أن يشرح الكتاب ما هي "), L("VLAN"), T(". الخطوة الثالثة تخصّ منفذ "), L("Access"), T("؛ أما منفذ "), L("Trunk"), T(" فيحمل عدة "), L("VLAN"), T(".")],
             },
             {
               id: "m03-l01-p02-match", type: "practice-table", origin: "teacher-enrichment",
@@ -318,7 +318,7 @@ const m03: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص صندوق «تذكّر».", "الجهاز الواحد … Access."],
-                  correctFeedback: "صحيح أنها خطأ — Access لجهاز واحد، و Trunk وصلة بين سويتشات.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — Access لجهاز واحد، و Trunk وصلة بين سويتشات.",
                   incorrectFeedback: "افحص صندوق «تذكّر»: «كل منفذ يخدم جهازًا واحدًا (Access) أو يكون وصلة بين سويتشات (Trunk)».",
                   explanation: "العبارة عكست النوعين.",
                 },
@@ -327,7 +327,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/switch-ports-map", motion: true,
               source: src(124),
               title: "مخطط: اختيار المنفذ قبل البرمجة",
@@ -380,7 +380,7 @@ const m03: ContentModule = {
             },
             {
               id: "m03-l02-p01-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("«منطقي» أي بالإعداد لا بالأسلاك: الحاسوبان الأربعة في الرسم موصولون بالسويتش نفسه، لكن السويتش يعامل الإدارة و المحاسبة كأنهما شبكتان منفصلتان. الحرف الأول في "), L("VLAN"), T(" من "), L("Virtual"), T(" (افتراضية)، والباقي "), L("LAN"), T(" الشبكة المحلية التي عرفتها في قسم أنواع الشبكات.")],
+              spans: [T("«منطقي» أي بالإعداد لا بالأسلاك: الحواسيب الأربعة في الرسم موصولة بالسويتش نفسه، لكن السويتش يعامل الإدارة والمحاسبة كأنهما شبكتان منفصلتان. الحرف الأول في "), L("VLAN"), T(" من "), L("Virtual"), T(" (افتراضية)، والباقي "), L("LAN"), T(" الشبكة المحلية التي عرفتها في قسم أنواع الشبكات.")],
             },
             {
               id: "m03-l02-p01-q1", type: "practice", origin: "teacher-enrichment",
@@ -402,7 +402,7 @@ const m03: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص عنوان الرسم.", "«الكابلات لم تتغيّر»."],
-                  correctFeedback: "صحيح أنها خطأ — التقسيم منطقي والكابلات لم تتغيّر.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — التقسيم منطقي والكابلات لم تتغيّر.",
                   incorrectFeedback: "افحص القائمة: «التقسيم يكون افتراضيًا دون تغيير الكابلات».",
                   explanation: "الفائدة: أمان أفضل وتنظيم أسهل وتقليل ازدحام.",
                 },
@@ -411,7 +411,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l02-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l02-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/vlan-segmentation", motion: true,
               source: src(125),
               title: "مخطط: سويتش واحد مقسّم منطقيًا",
@@ -442,7 +442,7 @@ const m03: ContentModule = {
             },
             {
               id: "m03-l02-p02-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("ثلاثة مصطلحات فقط: الرقم الذي يميّز كل "), L("VLAN"), T(" (من 1 إلى 4094)، و "), L("VLAN 1"), T(" التي يأتي بها السويتش جاهزة من البداية، و "), L("Trunk"), T(" الكابل الواحد الذي يحمل عدة "), L("VLAN"), T(" بين سويتشين. لاحظ أن صندوق «تذكّر» يعيد الفرق بين "), L("Access"), T(" و "), L("Trunk"), T(" من صفحة خطوات البرمجة، ويضيف أن الوصلة قد تكون إلى راوتر أيضًا.")],
+              spans: [T("ثلاثة مصطلحات فقط: الرقم الذي يميّز كل "), L("VLAN"), T(" (من 1 إلى 4094، لكن الأرقام من 1002 إلى 1005 محجوزة في سويتشات "), L("Cisco"), T(" فلا نستعملها لأقسامنا)، و "), L("VLAN 1"), T(" التي يأتي بها السويتش جاهزة من البداية، و "), L("Trunk"), T(" الكابل الواحد الذي يحمل عدة "), L("VLAN"), T(" بين سويتشين. لاحظ أن صندوق «تذكّر» يعيد الفرق بين "), L("Access"), T(" و "), L("Trunk"), T(" من صفحة خطوات البرمجة، ويضيف أن الوصلة قد تكون إلى راوتر أيضًا. انتبه: «الافتراضية» في بطاقة "), L("VLAN 1"), T(" معناها "), L("Default"), T("، أي الموجودة تلقائيًا، وليست "), L("Virtual"), T(" كما في اسم "), L("VLAN"), T(".")],
             },
             {
               id: "m03-l02-p02-match", type: "practice-table", origin: "teacher-enrichment",
@@ -476,7 +476,7 @@ const m03: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص بطاقة VLAN 1.", "السطر الصغير تحت البطاقة يتحدّث عن الأمان."],
-                  correctFeedback: "صحيح أنها خطأ — «لا يُفضّل استخدامها للأمان».",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — «لا يُفضّل استخدامها للأمان».",
                   incorrectFeedback: "افحص بطاقة VLAN 1: «الشبكة الافتراضية الموجودة على السويتش عند البداية. لا يُفضّل استخدامها للأمان».",
                   explanation: "كونها موجودة من البداية لا يجعلها الخيار المفضّل.",
                 },
@@ -485,11 +485,11 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/vlan-access-trunk-terms", motion: true,
               source: src(126),
               title: "مخطط: Access مقابل Trunk",
-              alt: "مخطط يميّز منفذ Access الذي ينتمي إلى VLAN واحدة عن وصلة Trunk التي تحمل أكثر من VLAN عبر كابل واحد بين السويتشات.",
+              alt: "سويتشان بينهما Trunk واحد، وعلى كل سويتش جهاز في VLAN 10 وجهاز في VLAN 20 على منافذ Access؛ كل حركة تصل إلى VLAN نفسها فقط.",
               caption: "‏Access = VLAN واحدة · Trunk = عدة VLAN بين السويتشات.",
             },
           ],
@@ -551,7 +551,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l02-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l02-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/vlan-segmentation", motion: true,
               source: src(127),
               title: "مخطط: فكرة VLAN — فصل الأقسام منطقيًا",
@@ -629,11 +629,11 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l02-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l02-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/vlan-example-topology", motion: true,
               source: src(128),
               title: "مخطط: جدول مثال VLAN — أي جهاز في أي VLAN",
-              alt: "مخطط يوزّع أجهزة المثال على شبكاتها: Pc1-ADMIN وPc2-ADMIN في VLAN 10 بعناوين 192.168.10.x، وPc1-GAZ وPc2-GAZ في VLAN 20 بعناوين 192.168.20.x.",
+              alt: "سويتش واحد: Pc1-ADMIN على F0/1 و Pc2-ADMIN على F0/2 في VLAN 10 بعناوين 192.168.10.x، و Pc1-GAZ على F0/11 و Pc2-GAZ على F0/12 في VLAN 20 بعناوين 192.168.20.x. أرقام المنافذ مثال.",
               caption: "‏كل VLAN لها شبكة IP مختلفة في هذا المثال.",
             },
           ],
@@ -682,7 +682,7 @@ const m03: ContentModule = {
             {
               id: "m03-l02-p05-q2", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "trueFalse", prompt: "في المثال، أجهزة المحاسبة في VLAN 20 و Pc1 و Pc2 في VLAN 10.",
+                kind: "trueFalse", prompt: "في المثال، أجهزة المحاسبة في VLAN 20، و Pc1-ADMIN و Pc2-ADMIN في VLAN 10.",
                 answer: true,
                 feedback: {
                   hints: ["افحص قائمة الصفحة.", "الإدارة 10، المحاسبة 20."],
@@ -695,7 +695,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l02-p05-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l02-p05-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/vlan-example-topology", motion: true,
               source: src(129),
               title: "مخطط: توزيع الأجهزة على VLAN",
@@ -737,12 +737,16 @@ const m03: ContentModule = {
               ],
             },
             {
+              id: "m03-l03-p01-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تصحيح",
+              spans: [T("بعد "), L("name MNG"), T(" يبقى الموجّه "), L("Switch(config-vlan)#"), T(". للرجوع إلى "), L("Switch(config)#"), T(" نكتب "), L("exit"), T(" ثم "), L("vlan 20"), T("، ويقبل السويتش أيضًا كتابة "), L("vlan 20"), T(" مباشرة من الوضع نفسه.")],
+            },
+            {
               id: "m03-l03-p01-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [T("الاسم لا يغيّر عمل الشبكة، لكنه يسهّل الإدارة والمتابعة.")],
             },
             {
               id: "m03-l03-p01-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("لاحظ الموجّه كما علّمتك صفحة الدخول إلى وضع البرمجة: بعد "), L("vlan 10"), T(" يصبح "), L("Switch(config-vlan)#"), T("، أي أنك داخل إعداد هذه الـ "), L("VLAN"), T(" وتستطيع تسميتها. الاسمان من مثال الكتاب: "), L("MNG"), T(" للإدارة و "), L("GAZ"), T(" للمحاسبة، وهما اسما الفرعين في جدول المثال.")],
+              spans: [T("لاحظ الموجّه كما علّمتك صفحة الدخول إلى وضع البرمجة: بعد "), L("vlan 10"), T(" يصبح "), L("Switch(config-vlan)#"), T("، أي أنك داخل إعداد هذه الـ "), L("VLAN"), T(" وتستطيع تسميتها. الاسمان من مثال الكتاب: "), L("MNG"), T(" للإدارة و "), L("GAZ"), T(" للمحاسبة، والاسم مجرّد وصف نختاره (أجهزة الإدارة في جدول المثال تحمل "), L("ADMIN"), T(" لا "), L("MNG"), T(")؛ المهم هو رقم الـ "), L("VLAN"), T(".")],
             },
             {
               id: "m03-l03-p01-q1", type: "practice", origin: "teacher-enrichment",
@@ -764,7 +768,7 @@ const m03: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص صندوق «تذكّر».", "«الاسم لا يغيّر …»."],
-                  correctFeedback: "صحيح أنها خطأ — الاسم يسهّل الإدارة والمتابعة فقط.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — الاسم يسهّل الإدارة والمتابعة فقط.",
                   incorrectFeedback: "افحص صندوق «تذكّر»: «الاسم لا يغيّر عمل الشبكة، لكنه يسهّل الإدارة والمتابعة».",
                   explanation: "ما يميّز VLAN هو رقمها.",
                 },
@@ -773,7 +777,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l03-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l03-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/create-vlan", motion: true,
               source: src(130),
               title: "مخطط: إنشاء VLAN بالأمر vlan",
@@ -853,7 +857,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l03-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l03-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/access-port-assignment", motion: true,
               source: src(131),
               title: "مخطط: ربط المنفذ بـ VLAN",
@@ -907,7 +911,7 @@ const m03: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص السطر الثالث في القائمة.", "من يحدّد VLAN؟"],
-                  correctFeedback: "صحيح أنها خطأ — الجهاز لا يحتاج أن يعرف رقم VLAN؛ السويتش يحدّدها.",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — الجهاز لا يحتاج أن يعرف رقم VLAN؛ السويتش يحدّدها.",
                   incorrectFeedback: "افحص القائمة: «الجهاز لا يحتاج أن يعرف رقم VLAN» و«السويتش هو الذي يحدّد VLAN حسب إعداد المنفذ».",
                   explanation: "الإعداد على المنفذ لا على الجهاز.",
                 },
@@ -916,7 +920,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l03-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l03-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/access-port-assignment", motion: true,
               source: src(132),
               title: "مخطط: Access Port — جهاز واحد في VLAN واحدة",
@@ -954,7 +958,7 @@ const m03: ContentModule = {
             },
             {
               id: "m03-l03-p04-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [L("SVI"), T(" واجهة افتراضية: ليست منفذًا ماديًا مثل "), L("F0/1"), T("، بل واجهة داخل السويتش تمثّل "), L("VLAN 10"), T(" وتحمل عنوان "), L("IP"), T(". العنوان "), L("192.168.10.254"), T(" من شبكة الإدارة "), L("192.168.10.x"), T(" في جدول المثال، والقناع "), L("255.255.255.0"), T(" هو "), L("/24"), T(" نفسه مكتوبًا بالطريقة الطويلة. بلا "), L("no shutdown"), T(" تبقى الواجهة مطفأة.")],
+              spans: [L("SVI"), T(" واجهة افتراضية: ليست منفذًا ماديًا مثل "), L("F0/1"), T("، بل واجهة داخل السويتش تمثّل "), L("VLAN 10"), T(" وتحمل عنوان "), L("IP"), T(". العنوان "), L("192.168.10.254"), T(" من شبكة الإدارة "), L("192.168.10.x"), T(" في جدول المثال، والقناع "), L("255.255.255.0"), T(" هو "), L("/24"), T(" نفسه مكتوبًا بالطريقة الطويلة. «عنوان "), L("IP"), T(" لإدارة "), L("VLAN"), T("» في الجدول معناه عنوان السويتش نفسه داخل هذه الـ "), L("VLAN"), T(": نصل به إلى السويتش لإدارته عن بُعد، وفي سويتش طبقة ثالثة قد يكون أيضًا بوابة أجهزتها. الأمر "), L("no shutdown"), T(" يضمن أن الواجهة مفعّلة (واجهة "), L("VLAN 1"), T(" مثلًا مطفأة في البداية). ولكي تعمل فعلًا يجب أن تكون "), L("VLAN 10"), T(" موجودة على السويتش وفيها منفذ فعّال واحد على الأقل.")],
             },
             {
               id: "m03-l03-p04-q1", type: "practice", origin: "teacher-enrichment",
@@ -973,11 +977,11 @@ const m03: ContentModule = {
               id: "m03-l03-p04-q2", type: "practice", origin: "teacher-enrichment",
               question: {
                 kind: "multipleChoice", prompt: "ما وظيفة العنوان 192.168.10.254 في هذه الصفحة؟",
-                options: [opt("m03-l03-p04-q2-a", "عنوان IP لإدارة VLAN على الواجهة الافتراضية", true), opt("m03-l03-p04-q2-b", "عنوان الحاسوب Pc1-ADMIN"), opt("m03-l03-p04-q2-c", "رقم VLAN")],
+                options: [opt("m03-l03-p04-q2-a", "عنوان السويتش نفسه داخل VLAN 10، نستعمله مثلًا لإدارته عن بُعد", true), opt("m03-l03-p04-q2-b", "عنوان الحاسوب Pc1-ADMIN"), opt("m03-l03-p04-q2-c", "رقم VLAN")],
                 feedback: {
                   hints: ["افحص السطر الثاني في جدول الأوامر.", "«عنوان IP لإدارة VLAN»."],
-                  correctFeedback: "أحسنت — عنوان IP لإدارة VLAN.",
-                  incorrectFeedback: "افحص جدول الأوامر: «ip address 192.168.10.254 255.255.255.0 — عنوان IP لإدارة VLAN».",
+                  correctFeedback: "أحسنت — عنوان السويتش نفسه داخل VLAN 10.",
+                  incorrectFeedback: "افحص جدول الأوامر: «ip address 192.168.10.254 255.255.255.0 — عنوان IP لإدارة VLAN»، أي عنوان السويتش داخل هذه الـ VLAN.",
                   explanation: "Pc1-ADMIN عنوانه 192.168.10.1 في جدول المثال؛ رقم VLAN هو 10.",
                 },
               },
@@ -985,7 +989,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l03-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l03-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/svi-interface", motion: true,
               source: src(133),
               title: "مخطط: الواجهة المنطقية SVI",
@@ -1020,7 +1024,7 @@ const m03: ContentModule = {
             },
             {
               id: "m03-l03-p05-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("«الشبكات الظاهرية» هي الـ "), L("VLAN"), T(" نفسها. تعرّفت على "), L("Default Gateway"), T(" في قسم عناوين "), L("IP"), T(" كباب الخروج من الشبكة؛ هنا الفكرة نفسها لكل "), L("VLAN"), T(": عنوان الواجهة الافتراضية في الصفحة السابقة يمكن أن يكون هذا الباب. الكتاب يستعمل هنا عنوان مثال عامًا "), L("192.168.1.254"), T("، وفي الصفحة السابقة "), L("192.168.10.254"), T(" لشبكة الإدارة؛ الفكرة واحدة: نقطة خروج للأجهزة.")],
+              spans: [T("«الشبكات الظاهرية» هي الـ "), L("VLAN"), T(" نفسها. تعرّفت على "), L("Default Gateway"), T(" في قسم عناوين "), L("IP"), T(" كباب الخروج من الشبكة؛ هنا الفكرة نفسها لكل "), L("VLAN"), T(": عنوان الواجهة الافتراضية في الصفحة السابقة يمكن أن يكون هذا الباب. الكتاب يستعمل هنا عنوان مثال عامًا "), L("192.168.1.254"), T("، وفي الصفحة السابقة "), L("192.168.10.254"), T(" لشبكة الإدارة؛ الفكرة واحدة: نقطة خروج للأجهزة. وبوابة كل جهاز يجب أن تكون من شبكته هو، لذلك لا تصلح "), L("192.168.1.254"), T(" لجهاز في "), L("192.168.10.x"), T(".")],
             },
             {
               id: "m03-l03-p05-q1", type: "practice", origin: "teacher-enrichment",
@@ -1051,7 +1055,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l03-p05-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l03-p05-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/svi-gateway", motion: true,
               source: src(134),
               title: "مخطط: Gateway — الخروج إلى الشبكات الأخرى",
@@ -1090,7 +1094,7 @@ const m03: ContentModule = {
             },
             {
               id: "m03-l04-p01-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("على كابل "), L("Trunk"), T(" الواحد تمرّ حزم من عدة "), L("VLAN"), T("؛ لكي يعرف السويتش الآخر لمن كل حزمة، تحمل الحزمة علامة برقم الـ "), L("VLAN"), T(" (هذه هي "), L("Tagged"), T("). حزم الـ "), L("Native VLAN"), T(" وحدها تمرّ على الـ "), L("Trunk"), T(" بلا علامة. أما منفذ "), L("Access"), T(" فيخدم جهازًا واحدًا في "), L("VLAN"), T(" واحدة، فلا يحتاج علامة أصلًا ("), L("Untagged"), T(")، كما قال صندوق «تذكّر» في صفحة توضيح "), L("Access Ports"), T(".")],
+              spans: [T("على كابل "), L("Trunk"), T(" الواحد تمرّ إطارات من عدة "), L("VLAN"), T("؛ لكي يعرف السويتش الآخر لأي "), L("VLAN"), T(" ينتمي كل إطار ("), L("Frame"), T(")، يحمل الإطار علامة برقم الـ "), L("VLAN"), T(" (هذه هي "), L("Tagged"), T("). إطارات الـ "), L("Native VLAN"), T(" وحدها تمرّ على الـ "), L("Trunk"), T(" بلا علامة. أما منفذ "), L("Access"), T(" فيخدم جهازًا واحدًا في "), L("VLAN"), T(" واحدة، فلا يحتاج علامة أصلًا ("), L("Untagged"), T(")، كما قال صندوق «تذكّر» في صفحة توضيح "), L("Access Ports"), T(". الكتاب يقول «الحزمة» بمعناها العام؛ والأدق أن العلامة تُضاف إلى الإطار في الطبقة الثانية.")],
             },
             {
               id: "m03-l04-p01-match", type: "practice-table", origin: "teacher-enrichment",
@@ -1124,7 +1128,7 @@ const m03: ContentModule = {
                 answer: false,
                 feedback: {
                   hints: ["افحص بطاقة Native VLAN كاملة.", "السطر الصغير تحت البطاقة."],
-                  correctFeedback: "صحيح أنها خطأ — الجزء الأول صحيح، لكن «يُفضّل تغييرها من VLAN 1».",
+                  correctFeedback: "إجابتك صحيحة، العبارة خاطئة — الجزء الأول صحيح، لكن «يُفضّل تغييرها من VLAN 1».",
                   incorrectFeedback: "افحص بطاقة Native VLAN: «تمرّ عبر Trunk بدون Tag … يُفضّل تغييرها من VLAN 1».",
                   explanation: "تذكّر من صفحة المصطلحات: VLAN 1 لا يُفضّل استخدامها للأمان.",
                 },
@@ -1133,12 +1137,12 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l04-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l04-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/tagged-untagged-native", motion: true,
               source: src(135),
               title: "مخطط: Tagged و Untagged و Native",
               alt: "مخطط يميّز بين الحزمة المُوسَمة (Tagged) التي تحمل رقم VLAN عبر Trunk، والحزمة على منفذ Access بلا Tag، والحزمة على Native VLAN التي تعبر Trunk بلا Tag.",
-              caption: "‏الوسم يخبر السويتش لأي VLAN تنتمي الحزمة.",
+              caption: "‏العلامة (Tag) تخبر السويتش لأي VLAN تنتمي الحزمة.",
             },
           ],
         },
@@ -1202,7 +1206,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l04-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l04-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/tagged-untagged-native", motion: true,
               source: src(136),
               title: "مخطط: إعداد Native VLAN",
@@ -1240,7 +1244,7 @@ const m03: ContentModule = {
             },
             {
               id: "m03-l04-p03-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("نفس المنفذ "), L("F0/24"), T(" ونفس أمر "), L("Trunk"), T(" من الصفحة السابقة؛ الجديد هو الأمر الثالث الذي يحدّد أي "), L("VLAN"), T(" يُسمح لها بالمرور عبر الوصلة: "), L("10,20"), T(" هما مثال بطاقة "), L("Tagged VLAN"), T(" («مثال: "), L("VLAN 10,20"), T("»)، أي الإدارة والمحاسبة من جدول المثال. تُكتب الأرقام بفاصلة بلا مسافة كما في الكتاب.")],
+              spans: [T("نفس المنفذ "), L("F0/24"), T(" ونفس أمر "), L("Trunk"), T(" من الصفحة السابقة؛ الجديد هو الأمر الثالث الذي يحدّد أي "), L("VLAN"), T(" يُسمح لها بالمرور عبر الوصلة: "), L("10,20"), T(" هما مثال بطاقة "), L("Tagged VLAN"), T(" («مثال: "), L("VLAN 10,20"), T("»)، أي الإدارة والمحاسبة من جدول المثال. تُكتب الأرقام بفاصلة بلا مسافة كما في الكتاب. انتبه: القائمة تمنع كل "), L("VLAN"), T(" أخرى، حتى "), L("Native 99"), T(" من الصفحة السابقة. ولو أردنا مرورها أيضًا لكتبنا "), L("switchport trunk allowed vlan 10,20,99"), T(".")],
             },
             {
               id: "m03-l04-p03-q1", type: "practice", origin: "teacher-enrichment",
@@ -1258,12 +1262,12 @@ const m03: ContentModule = {
             {
               id: "m03-l04-p03-q2", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "multipleChoice", prompt: "لماذا يعرف السويتش مصدر كل حزمة على وصلة Trunk؟",
-                options: [opt("m03-l04-p03-q2-a", "لأن الحزم تحمل Tag برقم VLAN", true), opt("m03-l04-p03-q2-b", "لأن لكل VLAN كابلًا منفصلًا"), opt("m03-l04-p03-q2-c", "لأن الجهاز يكتب اسمه في الحزمة")],
+                kind: "multipleChoice", prompt: "كيف يعرف السويتش إلى أي VLAN ينتمي كل إطار يصل عبر وصلة Trunk؟",
+                options: [opt("m03-l04-p03-q2-a", "من Tag برقم VLAN يحمله الإطار", true), opt("m03-l04-p03-q2-b", "من كابل منفصل لكل VLAN"), opt("m03-l04-p03-q2-c", "من اسم الجهاز المكتوب في الإطار")],
                 feedback: {
                   hints: ["افحص صندوق «الفائدة».", "ما هو الـ Tag؟"],
                   correctFeedback: "أحسنت — Tag برقم VLAN.",
-                  incorrectFeedback: "افحص صندوق «الفائدة»: «الحزم تحمل Tag برقم VLAN، فيعرف السويتش مصدر كل حزمة».",
+                  incorrectFeedback: "افحص صندوق «الفائدة»: «الحزم تحمل Tag برقم VLAN، فيعرف السويتش مصدر كل حزمة»، أي VLAN التي تنتمي إليها.",
                   explanation: "Trunk = كابل واحد لعدة VLAN، والتمييز بالـ Tag.",
                 },
               },
@@ -1271,11 +1275,11 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l04-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l04-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/tagged-untagged-native", motion: true,
               source: src(137),
               title: "مخطط: إعداد Tagged VLAN عبر Trunk",
-              alt: "المخطط نفسه: على وصلة Trunk تحمل حزم VLAN 10 و20 وسمًا (Tag) يعرّف السويتش بمصدرها، بينما Native تعبر بلا Tag.",
+              alt: "المخطط نفسه: على وصلة Trunk تحمل إطارات VLAN 10 و20 علامة (Tag) تدلّ على VLAN التي تنتمي إليها. تظهر في المخطط أيضًا Native 99 بلا Tag، وهي لا تعبر مع القائمة 10,20 إلا إذا أضفناها.",
               caption: "‏Tagged: الحزم تحمل رقم VLAN عبر Trunk.",
             },
           ],
@@ -1309,7 +1313,7 @@ const m03: ContentModule = {
             },
             {
               id: "m03-l04-p04-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("هذه الأوامر هي أوامر صفحة ربط المنافذ نفسها، لكن لمنفذ واحد "), L("F0/1"), T(" بدل مجموعة. الجديد هو الربط بالمصطلح: منفذ "), L("Access"), T(" يعمل "), L("Untagged"), T("، فالحاسوب يرسل ويستقبل بلا علامة، والسويتش هو الذي يعرف أن هذا المنفذ في "), L("VLAN 10"), T(". قارن مع الصفحتين السابقتين: على "), L("F0/24"), T(" جعلنا المنفذ "), L("Trunk"), T(" وحدّدنا "), L("Native"), T(" أو الـ "), L("VLAN"), T(" المسموح بها.")],
+              spans: [T("هذه الأوامر هي أوامر صفحة ربط المنافذ نفسها، لكن لمنفذ واحد "), L("F0/1"), T(" بدل مجموعة. الجديد هو الربط بالمصطلح: منفذ "), L("Access"), T(" يعمل "), L("Untagged"), T("، فالحاسوب يرسل ويستقبل بلا علامة، والسويتش هو الذي يعرف أن هذا المنفذ في "), L("VLAN 10"), T(". قارن مع الصفحتين السابقتين: على "), L("F0/24"), T(" جعلنا المنفذ "), L("Trunk"), T(" وحدّدنا "), L("Native"), T(" أو الـ "), L("VLAN"), T(" المسموح بها. انتبه إلى دور كل أمر: "), L("switchport mode access"), T(" يجعل المنفذ "), L("Access"), T("، أي بلا "), L("Tag"), T("؛ و "), L("switchport access vlan 10"), T(" يحدّد أن هذا المنفذ في "), L("VLAN 10"), T(".")],
             },
             {
               id: "m03-l04-p04-ex1", type: "example", origin: "teacher-enrichment", mode: "solved",
@@ -1340,9 +1344,9 @@ const m03: ContentModule = {
                 kind: "trueFalse", prompt: "الجهاز الموصول بمنفذ Access يرسل ويستقبل بدون Tag.",
                 answer: true,
                 feedback: {
-                  hints: ["افحص السطر الثالث في جدول الأوامر.", "Untagged = بلا علامة."],
+                  hints: ["افحص صندوق «توضيح» في هذه الصفحة.", "Untagged = بلا علامة."],
                   correctFeedback: "صحيح — بدون Tag.",
-                  incorrectFeedback: "افحص جدول الأوامر: «switchport access vlan 10 — الجهاز يرسل ويستقبل بدون Tag».",
+                  incorrectFeedback: "افحص صندوق «توضيح»: الأمر switchport mode access يجعل المنفذ Access، أي بلا Tag.",
                   explanation: "منفذ Access ينتمي إلى VLAN واحدة، فلا يحتاج علامة.",
                 },
               },
@@ -1393,7 +1397,7 @@ const m03: ContentModule = {
           
             {
               // ENRICHMENT (Batch 5): SVG visual enrichment appended after the book content.
-              id: "m03-l04-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m03-l04-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m03/access-port-assignment", motion: true,
               source: src(138),
               title: "مخطط: إعداد Untagged / Access",

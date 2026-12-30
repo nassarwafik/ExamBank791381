@@ -1365,6 +1365,356 @@ const manifest: LearningCourseManifest = {
         },
       ],
     },
+    {
+      // «المراجعة السريعة»: ADDED revision material (SNET2, docs/enterprise-snet2-quick-revision.md) — not a section of the printed booklet.
+      id: "791381s-m39",
+      title: "المراجعة السريعة",
+      order: 39,
+      lessons: [
+        {
+          id: "791381s-m39-l01",
+          title: "الأساسيات والأعداد والعناوين (الوحدات 1–4)",
+          order: 1,
+          pages: [
+            { id: "791381s-m39-l01-p01", title: "أساسيات الشبكات", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 4, pdfPageEnd: 6, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l01-p02", title: "الأعداد والتحويل", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 6, pdfPageEnd: 10, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l01-p03", title: "عناوين IP", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 11, pdfPageEnd: 14, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l01-p04", title: "الفئات والقناع و CIDR", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 14, pdfPageEnd: 18, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m39-l02",
+          title: "الأجهزة والرسائل (الوحدات 5–8)",
+          order: 2,
+          pages: [
+            { id: "791381s-m39-l02-p01", title: "أجهزة الشبكات", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 19, pdfPageEnd: 21, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l02-p02", title: "أشكال التوصيل (Topologies)", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 21, pdfPageEnd: 22, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l02-p03", title: "الكوابل وعنوان MAC", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 23, pdfPageEnd: 25, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l02-p04", title: "أنواع الرسائل ووحدات التخزين", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 25, pdfPageEnd: 27, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m39-l03",
+          title: "النماذج والبروتوكولات والأمان (الوحدات 9–14)",
+          order: 3,
+          pages: [
+            { id: "791381s-m39-l03-p01", title: "نموذج OSI ونموذج TCP/IP", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 28, pdfPageEnd: 30, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l03-p02", title: "البروتوكولات", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 31, pdfPageEnd: 32, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l03-p03", title: "أوامر فحص الشبكة", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 32, pdfPageEnd: 34, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l03-p04", title: "المجالات والمفاهيم", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 34, pdfPageEnd: 36, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l03-p05", title: "أمان الشبكات", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 37, pdfPageEnd: 38, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l03-p06", title: "التغليف والمصافحة الثلاثية", order: 6, source: { kind: "book", sourceId: "791381s", pdfPageStart: 39, pdfPageEnd: 41, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m39-l04",
+          title: "برمجة السويتش و VLAN (الوحدات 15–19)",
+          order: 4,
+          pages: [
+            { id: "791381s-m39-l04-p01", title: "برمجة السويتش من CLI", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 43, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l04-p02", title: "الشبكات الافتراضية VLAN", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 44, pdfPageEnd: 48, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l04-p03", title: "الأنواع Native و Tagged و Untagged", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 48, pdfPageEnd: 50, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l04-p04", title: "بروتوكول VTP", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 51, pdfPageEnd: 53, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l04-p05", title: "الـ Trunk و Router on a Stick", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 54, pdfPageEnd: 58, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m39-l05",
+          title: "\u200fWi-Fi و IPv6 و DHCP والأمان (الوحدات 20–25)",
+          order: 5,
+          pages: [
+            { id: "791381s-m39-l05-p01", title: "المنطقة DMZ والشبكات اللاسلكية", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 59, pdfPageEnd: 62, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l05-p02", title: "العنوان IPv6 والمنافذ", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 63, pdfPageEnd: 65, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l05-p03", title: "بروتوكول DHCP", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 66, pdfPageEnd: 69, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l05-p04", title: "حماية المنافذ Port Security", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 70, pdfPageEnd: 72, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l05-p05", title: "حماية أجهزة Cisco", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 73, pdfPageEnd: 75, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l05-p06", title: "مرجع أوامر Cisco باختصار", order: 6, source: { kind: "book", sourceId: "791381s", pdfPageStart: 76, pdfPageEnd: 79, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m39-l06",
+          title: "\u200fWAN والتوجيه و ACL (الوحدات 26–30)",
+          order: 6,
+          pages: [
+            { id: "791381s-m39-l06-p01", title: "الشبكة الواسعة WAN", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 80, pdfPageEnd: 81, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l06-p02", title: "مفاهيم التوجيه Routing", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 82, pdfPageEnd: 84, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l06-p03", title: "بروتوكول OSPF", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 84, pdfPageEnd: 86, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l06-p04", title: "بروتوكول EIGRP وجدول التوجيه", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 87, pdfPageEnd: 90, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l06-p05", title: "قوائم التحكم ACL", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 90, pdfPageEnd: 93, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m39-l07",
+          title: "جداول المقارنة",
+          order: 7,
+          pages: [
+            { id: "791381s-m39-l07-p01", title: "الأجهزة: Hub و Switch و Router", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 19, pdfPageEnd: 21, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l07-p02", title: "بروتوكولا TCP و UDP", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 30, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l07-p03", title: "العنوانان IPv4 و IPv6", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 11, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l07-p04", title: "عنوان عام وخاص، ثابت ومتغيّر", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 13, pdfPageEnd: 14, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l07-p05", title: "منفذ Access ومنفذ Trunk", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 50, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l07-p06", title: "شبكة VLAN عادية وشبكة Native", order: 6, source: { kind: "book", sourceId: "791381s", pdfPageStart: 48, pdfPageEnd: 49, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l07-p07", title: "بروتوكولا OSPF و EIGRP", order: 7, source: { kind: "book", sourceId: "791381s", pdfPageStart: 84, pdfPageEnd: 89, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l07-p08", title: "قائمتا Standard و Extended", order: 8, source: { kind: "book", sourceId: "791381s", pdfPageStart: 90, pdfPageEnd: 93, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l07-p09", title: "التحويل NAT والتحويل PAT", order: 9, source: { kind: "book", sourceId: "791381s", pdfPageStart: 109, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l07-p10", title: "الدخول عن بُعد: SSH و Telnet", order: 10, source: { kind: "book", sourceId: "791381s", pdfPageStart: 32, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l07-p11", title: "حماية Wi-Fi: من WEP إلى WPA3", order: 11, source: { kind: "book", sourceId: "791381s", pdfPageStart: 62, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l07-p12", title: "خدمتا DHCP و DNS", order: 12, source: { kind: "book", sourceId: "791381s", pdfPageStart: 32, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m39-l08",
+          title: "بطاقات مرجعية سريعة",
+          order: 8,
+          pages: [
+            { id: "791381s-m39-l08-p01", title: "بطاقة: طبقات OSI السبع", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 28, pdfPageEnd: 29, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l08-p02", title: "بطاقة: المنافذ المشهورة", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 64, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l08-p03", title: "بطاقة: الأقنعة Subnet Masks", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 15, pdfPageEnd: 17, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l08-p04", title: "بطاقة: العناوين الخاصة والمحجوزة", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 13, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l08-p05", title: "بطاقة: الأقنعة العكسية Wildcard", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 85, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l08-p06", title: "بطاقة: أوضاع Cisco CLI", order: 6, source: { kind: "book", sourceId: "791381s", pdfPageStart: 42, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m39-l08-p07", title: "بطاقة: أوامر التوجيه", order: 7, source: { kind: "book", sourceId: "791381s", pdfPageStart: 82, pdfPageEnd: 89, sourceNote: "مراجعة سريعة لموضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+      ],
+    },
+    {
+      // «مرجع أوامر Cisco»: ADDED revision material (SNET3, docs/enterprise-snet3-cisco-reference.md) — not a section of the printed booklet.
+      id: "791381s-m40",
+      title: "مرجع أوامر Cisco",
+      order: 40,
+      lessons: [
+        {
+          id: "791381s-m40-l01",
+          title: "كيف نستعمل المرجع؟",
+          order: 1,
+          pages: [
+            { id: "791381s-m40-l01-p01", title: "قبل أن تبدأ", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m40-l02",
+          title: "الإعداد الأساسي والحماية",
+          order: 2,
+          pages: [
+            { id: "791381s-m40-l02-p01", title: "الإعداد الأساسي Basic Configuration", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 76, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l02-p02", title: "حماية الجهاز Device Security", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 73, pdfPageEnd: 75, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l02-p03", title: "الدخول الآمن SSH", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 108, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l02-p04", title: "حماية المنافذ Port Security", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 70, pdfPageEnd: 72, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m40-l03",
+          title: "السويتش و VLAN",
+          order: 3,
+          pages: [
+            { id: "791381s-m40-l03-p01", title: "الشبكات الافتراضية VLAN", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 44, pdfPageEnd: 47, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l03-p02", title: "الـ Trunk", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 54, pdfPageEnd: 55, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l03-p03", title: "بروتوكول VTP", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 51, pdfPageEnd: 53, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l03-p04", title: "الراوتر بين شبكات VLAN: Router on a Stick", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 56, pdfPageEnd: 58, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m40-l04",
+          title: "الخدمات: DHCP و NAT",
+          order: 4,
+          pages: [
+            { id: "791381s-m40-l04-p01", title: "خدمة DHCP على الراوتر", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 67, pdfPageEnd: 69, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l04-p02", title: "التحويل NAT و PAT", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 109, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m40-l05",
+          title: "التوجيه وقوائم التحكم",
+          order: 5,
+          pages: [
+            { id: "791381s-m40-l05-p01", title: "التوجيه الثابت Static Routing", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 82, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l05-p02", title: "بروتوكول OSPF", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 85, pdfPageEnd: 86, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l05-p03", title: "بروتوكول EIGRP", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 88, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l05-p04", title: "قوائم التحكم ACL", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 91, pdfPageEnd: 92, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m40-l06",
+          title: "أوامر الفحص",
+          order: 6,
+          pages: [
+            { id: "791381s-m40-l06-p01", title: "أوامر الفحص Verification", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 78, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+      ],
+    },
+    {
+      // «تدرّب واسترجع»: ADDED revision material (SNET4, docs/enterprise-snet4-active-recall.md) — not a section of the printed booklet.
+      id: "791381s-m41",
+      title: "تدرّب واسترجع",
+      order: 41,
+      lessons: [
+        {
+          id: "791381s-m41-l01",
+          title: "بطاقات التذكّر",
+          order: 1,
+          pages: [
+            { id: "791381s-m41-l01-p01", title: "بطاقات: مصطلحات أساسية", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 28, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l01-p02", title: "بطاقات: البروتوكولات والمنافذ", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 34, pdfPageEnd: 36, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l01-p03", title: "بطاقات: السويتش و VLAN", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 43, pdfPageEnd: 58, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l01-p04", title: "بطاقات: التوجيه وقوائم التحكم", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 78, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l01-p05", title: "بطاقات: الأمان واللاسلكي", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 37, pdfPageEnd: 40, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l01-p06", title: "بطاقات: ما الأمر؟", order: 6, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 58, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m41-l02",
+          title: "أكمل الأمر",
+          order: 2,
+          pages: [
+            { id: "791381s-m41-l02-p01", title: "أكمل: أوامر السويتش", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 55, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l02-p02", title: "أكمل: أوامر الراوتر", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 76, pdfPageEnd: 86, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l02-p03", title: "أكمل: الخدمات والحماية", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 67, pdfPageEnd: 75, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l02-p04", title: "اكتب الإعداد كاملًا على ورقة", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 45, pdfPageEnd: 58, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m41-l03",
+          title: "اكتشف الخطأ",
+          order: 3,
+          pages: [
+            { id: "791381s-m41-l03-p01", title: "أين الخطأ؟ السويتش", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 43, pdfPageEnd: 58, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l03-p02", title: "أين الخطأ؟ الراوتر", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 76, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l03-p03", title: "أين الخطأ؟ عنوان الحاسوب", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 9, pdfPageEnd: 18, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m41-l04",
+          title: "توقّع المخرج",
+          order: 4,
+          pages: [
+            { id: "791381s-m41-l04-p01", title: "ماذا سيظهر؟", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 34, pdfPageEnd: 36, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l04-p02", title: "ماذا سيحدث؟", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 53, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l04-p03", title: "أي أمر أعطى هذا المخرج؟", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 32, pdfPageEnd: 33, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m41-l05",
+          title: "رتّب الخطوات",
+          order: 5,
+          pages: [
+            { id: "791381s-m41-l05-p01", title: "رتّب ما يحدث", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 36, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m41-l06",
+          title: "حسابات سريعة",
+          order: 6,
+          pages: [
+            { id: "791381s-m41-l06-p01", title: "حوّل واحسب", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 4, pdfPageEnd: 6, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l06-p02", title: "حسابات من نوع البجروت", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 9, pdfPageEnd: 18, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m41-l07",
+          title: "تحدٍّ سريع",
+          order: 7,
+          pages: [
+            { id: "791381s-m41-l07-p01", title: "تحدٍّ 1: أساسيات (6 دقائق)", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 34, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l07-p02", title: "تحدٍّ 2: السويتش والخدمات (6 دقائق)", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 75, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l07-p03", title: "تحدٍّ 3: التوجيه والأمان (6 دقائق)", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 78, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m41-l08",
+          title: "أسئلة من نوع البجروت",
+          order: 8,
+          pages: [
+            { id: "791381s-m41-l08-p01", title: "أساسيات وأجهزة", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 34, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l08-p02", title: "اقرأ الرسم والإعدادات", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 43, pdfPageEnd: 62, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l08-p03", title: "علّل: اكتب السبب", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 28, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m41-l08-p04", title: "أسئلة قصيرة: عناوين وأوامر وأمان", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 11, pdfPageEnd: 62, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+      ],
+    },
+    {
+      // «الاستعداد للامتحان»: ADDED revision material (SNET5, docs/enterprise-snet5-exam-preparation.md) — not a section of the printed booklet.
+      id: "791381s-m42",
+      title: "الاستعداد للامتحان",
+      order: 42,
+      lessons: [
+        {
+          id: "791381s-m42-l01",
+          title: "اختر مسارك",
+          order: 1,
+          pages: [
+            { id: "791381s-m42-l01-p01", title: "كم من الوقت عندك؟", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 112, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l01-p02", title: "مسار 10 دقائق", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 9, pdfPageEnd: 18, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l01-p03", title: "مسار 30 دقيقة", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l01-p04", title: "مسار ساعة واحدة", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 4, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m42-l02",
+          title: "المراجعة الكاملة: تسع جلسات",
+          order: 2,
+          pages: [
+            { id: "791381s-m42-l02-p01", title: "الجلسات 1–3: الأساسيات", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 41, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l02-p02", title: "الجلسات 4–6: السويتش والخدمات", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 72, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l02-p03", title: "الجلسات 7–9: الراوتر والتلخيص", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 73, pdfPageEnd: 112, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m42-l03",
+          title: "مسارات خاصة",
+          order: 3,
+          pages: [
+            { id: "791381s-m42-l03-p01", title: "مسار أوامر Cisco", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l03-p02", title: "مسار الحسابات والعناوين", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 4, pdfPageEnd: 6, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l03-p03", title: "مسار الأخطاء الشائعة", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m42-l04",
+          title: "الأخطاء الشائعة",
+          order: 4,
+          pages: [
+            { id: "791381s-m42-l04-p01", title: "أخطاء في العناوين والمفاهيم", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 4, pdfPageEnd: 41, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l04-p02", title: "أخطاء في الأوامر", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l04-p03", title: "كلمات متشابهة", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 9, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l04-p04", title: "كلمات الامتحان", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 9, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m42-l05",
+          title: "الحسابات خطوة بخطوة",
+          order: 5,
+          pages: [
+            { id: "791381s-m42-l05-p01", title: "حساب الأعداد", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 4, pdfPageEnd: 6, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l05-p02", title: "حساب الشبكة", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 13, pdfPageEnd: 18, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m42-l06",
+          title: "الدروس وأسئلة البجروت",
+          order: 6,
+          pages: [
+            { id: "791381s-m42-l06-p01", title: "أساسيات وعناوين (الوحدات 1–8)", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 28, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l06-p02", title: "طبقات وبروتوكولات وأمان (الوحدات 9–14)", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 28, pdfPageEnd: 41, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l06-p03", title: "السويتش و VLAN (الوحدات 15–19)", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 58, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l06-p04", title: "الخدمات والحماية (الوحدات 20–25)", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 59, pdfPageEnd: 78, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l06-p05", title: "التوجيه و ACL (الوحدات 26–30)", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 79, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l06-p06", title: "مواضيع إضافية والوحدات 31–36", order: 6, source: { kind: "book", sourceId: "791381s", pdfPageStart: 94, pdfPageEnd: 112, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m42-l07",
+          title: "يوم الامتحان",
+          order: 7,
+          pages: [
+            { id: "791381s-m42-l07-p01", title: "هل أنا جاهز؟", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 112, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l07-p02", title: "في قاعة الامتحان", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 1, pdfPageEnd: 112, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+      ],
+    },
   ],
   // The booklet's own groups (its cover and table of contents): the introduction, the six «دفعات» and «الملخص الشامل».
   batches: [
@@ -1377,6 +1727,7 @@ const manifest: LearningCourseManifest = {
     { id: "b6", label: "WAN والتوجيه و ACL", moduleIds: ["791381s-m26", "791381s-m27", "791381s-m28", "791381s-m29", "791381s-m30"] },
     { id: "summary", label: "الملخص الشامل", moduleIds: ["791381s-m31", "791381s-m32", "791381s-m33", "791381s-m34", "791381s-m35", "791381s-m36"] },
     { id: "build", label: "ابنِ الشبكة", moduleIds: ["791381s-m37", "791381s-m38"] },
+    { id: "quick", label: "المراجعة السريعة", moduleIds: ["791381s-m39", "791381s-m40", "791381s-m41", "791381s-m42"] },   // added revision material
   ],
 };
 

@@ -317,14 +317,14 @@ describe("Batch 10 — the fifteen REAL book CLI exercises (simulation / cli-ter
     }
     expect(sims(m26)).toHaveLength(0);
     expect(allBlocks.filter(b => b.type === "animation" || b.type === "guided" || b.type === "interactive-diagram")).toHaveLength(0);
-    expect(productionActivityRegistry.list().length).toBe(37);   // + staged-help/v1 (EDU-11), + machine-figure/v1 (EDU-12), + automaton-build/v1 (EDU-05), + write-reasoning/v1 (EDU-10), + automaton-lab-start/v1 (AUTO-B2), + regex-tester/v1 (WL-V), + sql-editor/v1, xml-editor/v1, web-editor/v1 (WL, the three learning editors), + network-build/v1 («ابنِ الشبكة»), + hw-part-3d/v1 (HW-A1), machine-design/v1 (AUTO-A10), + network-lab/v1 (791381s Phase 8B-2), + csharp-trace/v1 (899371 P6), + csharp-scene/v1 (899371 P11), + automaton-trace/v1 (AUTO-A1), + automaton-design/v1 (AUTO-A3), + ds-trace/v1, ds-lab/v1 and ds-figure/v1 (DS-A1), + ds-solution/v1 (DS-A3)
+    expect(productionActivityRegistry.list().length).toBe(40);   // + flashcards/v1 (SNET4); + staged-help/v1 (EDU-11), + machine-figure/v1 (EDU-12), + automaton-build/v1 (EDU-05), + write-reasoning/v1 (EDU-10), + automaton-lab-start/v1 (AUTO-B2), + regex-tester/v1 (WL-V), + sql-editor/v1, xml-editor/v1, web-editor/v1 (WL, the three learning editors), + network-build/v1 («ابنِ الشبكة»), + hw-part-3d/v1 (HW-A1), machine-design/v1 (AUTO-A10), + network-lab/v1 (791381s Phase 8B-2), + csharp-trace/v1 (899371 P6), + csharp-scene/v1 (899371 P11), + automaton-trace/v1 (AUTO-A1), + automaton-design/v1 (AUTO-A3), + ds-trace/v1, ds-lab/v1 and ds-figure/v1 (DS-A1), + ds-solution/v1 (DS-A3)
   });
   it("PDF 202 VLAN task (regression): the book's range completes it; VLAN 10 on ONLY f0/1 + f0/10 (+ trunk) stays incomplete; a missing middle port (f0/5) is reported unmet; goals cover every port f0/1 … f0/10", () => {
     const vlan = exOf("m25-l01-p02-sim");
-    expect(vlan.goals!.map(g => g.id)).toEqual(["g-vlan", "g-f1", "g-f2", "g-f3", "g-f4", "g-f5", "g-f6", "g-f7", "g-f8", "g-f9", "g-f10", "g-trunk"]);
+    expect(vlan.goals!.map(g => g.id)).toEqual(["g-vlan", "g-f1", "g-f2", "g-f3", "g-f4", "g-f5", "g-f6", "g-f7", "g-f8", "g-f9", "g-f10", "g-mode1", "g-mode10", "g-trunk"]);
     expect(vlan.goals!.filter(g => g.condition.kind === "interface" && g.condition.prop === "accessVlan").map(g => (g.condition as { name: string }).name)).toEqual(Array.from({ length: 10 }, (_, i) => "f0/" + (i + 1)));
     // A. the book's lines (range) + the VLAN definition + the trunk → complete
-    const ok = drive(vlan, "vlan 10", "exit", "interface range f0/1-10", "switchport access vlan 10", "exit", "interface f0/24", "switchport mode trunk");
+    const ok = drive(vlan, "vlan 10", "exit", "interface range f0/1-10", "switchport mode access", "switchport access vlan 10", "exit", "interface f0/24", "switchport mode trunk");
     expect([ok.completed, last(ok).feedback]).toEqual([true, "✓ أحسنت، VLAN 10 على المنافذ العشرة و Trunk على f0/24."]);
     // B. false-positive reproduction: only the first and the last port → MUST stay incomplete
     const edges = drive(vlan, "vlan 10", "exit", "interface f0/1", "switchport access vlan 10", "exit", "interface f0/10", "switchport access vlan 10", "exit", "interface f0/24", "switchport mode trunk");
@@ -333,12 +333,12 @@ describe("Batch 10 — the fifteen REAL book CLI exercises (simulation / cli-ter
     expect([edgeStatus["g-vlan"], edgeStatus["g-f1"], edgeStatus["g-f10"], edgeStatus["g-trunk"]]).toEqual([true, true, true, true]);
     for (const n of [2, 3, 4, 5, 6, 7, 8, 9]) expect(edgeStatus["g-f" + n], "f0/" + n).toBe(false);
     // C. every port except the middle one f0/5 → incomplete, and exactly that goal is unmet
-    const noFive = drive(vlan, "vlan 10", "exit", "interface range f0/1-4", "switchport access vlan 10", "exit", "interface range f0/6-10", "switchport access vlan 10", "exit", "interface f0/24", "switchport mode trunk");
+    const noFive = drive(vlan, "vlan 10", "exit", "interface range f0/1-4", "switchport mode access", "switchport access vlan 10", "exit", "interface range f0/6-10", "switchport mode access", "switchport access vlan 10", "exit", "interface f0/24", "switchport mode trunk");
     expect(noFive.completed).toBe(false);
     expect(goalStatus(vlan, noFive.state).filter(g => !g.met).map(g => g.id)).toEqual(["g-f5"]);
     expect(submitCommand(vlan, submitCommand(vlan, submitCommand(vlan, noFive, "exit"), "interface f0/5"), "switchport access vlan 10").completed).toBe(true);
     // a port in the wrong VLAN keeps it open too
-    const wrongVlan = drive(vlan, "vlan 10", "exit", "interface range f0/1-10", "switchport access vlan 10", "exit", "interface f0/7", "switchport access vlan 20", "exit", "interface f0/24", "switchport mode trunk");
+    const wrongVlan = drive(vlan, "vlan 10", "exit", "interface range f0/1-10", "switchport mode access", "switchport access vlan 10", "exit", "interface f0/7", "switchport access vlan 20", "exit", "interface f0/24", "switchport mode trunk");
     expect([wrongVlan.completed, goalStatus(vlan, wrongVlan.state).filter(g => !g.met).map(g => g.id)]).toEqual([false, ["g-f7"]]);
   });
   it("Review (201–206): the basics task needs hostname R1 + an addressed, up g0/0; the VLAN task needs the trunk on f0/24 beside the ten ports (checked above); the VTP challenge ends with the fix-the-command; the dot1Q challenge follows the box; the Port Security guided box starts inside f0/1; the show challenge accepts only show", () => {
@@ -348,10 +348,10 @@ describe("Batch 10 — the fifteen REAL book CLI exercises (simulation / cli-ter
     expect(submitCommand(basics, partial, "no shutdown").completed).toBe(true);
     expect(drive(basics, "enable", "configure terminal", "hostname R2", "interface g0/0", "ip address 192.168.1.1 255.255.255.0", "no shutdown").completed).toBe(false);
     const vlan = exOf("m25-l01-p02-sim");
-    const v = drive(vlan, "vlan 10", "exit", "interface range f0/1-10", "switchport access vlan 10", "exit", "interface f0/24", "switchport mode trunk");
+    const v = drive(vlan, "vlan 10", "exit", "interface range f0/1-10", "switchport mode access", "switchport access vlan 10", "exit", "interface f0/24", "switchport mode trunk");
     expect([v.completed, v.state.interfaces["f0/10"].accessVlan, v.state.interfaces["f0/24"].switchportMode]).toEqual([true, 10, "trunk"]);
-    expect(drive(vlan, "vlan 10", "exit", "interface range f0/1-9", "switchport access vlan 10", "exit", "interface f0/24", "switchport mode trunk").completed).toBe(false);   // f0/10 missing
-    expect(drive(vlan, "vlan 10", "exit", "interface range f0/1-10", "switchport access vlan 10").completed).toBe(false);   // trunk missing
+    expect(drive(vlan, "vlan 10", "exit", "interface range f0/1-9", "switchport mode access", "switchport access vlan 10", "exit", "interface f0/24", "switchport mode trunk").completed).toBe(false);   // f0/10 missing
+    expect(drive(vlan, "vlan 10", "exit", "interface range f0/1-10", "switchport mode access", "switchport access vlan 10").completed).toBe(false);   // trunk missing
     const vtp = exOf("m25-l01-p03-sim");
     let s = drive(vtp, "vtp mode server", "vtp mode client", "enable secret cisco", "line vty 0 4", "line console 0");
     expect([s.stepIndex, last(s).status]).toEqual([4, "wrong-mode"]);   // still inside line vty: the step asks for exit first
@@ -363,13 +363,13 @@ describe("Batch 10 — the fifteen REAL book CLI exercises (simulation / cli-ter
     expect(vtp.steps![4].instruction).toContain("line console 1");
     expect(last(submitCommand(vtp, createSession(vtp), "hostname SW1")).status).toBe("not-required");
     const dot = exOf("m25-l01-p04-sim");
-    const d = drive(dot, "interface g0/0.10", "encapsulation dot1Q 10", "ip address 192.168.10.254 255.255.255.0");
-    expect([d.completed, d.state.interfaces["g0/0.10"]]).toEqual([true, { shutdown: true, encapsulationVlan: 10, ipAddress: "192.168.10.254", subnetMask: "255.255.255.0" }]);
+    const d = drive(dot, "interface g0/0", "no shutdown", "interface g0/0.10", "encapsulation dot1Q 10", "ip address 192.168.10.254 255.255.255.0");
+    expect([d.completed, d.state.interfaces["g0/0"].shutdown, d.state.interfaces["g0/0.10"]]).toEqual([true, false, { shutdown: true, encapsulationVlan: 10, ipAddress: "192.168.10.254", subnetMask: "255.255.255.0" }]);
     expect(drive(dot, "interface g0/0.20").stepIndex).toBe(0);
     const ps = exOf("m25-l01-p05-sim");
     expect([createSession(ps).state.mode, createSession(ps).state.selectedInterfaces]).toEqual(["interface", ["f0/1"]]);
-    const p = drive(ps, "switchport mode access", "switchport port-security maximum 2", "switchport port-security violation shutdown");
-    expect([p.completed, p.state.interfaces["f0/1"].portSecurity]).toEqual([true, { enabled: false, maximum: 2, violation: "shutdown" }]);
+    const p = drive(ps, "switchport mode access", "switchport port-security", "switchport port-security maximum 2", "switchport port-security violation shutdown");
+    expect([p.completed, p.state.interfaces["f0/1"].portSecurity]).toEqual([true, { enabled: true, maximum: 2, violation: "shutdown" }]);
     const show = exOf("m25-l01-p06-sim");
     let sh = createSession(show);
     const before = JSON.stringify(sh.state);
@@ -431,7 +431,8 @@ describe("Batch 10 — the fifteen REAL book CLI exercises (simulation / cli-ter
     expect(last(submitCommand(c, createSession(c), "hostname R1")).status).toBe("not-required");
     const t = exOf("m06-l01-p05-sim");
     const out = drive(t, "access-list 30 permit host 192.168.1.10", "access-list 40 permit 192.168.1.0 0.0.0.255", "interface g0/0", "ip access-group 40 out");
-    expect([out.completed, goalStatus(t, out.state).map(x => x.met)]).toEqual([false, [true, true, false]]);
+    expect([out.completed, goalStatus(t, out.state).map(x => x.met)]).toEqual([false, [true, true, false, true, true]]);
+    expect(drive(t, "access-list 30 permit any", "access-list 30 permit host 192.168.1.10", "access-list 40 permit 192.168.1.0 0.0.0.255", "interface g0/0", "ip access-group 40 in").completed).toBe(false);   // NET1: an extra «permit any» no longer passes
     expect(submitCommand(t, out, "ip access-group 40 in").completed).toBe(true);
     expect(drive(t, "access-list 30 permit host 192.168.1.10", "access-list 40 permit 192.168.1.0 0.0.0.255", "interface g0/1", "ip access-group 40 in").completed).toBe(false);
     expect(drive(t, "access-list 30 permit 192.168.1.10 0.0.0.0", "access-list 40 permit 192.168.1.0 0.0.0.255", "interface g0/0", "ip access-group 40 in").completed).toBe(false);   // the book's form is `host`
@@ -496,7 +497,7 @@ describe("Batch 10 — pedagogy, provenance, direction", () => {
     const packet = blockBy(pageBy(M26 + "-l01-p02"), "m26-l01-p02-q2"), distance = blockBy(pageBy(M27 + "-l01-p03"), "m27-l01-p03-q2");
     expect(packet.type === "practice" && [packet.origin, packet.question.kind, (packet.question as { answer?: string }).answer, packet.question.feedback?.hints?.length, packet.question.feedback?.incorrectFeedback?.startsWith("افحص")]).toEqual(["teacher-enrichment", "shortInput", "Packet", 2, true]);
     expect(distance.type === "practice" && [distance.origin, distance.question.kind, (distance.question as { answer?: string }).answer, distance.question.feedback?.hints?.length, distance.question.feedback?.incorrectFeedback?.startsWith("افحص")]).toEqual(["teacher-enrichment", "shortInput", "Distance", 2, true]);
-    expect(plain(pageBy(M27 + "-l01-p03"))).toContain("يركّز على تحديث معلومات الحالة عند حدوث تغيير");
+    expect(plain(pageBy(M27 + "-l01-p03"))).toContain("يملك خريطة كاملة ويحسب منها أقصر طريق بنفسه");
     expect(plain(pageBy(M27 + "-l01-p03"))).not.toContain("يصمت");
   });
   it("provenance: book blocks are text / callout / table / list / code only; practice, worksheets, clarifications, headings and simulations are teacher-enrichment; no raw HTML", () => {

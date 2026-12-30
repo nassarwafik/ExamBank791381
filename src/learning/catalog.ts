@@ -115,6 +115,7 @@ export const LEARNING_COURSES: LearningCourse[] = [
       { id: "b6", label: "WAN والتوجيه و ACL" },
       { id: "summary", label: "الملخص الشامل" },
       { id: "build", label: "ابنِ الشبكة" },   // the practice module «ابنِ الشبكة» (m37)
+      { id: "quick", label: "المراجعة السريعة" },   // the added revision modules (m39 …, SNET2)
     ],
   },
   /**
@@ -276,6 +277,7 @@ export const LEARNING_COURSES: LearningCourse[] = [
       { id: "b2", label: "ثلاثة فصول مع اختيار الأسئلة (2022–2023)" },
       { id: "b3", label: "المبنى القديم: سبعة أسئلة ببنود (2019–2021)" },
       { id: "b4", label: "امتحانات تدريبيّة من مخزن الأسئلة: أنواع أسئلة متنوّعة" },
+      { id: "b5", label: "تدريب حسب النمط — من إعداد الكتاب، ليس من امتحان بجروت" },
       // END 791381b
     ],
   },

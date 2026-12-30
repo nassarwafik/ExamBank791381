@@ -24,6 +24,22 @@ import { PROOFS as LAB2020 } from "./lab2020.mjs";
 import { PROOFS as LAB2019 } from "./lab2019.mjs";
 import { PROOFS as LABP1 } from "./labp1.mjs";
 import { PROOFS as LABP2 } from "./labp2.mjs";
+import { withPremium } from "./premium/premium.mjs";
+import { trainUnit, withTrainingLinks, trainingFor } from "./premium/train/index.mjs";
+import m01 from "./premium/help-m01.mjs";
+import m02 from "./premium/help-m02.mjs";
+import m03 from "./premium/help-m03.mjs";
+import m04 from "./premium/help-m04.mjs";
+import m05 from "./premium/help-m05.mjs";
+import m06 from "./premium/help-m06.mjs";
+import m07 from "./premium/help-m07.mjs";
+import m08 from "./premium/help-m08.mjs";
+import m09 from "./premium/help-m09.mjs";
+import m10 from "./premium/help-m10.mjs";
+import m11 from "./premium/help-m11.mjs";
+
+/** BNET2/BNET3 (docs/enterprise-bnet-excellence.md) — the help and the after-parts of every question page, by module. */
+export const HELP = { m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11 };
 
 export const COURSE = {
   id: "791381b",
@@ -40,6 +56,8 @@ export const COURSE = {
     { id: "b3", label: "المبنى القديم: سبعة أسئلة ببنود (2019–2021)", units: [6, 7, 8, 9] },
     // BGB-P1 (§15): two practice exams from the bank of the nine, with every answering form of the platform and the network lab
     { id: "b4", label: "امتحانات تدريبيّة من مخزن الأسئلة: أنواع أسئلة متنوّعة", units: [10, 11] },
+    // BNET5: the book's own questions on the patterns of the nine exams, a lesson per topic
+    { id: "b5", label: "تدريب حسب النمط — من إعداد الكتاب، ليس من امتحان بجروت", units: [12] },
   ],
 };
 
@@ -48,7 +66,13 @@ export const COURSE = {
 // are revision pages: the assistant points to the exam's own page, not to the question written on its pattern.
 const official = u => ({ ...u, exam: { kind: "official", source: "امتحان " + u.title + "، نموذج 791381 (الترجمة إلى العربية)" } });
 const practice = u => ({ ...u, practice: true, lessons: u.lessons.map(l => ({ ...l, pages: l.pages.map(({ from, ...p }) => ({ ...p, ...(from?.startsWith("بجروت ") ? { from } : {}), own: true, revision: true, blocks: p.blocks.map(b => (b.origin === "book" ? { ...b, origin: "teacher-enrichment" } : b)) })) })) });
-export const UNITS = [...[e2026, e2025, e2024, e2023, e2022, e2021, e2021b, e2020, e2019].map(official), ...[p1, p2].map(practice)];
+// BNET4 — every drawing of an exam can be enlarged, and shown again beside the solution
+const zoomable = units => units.map(u => ({ ...u, lessons: u.lessons.map(l => ({ ...l, pages: l.pages.map(p => ({ ...p, blocks: p.blocks.map(b => (b?._fig ? { ...b, zoom: true } : b)) })) })) }));
+const EXAMS = [e2026, e2025, e2024, e2023, e2022, e2021, e2021b, e2020, e2019];
+// BNET5 — «تدريب حسب النمط»: its pages are the book's, like the practice exams'. Each exam question leads to the training on its own pattern or topic, and back.
+const training = trainUnit(EXAMS, HELP);
+export const ALL_HELP = { ...HELP, m12: training.help };
+export const UNITS = withPremium(zoomable([...withTrainingLinks(EXAMS, HELP).map(official), ...withTrainingLinks([p1, p2], HELP, trainingFor(EXAMS, HELP)).map(practice), practice(training.unit)]), ALL_HELP);
 
 /** BGB3 — the near-miss networks of the «جرّب في المختبر» exercises (lab*.mjs), judged by the course test with the real judge. */
 export const LAB_PROOFS = [...LAB2026, ...LAB2025, ...LAB2024, ...LAB2023, ...LAB2022, ...LAB2021, ...LAB2021B, ...LAB2020, ...LAB2019, ...LABP1, ...LABP2];

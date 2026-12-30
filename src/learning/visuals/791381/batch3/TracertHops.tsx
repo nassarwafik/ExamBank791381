@@ -1,44 +1,48 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Cell, Frame, Group, Wire, Mid, Msg } from "../../kit";
 
 /**
  * «أمر tracert» (Book 791381, PDF 95) — tracert reveals the PATH to a destination hop by hop: it lists each router
- * (hop) the packet passes through on the way. Motion TEACHES it: a packet advances one hop at a time — device → hop1
- * → hop2 → hop3 → destination — instead of jumping straight there. Reduced motion ⇒ a still packet at the first hop.
+ * the packet passes through on the way, step after step. Motion TEACHES it: a packet goes along the cable and stops in each
+ * router in turn — device, 1, 2, 3, destination — instead of jumping straight there. Reduced motion ⇒ a still packet between
+ * the device and the first router.
  */
 const NODES = [
-  { x: 40, label: "جهازك", hub: false },
-  { x: 122, label: "1", hub: true },
-  { x: 200, label: "2", hub: true },
-  { x: 278, label: "3", hub: true },
-  { x: 350, label: "الوجهة", hub: false },
+  { x: 40, label: "جهازك" },
+  { x: 118, label: "1" },
+  { x: 190, label: "2" },
+  { x: 262, label: "3" },
+  { x: 340, label: "الوجهة" },
 ];
-const Y = 78;
-export default function TracertHops({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
-  const start = NODES[0].x, end = NODES[NODES.length - 1].x;
+const Y = 74;
+export default function TracertHops({ reducedMotion, ...svg }: LearningVisualProps) {
+  const at = NODES.map(n => ((n.x - 40) / 300).toFixed(3));   // position along the path, twice per stop: arrive, wait
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 150"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="26" textAnchor="middle" direction="ltr">tracert</text>
-      {/* links between consecutive hops */}
-      {NODES.slice(0, -1).map((n, i) => <line key={i} className="eb-visual-link is-strong" x1={n.x} y1={Y} x2={NODES[i + 1].x} y2={Y} />)}
-      {NODES.map((n, i) => (
-        <g key={i}>
-          {n.hub
-            ? <><circle className="eb-visual-hub" cx={n.x} cy={Y} r="14" /><text className="eb-visual-hub-label" x={n.x} y={Y} textAnchor="middle" dominantBaseline="central">{n.label}</text><text className="eb-visual-part-label" x={n.x} y={Y + 28} textAnchor="middle">قفزة</text></>
-            : <><rect className="eb-visual-node" x={n.x - 28} y={Y - 16} width="56" height="32" rx="7" /><text className="eb-visual-node-label" x={n.x} y={Y} textAnchor="middle" dominantBaseline="central">{n.label}</text></>}
-        </g>
-      ))}
-      {/* packet advances hop by hop across the whole path */}
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 156">
+      <Base c="row-label" x={190} y={22} s={17}>tracert</Base>
+      <Wire x1={40} y1={Y} x2={340} y2={Y} />
+      {/* packet advances hop by hop along the cable; while it waits in a router it is under it */}
       {!reducedMotion ? (
-        <g className="eb-visual-packet">
-          <rect x="-6" y="-6" width="12" height="12" rx="3" />
-          <animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;0.25;0.5;0.75;1" keyTimes="0;0.25;0.5;0.75;1" calcMode="discrete"
-            path={`M ${start} ${Y - 24} L ${end} ${Y - 24}`} />
+        <Group c="packet">
+          <Msg w={16} h={12} />
+          <animateMotion dur="7s" repeatCount="indefinite" calcMode="linear" path={`M 40 ${Y} L 340 ${Y}`}
+            keyPoints={at.flatMap(v => [v, v]).join(";")} keyTimes="0;0.02;0.2;0.27;0.44;0.51;0.68;0.75;0.94;1" />
+        </Group>
+      ) : (
+        <Box c="packet-static" x={79} y={Y - 6} w={16} h={12} r={3} />
+      )}
+      {NODES.map((n, i) => (i === 0 || i === 4 ? (
+        <g key={i}>
+          <Cell c={"node" + (i ? " is-target" : "")} x={n.x - 36} y={Y - 24} w={72} h={48} s={15}>{n.label}</Cell>
         </g>
       ) : (
-        <rect className="eb-visual-packet-static" x={NODES[1].x - 6} y={Y - 30} width="12" height="12" rx="3" />
-      )}
-      <text className="eb-visual-caption-svg" x="190" y="142" textAnchor="middle">يعرض الطريق قفزة بعد قفزة حتى الوجهة</text>
-    </svg>
+        <g key={i}>
+          <circle className="eb-visual-hub" cx={n.x} cy={Y} r={20} />
+          <Mid c="hub-label" x={n.x} y={Y} s={18}>{n.label}</Mid>
+          <Base c="caption-svg" x={n.x} y={Y + 40} s={14}>راوتر</Base>
+        </g>
+      )))}
+      <Base c="caption-svg" x={190} y={144} s={14}>كل راوتر في الطريق قفزة، ويظهر في سطر</Base>
+    </Frame>
   );
 }
