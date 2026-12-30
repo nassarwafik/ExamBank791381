@@ -19,7 +19,7 @@ describe("AddressText", () => {
       expect(at).toHaveLength(text.split(FULL).length - 1);
       for (const a of at) {
         expect([a.textContent, a.getAttribute("dir"), a.querySelectorAll("wbr").length]).toEqual([FULL, "ltr", 7]);
-        for (const w of a.querySelectorAll("wbr")) expect(w.previousSibling?.textContent).toBe(":");
+        for (const w of a.querySelectorAll("wbr")) expect(w.previousSibling?.textContent).toMatch(/:$/);
       }
       unmount();
     }

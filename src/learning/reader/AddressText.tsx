@@ -3,13 +3,11 @@
 // copied address stays as it was typed. Any other text is returned as it is.
 import { Fragment, type ReactNode } from "react";
 
-const FULL_IPV6 = /\b((?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4})\b/;
+const FULL_IPV6 = /\b((?:[\da-f]{1,4}:){7}[\da-f]{1,4})\b/i;
 
 export default function AddressText({ text }: { text: string }): ReactNode {
-  if (typeof text !== "string") return text;   // served content may lack a text: nothing is drawn, as before
-  const parts = text.split(FULL_IPV6);
-  if (parts.length === 1) return text;
-  return parts.map((part, i) => (i % 2 === 0 ? <Fragment key={i}>{part}</Fragment> : (
-    <span key={i} className="learning-reader-address" dir="ltr">{part.split(":").map((group, k) => <Fragment key={k}>{k > 0 && <wbr />}{group}{k < 7 && ":"}</Fragment>)}</span>
-  )));
+  if (!FULL_IPV6.test(text)) return text;   // served content may lack a text: nothing is drawn, as before
+  return text.split(FULL_IPV6).map((part, i) => (i % 2 ? (
+    <span key={i} className="learning-reader-address" dir="ltr">{part.match(/\w+:?/g)!.map((group, k) => <Fragment key={k}>{k > 0 && <wbr />}{group}</Fragment>)}</span>
+  ) : part));
 }

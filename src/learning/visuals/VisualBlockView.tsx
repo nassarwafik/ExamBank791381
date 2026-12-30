@@ -1,10 +1,13 @@
-import { Suspense, useEffect, useRef } from "react";
+import { Suspense, lazy, useEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "../../ui/usePrefersReducedMotion";
 import type { VisualBlock } from "../content/types";
 import { resolveVisual } from "./registry";
 import { IconWarning } from "../../icons";
 import VisualErrorBoundary from "./VisualErrorBoundary";
 import "./visuals.css";
+
+// NET7 — «تكبير الرسم» of the drawings of 791381: its own chunk, so the Reader's first load does not grow. A failed load leaves the drawing as it is.
+const VisualZoom = lazy(() => import("./VisualZoom").catch(() => ({ default: () => <></> })));
 
 /** A visual must be at least this fraction on screen before its one-shot motion is (re)started — a bare edge (a
  *  1px sliver) must NOT count, or a one-shot would replay before the learner can meaningfully see it. */
@@ -44,6 +47,7 @@ function restartVisualMotion(frame: HTMLElement): boolean {
 export default function VisualBlockView({ block }: { block: VisualBlock }) {
   const reducedMotion = usePrefersReducedMotion();
   const entry = resolveVisual(block.visualId);
+  const own = block.visualId.startsWith("791381/");
   const frameRef = useRef<HTMLDivElement | null>(null);
 
   // Start the visual's motion when it is MEANINGFULLY on screen (see restartVisualMotion). We only observe a visual
@@ -76,7 +80,7 @@ export default function VisualBlockView({ block }: { block: VisualBlock }) {
   return (
     <figure className="eb-visual-figure">
       {block.title && <p className="eb-visual-title">{block.title}</p>}
-      <div className={"eb-visual-frame" + (block.visualId.startsWith("791381/") ? " is-ltr" : "")} ref={frameRef}>
+      <div className={"eb-visual-frame" + (own ? " is-ltr" : "")} ref={frameRef}>
         {entry
           ? (
             // Phase 8E-6 — the visual is a lazy chunk; the boundary lives INSIDE the frame so the figure, title, caption,
@@ -96,6 +100,7 @@ export default function VisualBlockView({ block }: { block: VisualBlock }) {
             </div>
           )}
       </div>
+      {own && entry && <Suspense fallback={null}><VisualZoom block={block} Drawing={entry.component} /></Suspense>}
       {block.caption && <figcaption className="eb-visual-caption">{block.caption}</figcaption>}
     </figure>
   );
