@@ -77,7 +77,7 @@ function explain(s: Subnet, ip: number, wildcard: boolean) {
     { title: "عنوان الشبكة", body: <>{whole
       ? <>نبقي أول {s.prefix === 8 ? "قسم" : s.prefix === 16 ? "قسمين" : "ثلاثة أقسام"} من العنوان، ونكتب 0 في الباقي: <L>{s.network}</L>.</>
       : <>في القسم {order} القيمة <L>{value}</L>. أكبر مضاعف للعدد {s.block} لا يزيد عنها هو <L>{start}</L>، والأقسام التي بعده أصفار: <L>{s.network}</L>.</>}
-      <div className="netlab-scroll" role="region" aria-label="الحساب بالثنائي" tabIndex={0}><table className="netlab-table" dir="ltr"><tbody>
+      <div className="netlab-scroll" dir="ltr" role="region" aria-label="الحساب بالثنائي" tabIndex={0}><table className="netlab-table" dir="ltr"><tbody>
         {[["IP", ip], ["Mask", maskOf(s.prefix)], ["AND", parseIpv4(s.network)!]].map(([name, n]) => <tr key={name}><th scope="row">{name}</th><td>{ipv4(n as number).split(".").map(x => binary(Number(x))).join(".")}</td></tr>)}
       </tbody></table></div></> },
     { title: "عنوان البث", body: whole
@@ -107,7 +107,7 @@ function Try({ prefixes, wildcard, onCheck }: { prefixes: readonly number[]; wil
           return (
             <div key={k}>
               <label className="netlab-field">{name}<input dir="ltr" inputMode="decimal" autoComplete="off" spellCheck={false} value={said[k] ?? ""} onChange={e => { setSaid({ ...said, [k]: e.target.value }); setChecked(false); }} /></label>
-              {checked && v && <p className={"learning-trace-said " + (ok ? "is-right" : "is-wrong")}>{ok ? "✓ صحيح" : <>✕ {mistakeOf(s, k, v) ?? (k === "hosts" ? `احسبه من بِتّات الأجهزة: عددها 32 − ${s.prefix} = ${32 - s.prefix}. ارفع 2 إلى هذا العدد ثم اطرح 2، واكتب الناتج بالأرقام فقط.` : isWhole(s.prefix) ? "راجع القناع: القسم الذي تحته 255 يبقى كما هو." : "راجع القفزة بين الشبكات: " + s.block + " في القسم " + (s.octet + 1) + ".")}</>}</p>}
+              {checked && v && <p className={"learning-trace-said " + (ok ? "is-right" : "is-wrong")}>{ok ? "✓ صحيح" : <>✕ {mistakeOf(s, k, v) ?? (k === "hosts" ? <>احسبه من بِتّات الأجهزة: عددها <L>{`32 − ${s.prefix} = ${32 - s.prefix}`}</L>. ارفع 2 إلى هذا العدد ثم اطرح 2، واكتب الناتج بالأرقام فقط.</> : isWhole(s.prefix) ? "راجع القناع: القسم الذي تحته 255 يبقى كما هو." : "راجع القفزة بين الشبكات: " + s.block + " في القسم " + (s.octet + 1) + ".")}</>}</p>}
             </div>
           );
         })}
