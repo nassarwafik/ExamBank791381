@@ -412,6 +412,28 @@ describe("H1-3 C — equivalence with the full scan after every storage step (50
     await repairAndExpectExact(m, adapter, clock);
   });
 
+  it("SETTLED (L4): a repair that added ids owes a re-check; only a complete repair whose scan began after its time, adding nothing, settles", async () => {
+    let t = 1_800_000_000_000;
+    const deps = { memberIndex: { enabled: true, now: () => t } };
+    const mem = createMemoryContainer();
+    mem.setJson("platform/classes/c1.json", { classId: "c1", ownerId: "t_a" });
+    mem.setJson("platform/users/u1.json", { userId: "u1", role: "student", classId: "c1" });
+    const first = await MI.repairMemberIndex(mem.container, { apply: true, deps });   // the build from empty: adds every id
+    expect(first.recheckAfterMs).toBe(MI.QUARANTINE_MS);
+    const last = async () => (await MI.readState(mem.container)).state.lastRepair;
+    expect(await last()).toMatchObject({ complete: true, settled: false, recheckNotBefore: t + MI.QUARANTINE_MS });
+    t += 1000;
+    await MI.repairMemberIndex(mem.container, { apply: true, deps });                // too soon: adds nothing, but the re-check stays owed
+    expect(await last()).toMatchObject({ complete: true, recheckAfterMs: 0, settled: false, recheckNotBefore: t - 1000 + MI.QUARANTINE_MS });
+    t += MI.QUARANTINE_MS;
+    await MI.repairMemberIndex(mem.container, { apply: true, deps });                // after the time, adds nothing: settled
+    expect(await last()).toMatchObject({ complete: true, recheckAfterMs: 0, settled: true, recheckNotBefore: 0 });
+    mem.setJson(MI.classEntryName("c1"), MI.entryDoc(MI.SPECS.user, "c1", [], []));   // an id lost from outside: the next repair adds it
+    t += 1000;
+    await MI.repairMemberIndex(mem.container, { apply: true, deps });
+    expect(await last()).toMatchObject({ settled: false, recheckNotBefore: t + MI.QUARANTINE_MS });
+  });
+
   it("a repair whose listing fails (503) part-way writes nothing and deletes nothing", async () => {
     const { memory, clock, adapter } = await freshWorld(500, 89);
     const m = cloneMemory(memory);
@@ -463,6 +485,48 @@ describe("H1-3 C — equivalence with the full scan after every storage step (50
     }
   });
 
+  it("two repairs replace the SAME quarantined entry and a writer adds between them: the later replace keeps its ETag condition and waits", async () => {
+    // Repair B scans and loads the quarantined entry, then stalls at its replace; repair A replaces the entry; a writer then adds u2.
+    // B's replace is conditional on the ETag it loaded, so it refuses and the entry is left «waiting» with the writer's add. A replace
+    // without that condition would overwrite the entry with B's older scan and lose u2.
+    let t = 1_800_000_000_000;
+    const deps = { memberIndex: { enabled: true, now: () => t } };
+    const mem = createMemoryContainer();
+    mem.setJson("platform/classes/c1.json", { classId: "c1", ownerId: "t_a" });
+    mem.setJson("platform/users/u1.json", { userId: "u1", role: "student", classId: "c1" });
+    await MI.repairMemberIndex(mem.container, { apply: true, deps });
+    const name = MI.classEntryName("c1");
+    mem.setJson(name, { damaged: true });                                                 // damaged from outside
+    expect((await MI.repairMemberIndex(mem.container, { apply: true, deps })).quarantine.recorded).toEqual([name]);
+    t += MI.QUARANTINE_MS + 1000;
+    let releaseB, reachedB;
+    const gateB = new Promise(r => { releaseB = r; }), atGate = new Promise(r => { reachedB = r; });
+    const base = mem.container;
+    const B = new Proxy(base, { get(tg, k) {
+      const v = tg[k];
+      if (k !== "getBlockBlobClient") return typeof v === "function" ? v.bind(tg) : v;
+      return n => {
+        const c = v.call(tg, n);
+        if (n !== name) return c;
+        return new Proxy(c, { get(ct, ck) { const cv = ct[ck]; if (ck !== "upload") return typeof cv === "function" ? cv.bind(ct) : cv; return async (...a) => { reachedB(); await gateB; return cv.apply(ct, a); }; } });
+      };
+    } });
+    const repairB = MI.repairMemberIndex(B, { apply: true, deps });                       // scans and loads, then waits at its replace
+    await atGate;
+    const a = await MI.repairMemberIndex(base, { apply: true, deps });                    // repair A replaces first
+    expect(a.quarantine.replaced).toEqual([name]);
+    const u2 = { userId: "u2", role: "student", classId: "c1" };
+    await MI.createUser(base, "u2", u2, () => storage.uploadJsonConditional(base, "platform/users/u2.json", u2, null), { deps });
+    expect(mem.getJson(name).memberIds).toEqual(["u1", "u2"]);
+    releaseB();
+    const b = await repairB;
+    expect(b.quarantine).toMatchObject({ replaced: [], waiting: [name] });
+    expect(mem.getJson(name).memberIds).toEqual(["u1", "u2"]);                            // the writer's add survives
+    const v = await MI.verifyMemberIndex(base);
+    expect(v.ok).toBe(true);
+    expect(v.index.counts.falseNegatives).toBe(0);
+  });
+
   it("a LATE removal replayed after a re-add, and a client retry after a lost response: never a false negative", async () => {
     const { world, memory } = await freshWorld(500, 101);
     const u = pickMember(memory), a = u.classId, b = otherClass(world, a);
@@ -484,6 +548,36 @@ describe("H1-3 C — equivalence with the full scan after every storage step (50
     expect(retry.outcomes.op2).toMatchObject({ outcome: "failed" });
     expect(m2.getJson(MI.classEntryName(a)).memberIds).toContain(id);
     await repairAndExpectExact(m2, ad2, clock);
+  });
+
+  it("the VERIFIED REMOVE reads the ENTRY before the DOCUMENT: a writer's whole add → commit → clear in the gap between its two reads keeps the member", async () => {
+    // The stale id: u has just moved b → a and that move's removal from b has not run yet (u is still listed in b, no token). A
+    // remover of u from b (that late removal) reads ONE blob; then a move of u back a → b runs to completion (add with a token,
+    // commit, token cleared); then the remover reads its second blob and decides. Read in this order (the entry, then the document),
+    // the remover sees the move's commit and keeps u. Read the other way round, it would hold the document from BEFORE the move and an
+    // entry from AFTER the token was cleared, and remove u from the class the document now names: a false negative.
+    const { world, memory } = await freshWorld(500, 107);
+    const u = pickMember(memory), a = u.classId, b = otherClass(world, a);
+    const m = cloneMemory(memory), clock = startClock(), adapter = createH13Adapter({ clock });
+    const entryB = MI.classEntryName(b), stale = m.getJson(entryB);
+    m.setJson(entryB, { ...stale, memberIds: [...stale.memberIds, u.userId].sort() });
+    const ops = [{ id: "op1", type: "lateRemove", userId: u.userId, classId: b }, { id: "op2", type: "move", userId: u.userId, to: b }];
+    const schedule = { kind: "phases", phases: [{ op: "op1", until: { kind: "read" } }, { op: "op2" }, { op: "op1" }] };
+    const result = await runScenario({ name: "remove-read-order", memory: m, adapter, ops, schedule, truthOptions: POP, clock });
+    // the interleaving really happened: the remover read one blob, then the writer's whole run, then the remover's second read
+    const order = result.steps.map(s => s.op + ":" + s.kind + ":" + s.name);
+    const r1 = order.findIndex(x => x.startsWith("op1:read:")), r2 = order.findIndex((x, i) => i > r1 && x.startsWith("op1:read:"));
+    const commit = order.indexOf("op2:write:" + W.USER_PREFIX + u.userId + ".json");
+    const clear = order.findIndex((x, i) => i > commit && x === "op2:write:" + entryB);
+    expect(r1).toBeGreaterThanOrEqual(0);
+    expect(commit).toBeGreaterThan(r1);
+    expect(clear).toBeGreaterThan(commit);
+    expect(r2).toBeGreaterThan(clear);
+    expectSafeThroughout(result);
+    expect(result.outcomes.op1.result).toBe("kept");
+    expect(m.getJson(W.USER_PREFIX + u.userId + ".json").classId).toBe(b);
+    expect(m.getJson(entryB).memberIds).toContain(u.userId);
+    await repairAndExpectExact(m, adapter, clock);
   });
 
   it("the CREATE-ONLY race: the first member of a new class meets a concurrent creator (409) and retries; nobody is lost", async () => {

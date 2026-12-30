@@ -1,18 +1,20 @@
 // Phase H1-3 (docs/enterprise-h1-3-membership-index.md §6) — the owner's tool for the per-class member index and the per-teacher class
 // index (api/src/lib/member-index.js). Owner session only; every POST needs a recent second-factor check (step-up):
 //
-//   GET  /api/owner-member-index           → { ok, maintenance, setting, lastRepair, quarantined }   read only
+//   GET  /api/owner-member-index           → { ok, maintenance, setting, lastRepair, settled, recheckNotBefore, quarantined }
+//                                            read only; `settled`: the last repair was complete and no re-check is owed (H1-4 needs it)
 //   POST /api/owner-member-index/verify    → { ok, report }     the index against the full scan (every population); writes nothing
 //   POST /api/owner-member-index/repair  { apply?, confirm?, reason? } → { ok, report }
 //        a DRY RUN unless `apply` is exactly true AND `confirm` is "REPAIR_MEMBER_INDEX" AND a reason is given; applying is refused while
 //        the server setting MEMBER_INDEX_MAINTENANCE is not "on" (an index nobody maintains would go stale at once). An applied repair
-//        is recorded in the owner's audit log (strict: one that cannot be recorded is answered 503; the repair itself is idempotent).
+//        is RECORDED BEFORE it runs (P10-L, recordOwnerChange): a record that cannot be written is answered 503 AUDIT_UNAVAILABLE and
+//        the repair never starts; a repair that fails after its record gets a «not applied» mark with the same operation id.
 //
 // No read of the platform uses the index in this phase (H1-4 wires the reads). Nothing here runs by itself, and nothing here deletes
 // a source document: the repair writes only under platform/member-index/.
 const { app } = require("@azure/functions");
 const { withObservability } = require("../lib/observability");
-const { recordOwnerAuditEventStrict } = require("../lib/audit-log");
+const { recordOwnerAuditEventStrict, recordOwnerChange } = require("../lib/audit-log");
 const { requireOwnerSession, stepUpDenial, NO_STORE } = require("../lib/identity/owner-session");
 const memberIndex = require("../lib/member-index");
 
@@ -37,7 +39,8 @@ async function handler(request, deps = {}, obs = null) {
   try {
     if (method === "GET" && !action) {
       const { state } = await memberIndex.readState(container);
-      return reply(200, { ok: true, maintenance: memberIndex.isMaintenanceEnabled(libDeps), setting: memberIndex.MAINTENANCE_SETTING, lastRepair: state.lastRepair || null, quarantined: Object.keys(state.quarantine || {}).sort() });
+      const last = state.lastRepair || null;
+      return reply(200, { ok: true, maintenance: memberIndex.isMaintenanceEnabled(libDeps), setting: memberIndex.MAINTENANCE_SETTING, lastRepair: last, settled: !!last && last.settled === true, recheckNotBefore: last && Number(last.recheckNotBefore) > 0 ? new Date(last.recheckNotBefore).toISOString() : null, quarantined: Object.keys(state.quarantine || {}).sort() });
     }
     if (method !== "POST" || !["verify", "repair"].includes(action)) return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
     const denial = stepUpDenial(session, nowMs);
@@ -56,9 +59,11 @@ async function handler(request, deps = {}, obs = null) {
       const reason = String(body.reason || "").replace(/\s+/g, " ").trim();
       if (reason.length < MIN_REASON || reason.length > MAX_REASON) return reply(400, { ok: false, code: "REASON_REQUIRED", error: "اكتب سبب الإصلاح." });
       if (!memberIndex.isMaintenanceEnabled(libDeps)) return reply(409, { ok: false, code: "MAINTENANCE_OFF", error: "صيانة الفهرس غير مفعّلة على الخادم، فلا يُبنى فهرس لا يُحدَّث." });
-      const report = await memberIndex.repairMemberIndex(container, { apply: true, deps: libDeps });
-      await ownerAudit(container, { actor, action: "owner.memberIndex.repaired", targetType: "member-index", targetId: "platform", targetLabel: "فهرس الأعضاء", details: { reason, classMembers: report.indexes.classMembers, teacherClasses: report.indexes.teacherClasses, quarantine: { recorded: report.quarantine.recorded.length, replaced: report.quarantine.replaced.length, waiting: report.quarantine.waiting.length }, recheckAfterMs: report.recheckAfterMs } });
-      return reply(200, { ok: true, report });
+      // P10-L: the strict record FIRST; the repair runs only once it is written (its counts are in the answer)
+      return await recordOwnerChange(container, { actor, action: "owner.memberIndex.repaired", targetType: "member-index", targetId: "platform", targetLabel: "فهرس الأعضاء", details: { reason } }, async () => {
+        const report = await memberIndex.repairMemberIndex(container, { apply: true, deps: libDeps });
+        return reply(200, { ok: true, report });
+      }, { write: ownerAudit });
     }
     return reply(200, { ok: true, report: await memberIndex.repairMemberIndex(container, { apply: false, deps: libDeps }) });
   } catch (e) {

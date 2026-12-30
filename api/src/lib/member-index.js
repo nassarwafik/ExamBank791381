@@ -460,6 +460,9 @@ async function mutateState(container, change) {
  *     whose scan began QUARANTINE_MS after it was first seen (every writer that added before the damage has committed or given up by
  *     then, and every writer since was refused by the malformed entry), and only if the entry has not changed meanwhile.
  * A listing or storage failure before the writes stops the repair with nothing written. → the report (counts and keys only).
+ * The state's `lastRepair` says whether the index is SETTLED: `complete`, and no re-check owed. A repair that added ids owes one
+ * (`recheckNotBefore` = its time + `recheckAfterMs`): only a later complete repair whose scan began at or after that time, and that
+ * added nothing, settles the index. `complete` alone is never enough for a read (H1-4).
  */
 async function repairMemberIndex(container, { apply = false, deps = {} } = {}) {
   const live = apply === true;
@@ -528,7 +531,11 @@ async function repairMemberIndex(container, { apply = false, deps = {} } = {}) {
     await mutateState(container, s => {
       for (const [name, rec] of Object.entries(quarantineChanges.set)) s.quarantine[name] = rec;
       for (const name of quarantineChanges.drop) delete s.quarantine[name];
-      s.lastRepair = { at, complete: scan.complete && !issues.length && !deferred && !report.quarantine.recorded.length && !report.quarantine.waiting.length, users: scan.users.length, classes: scan.classes.length, recheckAfterMs: report.recheckAfterMs };
+      const complete = scan.complete && !issues.length && !deferred && !report.quarantine.recorded.length && !report.quarantine.waiting.length;
+      // a re-check owed by an earlier repair stays owed until a repair whose scan began at or after its time (Review Fix 1, L4)
+      const owed = s.lastRepair && Number.isFinite(s.lastRepair.recheckNotBefore) && s.lastRepair.recheckNotBefore > scanStartedAt ? s.lastRepair.recheckNotBefore : 0;
+      const recheckNotBefore = Math.max(report.recheckAfterMs ? at + report.recheckAfterMs : 0, owed);
+      s.lastRepair = { at, complete, users: scan.users.length, classes: scan.classes.length, recheckAfterMs: report.recheckAfterMs, recheckNotBefore, settled: complete && recheckNotBefore === 0 };
       return s;
     });
   }

@@ -23,6 +23,7 @@ const { createOwnerToken } = await import("../src/lib/identity/owner-session.js"
 const { BOOTSTRAP_MARKER, ownerAccountName, ownerSessionName } = await import("../src/lib/identity/owner-store.js");
 const { teacherAccountName } = await import("../src/lib/identity/teacher-accounts.js");
 const { resetOperatorGateCache } = cjs("../src/lib/identity/operator-gate.js");
+const { createStudentToken } = cjs("../src/lib/student-auth.js");
 
 const SARA = "t_00112233445566aa", OMAR = "t_00112233445566bb", OWNER_ID = "own_0011223344556677";
 const AUTH = { requireBuilderAuth: () => ({ ok: true, user: { sub: "teacher-1" } }), recordAuditEvent: async () => {} };
@@ -152,7 +153,6 @@ describe("H1-3 — the real writers keep the index EQUIVALENT with maintenance O
     const sid = "c".repeat(32);
     mem.setJson(ownerSessionName(sid), { schemaVersion: 1, sid, accountId: OWNER_ID, authVersion: 1, createdAtMs: now, expiresAtMs: now + 7200e3, stepUpAtMs: now });
     const h = { "x-owner-token": createOwnerToken({ accountId: OWNER_ID, sid, authVersion: 1 }, { nowMs: now }).token };
-    void recordedManagedToken;
     await MI.repairMemberIndex(mem.container, { apply: true });
     const r = await ownerClasses({ method: "POST", url: "https://x/api/owner-classes/create", params: { action: "create" }, headers: { get: k => h[String(k).toLowerCase()] ?? null }, json: async () => ({ accountId: SARA, name: "الحادي عشر أ", grade: "11", schoolYear: "2026-2027" }) }, { getContainer: () => mem.container, container: mem.container });
     expect(r.status).toBe(201);
@@ -206,7 +206,7 @@ describe("H1-3 — maintenance OFF (the default): the same writes leave no membe
 
 // ------------------------------------------------------------------------------------------------- the owner's verify / repair route
 const { handler: ownerMemberIndex, CONFIRM } = await import("../src/functions/owner-member-index.js");
-function ownerWorld({ stepUpAgoMs = 0 } = {}) {
+function ownerWorld({ stepUpAgoMs = 0, failAudit = false } = {}) {
   resetOperatorGateCache();
   const mem = world();
   const now = Date.now();
@@ -216,15 +216,21 @@ function ownerWorld({ stepUpAgoMs = 0 } = {}) {
   mem.setJson(ownerSessionName(sid), { schemaVersion: 1, sid, accountId: OWNER_ID, authVersion: 1, createdAtMs: now, expiresAtMs: now + 7200e3, stepUpAtMs: now - stepUpAgoMs });
   const headers = { "x-owner-token": createOwnerToken({ accountId: OWNER_ID, sid, authVersion: 1 }, { nowMs: now }).token };
   const audit = [];
-  const call = (method, action, body = {}, h = headers) => ownerMemberIndex({ method, url: "https://x/api/owner-member-index/" + action, params: { action }, headers: { get: k => h[String(k).toLowerCase()] ?? null }, json: async () => body }, { getContainer: () => mem.container, container: mem.container, recordOwnerAuditEvent: async (_c, ev) => { audit.push(ev); } });
+  const call = (method, action, body = {}, h = headers) => ownerMemberIndex({ method, url: "https://x/api/owner-member-index/" + action, params: { action }, headers: { get: k => h[String(k).toLowerCase()] ?? null }, json: async () => body }, { getContainer: () => mem.container, container: mem.container, recordOwnerAuditEvent: async (_c, ev) => { if (failAudit) throw Object.assign(new Error("audit store down"), { statusCode: 503 }); audit.push(ev); } });
   return { mem, call, audit };
 }
 const indexNames = mem => mem.names(MI.MEMBER_INDEX_PREFIX);
 
 describe("H1-3 — the owner's route: owner only, step-up, dry run by default, apply only when maintenance is on", () => {
-  it("no owner session → 401; a teacher token → 401; nothing written", async () => {
+  it("no owner session → 401; a REAL teacher session token or student token, in any header → 401; nothing written", async () => {
     const { mem, call } = ownerWorld();
-    for (const h of [{}, { "x-builder-token": "not-an-owner" }]) {
+    mem.setJson(teacherAccountName(SARA), { schemaVersion: 1, accountId: SARA, role: "teacher", username: "t.sara", displayName: "t.sara", status: "active", credential: { algo: "scrypt" }, authVersion: 1, revokedSessions: [] });
+    const teacher = recordedManagedToken(mem, { accountId: SARA, sid: "a".repeat(32), authVersion: 1 }).token;
+    const issued = createStudentToken({ userId: "u1", classId: "c1", authVersion: 1 });
+    const student = typeof issued === "string" ? issued : issued.token;
+    expect(typeof teacher).toBe("string");
+    expect(typeof student).toBe("string");
+    for (const h of [{}, { "x-owner-token": teacher }, { "x-builder-token": teacher }, { authorization: "Bearer " + teacher }, { "x-owner-token": student }, { "x-student-token": student }, { authorization: "Bearer " + student }]) {
       expect((await call("GET", "", {}, h)).status).toBe(401);
       expect((await call("POST", "repair", { apply: true, confirm: CONFIRM, reason: "إصلاح موثّق" }, h)).status).toBe(401);
     }
@@ -237,7 +243,7 @@ describe("H1-3 — the owner's route: owner only, step-up, dry run by default, a
     expect((await stale.call("POST", "repair", { apply: true, confirm: CONFIRM, reason: "إصلاح موثّق" })).status).toBe(403);
     const status = await stale.call("GET", "");
     expect(status.status).toBe(200);
-    expect(status.jsonBody).toMatchObject({ ok: true, maintenance: false, setting: "MEMBER_INDEX_MAINTENANCE", lastRepair: null, quarantined: [] });
+    expect(status.jsonBody).toMatchObject({ ok: true, maintenance: false, setting: "MEMBER_INDEX_MAINTENANCE", lastRepair: null, settled: false, recheckNotBefore: null, quarantined: [] });
     expect(indexNames(stale.mem)).toEqual([]);
   });
 
@@ -265,8 +271,31 @@ describe("H1-3 — the owner's route: owner only, step-up, dry run by default, a
     expect(audit[0].details.reason).toBe("بناء الفهرس الأول");
     const v = await call("POST", "verify");
     expect(v.jsonBody.report).toMatchObject({ ok: true, index: { verdict: "EQUIVALENT" } });
-    expect((await call("GET", "")).jsonBody).toMatchObject({ maintenance: true, lastRepair: expect.any(Object) });
+    const status = (await call("GET", "")).jsonBody;
+    expect(status).toMatchObject({ maintenance: true, lastRepair: expect.objectContaining({ complete: true }), settled: false });   // the build added ids: a re-check is owed
+    expect(Date.parse(status.recheckNotBefore)).toBe(status.lastRepair.at + MI.QUARANTINE_MS);
     expect(indexNames(mem).length).toBeGreaterThan(0);
+  });
+
+  it("P10-L: the applied repair is RECORDED BEFORE it runs — a failed audit write refuses (503) and writes nothing under platform/member-index/", async () => {
+    on();
+    const { mem, call, audit } = ownerWorld({ failAudit: true });
+    const r = await call("POST", "repair", { apply: true, confirm: CONFIRM, reason: "بناء الفهرس الأول" });
+    expect(r.status).toBe(503);
+    expect(r.jsonBody.code).toBe("AUDIT_UNAVAILABLE");
+    expect(indexNames(mem)).toEqual([]);
+    expect(audit).toEqual([]);
+  });
+
+  it("P10-L: an applied repair that fails after its record is marked «not applied» with the same operation id", async () => {
+    on();
+    const { mem, call, audit } = ownerWorld();
+    const list = mem.container.listBlobsFlat;
+    mem.container.listBlobsFlat = o => { if (String(o && o.prefix || "").startsWith("platform/users/")) throw Object.assign(new Error("ServerBusy"), { statusCode: 503 }); return list.call(mem.container, o); };
+    expect((await call("POST", "repair", { apply: true, confirm: CONFIRM, reason: "إصلاح موثّق" })).status).toBe(503);
+    expect(audit.map(a => a.action)).toEqual(["owner.memberIndex.repaired", "owner.memberIndex.repaired.not-applied"]);
+    expect(audit[1].opId).toBe(audit[0].opId);
+    expect(indexNames(mem)).toEqual([]);
   });
 
   it("an unknown action → 404; a storage failure during the repair → 503, never a partial «ok»", async () => {

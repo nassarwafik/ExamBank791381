@@ -5,6 +5,7 @@
 //           swallowed error, an inverted fallback (the switch, a malformed entry, an unreadable document), a writer token or the writer
 //           deadline ignored, the quarantine wait ignored, an archived or moved-out student dropped from the population, …
 //   H13-W*  a production writer UNWIRED (the plain write again, without the index's maintenance).
+//   H13-R*  a defect planted in the owner route (api/src/functions/owner-member-index.js): the repair applied before its strict record.
 //   H13-C*  defects planted in the comparator (api/src/lib/index-safety/membership-index-comparator.js) that the H1-2 review's
 //           recommendations close: a truth whose values are not sets, an unknown option, an unproven listing, the one exclusion point
 //           of untrusted keys, a candidate coerced into a key.
@@ -27,12 +28,14 @@ import { vitest } from "./lib/bagrut-mutation-runner.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha = buf => createHash("sha256").update(buf).digest("hex");
-export const TESTS = ["api/tests/member-index-h13.test.js", "api/tests/member-index-handlers-h13.test.js", "api/tests/membership-comparator-recs-h13.test.js"];
+export const TESTS = ["api/tests/member-index-h13.test.js", "api/tests/member-index-handlers-h13.test.js", "api/tests/membership-comparator-recs-h13.test.js", "api/tests/member-index-bagrut-h13.test.js"];
 const LIB = "api/src/lib/member-index.js";
 const CMP = "api/src/lib/index-safety/membership-index-comparator.js";
 const STUDENTS = "api/src/functions/manage-students.js";
 const ENROL = "api/src/lib/shared-enrollment.js";
 const TRANSFER = "api/src/lib/teacher-transfer.js";
+const BAGRUT = "api/src/functions/bagrut-build.js";
+const ROUTE = "api/src/functions/owner-member-index.js";
 
 export const MUTANTS = [
   // ---- the library
@@ -56,10 +59,16 @@ export const MUTANTS = [
   { id: "H13-M18", what: "the repair replaces an entry with its scan instead of adding to it (a writer's fresh add is lost)", edits: [{ file: LIB, find: "await casEntry(container, spec, key, now => ({ ids: [...now.ids, ...missing], pending: livePending(now.pending, nowOf(deps)) }));", replace: "await casEntry(container, spec, key, now => ({ ids: [...target], pending: livePending(now.pending, nowOf(deps)) }));" }] },
   { id: "H13-M19", what: "the repair removes extra ids without the verified remove", edits: [{ file: LIB, find: "        const r = await verifiedRemove(container, spec, key, id, deps);", replace: "        const r = await casEntry(container, spec, key, now => ({ ids: now.ids.filter(x => x !== id), pending: now.pending })).then(() => \"removed\");" }] },
   { id: "H13-M20", what: "a failed commit's adds are kept for ever (no cleanup) — and a committed write's lost classes are never removed", edits: [{ file: LIB, find: "    const removable = committed ? [...committed.before, ...attempted].filter(ref => !committed.after.includes(ref)) : attempted;", replace: "    const removable = [];" }] },
+  { id: "H13-M21", what: "the verified remove reads the source document BEFORE the entry (independent review RV-4)", edits: [{ file: LIB, find: "      const { value, etag } = await storage.downloadJsonWithEtagOrNull(container, name);\n      if (value === null) return \"absent\";\n      const cur = parseEntry(spec, key, value);\n      if (!cur.ids.includes(id)) return \"absent\";\n      const nowMs = nowOf(deps);\n      if (cur.pending.some(p => p.id === id && isLive(p, nowMs))) return \"deferred\";\n      const doc = await storage.downloadJsonOrNull(container, sourceName(spec, id));\n", replace: "      const doc = await storage.downloadJsonOrNull(container, sourceName(spec, id));\n      const { value, etag } = await storage.downloadJsonWithEtagOrNull(container, name);\n      if (value === null) return \"absent\";\n      const cur = parseEntry(spec, key, value);\n      if (!cur.ids.includes(id)) return \"absent\";\n      const nowMs = nowOf(deps);\n      if (cur.pending.some(p => p.id === id && isLive(p, nowMs))) return \"deferred\";\n" }] },
+  { id: "H13-M22", what: "a quarantined entry is replaced without its ETag condition (independent review RV-5)", edits: [{ file: LIB, find: "          await storage.uploadJsonConditional(container, name, entryDoc(spec, key, target, []), etag);", replace: "          await storage.uploadJson(container, name, entryDoc(spec, key, target, []));" }] },
+  { id: "H13-R1", what: "the owner route applies the repair BEFORE recording it (a failed audit leaves the index changed; independent review M1)", edits: [{ file: ROUTE, find: "      return await recordOwnerChange(container, ", replace: "      return await (async (c, ev, apply, o) => { const done = await apply(); await o.write(c, ev); return done; })(container, " }] },
+  { id: "H13-M23", what: "a re-check owed by an earlier repair is forgotten by the next one (a too-early repair reads as settled; review L4)", edits: [{ file: LIB, find: "      const owed = s.lastRepair && Number.isFinite(s.lastRepair.recheckNotBefore) && s.lastRepair.recheckNotBefore > scanStartedAt ? s.lastRepair.recheckNotBefore : 0;", replace: "      const owed = 0;" }] },
   // ---- the production writers
   { id: "H13-W1", what: "manage-students' move is unwired (the plain write again)", edits: [{ file: STUDENTS, find: "    await memberIndex.mutateUser(container, student.userId, current => {", replace: "    await mutateJsonWithRetry(container, USER_PREFIX + student.userId + \".json\", current => {" }] },
   { id: "H13-W2", what: "shared-enrollment's enrol is unwired", edits: [{ file: ENROL, find: "        written = await memberIndex.mutateUser(container, userId, cur => {", replace: "        written = await mut(container, memberIndex.USER_PREFIX + userId + \".json\", cur => {" }] },
   { id: "H13-W3", what: "teacher-transfer's class transfer is unwired (the teacher index is not maintained)", edits: [{ file: TRANSFER, find: "  await memberIndex.mutateClass(container, classId, current => {", replace: "  await mut(container, CLASS_PREFIX + classId + \".json\", current => {" }] },
+  { id: "H13-W4", what: "bagrut-build's homeroom create is unwired (independent review RV-11)", edits: [{ file: BAGRUT, find: "        const created = await memberIndex.createClass(container, classId, classDoc, () => createOnly(CLASS_PREFIX + classId + \".json\", classDoc), { deps, created: r => r !== false });", replace: "        const created = await createOnly(CLASS_PREFIX + classId + \".json\", classDoc);" }] },
+  { id: "H13-W5", what: "bagrut-build's take-back of a refused homeroom is unwired (the plain conditional delete)", edits: [{ file: BAGRUT, find: "await memberIndex.deleteClass(container, classId, () => storage.deleteBlobConditional(container, CLASS_PREFIX + classId + \".json\", created), { deps })", replace: "await storage.deleteBlobConditional(container, CLASS_PREFIX + classId + \".json\", created)" }] },
   // ---- the comparator (H1-2 review recommendations and re-review rec 3)
   { id: "H13-C1", what: "a truth whose map values are not sets is read (as an empty truth)", edits: [{ file: CMP, find: "      for (const [key, value] of truth[indexName]) if (!(value instanceof Set)) malformed.push(", replace: "      for (const [key, value] of []) if (!(value instanceof Set)) malformed.push(" }] },
   { id: "H13-C2", what: "an unknown option is accepted silently", edits: [{ file: CMP, find: "  for (const key of Object.keys(opts)) if (!OPTION_NAMES.includes(key))", replace: "  for (const key of []) if (!OPTION_NAMES.includes(key))" }] },

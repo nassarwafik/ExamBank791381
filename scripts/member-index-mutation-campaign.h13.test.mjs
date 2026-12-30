@@ -40,7 +40,7 @@ describe("H1-3 — the member-index mutation campaign is valid", () => {
       else if (m.id.startsWith("H13-C")) expect(m.edits.every(e => e.file === CMP), m.id).toBe(true);
       else expect(m.edits.every(e => e.file.startsWith("api/src/") && e.file !== LIB && e.file !== CMP), m.id).toBe(true);
     }
-    expect(TESTS).toEqual(["api/tests/member-index-h13.test.js", "api/tests/member-index-handlers-h13.test.js", "api/tests/membership-comparator-recs-h13.test.js"]);
+    expect(TESTS).toEqual(["api/tests/member-index-h13.test.js", "api/tests/member-index-handlers-h13.test.js", "api/tests/membership-comparator-recs-h13.test.js", "api/tests/member-index-bagrut-h13.test.js"]);
     for (const t of TESTS) expect(existsSync(path.join(ROOT, t)), t).toBe(true);
   });
 

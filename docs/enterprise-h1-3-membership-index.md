@@ -87,19 +87,31 @@ Every write that can change what a document points to goes through a maintained 
 - student archive and unarchive, active on/off, password reset;
 - a class's labels, lifecycle, type, lab mode, assistant, materials, tools and columns;
 - the roster index;
+- a homeroom's «being built» marker (bagrut-build, owner-bagrut);
 - the student loop of a class transfer and of a legacy assign (these change the students' `ownerId`, which no entry depends on);
-- the login and profile stamps.
+- the login, QR login and device-session stamps, the student's avatar and achievement-sharing choice.
 
-**The static guard** `api/tests/member-index-writers-h13.test.js` reads the API source and fails CI when any of these happens:
+**The static guard** `api/tests/member-index-writers-h13.test.js` reads the **whole** API source, through the write census of
+`api/tests/helpers/index-safety/writer-census.js`, and fails CI when any of these happens:
 
-1. A file assigns a reference field (a student's `classId`, `sharedClasses`, `sharedHistory` or `transferHistory`, or a class's
-   `ownerId`) and is neither a maintained writer nor a listed in-memory view.
+1. A file sets a reference field (a student's `classId`, `sharedClasses`, `sharedHistory` or `transferHistory`, or a class's
+   `ownerId`) in any written form: a property or bracket assignment, a key next to a spread (`{ ...cur, classId: x }`),
+   `Object.assign`, or `delete`. The file must be a maintained writer or a listed in-memory view.
 2. A maintained writer stops requiring the library, or makes a different number of maintained calls than the inventory pins.
 3. A class document is built (`buildNewClassroomDocument`) outside `memberIndex.createClass`.
 4. A student document is created or deleted outside a maintained call.
-5. A new raw write of a student or class document appears in a maintained writer.
+5. **Any** file names a student or class document location and writes anything, and is not classified. The location can be named by
+   the literal, by a name bound to it, by a shared constant such as `memberIndex.USER_PREFIX`, or by a helper built from one. A file is
+   classified as a maintained writer, a file of listed reference-keeping raw writes, or a file whose writes are other documents.
+6. **Any** file's raw writes of a student or class document (outside a maintained call) differ from the listed reference-keeping
+   sites. Files not listed must have none.
 
-The guard is heuristic (it reads source text). It is the tripwire for a new site. The proof is in the behavioural tests (§8) and in the
+Rules 5 and 6 were added in Review Fix 1. The independent review showed that the first guard missed four forms in a new file. Each of
+the four (a spread copy, a bracket assignment, `Object.assign`, a class-owner spread) now has a test, as a new file and as a new site
+in existing files.
+
+The guard is heuristic (it reads source text). A blob name that only arrives as a parameter, or is computed from pieces, is not seen.
+For example, the profile photo stamp passes its document name into a generic library writer. It is the tripwire for a new site. The proof is in the behavioural tests (§8) and in the
 real-writer tests (`api/tests/member-index-handlers-h13.test.js`), which drive the real production functions with maintenance on and
 check `verifyMemberIndex` after each write.
 
@@ -168,6 +180,10 @@ waiting or replaceable.
   conditional on the same ETag. By then every writer that added before the damage has committed or given up. Every writer since was
   refused by the malformed entry (§8). An entry that becomes readable again leaves the quarantine.
 - **The state document records `lastRepair`.** It is `complete` only when nothing was deferred, waiting or unreadable.
+- **`complete` is not enough: the index must be `settled`** (Review Fix 1, independent review L4). A repair that added ids owes a
+  re-check. `recheckNotBefore` is its time plus `recheckAfterMs`. That debt is carried forward by every later repair whose scan began
+  earlier. Only a complete repair whose scan began at or after that time, and that added nothing, sets `settled: true`. So a repair can
+  be `complete` while `recheckAfterMs > 0`, and H1-4 must wait for `settled` (§12).
 
 `verifyMemberIndex(container)` is read only. It is the H1-2 comparator with `requireCompleteListing: true`:
 
@@ -179,14 +195,19 @@ teacher or student token is refused. Every POST needs a recent step-up.
 
 | Request | Effect |
 |---|---|
-| `GET` | the setting's state, `lastRepair`, the quarantined names (read only) |
+| `GET` | the setting's state, `lastRepair`, `settled`, `recheckNotBefore` (ISO time or null), the quarantined names (read only) |
 | `POST verify` | `verifyMemberIndex` summary (counts, verdicts, truth issues); writes nothing |
-| `POST repair` | **dry run** unless `apply === true` **and** `confirm === "REPAIR_MEMBER_INDEX"` **and** a reason is given; apply is refused (409) while maintenance is off; an applied repair is recorded in the owner's audit log (strict) |
+| `POST repair` | **dry run** unless `apply === true` **and** `confirm === "REPAIR_MEMBER_INDEX"` **and** a reason is given; apply is refused (409) while maintenance is off; an applied repair is **recorded before it runs** (strict owner audit, P10-L `recordOwnerChange`): a record that cannot be written is answered 503 `AUDIT_UNAVAILABLE` and nothing under `platform/member-index/` is written; a repair that fails after its record gets `owner.memberIndex.repaired.not-applied` with the same operation id |
 
 **Decided by default: route capability.** `route-capabilities.js` maps **teacher** routes to teacher capabilities. Its test forbids an
 owner-only capability there, and the P3-B and P9-B1 checks enumerate files that call `requireTeacherSession`. So the owner route follows
-the existing owner-route pattern instead (`owner-legacy-classes.js`: `requireOwnerSession` + `stepUpDenial` + strict owner audit). It was
-added to the owner-route lists of `api/tests/owner-identity-p1a.test.js`, which check that owner routes never accept a teacher session.
+the existing owner-route pattern instead (`requireOwnerSession` + `stepUpDenial` + `recordOwnerChange`, the P10-L strict record before
+the change). It was added to both owner-route lists of `api/tests/owner-identity-p1a.test.js`, which check that owner routes never
+accept a teacher session. It was also added to `STRICT_ROUTES` of the P10-L guard (`api/tests/strict-owner-audit-p10l.test.js`).
+
+**Corrected in Review Fix 1 (independent review M1).** The first version applied the repair and then wrote the audit record. A failed
+record therefore answered 503 with the index already changed, which breaks P10-L. The route now records first. The test that shows it
+failed on the first head (`MEMBER_INDEX_UNAVAILABLE` instead of `AUDIT_UNAVAILABLE`) and passes now.
 
 ## 7. Populations chosen (H1-2 §13 items 1 and 9)
 
@@ -242,7 +263,9 @@ drops it too. They agree.
 - `crash` and `crashAfter` (item 3): the operation stops for ever, before or after the call, with no handler and no `finally`;
 - `leaseRefused` (409 `LeaseAlreadyPresent`) and `leaseExpired` (two holders) on lock steps (item 2);
 - `etagConflict` on a missing blob answers 409 (item 6);
-- the external events `externalDelete` and `externalWrite` (well-formed JSON of the wrong shape) (item 8).
+- the external events `externalDelete` and `externalWrite` (well-formed JSON of the wrong shape) (item 8);
+- Review Fix 1: a phase's `until` may omit `name`, ending the phase after the operation's first step of that kind, whatever blob it
+  names.
 
 **Scenarios** (`api/tests/member-index-h13.test.js`). The checker runs after **every** storage step. "Safe" means no false negative
 after any step. Each scenario ends EQUIVALENT after a repair, for the index population and every read population.
@@ -264,6 +287,9 @@ after any step. Each scenario ends EQUIVALENT after a repair, for the index popu
 | Repair whose listing fails, or whose read of one user fails (503) | 500 | nothing written, nothing deleted |
 | Damaged entry (unparseable, wrong shape, deleted from outside) | 500 | detected at once; writers fail closed; quarantine → wait → replace; EQUIVALENT |
 | Late removal after a re-add; client retry after a lost response | 500 | `kept`; one student, indexed |
+| Review Fix 1: a remover's first read, then a writer's whole add → commit → clear, then the remover's second read | 500 | `kept`; the move's member stays (kills RV-4 / H13-M21) |
+| Review Fix 1: two repairs replace the same quarantined entry, a writer adds between them | 1 class | the second replace refuses (ETag) and waits; the writer's add survives (kills RV-5 / H13-M22) |
+| Review Fix 1: settled only after the owed re-check (a too-early repair, a timely one, a later loss) | 1 class | `settled` false, false, true, false |
 | Create-only race on a new class's first entry | 500 | 409 → retry; nobody lost |
 | Wider read populations (archive, transfer, unshare) | 1000 | every read `ok` |
 
@@ -275,7 +301,11 @@ after any step. Each scenario ends EQUIVALENT after a repair, for the index popu
 - `teacher-transfer` student and class transfer;
 - `legacy-ownership` assign and undo;
 - `owner-classes` create;
-- a create-only class repeat and its rollback delete.
+- a create-only class repeat and its rollback delete;
+- Review Fix 1: `bagrut-build`'s homeroom create, its repeat, and its take-back after a full layer, through the real handler with the
+  coordinator's session (`api/tests/member-index-bagrut-h13.test.js`);
+- Review Fix 1: the owner route refused with real teacher-session and student tokens in every header; a failed audit record refuses
+  with nothing written; a repair failing after its record is marked «not applied».
 
 With maintenance off, the same writes leave no `platform/member-index/` name. With `LEGACY_DATA_OWNER` set, an unowned class is still
 indexed under `@unowned`.
@@ -314,7 +344,9 @@ The mutants:
 | Family | Mutants |
 |---|---|
 | Library (`H13-M1`…`M20`) | a dropped member update; a skipped ETag condition (entry, commit, verified remove); a swallowed error (strict add, scan read); an inverted fallback (the switch, a malformed entry read as empty, an unreadable document read as "points to nothing"); the token ignored; a future token expiring; the deadline ignored; the quarantine wait ignored; an archived student / a moved-out student (transfer, shared history) dropped; the in-place mutator; the repair replacing instead of adding; the repair removing without verification; no cleanup after a failed commit |
-| Writers (`H13-W1`…`W3`) | manage-students move, shared-enrollment enrol, teacher-transfer class transfer: unwired |
+| Library, Review Fix 1 (`H13-M21`…`M23`) | the verified remove reading the document before the entry (review RV-4); a quarantined entry replaced without its ETag condition (review RV-5); a re-check owed by an earlier repair forgotten by the next one (L4) |
+| Writers (`H13-W1`…`W5`) | manage-students move, shared-enrollment enrol, teacher-transfer class transfer, bagrut-build homeroom create (review RV-11) and its take-back: unwired |
+| Owner route (`H13-R1`) | the repair applied before its strict record (review M1) |
 | Comparator (`H13-C1`…`C6`) | the recommendations of §9 undone one by one |
 
 The first full run killed 28 of 29. The survivor, H13-M18 (the repair replacing an entry with its scan), is not equivalent: it loses
@@ -323,6 +355,18 @@ add sits in it" was added for it and kills it. H13-M3 (the commit without its ET
 commit through the conditional-write hook. The index invariant alone does not depend on that ETag: a blind commit can only leave extra
 ids, which the verified remove cleans. The ETag protects the source document from lost updates, as `mutateJsonWithRetry` does. The
 per-mutant results for the final head are in the phase report.
+
+**Review Fix 1.** The independent review planted its own mutants. Two survived behaviourally and were not equivalent:
+
+- **RV-4 (verified remove, document read first).** A writer that completes its add, commit and token clear between the remover's two
+  reads loses its member. The scenario test "the VERIFIED REMOVE reads the ENTRY before the DOCUMENT" forces exactly that interleaving
+  with the scenario runner's phases. A phase's `until` may now omit the name, to mean "this operation's first step of that kind",
+  whatever blob the mutant reads first. It is campaign mutant H13-M21.
+- **RV-5 (quarantine replace without its ETag).** Two repairs replace the same quarantined entry and a writer adds between them. The test
+  "two repairs replace the SAME quarantined entry…" holds the second repair at its replace. It is H13-M22.
+
+RV-11 (bagrut-build's homeroom create unwired) was killed only by the static count. It is now killed through the real handler
+(`api/tests/member-index-bagrut-h13.test.js`, H13-W4), and so is its take-back (H13-W5).
 
 ## 11. Performance note (counted, not timed)
 
@@ -349,31 +393,46 @@ page, and the in-memory store lists all of them in one page.
 
 A move therefore costs about 4× the storage calls of today's single write. Writes that change no reference cost nothing extra.
 
+**Whole requests (independent review I3).** Measured on the storage-call trace of whole requests, main against this branch with
+maintenance on, a request that changes a reference costs about **1.6–1.9×** its storage calls. Examples: a student create goes from 3/3
+to 5/5 reads/writes, a bulk move of one student from 5/3 to 9/6, an edit-form move from 9/5 to 13/8, an enrol from 3/2 to 5/4. Every
+added call is sequential. **Before activation, time a 250-row import and a 250-student bulk move with maintenance on** (in a preview
+or staging environment, never production) against the request time limit (§13 step 0).
+
 ## 12. What H1-4 must do
 
 1. **Read one population, proven with its own predicate.** For each read it switches, it uses that read's predicate from
    `READ_POPULATIONS`, keeps the read's own check on each document, and proves the read with the comparator (shadow mode first). Any
    throw counts as a violation, and a comparison is never skipped.
-2. **Fall back to the full scan** whenever an entry is missing, malformed or quarantined, or `lastRepair` is not `complete`. A live
+2. **Fall back to the full scan** whenever an entry is missing, malformed or quarantined, or `lastRepair` is not **`settled`**
+   (Review Fix 1, independent review L4). `complete` is not enough. A repair that added ids is `complete` with `recheckAfterMs > 0`
+   and owes a re-check; only a later complete repair, begun at or after `recheckNotBefore` and adding nothing, sets `settled` (§6).
+   A live
    pending token needs no fallback: it marks an id added before its commit, which can only be an extra. It also falls back if maintenance is off, or was off at any time
    after the last complete repair. H1-4 must record maintenance-off periods, or require a repair after every switch-on. **Never "fewer
    members".**
 3. **Resolve `@unowned`** at read time with `LEGACY_DATA_OWNER` (§7).
 4. **Keep the static guard green.** A new writer of `platform/users/` or `platform/classes/` is classified in
    `member-index-writers-h13.test.js` before it merges.
-5. **Re-verify after any restore from backup.** A restore bypasses every write protocol, so it needs a repair and then a verify after
-   `recheckAfterMs` (§14).
+5. **Re-verify after any restore from backup.** A restore bypasses every write protocol, so it needs a repair, a second repair after
+   `recheckNotBefore`, and then a verify (§14).
+6. **Do not switch the teacher-wide student listing** (independent review I5). `listStudents` with no `classId` decides visibility by
+   each student's own owner (`canSee`). That is none of the three read populations, and teacher → classes → members is not its
+   predicate. It keeps the full scan unless a later phase defines and proves a population for it.
 
 ## 13. Owner activation steps (the owner's action, never an agent's)
 
+0. **Before step 1** (independent review I3): in a preview or staging environment, never production, time a 250-row import and a
+   250-student bulk move with maintenance on, against the request time limit (§11).
 1. Set the application setting `MEMBER_INDEX_MAINTENANCE=on` on the Static Web App's API. From then on, every writer maintains the
    index. Nothing reads it yet.
 2. In the owner console session (with a recent step-up), `POST /api/owner-member-index/repair` with no body. This is the dry run: read
    the counts.
 3. `POST /api/owner-member-index/repair` with `{ "apply": true, "confirm": "REPAIR_MEMBER_INDEX", "reason": "…" }`. This builds the
    index and records the owner audit.
-4. Wait `recheckAfterMs` (about 3 minutes) and repeat step 3. This covers a writer that was in flight during the first build, and
-   replaces any quarantined entry after its wait.
+4. Wait until `recheckNotBefore` (about 3 minutes; `GET /api/owner-member-index` shows it) and repeat step 3. This covers a writer
+   that was in flight during the first build, and replaces any quarantined entry after its wait. Repeat until `GET` answers
+   `settled: true`.
 5. `POST /api/owner-member-index/verify`. The result must be `ok: true`, with the index EQUIVALENT (or SAFE_WITH_EXTRAS) and every read
    population `ok`.
 6. To stop: remove the setting. The documents stay (they are regenerable), and H1-4 must then fall back (§12 item 2). Deleting them is
@@ -388,15 +447,25 @@ A move therefore costs about 4× the storage calls of today's single write. Writ
    second repair after that interval closes the gap.
 3. **Clock skew and call latency.** The writer deadline (2 min) and the token TTL (15 min) assume two things: clock skew between
    instances well under 13 minutes, and a single storage call (the commit after the deadline check) far shorter than that. A token
-   stamped in the future stays live (fail closed).
+   stamped in the future stays live (fail closed), but that covers only a writer whose clock is **ahead**. A writer whose clock is
+   **behind** relies on clock synchronisation. The independent review measured it (I4): a remover facing a token from a writer 14
+   minutes behind defers (no loss); at 16 minutes behind it removes, and the member is lost until the writer's commit is followed by a
+   repair. Operations note: the API's instances rely on the platform's clock synchronisation; no index read may be switched on (H1-4)
+   where that cannot be assumed.
 4. **Availability with maintenance on.** A writer facing a malformed entry fails (fail closed) until the repair quarantines and
    replaces it, which takes two repairs `QUARANTINE_MS` apart. A storage failure on an add fails the user's write. This is the price of
    "no false negatives".
-5. **Write amplification** of about 4× storage calls per reference change (§11).
-6. **The static guard is heuristic.** It reads source text. The behavioural tests are the proof, and the guard is a tripwire.
-7. **`bagrut-build` is covered at the library level**, by the same `createClass` and `deleteClass` calls with its create-only answer,
-   not through its handler. Its coordinator and owner setup is out of this phase's test reach.
-8. **Test seams bypassed with maintenance on.** A test that injects `deps.mutateJsonWithRetry` into a maintained writer has that
+5. **Write amplification** of about 4× storage calls per reference change, about 1.6–1.9× per whole request, all sequential (§11). A
+   250-row import or bulk move has not been timed against the request limit (§13 step 0).
+6. **The static guard is heuristic.** It reads source text over the whole API (§4). A blob name that only arrives as a parameter, or is
+   computed from pieces, is not seen. The behavioural tests are the proof, and the guard is a tripwire.
+7. **`bagrut-build`** is now tested through its real handler (Review Fix 1): the homeroom create, its repeat, and its take-back after a
+   full layer, each checked against the full scan.
+8. **What a teacher sees when the index fails** (independent review I2). With maintenance on, a move, an edit-form move or a create that
+   meets a malformed entry or a 503 on an index write answers the generic error («تعذر تنفيذ إجراء الطالب حاليًا.», or the bulk row
+   error). The user document is unchanged, and a failed create leaves no orphan. Writes that change no reference still work, and an
+   enrol reports its rows in `errors`. The failure is logged (`student.manage.error`), but its cause is not shown to the teacher.
+9. **Test seams bypassed with maintenance on.** A test that injects `deps.mutateJsonWithRetry` into a maintained writer has that
    function used only while maintenance is off. With maintenance on, the library's own compare-and-set is used.
 
 ## 15. Decisions taken by default (for the owner to confirm or change)

@@ -184,8 +184,9 @@ function createPicker(schedule, ops) {
   };
   if (schedule.kind === "seeded") { const rng = createRng(schedule.seed); return { pick: list => list[rng.int(list.length)], after: () => {} }; }
   if (schedule.kind === "phases") {
-    // [{ op, until?: { kind, name } }] — prefer the phase's operation; the phase ends after that operation's step `until` (for example
-    // the write of its user document), or when it finished. A preferred operation that is blocked (a lock) lets the others run.
+    // [{ op, until?: { kind, name? } }] — prefer the phase's operation; the phase ends after that operation's step `until` (for example
+    // the write of its user document; with no `name`, its FIRST step of that kind, whatever it names), or when it finished. A preferred
+    // operation that is blocked (a lock) lets the others run.
     let phase = 0;
     return {
       pick: list => {
@@ -195,7 +196,7 @@ function createPicker(schedule, ops) {
       },
       after: (item, finished) => {
         const current = schedule.phases[phase];
-        if (current && current.until && item.opId === current.op && item.desc.kind === current.until.kind && item.desc.name === current.until.name) phase++;
+        if (current && current.until && item.opId === current.op && item.desc.kind === current.until.kind && (current.until.name === undefined || item.desc.name === current.until.name)) phase++;
         while (schedule.phases[phase] && finished.has(schedule.phases[phase].op)) phase++;
       }
     };
