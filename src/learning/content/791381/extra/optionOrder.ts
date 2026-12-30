@@ -13,13 +13,12 @@ export function inOrder(options: readonly PracticeOption[]): boolean {
   return n.every(x => !Number.isNaN(x)) && (n.every((x, i) => !i || x > n[i - 1]) || n.every((x, i) => !i || x < n[i - 1]));
 }
 
-/** The right option goes to a place picked by the question's id; the others keep their order around it. */
+/** The options in an order picked by the question's id and their own, whichever of them is right. */
 export function placeOptions(blockId: string, options: PracticeOption[]): PracticeOption[] {
-  const right = options.findIndex(o => o.correct);
-  if (right < 0 || options.length < 3 || options.filter(o => o.correct).length !== 1 || inOrder(options)) return options;
-  const rest = options.filter((_, i) => i !== right);
-  rest.splice(hash(blockId) % options.length, 0, options[right]);
-  return rest;
+  if (options.length < 3 || options.filter(o => o.correct).length !== 1 || inOrder(options)) return options;
+  // Every option is placed by its id alone: moving only the right one would show it by the order of the ids.
+  const place = (o: PracticeOption) => hash(o.id.slice(-1) + blockId);
+  return [...options].sort((x, y) => place(x) - place(y));
 }
 
 const placed = (b: ContentBlock): ContentBlock =>

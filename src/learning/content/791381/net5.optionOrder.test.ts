@@ -6,7 +6,7 @@ import { inOrder, placeOptions } from "./extra/optionOrder";
 import m03 from "./modules/m03";
 
 const choices = (m: ContentModule) => m.lessons.flatMap(l => l.pages.flatMap(p => p.blocks)).flatMap(b => (b.type === "practice" && b.question.kind === "multipleChoice" ? [{ id: b.id, options: b.question.options }] : []));
-const opt = (id: string, text: string, correct?: true): PracticeOption => ({ id, text, ...(correct ? { correct } : {}) });
+const opt = (id: string, text: string, correct?: boolean): PracticeOption => ({ id, text, ...(correct ? { correct: true } : {}) });
 
 describe("NET5 — the place of the right option", () => {
   it("is spread over the places, and no place wins", async () => {
@@ -21,6 +21,12 @@ describe("NET5 — the place of the right option", () => {
     for (const q of choices(m03)) {
       expect([...served.get(q.id)!].sort((a, b) => a.id.localeCompare(b.id)), q.id).toEqual([...q.options].sort((a, b) => a.id.localeCompare(b.id)));
       expect(placeOptions(q.id, q.options)).toEqual(served.get(q.id));
+    }
+  });
+  it("the order says nothing of the right option: the ids stand in the same order whichever option is right", () => {
+    for (const id of ["q1", "791381-m03-l01-p01-x01", "791381-m14-l03-p02-r3"]) {
+      const orders = [0, 1, 2, 3].map(right => placeOptions(id, ["a", "b", "c", "d"].map((k, i) => opt(`${id}-${k}`, "خيار " + k, i === right))).map(o => o.id).join());
+      expect(new Set(orders).size, id).toBe(1);
     }
   });
   it("leaves numbers in order, two options, and a question without one right option", () => {
