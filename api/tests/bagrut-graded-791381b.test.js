@@ -104,7 +104,8 @@ describe("BGB-G1 — the shipped graded exams are exactly the build of the book"
       expect(JSON.stringify(b.item, null, 2), b.entry.libraryItemId).toBe(fs.readFileSync(path.join(LIB, "items", b.entry.libraryItemId + ".json"), "utf8"));
       expect(catalog.find(e => e.libraryItemId === b.entry.libraryItemId)).toEqual(b.entry);
       const dir = path.join(ASSETS, b.entry.libraryItemId);
-      expect(fs.readdirSync(dir).sort(), b.entry.libraryItemId).toEqual(b.images.map(i => i.name).sort());
+      expect(fs.readdirSync(dir).sort(), b.entry.libraryItemId).toEqual([...b.images.map(i => i.name), ...B.EARLIER_IMAGES[b.entry.libraryItemId]].sort());
+      for (const f of B.EARLIER_IMAGES[b.entry.libraryItemId]) expect(sha16(fs.readFileSync(path.join(dir, f))) + ".png", "an assigned exam still shows it").toBe(f);
       for (const im of b.images) expect(fs.readFileSync(path.join(dir, im.name)).equals(fs.readFileSync(im.file)), im.name).toBe(true);
     }
     expect(B.mergeCatalog(catalog, built.map(b => b.entry))).toEqual(catalog);
