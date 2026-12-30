@@ -8,6 +8,10 @@ const { directPrefix } = require("./message-store");
 const { listStreamIds, messageIdMs, keyDomain, normalizeMarker, advanceMarker, teacherDirectStateName } = require("./message-read-state");
 const { sharedClassIds, sharedClassEntries } = require("./class-membership");
 const { observeSchoolCrossing, schoolIdOfTeacher } = require("./school-isolation");
+// Phase H1-3 — the member index's maintenance: the class's owner (the teacher index), and a moved student's home class and
+// transferHistory (the class index). OFF unless the server setting MEMBER_INDEX_MAINTENANCE is "on": each call is then exactly
+// `mut(container, blob, fn)`. The class transfer's student loop changes only `ownerId`, which no index entry depends on.
+const memberIndex = require("./member-index");
 
 // Tadris+ P5-B3a — moving a WHOLE class to another teacher (owner only; blueprint §11.6, owner decisions §19.21: «كل تاريخ الصف»).
 //
@@ -69,7 +73,7 @@ async function transferClass(container, { classId, from, to, actor, reason = "",
 
   // 1. the class: A → B, against the owner the preview showed (a class moved meanwhile is refused, never moved twice)
   let resumed = false, classSchool;
-  await mut(container, CLASS_PREFIX + classId + ".json", current => {
+  await memberIndex.mutateClass(container, classId, current => {
     if (!current || String(current.classId || classId) !== classId) throw new TransferRefusal(404, "CLASS_NOT_FOUND", "الصف غير موجود.");
     classSchool = current.schoolId;                                                   // Tadris+ SK2: the class's stamp, as written
     const history = Array.isArray(current.ownerHistory) ? current.ownerHistory : [];
@@ -80,7 +84,7 @@ async function transferClass(container, { classId, from, to, actor, reason = "",
     }
     if (current.ownerId !== from) throw new TransferRefusal(409, "TRANSFER_STALE", "تغيّر مالك الصف منذ المعاينة. أعد فتح النقل.");
     return { ...current, ownerId: to, ownerHistory: [...history, { from, to, at, by: actor, ...(note ? { reason: note } : {}) }], updatedAt: at };
-  });
+  }, { mutate: mut, deps });
 
   // 2. every student of the class (archived included) owned by A → B; read AFTER step 1, so a student A added just before is included
   const users = await (deps.listJson || loadDocs)(container, USER_PREFIX);
@@ -172,13 +176,12 @@ async function transferStudent(container, { userId, fromClassId, toClassId, from
   const at = new Date(nowMs).toISOString();
   const note = String(reason || "").trim().slice(0, MAX_REASON);
   if (!from || !to || from === to) throw new TransferRefusal(400, "SAME_TEACHER", "اختر صفًا لمعلم آخر غير المعلم الحالي.");
-  const blob = USER_PREFIX + userId + ".json";
 
   const before = await pendingOf(container, fromClassId, userId, deps);
   if (before > 0) throw new TransferRefusal(409, "PENDING_GRADING", pendingGradingMessage ? pendingGradingMessage("move", before) : "لدى الطالب عمل بانتظار التصحيح.");
 
   let previous = null;
-  await mut(container, blob, cur => {
+  await memberIndex.mutateUser(container, userId, cur => {
     if (!cur || cur.role !== "student") throw new TransferRefusal(404, "STUDENT_NOT_FOUND", "الطالب غير موجود.");
     if (String(cur.classId || "") !== fromClassId) throw new TransferRefusal(409, "TRANSFER_STALE", "نُقل الطالب أو تغيّر صفه منذ المعاينة. أعد فتح النقل.");
     const owner = typeof cur.ownerId === "string" && cur.ownerId ? cur.ownerId : null;
@@ -188,10 +191,10 @@ async function transferStudent(container, { userId, fromClassId, toClassId, from
     // Tadris+ P11-A — a class the student already SHARES becomes the home class: its shared entry goes (no double membership)
     const shared = sharedClassIds(cur).includes(toClassId) ? { sharedClasses: sharedClassEntries(cur).filter(e => e.classId !== toClassId) } : {};
     return { ...cur, ...shared, classId: toClassId, ownerId: to, directSince: at, transferHistory: [...history, { fromClassId, toClassId, from, to, at, by: actor, ...(note ? { reason: note } : {}) }], profileRevision: previous.profileRevision + 1, updatedAt: at };
-  });
+  }, { mutate: mut, deps });
 
   // QA2-8 pattern: an attempt started in the old class between the check and the write is seen now → the move is withdrawn
-  const withdraw = () => mut(container, blob, cur => {
+  const withdraw = () => memberIndex.mutateUser(container, userId, cur => {
       const history = Array.isArray(cur && cur.transferHistory) ? cur.transferHistory : [];
       const last = history[history.length - 1];
       if (!cur || !last || last.at !== at || String(cur.classId || "") !== toClassId) return cur;   // changed since: leave it
@@ -200,7 +203,7 @@ async function transferStudent(container, { userId, fromClassId, toClassId, from
       if (previous.directSince !== undefined) next.directSince = previous.directSince; else delete next.directSince;
       if (previous.sharedClasses !== undefined) next.sharedClasses = previous.sharedClasses; else delete next.sharedClasses;
       return next;
-    });
+    }, { mutate: mut, deps });
   let after;
   // The check that cannot run is not a check passed: the move is withdrawn then too.
   try { after = await pendingOf(container, fromClassId, userId, deps); } catch (e) { await withdraw().catch(x => deps.obs?.logError?.("transfer.withdraw.error", x)); throw e; }
