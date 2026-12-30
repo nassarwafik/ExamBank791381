@@ -26,11 +26,13 @@ export default function DiagramFigure({ block }: { block: DiagramBlock }) {
 
 function ZoomDialog({ block, onClose }: { block: DiagramBlock; onClose: () => void }) {
   const [step, setStep] = useState(1);
+  // At an end the button is `aria-disabled`, not `disabled`: a disabled button drops the keyboard's focus out of the window.
+  const move = (by: number) => setStep(s => Math.min(STEPS.length - 1, Math.max(0, s + by)));
   return (
     <Dialog open title="رسم السؤال" size="lg" className="learning-reader-zoom" onClose={onClose} footer={<>
-      <button type="button" className="eb-button" onClick={() => setStep(step - 1)} disabled={step === 0}>تصغير</button>
+      <button type="button" className="eb-button" onClick={() => move(-1)} aria-disabled={step === 0}>تصغير</button>
       <span role="status" className="learning-reader-zoomstep">{STEPS[step]}%</span>
-      <button type="button" className="eb-button" onClick={() => setStep(step + 1)} disabled={step === STEPS.length - 1}>تكبير</button>
+      <button type="button" className="eb-button" onClick={() => move(1)} aria-disabled={step === STEPS.length - 1}>تكبير</button>
     </>}>
       <div className="learning-reader-zoombox" dir="ltr" tabIndex={0} role="region" aria-label="الرسم مكبّرًا، يمكن تحريكه">
         <img src={block.src} alt={block.alt} style={{ width: STEPS[step] + "%" }} />

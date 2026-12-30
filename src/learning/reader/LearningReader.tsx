@@ -432,7 +432,7 @@ export default function LearningReader({
   // to the page (the reading-settings Dialog) — any open modal other than the presentation root itself.
   const nestedDialogOpen = useCallback(() => [...document.querySelectorAll('[aria-modal="true"]')].some(el => el !== rootRef.current), []);
   const onPresentationEscape = useCallback(() => { if (!nestedDialogOpen()) exitPresentation(); }, [nestedDialogOpen, exitPresentation]);
-  useFocusTrap(rootRef, presentation, onPresentationEscape);
+  useFocusTrap(rootRef, presentation, onPresentationEscape, { suspended: nestedDialogOpen });
 
   const prev = manifest && selectedPageId ? previousPage(manifest, selectedPageId) : null;
   const next = manifest && selectedPageId ? nextPage(manifest, selectedPageId) : null;

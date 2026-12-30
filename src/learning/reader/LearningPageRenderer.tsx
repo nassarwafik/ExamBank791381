@@ -473,7 +473,7 @@ function renderBlock(block: ContentBlock, ctx: ActivityRenderContext): ReactNode
       return <UnitOpenerView block={block} />;
     case "practice": {
       const answer = (onVerdict: ActivityRenderContext["onVerdict"]) => <PracticeBlockView question={block.question} activityId={block.id} pageId={ctx.pageId} study={ctx.study} serverCheck={block.serverCheck === true} studyEligible={block.studyEligible !== false} reveal={block.reveal === true} onVerdict={onVerdict} />;
-      const view = block.reveal && ctx.drawings?.length ? <Suspense fallback={null}><DiagramAfterVerdict blocks={ctx.drawings} onVerdict={ctx.onVerdict}>{answer}</DiagramAfterVerdict></Suspense> : answer(ctx.onVerdict);
+      const view = block.reveal && ctx.drawings?.length ? <Suspense fallback={<p className="learning-reader-status" role="status">جارٍ تحميل السؤال…</p>}><DiagramAfterVerdict blocks={ctx.drawings} onVerdict={ctx.onVerdict}>{answer}</DiagramAfterVerdict></Suspense> : answer(ctx.onVerdict);
       // 899371 P9 (plan §22): «راجع في الكتاب» — the lesson page this exercise practises, when that page is in this Reader's book.
       const target = block.reviewPageId && ctx.bookPages ? ctx.bookPages.title(block.reviewPageId) : null;
       if (!target) return view;
