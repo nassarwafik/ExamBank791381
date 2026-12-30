@@ -65,7 +65,7 @@ const m27: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m27-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m27-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m27/routing-methods-overview", motion: false,
               source: src(210),
               title: "مخطط: نظرة عامة على طرق التوجيه",
@@ -133,7 +133,7 @@ const m27: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m27-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m27-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m27/static-route-path", motion: true,
               source: src(211),
               title: "مخطط: المسار الثابت يحدّده المدير",
@@ -187,32 +187,36 @@ const m27: ContentModule = {
               ],
             },
             {
+              id: "m27-l01-p03-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تصحيح",
+              spans: [T("«تحديثات دورية» تصف بروتوكول "), L("RIP"), T(" الذي يرسل جدوله كل 30 ثانية. أما "), L("EIGRP"), T(" فهو "), L("Distance Vector"), T(" متطوّر لا يرسل جدوله دوريًا: يرسل رسائل "), L("Hello"), T(" قصيرة ليتأكد من وجود الجيران، ويرسل تحديثًا جزئيًا عند حدوث تغيير فقط. في سؤال من الكتاب اعتمد وصف البطاقتين.")],
+            },
+            {
               id: "m27-l01-p03-student", type: "callout", origin: "book", kind: "remember", title: "للطالب",
               spans: [T("ميّز فقط: "), L("OSPF = Link-State"), T("، و "), L("EIGRP = Distance Vector"), T(" متطوّر — ويسمّى أحيانًا هجينًا لأنه يجمع صفات من النوعين.")],
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m27-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m27-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m27/routing-update-types", motion: true,
               source: src(212),
               title: "مخطط: Distance Vector مقابل Link-State",
               alt: "مخطط متحرّك يقارن Distance Vector الذي يرسل تحديثات دورية (مثل EIGRP) بـ Link-State الذي يرسل تحديثًا عند التغيير ويبني خريطة كاملة (مثل OSPF).",
-              caption: "‏Distance Vector يرسل دوريًا · Link-State يرسل عند التغيير.",
+              caption: "بحسب بطاقتي الكتاب: Distance Vector يرسل دوريًا (مثل RIP) · Link-State يرسل عند التغيير.",
             },
             {
               id: "m27-l01-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("في تبسيط هذه الوحدة: "), L("Distance Vector"), T(" يعتمد تحديثات دورية يرسل فيها الراوتر ما يعرفه كل فترة، بينما "), L("Link-State"), T(" يركّز على تحديث معلومات الحالة عند حدوث تغيير؛ وهذا سبب ملاءمة "), L("Link-State"), T(" للشبكات الكبيرة.")],
+              spans: [T("الفرق الجوهري: راوتر "), L("Distance Vector"), T(" يعرف فقط المسافة والاتجاه (الجار) إلى كل شبكة، أما راوتر "), L("Link-State"), T(" فيملك خريطة كاملة ويحسب منها أقصر طريق بنفسه. ويناسب "), L("OSPF"), T(" الشبكات الكبيرة لأنه يتقارب بسرعة ويمكن تقسيمه إلى مناطق.")],
             },
             {
               id: "m27-l01-p03-q1", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "multipleChoice", prompt: "أي نوع يرسل تحديثات عند التغيير فقط؟",
+                kind: "multipleChoice", prompt: "بحسب بطاقتي الكتاب، أي نوع يرسل تحديثات عند التغيير؟",
                 options: [opt("m27-l01-p03-q1-a", "Link-State", true), opt("m27-l01-p03-q1-b", "Distance Vector"), opt("m27-l01-p03-q1-c", "Static Route")],
                 feedback: {
                   hints: ["البطاقة الثانية.", "مثاله OSPF."],
                   correctFeedback: "صحيح — Link-State.",
                   incorrectFeedback: "افحص بطاقة Link-State: «يرسل تحديثات عند التغيير».",
-                  explanation: "Distance Vector يرسل تحديثات دورية، و Static Route لا يرسل تحديثات أصلًا.",
+                  explanation: "التحديثات الدورية تصف Distance Vector التقليدي مثل RIP (كل 30 ثانية)، و Static Route لا يرسل تحديثات أصلًا. EIGRP استثناء: يرسل عند التغيير فقط.",
                 },
               },
             },
@@ -247,6 +251,10 @@ const m27: ContentModule = {
               ],
             },
             {
+              id: "m27-l01-p04-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "توضيح",
+              spans: [T("المقياس ليس السرعة نفسها. "), L("OSPF"), T(" يحسب «تكلفة» ("), L("Cost"), T("): 100,000,000 ÷ سرعة الوصلة بالبت في الثانية. وصلة "), L("100 Mbps"), T(" تكلفتها 1، ووصلة "), L("10 Mbps"), T(" تكلفتها 10. كلما زادت السرعة صغرت التكلفة، والأصغر هو الأفضل. و "), L("EIGRP"), T(" أيضًا يعطي الطريق الأسرع والأقل تأخيرًا رقمًا أصغر.")],
+            },
+            {
               id: "m27-l01-p04-ad", type: "callout", origin: "book", kind: "important", title: "AD — Administrative Distance",
               spans: [T("تفضيل البروتوكولات: "), L("RIP = 120"), T(" · "), L("OSPF = 110"), T(" · "), L("EIGRP = 90"), T(" · "), L("Static = 1"), T(" · "), L("Connected = 0"), T(". والأصغر أفضل.")],
             },
@@ -259,7 +267,7 @@ const m27: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m27-l01-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m27-l01-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m27/admin-distance", motion: false,
               source: src(213),
               title: "مخطط: Metric مقابل Administrative Distance",
@@ -384,12 +392,16 @@ const m27: ContentModule = {
               ],
             },
             {
+              id: "m27-l02-p02-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تصحيح",
+              spans: [T("الشرط الحقيقي هو أن يكون رقم "), L("area"), T(" نفسه عند طرفي الوصلة. أما رقم العملية بعد "), L("router ospf"), T(" فهو رقم محلي داخل كل راوتر، ولا يُشترط أن يتطابق؛ الكتاب يوحّده للترتيب.")],
+            },
+            {
               id: "m27-l02-p02-idea", type: "callout", origin: "book", kind: "tip", title: "الفكرة",
               spans: [T("الراوترات تتبادل معلومات الشبكات تلقائيًا بعد تعريف "), L("OSPF"), T(".")],
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m27-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m27-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m27/ospf-topology", motion: false,
               source: src(215),
               title: "مخطط: مثال شبكة OSPF",
@@ -403,13 +415,13 @@ const m27: ContentModule = {
             {
               id: "m27-l02-p02-q1", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "multipleChoice", prompt: "ما شرط تبادل المعلومات بين R1 و R2 في مثال الكتاب؟",
-                options: [opt("m27-l02-p02-q1-a", "نفس رقم العملية ونفس area", true), opt("m27-l02-p02-q1-b", "نفس اسم الجهاز"), opt("m27-l02-p02-q1-c", "نفس عنوان IP")],
+                kind: "multipleChoice", prompt: "ما الذي يجب أن يتطابق على الوصلة بين R1 و R2 حتى يتبادلا المعلومات في OSPF؟",
+                options: [opt("m27-l02-p02-q1-a", "رقم area", true), opt("m27-l02-p02-q1-b", "اسم الجهاز (hostname)"), opt("m27-l02-p02-q1-c", "عنوان IP للواجهتين")],
                 feedback: {
-                  hints: ["السطر الثالث في قائمة الخطوات.", "رقم العملية و…"],
-                  correctFeedback: "صحيح — نفس رقم العملية ونفس area.",
-                  incorrectFeedback: "افحص السطر: «نستعمل نفس رقم العملية ونفس area».",
-                  explanation: "بعد تعريف OSPF بالشروط نفسها تتبادل الراوترات معلومات الشبكات تلقائيًا.",
+                  hints: ["اقرأ صندوق «تصحيح» تحت قائمة الخطوات.", "عنوانا الواجهتين يجب أن يختلفا، واسم الجهاز لا يؤثّر في OSPF."],
+                  correctFeedback: "صحيح — رقم area واحد عند الطرفين.",
+                  incorrectFeedback: "افحص صندوق «تصحيح»: ما الذي يجب أن يكون نفسه عند طرفي الوصلة؟",
+                  explanation: "يجب أن تقع الوصلة في المنطقة نفسها عند الطرفين. رقم العملية محلي داخل كل راوتر، بخلاف رقم AS في EIGRP الذي يجب أن يتطابق.",
                 },
               },
             },
@@ -534,6 +546,10 @@ const m27: ContentModule = {
               spans: [T("نستعمل نفس رقم العملية ونفس "), L("area"), T(" حتى تتبادل الراوترات المعلومات.")],
             },
             {
+              id: "m27-l02-p04-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تصحيح",
+              spans: [T("المطلوب للتبادل هو تطابق رقم "), L("area"), T(" على الوصلة المشتركة. رقم العملية بعد "), L("router ospf"), T(" محلي داخل كل راوتر، ولو اختلف بين R1 و R2 لبقي التبادل يعمل؛ توحيده عادة حسنة لسهولة القراءة. انتبه: في "), L("EIGRP"), T(" الأمر مختلف، فرقم "), L("AS"), T(" يجب أن يتطابق.")],
+            },
+            {
               id: "m27-l02-p04-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
               spans: [T("الفرق الوحيد عن R1 هو الشبكة الأولى: R2 يعلن "), L("192.168.2.0"), T(" بدل "), L("192.168.1.0"), T("، أما الوصلة المشتركة "), L("10.0.0.0"), T(" فيعلنها الطرفان لأنها متصلة بكليهما.")],
             },
@@ -575,12 +591,12 @@ const m27: ContentModule = {
             {
               id: "m27-l02-p04-q2", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "trueFalse", prompt: "يمكن أن يستعمل R2 رقم area مختلفًا عن R1 ويظلّان يتبادلان المعلومات.", answer: false,
+                kind: "trueFalse", prompt: "يمكن أن يضع R2 الوصلة المشتركة في area مختلفة عن R1 ويظلّان يتبادلان المعلومات.", answer: false,
                 feedback: {
-                  hints: ["صندوق «انتبه».", "نفس رقم العملية ونفس…"],
+                  hints: ["صندوقا «انتبه» و«تصحيح».", "ما الذي يجب أن يتطابق على الوصلة المشتركة؟"],
                   correctFeedback: "صحيح — يجب أن تتطابق area.",
                   incorrectFeedback: "افحص صندوق «انتبه» في الصفحة.",
-                  explanation: "نستعمل نفس رقم العملية ونفس area حتى تتبادل الراوترات المعلومات.",
+                  explanation: "لا يصبح الراوتران جارين في OSPF إلا إذا كانت الوصلة المشتركة بينهما في area نفسها عند الطرفين.",
                 },
               },
             },
@@ -620,7 +636,7 @@ const m27: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m27-l03-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m27-l03-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m27/eigrp-metric-adaptation", motion: false,
               source: src(218),
               title: "مخطط: مقياس EIGRP والتكيّف السريع",
@@ -684,7 +700,7 @@ const m27: ContentModule = {
             },
             {
               id: "m27-l03-p02-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [L("AS"), T(" اختصار "), L("Autonomous System"), T(": «نظام مستقل»، أي مجموعة الراوترات التي تديرها جهة واحدة. رقم "), L("AS"), T(" في "), L("EIGRP"), T(" يقوم بدور رقم العملية و "), L("area"), T(" معًا في "), L("OSPF"), T(".")],
+              spans: [L("AS"), T(" اختصار "), L("Autonomous System"), T(": «نظام مستقل»، أي مجموعة الراوترات التي تديرها جهة واحدة. رقم "), L("AS"), T(" في "), L("EIGRP"), T(" يجب أن يكون نفسه على كل الراوترات التي تتبادل المعلومات. وهذا يختلف عن رقم العملية في "), L("OSPF"), T("، فهو محلي داخل كل راوتر. ولا توجد في "), L("EIGRP"), T(" مناطق ("), L("area"), T(").")],
             },
             {
               id: "m27-l03-p02-q1", type: "practice", origin: "teacher-enrichment",
@@ -741,7 +757,7 @@ const m27: ContentModule = {
             },
             {
               id: "m27-l03-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("قارن السطرين: في "), L("OSPF"), T(" كتبنا "), L("network 10.0.0.0 0.0.0.3 area 0"), T("، وهنا يكفي "), L("network 10.0.0.0"), T(" — لا "), L("wildcard"), T(" ولا "), L("area"), T(". في المحاكي، كتابة "), L("area"), T(" داخل "), L("EIGRP"), T(" تُرفض بالرسالة نفسها التي يقولها الكتاب.")],
+              spans: [T("قارن السطرين: في "), L("OSPF"), T(" كتبنا "), L("network 10.0.0.0 0.0.0.3 area 0"), T("، وهنا يكفي "), L("network 10.0.0.0"), T(" — لا "), L("wildcard"), T(" ولا "), L("area"), T(". بلا "), L("wildcard"), T(" يشمل السطر كل واجهة عنوانها يبدأ بـ "), L("10"), T("؛ ويمكن في "), L("EIGRP"), T(" إضافته لتحديد شبكة أصغر. في المحاكي، كتابة "), L("area"), T(" داخل "), L("EIGRP"), T(" تُرفض بالرسالة نفسها التي يقولها الكتاب.")],
             },
             {
               id: "m27-l03-p03-sim", type: "simulation", origin: "teacher-enrichment",
@@ -820,7 +836,7 @@ const m27: ContentModule = {
             },
             {
               id: "m27-l03-p04-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("في المهمّة أدناه لا نمليك الترتيب: المحاكي يحكم على الحالة النهائية فقط — عملية "), L("EIGRP 100"), T(" مع الشبكتين — كما يفعل مصحّح الامتحان العملي.")],
+              spans: [T("في المهمّة أدناه لا نُملي عليك الترتيب: المحاكي يحكم على الحالة النهائية فقط — عملية "), L("EIGRP 100"), T(" مع الشبكتين — كما يفعل مصحّح الامتحان العملي.")],
             },
             {
               id: "m27-l03-p04-sim", type: "simulation", origin: "teacher-enrichment",
@@ -884,6 +900,10 @@ const m27: ContentModule = {
               code: "C    192.168.1.0/24 is directly connected, G0/0\nR    192.168.2.0/24 [120/1] via 192.168.1.1\nO    10.0.0.0/24 [110/2] via 192.168.1.1",
             },
             {
+              id: "m27-l03-p05-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "توضيح",
+              spans: [T("هذه المخرجات ليست من R1، بل من راوتر آخر متصل بالشبكة "), L("192.168.1.0"), T("، وجاره هو "), L("192.168.1.1"), T(". والطول "), L("/24"), T(" في السطر الثالث مثال مستقل؛ الوصلة في مثال هذه الوحدة هي "), L("10.0.0.0/30"), T(". على R1 في مثالنا يظهر مع "), L("OSPF"), T(" سطر مثل: "), L("O 192.168.2.0/24 [110/2] via 10.0.0.2"), T(".")],
+            },
+            {
               id: "m27-l03-p05-facts", type: "list", origin: "book", variant: "checklist",
               items: [
                 { id: "m27-l03-p05-f1", text: [L("C"), T(" تعني أن الشبكة متصلة مباشرة بالراوتر.")] },
@@ -894,7 +914,7 @@ const m27: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m27-l03-p05-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m27-l03-p05-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m27/show-ip-route", motion: false,
               source: src(222),
               title: "مخطط: قراءة سطر من جدول التوجيه",

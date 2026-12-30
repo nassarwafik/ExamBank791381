@@ -149,6 +149,10 @@ const m34: ContentModule = {
               ].join("\n"),
             },
             {
+              id: "m34-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الرقم 99 يجب أن يكون نفسه على السويتشين", style: "strong" }, { text: "، وإلا تظهر الرسالة " }, { text: "Native VLAN mismatch", style: "code" }, { text: ". ونُنشئ VLAN 99 أولًا بالأمر " }, { text: "vlan 99", style: "code" }, { text: "." }],
+            },
+            {
               id: "m34-l01-p02-steps2", type: "list", origin: "book", variant: "ordered",
               items: [
                 { id: "m34-l01-p02-b1", text: [{ text: "اختيار منفذ الربط." }] },
@@ -167,14 +171,14 @@ const m34: ContentModule = {
               description: "أنت في وضع الإعداد العام للسويتش. نفّذ أسطر صندوق «منفذ الربط» الأربعة بالترتيب. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
               source: src(102),
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "المثال الموجّه: Switch(config)# interface g0/1 ثم switchport mode trunk ثم switchport trunk allowed vlan 10,20,30 ثم switchport trunk native vlan 99." },
+              fallback: { text: "المثال الموجّه: \u2066Switch(config)#\u2069 interface g0/1 ثم switchport mode trunk ثم switchport trunk allowed vlan 10,20,30 ثم switchport trunk native vlan 99." },
               config: EX({
                 kind: "guided",
                 device: "switch",
                 startMode: "global",
-                intro: "أنت في وضع الإعداد العام Switch(config)#. اجعل منفذ الربط g0/1 وصلة Trunk كما في الصندوق.",
+                intro: "أنت في وضع الإعداد العام \u2066Switch(config)#\u2069. اجعل منفذ الربط g0/1 وصلة Trunk كما في الصندوق.",
                 steps: [
-                  { id: "s1", instruction: "اختر منفذ الربط g0/1", expect: { command: "interface", args: { interfaces: ["g0/1"] } }, success: "✓ أحسنت — الموجّه الآن Switch(config-if)#", hints: ["السطر ① في صندوق «منفذ الربط».", "interface ثم g0/1."] },
+                  { id: "s1", instruction: "اختر منفذ الربط g0/1", expect: { command: "interface", args: { interfaces: ["g0/1"] } }, success: "✓ أحسنت — الموجّه الآن \u2066Switch(config-if)#\u2069", hints: ["السطر ① في صندوق «منفذ الربط».", "interface ثم g0/1."] },
                   { id: "s2", instruction: "اجعله في وضع Trunk لنقل عدة VLANs", expect: { command: "switchport-mode", args: { mode: "trunk" } }, hints: ["السطر ② في الصندوق.", "switchport mode ثم trunk."] },
                   { id: "s3", instruction: "حدّد الـ VLANs المسموح بمرورها: 10 و 20 و 30", expect: { command: "switchport-trunk-allowed-vlan", args: { vlans: [10, 20, 30] } }, hints: ["السطر ③ في الصندوق: الكلمة allowed.", "switchport trunk allowed vlan 10,20,30"] },
                   { id: "s4", instruction: "غيّر الـ Native VLAN إلى 99 لأغراض الأمان", expect: { command: "switchport-trunk-native-vlan", args: { vlanId: 99 } }, hints: ["السطر ④ في الصندوق: الكلمة native.", "switchport trunk native vlan 99"] },
@@ -216,12 +220,12 @@ const m34: ContentModule = {
               description: "أنت في وضع الإعداد العام للسويتش. نفّذ أسطر صندوق Switch CLI الثلاثة بالترتيب. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
               source: src(103),
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "المثال الموجّه: Switch(config)# vtp mode server ثم vtp domain HFA ثم vtp password SA1234." },
+              fallback: { text: "المثال الموجّه: \u2066Switch(config)#\u2069 vtp mode server ثم vtp domain HFA ثم vtp password SA1234." },
               config: EX({
                 kind: "guided",
                 device: "switch",
                 startMode: "global",
-                intro: "أنت في وضع الإعداد العام Switch(config)#. نفّذ أسطر الصندوق بالترتيب.",
+                intro: "أنت في وضع الإعداد العام \u2066Switch(config)#\u2069. نفّذ أسطر الصندوق بالترتيب.",
                 steps: [
                   { id: "s1", instruction: "اجعل السويتش في وضع Server", expect: { command: "vtp-mode", args: { mode: "server" } }, hints: ["السطر ① في الصندوق.", "vtp mode ثم server."] },
                   { id: "s2", instruction: "حدّد اسم الـ Domain: HFA", expect: { command: "vtp-domain", args: { name: "HFA" } }, hints: ["السطر ② في الصندوق.", "vtp domain ثم HFA."] },
@@ -278,16 +282,16 @@ const m34: ContentModule = {
               description: "أنت في وضع الإعداد العام للراوتر. نفّذ أسطر صندوق Router CLI الخمسة بالترتيب. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
               source: src(103, 104),
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "المثال الموجّه: Router(config)# interface gi0/0 ثم no shutdown، ثم interface gi0/0.10 ثم encapsulation dot1Q 10 ثم ip address 192.168.10.1 255.255.255.0." },
+              fallback: { text: "المثال الموجّه: \u2066Router(config)#\u2069 interface gi0/0 ثم no shutdown، ثم interface gi0/0.10 ثم encapsulation dot1Q 10 ثم ip address 192.168.10.1 255.255.255.0." },
               config: EX({
                 kind: "guided",
                 device: "router",
                 startMode: "global",
-                intro: "أنت في وضع الإعداد العام Router(config)#. نفّذ أسطر الصندوق بالترتيب.",
+                intro: "أنت في وضع الإعداد العام \u2066Router(config)#\u2069. نفّذ أسطر الصندوق بالترتيب.",
                 steps: [
-                  { id: "s1", instruction: "اختر المنفذ الفيزيائي gi0/0", expect: { command: "interface", args: { interfaces: ["g0/0"] } }, success: "✓ أحسنت — الموجّه الآن Router(config-if)#", hints: ["السطر ① في الصندوق.", "interface ثم gi0/0."] },
+                  { id: "s1", instruction: "اختر المنفذ الفيزيائي gi0/0", expect: { command: "interface", args: { interfaces: ["g0/0"] } }, success: "✓ أحسنت — الموجّه الآن \u2066Router(config-if)#\u2069", hints: ["السطر ① في الصندوق.", "interface ثم gi0/0."] },
                   { id: "s2", instruction: "شغّل المنفذ", expect: { command: "no-shutdown" }, hints: ["السطر ② في الصندوق.", "no shutdown"] },
-                  { id: "s3", instruction: "أنشئ الواجهة الفرعية لـ VLAN 10", expect: { command: "interface", args: { interfaces: ["g0/0.10"], sub: true } }, success: "✓ أحسنت — الموجّه الآن Router(config-subif)#", hints: ["السطر ③ في الصندوق: اسم المنفذ ثم نقطة ثم 10.", "interface gi0/0.10"] },
+                  { id: "s3", instruction: "أنشئ الواجهة الفرعية لـ VLAN 10", expect: { command: "interface", args: { interfaces: ["g0/0.10"], sub: true } }, success: "✓ أحسنت — الموجّه الآن \u2066Router(config-subif)#\u2069", hints: ["السطر ③ في الصندوق: اسم المنفذ ثم نقطة ثم 10.", "interface gi0/0.10"] },
                   { id: "s4", instruction: "فعّل ترميز 802.1Q لـ VLAN 10", expect: { command: "encapsulation-dot1q", args: { vlanId: 10 } }, hints: ["السطر ④ في الصندوق.", "encapsulation dot1Q 10"] },
                   { id: "s5", instruction: "أعطِ الواجهة الفرعية عنوان Gateway لأجهزة VLAN 10", expect: { command: "ip-address", args: { address: "192.168.10.1", mask: "255.255.255.0" } }, hints: ["السطر ⑤ في الصندوق.", "ip address 192.168.10.1 255.255.255.0"] },
                 ],
@@ -318,6 +322,10 @@ const m34: ContentModule = {
                 ["الطريقة", "اختيار Root Bridge وتعطيل المسارات الزائدة."],
                 ["حالات المنافذ", "Blocking → Listening → Learning → Forwarding"],
               ],
+            },
+            {
+              id: "m34-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "يصبح Root Bridge السويتش صاحب " }, { text: "أصغر Bridge ID", style: "strong" }, { text: ": الأولوية أولًا (32768 في الأصل)، وإذا تساوت يفوز أصغر عنوان MAC." }],
             },
             {
               // ENRICHMENT: reuse of 791381/m16/stp-loop-blocking — generic SW1 / SW2 / SW3 loop with one redundant path blocked.

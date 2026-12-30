@@ -56,7 +56,7 @@ const m26: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m26-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m26-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m26/wan-vs-lan-scope", motion: false,
               source: src(207),
               title: "مخطط: نطاق LAN مقابل WAN",
@@ -123,7 +123,7 @@ const m26: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m26-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m26-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m26/frame-relay-vs-atm", motion: false,
               source: src(208),
               title: "مخطط: Frame Relay مقابل ATM",
@@ -132,12 +132,12 @@ const m26: ContentModule = {
             },
             {
               id: "m26-l01-p02-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [L("Packet Switching"), T(" يعني تقطيع البيانات إلى وحدات صغيرة تُرسل كلٌّ منها عبر الشبكة على حدة — الفكرة نفسها التي رأيتها في تجزئة البيانات؛ "), L("Frame Relay"), T(" يسمّي هذه الوحدات "), L("Frames"), T(".")],
+              spans: [L("Packet Switching"), T(" يعني تقطيع البيانات إلى وحدات صغيرة تُرسل كلٌّ منها عبر الشبكة على حدة — الفكرة نفسها التي رأيتها في تجزئة البيانات؛ "), L("Frame Relay"), T(" يسمّي هذه الوحدات "), L("Frames"), T(". للامتحان: اعرف وصف التقنيتين كما في البطاقات. في الواقع اليوم خرجتا تقريبًا من الاستعمال.")],
             },
             {
               id: "m26-l01-p02-q1", type: "practice", origin: "teacher-enrichment",
               question: {
-                kind: "multipleChoice", prompt: "أي تقنية ينقل صوتًا وفيديو وبيانات معًا بحسب الكتاب؟",
+                kind: "multipleChoice", prompt: "أي تقنية تنقل صوتًا وفيديو وبيانات معًا بحسب الكتاب؟",
                 options: [opt("m26-l01-p02-q1-a", "ATM", true), opt("m26-l01-p02-q1-b", "Frame Relay"), opt("m26-l01-p02-q1-c", "VLAN")],
                 feedback: {
                   hints: ["البطاقة الثانية.", "ثلاثة أحرف."],
@@ -181,12 +181,16 @@ const m26: ContentModule = {
               ],
             },
             {
+              id: "m26-l01-p03-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تصحيح",
+              spans: [T("كلمة «أحدث» تنطبق على "), L("Metro Ethernet"), T(" فقط. "), L("HDLC"), T(" بروتوكول قديم من الطبقة الثانية، يعمل على الخطوط التسلسلية ("), L("Serial"), T(") بين راوترين، وهو الإعداد الافتراضي عليها في راوترات "), L("Cisco"), T(". في الواقع اليوم تربط الشركات فروعها غالبًا بالألياف عبر "), L("Metro Ethernet"), T(" أو "), L("MPLS"), T("، أو عبر "), L("VPN"), T(" فوق الإنترنت.")],
+            },
+            {
               id: "m26-l01-p03-common", type: "callout", origin: "book", kind: "tip", title: "شائع",
               spans: [L("Metro Ethernet"), T(" شائع لربط فروع داخل منطقة حضرية واحدة.")],
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m26-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m26-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m26/hdlc-vs-metro", motion: false,
               source: src(209),
               title: "مخطط: HDLC مقابل Metro Ethernet",

@@ -82,11 +82,11 @@ const m05: ContentModule = {
               description: "اختر Hub أو Switch أو Router ثم اضغط «أرسل البيانات» وراقب من تصله البيانات.",
               source: src(19),
               capabilities: { fullscreen: true, reset: true, replay: true, animated: true, interactive: true },
-              fallback: { text: "Hub: يرسل البيانات إلى جميع الأجهزة؛ الجهاز الصحيح فقط يستعمل البيانات، والباقي يتجاهلها. Switch: يرسل البيانات للجهاز المقصود فقط. Router: يربط بين شبكات مختلفة وبالإنترنت." },
+              fallback: { text: "Hub: يرسل البيانات إلى جميع الأجهزة؛ الجهاز الصحيح فقط يستعمل البيانات، والباقي يتجاهلها. Switch: يرسل البيانات للجهاز المقصود فقط عندما يعرف مكانه. Router: يربط بين شبكات مختلفة وبالإنترنت." },
               config: {
                 sender: "PC1", target: "PC3", others: ["PC2", "PC4"],
                 hub: { label: "Hub", caption: "Hub لا يعرف من هو الجهاز المقصود، فيرسل البيانات للجميع؛ الجهاز الصحيح فقط يستعمل البيانات، والباقي يتجاهلها. لذلك يسبّب ازدحامًا وتداخلًا في الشبكة." },
-                switch: { label: "Switch", caption: "Switch يرسل البيانات إلى الجهاز المقصود فقط، لأنه يحفظ عناوين MAC للأجهزة ليعرف أين كل جهاز. لذلك يقلّل الازدحام داخل الشبكة." },
+                switch: { label: "Switch", caption: "Switch يحفظ عناوين MAC في جدول. إذا كان الجهاز المقصود في الجدول يرسل إليه وحده، فيقلّ الازدحام. وإذا لم يعرف مكانه بعد يرسل إلى كل المنافذ ما عدا المنفذ الذي وصلت منه البيانات." },
                 router: { label: "Router", networks: ["شبكة 1", "شبكة 2"], outside: "الإنترنت", caption: "Router يربط بين شبكات مختلفة: البيانات من PC1 في شبكة 1 تمرّ عبر الراوتر لتصل إلى PC3 في شبكة 2، والراوتر يربط الشبكات أيضًا بالإنترنت." },
                 useLabel: "يستعملها", ignoreLabel: "يتجاهلها", notReachedLabel: "لا تصله", targetLabel: "المقصود",
               },
@@ -94,6 +94,10 @@ const m05: ContentModule = {
             {
               id: "m05-l01-p01-intro", type: "text", origin: "book",
               spans: [{ text: "الـ Hub جهاز قديم وبسيط: لا يفكّر ولا يحفظ أي عنوان، بل ينسخ كل ما يصله ويرسله لكل المنافذ." }],
+            },
+            {
+              id: "m05-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "«كل المنافذ» تعني كل المنافذ ما عدا المنفذ الذي وصلت منه البيانات." }],
             },
             {
               id: "m05-l01-p01-what", type: "text", origin: "book",
@@ -147,6 +151,10 @@ const m05: ContentModule = {
                 { id: "m05-l01-p02-pt7", text: [{ text: "توسيع:", style: "strong" }, { text: " نضيف أجهزة أكثر بسهولة." }] },
                 { id: "m05-l01-p02-pt8", text: [{ text: "إدارة وأمان:", style: "strong" }, { text: " بعض الأنواع تسمح بإعدادات متقدمة وتنظيم الشبكة." }] },
               ],
+            },
+            {
+              id: "m05-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "السويتش يرسل إلى الجهاز المقصود وحده " }, { text: "عندما يعرف مكانه", style: "strong" }, { text: ". وفي حالتين يرسل إلى كل المنافذ ما عدا المنفذ الذي وصلت منه الرسالة: عنوان MAC الهدف غير موجود في جدوله (Flooding)، أو الرسالة بثّ (Broadcast). وهو يتعلّم المكان من " }, { text: "عنوان MAC للمصدر", style: "strong" }, { text: "." }],
             },
             {
               id: "m05-l01-p02-idea", type: "text", origin: "book",
@@ -230,6 +238,10 @@ const m05: ContentModule = {
                 { text: "IP", style: "strong" },
                 { text: " (وليس MAC)." },
               ],
+            },
+            {
+              id: "m05-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الراوتر " }, { text: "يختار الطريق", style: "strong" }, { text: " حسب عنوان IP، لكن لكل منفذ فيه عنوان MAC أيضًا. عندما ينقل الرسالة إلى شبكة أخرى يبقى IP الهدف كما هو، ويتغيّر عنوانا MAC." }],
             },
             {
               id: "m05-l01-p03-memo", type: "text", origin: "book",
