@@ -445,7 +445,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m03-l02-p13"
+              "reviewPageId": "791381b-m03-l02-p13",
+              "reviewAfter": true
             }
           ]
         },
@@ -599,7 +600,9 @@ const m12: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "studyEligible": false
+              "studyEligible": false,
+              "reviewPageId": "791381b-m02-l02-p03",
+              "reviewAfter": true
             }
           ]
         },
@@ -871,7 +874,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m03-l02-p24"
+              "reviewPageId": "791381b-m03-l02-p24",
+              "reviewAfter": true
             }
           ]
         }
@@ -1050,7 +1054,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m09-l02-p09"
+              "reviewPageId": "791381b-m09-l02-p09",
+              "reviewAfter": true
             }
           ]
         },
@@ -1230,7 +1235,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m09-l03-p01"
+              "reviewPageId": "791381b-m09-l03-p01",
+              "reviewAfter": true
             }
           ]
         },
@@ -1463,7 +1469,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m09-l02-p09"
+              "reviewPageId": "791381b-m09-l02-p09",
+              "reviewAfter": true
             }
           ]
         }
@@ -1633,7 +1640,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m06-l02-p05"
+              "reviewPageId": "791381b-m06-l02-p05",
+              "reviewAfter": true
             }
           ]
         },
@@ -1822,7 +1830,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m04-l03-p06"
+              "reviewPageId": "791381b-m04-l03-p06",
+              "reviewAfter": true
             }
           ]
         },
@@ -2038,7 +2047,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m09-l04-p02"
+              "reviewPageId": "791381b-m09-l04-p02",
+              "reviewAfter": true
             }
           ]
         }
@@ -2211,7 +2221,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m04-l02-p05"
+              "reviewPageId": "791381b-m04-l02-p05",
+              "reviewAfter": true
             }
           ]
         },
@@ -2434,7 +2445,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l03-p16"
+              "reviewPageId": "791381b-m01-l03-p16",
+              "reviewAfter": true
             }
           ]
         },
@@ -2637,7 +2649,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m05-l04-p05"
+              "reviewPageId": "791381b-m05-l04-p05",
+              "reviewAfter": true
             }
           ]
         }
@@ -2801,7 +2814,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l02-p15"
+              "reviewPageId": "791381b-m01-l02-p15",
+              "reviewAfter": true
             }
           ]
         },
@@ -2954,7 +2968,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m03-l02-p11"
+              "reviewPageId": "791381b-m03-l02-p11",
+              "reviewAfter": true
             }
           ]
         },
@@ -3140,7 +3155,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l02-p23"
+              "reviewPageId": "791381b-m01-l02-p23",
+              "reviewAfter": true
             }
           ]
         }
@@ -3284,7 +3300,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m08-l03-p07"
+              "reviewPageId": "791381b-m08-l03-p07",
+              "reviewAfter": true
             }
           ]
         },
@@ -3472,7 +3489,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m05-l04-p07"
+              "reviewPageId": "791381b-m05-l04-p07",
+              "reviewAfter": true
             }
           ]
         },
@@ -3687,7 +3705,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m05-l02-p07"
+              "reviewPageId": "791381b-m05-l02-p07",
+              "reviewAfter": true
             }
           ]
         }
@@ -3856,7 +3875,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m02-l02-p21"
+              "reviewPageId": "791381b-m02-l02-p21",
+              "reviewAfter": true
             }
           ]
         },
@@ -4057,7 +4077,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m02-l03-p07"
+              "reviewPageId": "791381b-m02-l03-p07",
+              "reviewAfter": true
             }
           ]
         },
@@ -4268,7 +4289,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l03-p04"
+              "reviewPageId": "791381b-m01-l03-p04",
+              "reviewAfter": true
             }
           ]
         }
@@ -4452,7 +4474,9 @@ const m12: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "studyEligible": false
+              "studyEligible": false,
+              "reviewPageId": "791381b-m07-l03-p06",
+              "reviewAfter": true
             }
           ]
         },
@@ -4650,7 +4674,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m05-l03-p06"
+              "reviewPageId": "791381b-m05-l03-p06",
+              "reviewAfter": true
             }
           ]
         },
@@ -4835,7 +4860,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l03-p10"
+              "reviewPageId": "791381b-m01-l03-p10",
+              "reviewAfter": true
             }
           ]
         }
@@ -4987,7 +5013,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l02-p02"
+              "reviewPageId": "791381b-m01-l02-p02",
+              "reviewAfter": true
             }
           ]
         },
@@ -5179,7 +5206,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m08-l02-p01"
+              "reviewPageId": "791381b-m08-l02-p01",
+              "reviewAfter": true
             }
           ]
         },
@@ -5400,7 +5428,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m02-l03-p09"
+              "reviewPageId": "791381b-m02-l03-p09",
+              "reviewAfter": true
             }
           ]
         }
@@ -5537,7 +5566,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l02-p01"
+              "reviewPageId": "791381b-m01-l02-p01",
+              "reviewAfter": true
             }
           ]
         },
@@ -5721,7 +5751,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m02-l02-p01"
+              "reviewPageId": "791381b-m02-l02-p01",
+              "reviewAfter": true
             }
           ]
         },
@@ -5916,7 +5947,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m02-l02-p18"
+              "reviewPageId": "791381b-m02-l02-p18",
+              "reviewAfter": true
             }
           ]
         }
@@ -6097,7 +6129,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m02-l02-p10"
+              "reviewPageId": "791381b-m02-l02-p10",
+              "reviewAfter": true
             }
           ]
         },
@@ -6293,7 +6326,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m04-l02-p01"
+              "reviewPageId": "791381b-m04-l02-p01",
+              "reviewAfter": true
             }
           ]
         },
@@ -6477,7 +6511,9 @@ const m12: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "studyEligible": false
+              "studyEligible": false,
+              "reviewPageId": "791381b-m05-l02-p04",
+              "reviewAfter": true
             }
           ]
         }
@@ -6644,7 +6680,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l02-p18"
+              "reviewPageId": "791381b-m01-l02-p18",
+              "reviewAfter": true
             }
           ]
         },
@@ -6822,7 +6859,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m02-l03-p06"
+              "reviewPageId": "791381b-m02-l03-p06",
+              "reviewAfter": true
             }
           ]
         },
@@ -7028,7 +7066,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m03-l03-p03"
+              "reviewPageId": "791381b-m03-l03-p03",
+              "reviewAfter": true
             }
           ]
         }
@@ -7209,7 +7248,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m08-l03-p05"
+              "reviewPageId": "791381b-m08-l03-p05",
+              "reviewAfter": true
             }
           ]
         },
@@ -7355,7 +7395,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m04-l02-p06"
+              "reviewPageId": "791381b-m04-l02-p06",
+              "reviewAfter": true
             }
           ]
         },
@@ -7519,7 +7560,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m06-l04-p05"
+              "reviewPageId": "791381b-m06-l04-p05",
+              "reviewAfter": true
             }
           ]
         }
@@ -7716,7 +7758,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m06-l02-p03"
+              "reviewPageId": "791381b-m06-l02-p03",
+              "reviewAfter": true
             }
           ]
         },
@@ -7937,7 +7980,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m09-l04-p04"
+              "reviewPageId": "791381b-m09-l04-p04",
+              "reviewAfter": true
             }
           ]
         },
@@ -8101,7 +8145,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m04-l04-p06"
+              "reviewPageId": "791381b-m04-l04-p06",
+              "reviewAfter": true
             }
           ]
         }
@@ -8276,7 +8321,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l03-p09"
+              "reviewPageId": "791381b-m01-l03-p09",
+              "reviewAfter": true
             }
           ]
         },
@@ -8473,7 +8519,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m03-l02-p16"
+              "reviewPageId": "791381b-m03-l02-p16",
+              "reviewAfter": true
             }
           ]
         },
@@ -8684,7 +8731,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m02-l03-p09"
+              "reviewPageId": "791381b-m02-l03-p09",
+              "reviewAfter": true
             }
           ]
         }
@@ -8849,7 +8897,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l02-p06"
+              "reviewPageId": "791381b-m01-l02-p06",
+              "reviewAfter": true
             }
           ]
         },
@@ -9012,7 +9061,9 @@ const m12: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "studyEligible": false
+              "studyEligible": false,
+              "reviewPageId": "791381b-m08-l03-p02",
+              "reviewAfter": true
             }
           ]
         },
@@ -9237,7 +9288,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m09-l02-p08"
+              "reviewPageId": "791381b-m09-l02-p08",
+              "reviewAfter": true
             }
           ]
         }
@@ -9438,7 +9490,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l02-p05"
+              "reviewPageId": "791381b-m01-l02-p05",
+              "reviewAfter": true
             }
           ]
         },
@@ -9677,7 +9730,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m04-l03-p11"
+              "reviewPageId": "791381b-m04-l03-p11",
+              "reviewAfter": true
             }
           ]
         },
@@ -9917,7 +9971,9 @@ const m12: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "studyEligible": false
+              "studyEligible": false,
+              "reviewPageId": "791381b-m07-l03-p24",
+              "reviewAfter": true
             }
           ]
         }
@@ -10088,7 +10144,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l02-p25"
+              "reviewPageId": "791381b-m01-l02-p25",
+              "reviewAfter": true
             }
           ]
         },
@@ -10269,7 +10326,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m08-l04-p04"
+              "reviewPageId": "791381b-m08-l04-p04",
+              "reviewAfter": true
             }
           ]
         },
@@ -10480,7 +10538,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l03-p06"
+              "reviewPageId": "791381b-m01-l03-p06",
+              "reviewAfter": true
             }
           ]
         }
@@ -10641,7 +10700,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m05-l03-p04"
+              "reviewPageId": "791381b-m05-l03-p04",
+              "reviewAfter": true
             }
           ]
         },
@@ -10857,7 +10917,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m03-l03-p05"
+              "reviewPageId": "791381b-m03-l03-p05",
+              "reviewAfter": true
             }
           ]
         },
@@ -11037,7 +11098,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m08-l03-p08"
+              "reviewPageId": "791381b-m08-l03-p08",
+              "reviewAfter": true
             }
           ]
         }
@@ -11239,7 +11301,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m03-l02-p03"
+              "reviewPageId": "791381b-m03-l02-p03",
+              "reviewAfter": true
             }
           ]
         },
@@ -11481,7 +11544,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m04-l04-p05"
+              "reviewPageId": "791381b-m04-l04-p05",
+              "reviewAfter": true
             }
           ]
         },
@@ -11664,7 +11728,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l03-p17"
+              "reviewPageId": "791381b-m01-l03-p17",
+              "reviewAfter": true
             }
           ]
         }
@@ -11844,7 +11909,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m09-l02-p10"
+              "reviewPageId": "791381b-m09-l02-p10",
+              "reviewAfter": true
             }
           ]
         },
@@ -12041,7 +12107,9 @@ const m12: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "studyEligible": false
+              "studyEligible": false,
+              "reviewPageId": "791381b-m09-l04-p01",
+              "reviewAfter": true
             }
           ]
         },
@@ -12206,7 +12274,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m08-l02-p07"
+              "reviewPageId": "791381b-m08-l02-p07",
+              "reviewAfter": true
             }
           ]
         }
@@ -12386,7 +12455,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m04-l02-p07"
+              "reviewPageId": "791381b-m04-l02-p07",
+              "reviewAfter": true
             }
           ]
         },
@@ -12573,7 +12643,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m09-l04-p05"
+              "reviewPageId": "791381b-m09-l04-p05",
+              "reviewAfter": true
             }
           ]
         },
@@ -12776,7 +12847,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m09-l03-p15"
+              "reviewPageId": "791381b-m09-l03-p15",
+              "reviewAfter": true
             }
           ]
         }
@@ -12933,7 +13005,9 @@ const m12: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "studyEligible": false
+              "studyEligible": false,
+              "reviewPageId": "791381b-m06-l02-p06",
+              "reviewAfter": true
             }
           ]
         },
@@ -13144,7 +13218,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m08-l04-p01"
+              "reviewPageId": "791381b-m08-l04-p01",
+              "reviewAfter": true
             }
           ]
         },
@@ -13327,7 +13402,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m04-l04-p04"
+              "reviewPageId": "791381b-m04-l04-p04",
+              "reviewAfter": true
             }
           ]
         }
@@ -13523,7 +13599,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m04-l02-p12"
+              "reviewPageId": "791381b-m04-l02-p12",
+              "reviewAfter": true
             }
           ]
         },
@@ -13704,7 +13781,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m06-l03-p20"
+              "reviewPageId": "791381b-m06-l03-p20",
+              "reviewAfter": true
             }
           ]
         },
@@ -13900,7 +13978,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m08-l03-p13"
+              "reviewPageId": "791381b-m08-l03-p13",
+              "reviewAfter": true
             }
           ]
         }
@@ -14096,7 +14175,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m07-l04-p03"
+              "reviewPageId": "791381b-m07-l04-p03",
+              "reviewAfter": true
             }
           ]
         },
@@ -14291,7 +14371,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l03-p13"
+              "reviewPageId": "791381b-m01-l03-p13",
+              "reviewAfter": true
             }
           ]
         },
@@ -14504,7 +14585,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m05-l04-p06"
+              "reviewPageId": "791381b-m05-l04-p06",
+              "reviewAfter": true
             }
           ]
         }
@@ -14700,7 +14782,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m08-l03-p13"
+              "reviewPageId": "791381b-m08-l03-p13",
+              "reviewAfter": true
             }
           ]
         },
@@ -14923,7 +15006,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m02-l03-p13"
+              "reviewPageId": "791381b-m02-l03-p13",
+              "reviewAfter": true
             }
           ]
         },
@@ -15170,7 +15254,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m03-l03-p10"
+              "reviewPageId": "791381b-m03-l03-p10",
+              "reviewAfter": true
             }
           ]
         }
@@ -15399,7 +15484,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m06-l03-p24"
+              "reviewPageId": "791381b-m06-l03-p24",
+              "reviewAfter": true
             }
           ]
         },
@@ -15600,7 +15686,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m01-l03-p12"
+              "reviewPageId": "791381b-m01-l03-p12",
+              "reviewAfter": true
             }
           ]
         },
@@ -15794,7 +15881,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m02-l03-p12"
+              "reviewPageId": "791381b-m02-l03-p12",
+              "reviewAfter": true
             }
           ]
         }
@@ -15965,7 +16053,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m09-l03-p17"
+              "reviewPageId": "791381b-m09-l03-p17",
+              "reviewAfter": true
             }
           ]
         },
@@ -16227,7 +16316,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m08-l03-p13"
+              "reviewPageId": "791381b-m08-l03-p13",
+              "reviewAfter": true
             }
           ]
         },
@@ -16420,7 +16510,9 @@ const m12: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "studyEligible": false
+              "studyEligible": false,
+              "reviewPageId": "791381b-m06-l03-p19",
+              "reviewAfter": true
             }
           ]
         }
@@ -16595,7 +16687,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m07-l03-p16"
+              "reviewPageId": "791381b-m07-l03-p16",
+              "reviewAfter": true
             }
           ]
         },
@@ -16811,7 +16904,9 @@ const m12: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "studyEligible": false
+              "studyEligible": false,
+              "reviewPageId": "791381b-m07-l03-p17",
+              "reviewAfter": true
             }
           ]
         },
@@ -17001,7 +17096,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m07-l03-p16"
+              "reviewPageId": "791381b-m07-l03-p16",
+              "reviewAfter": true
             }
           ]
         }
@@ -17156,7 +17252,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m06-l04-p01"
+              "reviewPageId": "791381b-m06-l04-p01",
+              "reviewAfter": true
             }
           ]
         },
@@ -17379,7 +17476,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m02-l03-p08"
+              "reviewPageId": "791381b-m02-l03-p08",
+              "reviewAfter": true
             }
           ]
         },
@@ -17573,7 +17671,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m05-l04-p08"
+              "reviewPageId": "791381b-m05-l04-p08",
+              "reviewAfter": true
             }
           ]
         }
@@ -17786,7 +17885,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m09-l03-p09"
+              "reviewPageId": "791381b-m09-l03-p09",
+              "reviewAfter": true
             }
           ]
         },
@@ -17975,7 +18075,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m03-l03-p12"
+              "reviewPageId": "791381b-m03-l03-p12",
+              "reviewAfter": true
             }
           ]
         },
@@ -18154,7 +18255,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m03-l03-p12"
+              "reviewPageId": "791381b-m03-l03-p12",
+              "reviewAfter": true
             }
           ]
         }
@@ -18351,7 +18453,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m04-l03-p12"
+              "reviewPageId": "791381b-m04-l03-p12",
+              "reviewAfter": true
             }
           ]
         },
@@ -18564,7 +18667,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m08-l03-p12"
+              "reviewPageId": "791381b-m08-l03-p12",
+              "reviewAfter": true
             }
           ]
         },
@@ -18796,7 +18900,9 @@ const m12: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "studyEligible": false
+              "studyEligible": false,
+              "reviewPageId": "791381b-m09-l03-p18",
+              "reviewAfter": true
             }
           ]
         }
@@ -18975,7 +19081,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m06-l04-p02"
+              "reviewPageId": "791381b-m06-l04-p02",
+              "reviewAfter": true
             }
           ]
         },
@@ -19197,7 +19304,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m09-l03-p07"
+              "reviewPageId": "791381b-m09-l03-p07",
+              "reviewAfter": true
             }
           ]
         },
@@ -19434,7 +19542,8 @@ const m12: ContentModule = {
               },
               "origin": "teacher-enrichment",
               "studyEligible": false,
-              "reviewPageId": "791381b-m06-l04-p02"
+              "reviewPageId": "791381b-m06-l04-p02",
+              "reviewAfter": true
             }
           ]
         }

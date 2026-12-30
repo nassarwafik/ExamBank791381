@@ -18,7 +18,7 @@ const has = (text, s) => s.length > 1 && new RegExp("(?<![\\p{L}\\p{N}./-])" + s
 export function leaksOf(page, titles = new Map()) {
   const help = page.blocks.find(b => b.guidedType === "staged-help"), card = page.blocks.find(b => b.id.endsWith("-t01"));
   if (!help) return [];
-  const c = help.config, told = norm([card ? card.spans.map(s => s.text).join("") : "", ...c.stages.map(s => s.text), c.why.text, c.lesson.text, ...c.path.map(r => r.text), ...page.blocks.map(b => titles.get(b.reviewPageId) ?? "")].join(" | "));
+  const c = help.config, told = norm([card ? card.spans.map(s => s.text).join("") : "", ...c.stages.map(s => s.text), c.why.text, c.lesson.text, ...c.path.map(r => r.text), ...page.blocks.map(b => (b.reviewAfter ? "" : titles.get(b.reviewPageId)) ?? "")].join(" | "));
   const answers = page.blocks.filter(b => b.type === "practice");
   const prompts = answers.map(b => [b.question.prompt, ...(b.question.items ?? []).map(i => i.text), ...(b.question.bank ?? []), ...(b.question.right ?? []).map(i => i.text), ...(b.question.left ?? []).map(i => i.text)].join(" ")).join(" ");
   const shown = norm([page.title, prompts, ...page.blocks.filter(b => b !== help && b !== card && b.type !== "practice" && b.type !== "simulation").map(b => [b.alt, b.code, b.caption, ...(b.spans ?? []).map(s => s.text), ...(b.headers ?? []), ...(b.rows ?? []).flat()].join(" "))].join(" | "));
