@@ -11,7 +11,9 @@
 //      of listed reference-keeping raw writes, or a file whose writes are other documents) — Review Fix 1: a new file is caught however
 //      its write is spelled;
 //   5. ANY file's raw writes of a student or class document (outside a maintained call) are not exactly the listed reference-keeping
-//      sites.
+//      sites;
+//   6. (follow-up FU1) inside a MAINTAINED writer, its write calls of ANY kind, or its reference assignments outside a maintained call,
+//      are not exactly the pinned lists (a write whose name is a parameter, or a reference change added to a kept raw write).
 // A new writer is classified HERE, deliberately; the guard is heuristic (it reads source text: a name that only arrives as a parameter
 // is not seen), so the behavioural tests of member-index-h13.test.js and member-index-handlers-h13.test.js are the proof, and this guard
 // is the tripwire for a new site.
@@ -33,6 +35,115 @@ const MAINTAINED = {
   "lib/shared-enrollment.js": { calls: 3, why: "enrol, unenrol and the unenrol's put-back" },
   "lib/teacher-transfer.js": { calls: 3, why: "class owner transfer, student transfer and its withdrawal" },
   "lib/migrations/legacy-ownership.js": { calls: 2, why: "the class's owner assigned and undone" }
+};
+/**
+ * Follow-up FU1 (independent review of H1-3, R2: census gap E) — inside each MAINTAINED writer, EVERY write call (whatever its blob-name
+ * argument, so a write whose name arrives as a parameter is pinned too) and every line that sets a reference field outside a
+ * memberIndex.<writer>(…) call, exactly (writer-census.js everyWrite). A new write call of any kind, a call moved out of a maintained call,
+ * or a reference change added to an existing raw write's mutator changes a list and fails the guard until it is classified here.
+ */
+const PINNED_WRITES = {
+  "functions/manage-students.js": {
+    calls: [
+      "[raw] client getBlockBlobClient(blobName).upload(body, Buffer.byte",
+      "[raw] deleteBlobConditional(container, authName, etag); return tru",
+      "[raw] mutateJsonWithRetry(container, name, current => { if (!curre",
+      "[raw] uploadJsonConditional(container, authName, authDocument, nul",
+      "[raw] uploadJsonConditional(container, authName, authDocument, nul",
+      "[maintained] uploadJson(container, USER_PREFIX + userId + \".json\", studen",
+      "[raw] deleteBlobConditional(container, authName, authEtag); } catc",
+      "[raw] mutateJsonWithRetry(container, USER_PREFIX + student.userId ",
+      "[raw] mutateJsonWithRetry(container, authBlobName, cur => { if (!c",
+      "[raw] mutateJsonWithRetry(container, USER_PREFIX + student.userId ",
+      "[raw] mutateJsonWithRetry(container, USER_PREFIX + student.userId ",
+      "[raw] mutateJsonWithRetry(container, USER_PREFIX + student.userId ",
+      "[raw] client getBlobClient(AUTH_PREFIX + studentCodeHash(code) + \"",
+      "[maintained] client getBlobClient(USER_PREFIX + student.userId + \".json\")",
+      "[raw] uploadJsonConditional(container, targetAuthName, newAuthDoc,",
+      "[raw] deleteBlobConditional(container, targetAuthName, createdAuth",
+      "[raw] mutateJsonWithRetry(container, curAuthName, c => { if (!c) t",
+      "[raw] mutateJsonWithRetry(container, targetAuthName, c => { if (!c",
+      "[raw] client getBlobClient(curAuthName).deleteIfExists(); if (newP"
+    ],
+    references: [
+      "document.sharedClasses = sharedClassEntries(document).filter(entry => entry.classId !== classId);"
+    ]
+  },
+  "functions/manage-classrooms.js": {
+    calls: [
+      "[raw] client getBlockBlobClient(blobName).upload(body, Buffer.byte",
+      "[raw] mut(container, CLASS_PREFIX + classId + \".json\", current => ",
+      "[raw] mut(container, blobName, current => { if (!current) { const ",
+      "[raw] mut(container, blobName, cur => { if (!cur || cur.archivedAt",
+      "[maintained] uploadJsonConditional)(container, CLASS_PREFIX + classId + \"",
+      "[maintained] up(container, CLASS_PREFIX + classId + \".json\", classroom), ",
+      "[raw] mut(container, CLASS_PREFIX + classId + \".json\", current => ",
+      "[raw] mut(container, CLASS_PREFIX + classId + \".json\", current => ",
+      "[raw] mut(container, CLASS_PREFIX + classId + \".json\", doc => { if",
+      "[raw] mut(container, CLASS_PREFIX + classId + \".json\", current => ",
+      "[raw] mut(container, CLASS_PREFIX + classId + \".json\", current => ",
+      "[raw] mut(container, CLASS_PREFIX + classId + \".json\", current => ",
+      "[raw] mut(container, CLASS_PREFIX + classId + \".json\", current => ",
+      "[raw] mut(container, CLASS_PREFIX + classId + \".json\", current => ",
+      "[raw] mut(container, CLASS_PREFIX + classId + \".json\", current => "
+    ],
+    references: []
+  },
+  "functions/owner-classes.js": {
+    calls: [
+      "[maintained] uploadJsonConditional)(container, CLASS_PREFIX + classroom.c"
+    ],
+    references: [
+      "return { student, fromClass: { ...fromClass, classId: fromId }, target: { ...target, classId: toClas",
+      "return doc && String(doc.classId || id) === id && (await teacherOf(container, String(doc.ownerId || "
+    ]
+  },
+  "functions/bagrut-build.js": {
+    calls: [
+      "[raw] storage.uploadJsonConditional(container, name, doc, null)) |",
+      "[maintained] createOnly(CLASS_PREFIX + classId + \".json\", classDoc), { de",
+      "[raw] createOnly(homeroomPointerName(classId), { schemaVersion: 1,",
+      "[maintained] storage.deleteBlobConditional(container, CLASS_PREFIX + clas",
+      "[raw] storage.deleteBlob(container, homeroomPointerName(classId));",
+      "[raw] storage.mutateJsonWithRetry(container, CLASS_PREFIX + classI",
+      "[raw] storage.mutateJsonWithRetry(container, CLASS_PREFIX + classI",
+      "[raw] storage.mutateJsonWithRetry(container, CLASS_PREFIX + classI",
+      "[raw] storage.deleteBlob(container, homeroomPointerName(classId));"
+    ],
+    references: []
+  },
+  "lib/shared-enrollment.js": {
+    calls: [],
+    references: []
+  },
+  "lib/teacher-transfer.js": {
+    calls: [
+      "[raw] mut(container, USER_PREFIX + s.userId + \".json\", cur => { if",
+      "[raw] storage.uploadJsonConditional)(container, LEDGER_PREFIX + tr",
+      "[raw] mut(container, teacherDirectStateName(teacherId, studentId),",
+      "[raw] storage.uploadJsonConditional)(container, LEDGER_PREFIX + tr"
+    ],
+    references: [
+      "return { ...cur, ownerId: to, profileRevision: Number(cur.profileRevision || 0) + 1, updatedAt: at }",
+      "return [{ fromTeacher: from, toTeacher: to, classId: toClassId, fromSchool: previous.schoolId, toSch"
+    ]
+  },
+  "lib/migrations/legacy-ownership.js": {
+    calls: [
+      "[raw] upload(container, ledgerName(ledger.migrationId), ledger, nu",
+      "[raw] mut(container, c.path, fn)); await write(cur => { if (c.type",
+      "[raw] mut(container, ledgerName(migrationId), cur => ({ ...cur, st",
+      "[raw] mut(container, ledgerName(migrationId), cur => ({ ...cur, ..",
+      "[maintained] upload(container, c.path, next, etag), { deps }); else await",
+      "[raw] upload(container, c.path, next, etag); } catch (e) { if (sto",
+      "[raw] mut(container, ledgerName(migrationId), cur => ({ ...cur, st"
+    ],
+    references: [
+      "return { ...cur, ownerId: to, ownerHistory: [...history, { from: null, to, at, by: actor, reason: no",
+      "return { ...cur, ownerId: to, legacyOwnershipMigrationId: migrationId, profileRevision: Number(cur.p",
+      "delete next.ownerId;"
+    ]
+  }
 };
 /** Files that assign a reference field on an IN-MEMORY copy only (a view or a subject for a check) — nothing stored. */
 const IN_MEMORY_VIEWS = {
@@ -95,6 +206,17 @@ function censusOffences(src) {
   return out;
 }
 
+/** Follow-up FU1: rule 6 over a source map → the offences (empty when every maintained writer's lists are exactly the pinned ones). */
+function pinnedOffences(src) {
+  const files = census(src), out = [];
+  for (const [file, pinned] of Object.entries(PINNED_WRITES)) {
+    const { calls, references } = files[file] || { calls: [], references: [] };
+    if (JSON.stringify(calls) !== JSON.stringify(pinned.calls)) out.push(file + ": write calls differ from the pinned list");
+    if (JSON.stringify(references) !== JSON.stringify(pinned.references)) out.push(file + ": reference assignments outside a maintained call differ from the pinned list");
+  }
+  return out;
+}
+
 describe("H1-3 — the writer inventory and its static guard", () => {
   it("every file that assigns a reference field is a maintained writer or a listed in-memory view", () => {
     const writers = Object.keys(source).filter(f => f !== "lib/member-index.js" && !f.startsWith("lib/index-safety/") && lines(f).some(l => REFERENCE_ASSIGNMENT.test(l)));
@@ -136,6 +258,40 @@ describe("H1-3 — the writer inventory and its static guard", () => {
     expect(Object.values(files).reduce((n, x) => n + x.sites.filter(s => s.maintained).length, 0)).toBeGreaterThanOrEqual(5);
     expect(Object.keys(files).filter(f => f !== SELF && files[f].namesLocation && files[f].writes).length).toBe(Object.keys(MAINTAINED).length + Object.keys(RAW_SITES).length - Object.keys(RAW_SITES).filter(f => MAINTAINED[f]).length + Object.keys(OTHER_WRITES).length);
   });
+
+  it("6. inside each maintained writer, every write call and every reference assignment outside a maintained call is exactly the pinned list (FU1)", () => {
+    expect(Object.keys(PINNED_WRITES).sort()).toEqual(Object.keys(MAINTAINED).sort());
+    const files = census(source);
+    for (const file of Object.keys(PINNED_WRITES)) {
+      expect({ file, calls: files[file].calls }).toEqual({ file, calls: PINNED_WRITES[file].calls });
+      expect({ file, references: files[file].references }).toEqual({ file, references: PINNED_WRITES[file].references });
+    }
+    expect(pinnedOffences(source)).toEqual([]);
+    // not vacuous: the lists see maintained and raw calls, and the raw sites the census pins are among them
+    const all = Object.values(PINNED_WRITES).flatMap(x => x.calls);
+    expect(all.filter(c => c.startsWith("[maintained] ")).length).toBeGreaterThanOrEqual(5);
+    expect(all.filter(c => c.startsWith("[raw] ")).length).toBeGreaterThan(Object.keys(MAINTAINED).reduce((n, f) => n + (RAW_SITES[f] ? RAW_SITES[f].sites : 0), 0));
+  });
+
+  // Follow-up FU1 (R2): two writes inside a MAINTAINED file that rules 1-5 cannot see — a write whose blob name arrives as a parameter, and a
+  // reference change added to an existing raw write's mutator (census gap E). Rules 1-5 pass both; rule 6 fails both.
+  const STUDENTS = "functions/manage-students.js";
+  const KEPT_RAW = "await mutateJsonWithRetry(container, USER_PREFIX + student.userId + \".json\", cur => {\n";
+  const GROWN = {
+    "a new write whose name is a parameter": text => text + "\nasync function moveByName(container, name, to) {\n  await mutateJsonWithRetry(container, name, cur => ({ ...cur, classId: to }));\n}\n",
+    "a reference change added to a kept raw write (gap E)": text => text.replace(KEPT_RAW, KEPT_RAW + "      cur.classId = to;\n")
+  };
+  for (const [form, grow] of Object.entries(GROWN)) {
+    it("rule 6 catches " + form + " inside a maintained writer, which rules 1-5 miss", () => {
+      const before = source[STUDENTS], after = grow(before);
+      expect(after).not.toBe(before);
+      const planted = { ...source, [STUDENTS]: after };
+      // rules 1-5 (as before FU1): a maintained file is exempt from rule 1, its maintained calls are unchanged, its raw sites too
+      expect((after.match(/memberIndex\.(mutateUser|createUser|deleteUser|mutateClass|createClass|deleteClass|writeClassConditional|writeUserConditional)\(/g) || []).length).toBe(MAINTAINED[STUDENTS].calls);
+      expect(censusOffences(planted)).toEqual([]);
+      expect(pinnedOffences(planted).filter(o => o.startsWith(STUDENTS + ": ")).length).toBeGreaterThan(0);
+    });
+  }
 
   it("the guard itself sees a planted unmaintained reference write (it is not vacuous)", () => {
     const planted = "await mutateJsonWithRetry(container, USER_PREFIX + id + \".json\", cur => { cur.classId = to; return cur; });";

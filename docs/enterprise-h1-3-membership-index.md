@@ -109,6 +109,11 @@ Every write that can change what a document points to goes through a maintained 
    classified as a maintained writer, a file of listed reference-keeping raw writes, or a file whose writes are other documents.
 6. **Any** file's raw writes of a student or class document (outside a maintained call) differ from the listed reference-keeping
    sites. Files not listed must have none.
+7. Inside a **maintained writer**, its write calls of any kind (whatever the blob-name argument, so a write whose name arrives as a
+   parameter counts too), or its lines that set a reference field outside a `memberIndex.*` call, differ from the pinned lists
+   (`PINNED_WRITES`). Added by follow-up FU1 for the re-review's census gap E: a reference change added to an existing raw write's
+   mutator inside a maintained file, which rules 1–6 let through (rule 1 exempts maintained files; the raw-site count does not change).
+   Shown fail-first: such a plant, and a new write with a parameter name, pass the earlier guard and fail rule 7.
 
 Rules 5 and 6 were added in Review Fix 1. The independent review showed that the first guard missed four forms in a new file. Each of
 the four (a spread copy, a bracket assignment, `Object.assign`, a class-owner spread) now has a test, as a new file and as a new site
@@ -476,7 +481,10 @@ signal), item 5 (the owner rule, §10 and §12 there), item 6 (not switched, tes
 5. **Write amplification** of about 4× storage calls per reference change, about 1.6–1.9× per whole request, all sequential (§11). A
    250-row import or bulk move has not been timed against the request limit (§13 step 0).
 6. **The static guard is heuristic.** It reads source text over the whole API (§4). A blob name that only arrives as a parameter, or is
-   computed from pieces, is not seen. The behavioural tests are the proof, and the guard is a tripwire.
+   computed from pieces, is not seen. The behavioural tests are the proof, and the guard is a tripwire. Since follow-up FU1, every write
+   call of a maintained writer is pinned whatever its name argument (rule 7); a file of listed reference-keeping raw writes, or of other
+   documents' writes, is still pinned only by its visible raw sites, and a reference change written through a helper defined in another
+   file is not seen.
 7. **`bagrut-build`** is now tested through its real handler (Review Fix 1): the homeroom create, its repeat, and its take-back after a
    full layer, each checked against the full scan.
 8. **What a teacher sees when the index fails** (independent review I2). With maintenance on, a move, an edit-form move or a create that
