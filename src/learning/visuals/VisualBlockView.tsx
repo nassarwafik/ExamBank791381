@@ -6,7 +6,7 @@ import { IconWarning } from "../../icons";
 import VisualErrorBoundary from "./VisualErrorBoundary";
 import "./visuals.css";
 
-// NET7 — «تكبير الرسم» of the drawings of 791381: its own chunk, so the Reader's first load does not grow. A failed load leaves the drawing as it is.
+// NET7 — «تكبير الرسم» of the drawings of 791381 (the booklet 791381s shows them too): its own chunk, so the Reader's first load does not grow. A failed load leaves the drawing as it is.
 const VisualZoom = lazy(() => import("./VisualZoom").catch(() => ({ default: () => <></> })));
 
 /** A visual must be at least this fraction on screen before its one-shot motion is (re)started — a bare edge (a

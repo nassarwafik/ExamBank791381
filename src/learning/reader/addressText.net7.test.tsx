@@ -6,6 +6,8 @@ import { cleanup, render } from "@testing-library/react";
 import { readFileSync } from "fs";
 import { resolve } from "path";
 import AddressText from "./AddressText";
+import ChoiceText from "./ChoiceText";
+import RichTextRenderer from "./RichTextRenderer";
 
 afterEach(cleanup);
 const FULL = "2001:0db8:0000:0000:0000:0001:0000:0025";
@@ -34,5 +36,12 @@ describe("AddressText", () => {
   it("the style lets it wrap in a cell that keeps one line, and never inside a group", () => {
     const css = readFileSync(resolve(process.cwd(), "src/learning/reader/reader.css"), "utf8");
     expect(css).toContain(".learning-reader-address{ white-space:normal; overflow-wrap:normal; word-break:normal; }");
+  });
+  it("a choice and a code span break the same way", () => {
+    for (const el of [<ChoiceText text={FULL} />, <RichTextRenderer spans={[{ text: FULL, style: "code" }]} />]) {
+      const { container, unmount } = render(<p>{el}</p>);
+      expect([container.textContent, container.querySelectorAll("wbr").length]).toEqual([FULL, 7]);
+      unmount();
+    }
   });
 });

@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// NET7 (docs/enterprise-net7-final.md) — «تكبير الرسم» under the drawings of 791381: the same drawing, larger, without motion; no other book gets it.
+// NET7 (docs/enterprise-net7-final.md) — «تكبير الرسم» under the drawings of 791381: the same drawing, larger, without motion. The booklet 791381s shows the same drawings, so it has the button too; a drawing made for another book has none.
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import VisualBlockView from "./VisualBlockView";
@@ -30,7 +30,7 @@ describe("NET7 — «تكبير الرسم»", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(container.querySelectorAll("svg[role=img]")).toHaveLength(1);
   });
-  it("a drawing of another book, and one that is not registered, have no button", async () => {
+  it("a drawing made for another book, and one that is not registered, have no button", async () => {
     const other = REGISTERED_VISUAL_IDS.find(id => !id.startsWith("791381/"));
     for (const id of [other, "791381/none"].filter(Boolean) as string[]) {
       const { container, unmount } = render(<VisualBlockView block={block(id)} />);

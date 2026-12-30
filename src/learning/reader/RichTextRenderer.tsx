@@ -1,4 +1,5 @@
 import type { RichText, InlineSpan } from "../content/types";
+import AddressText from "./AddressText";
 
 /**
  * Renders Phase-2 `RichText` (an ordered list of safe inline spans) WITHOUT `dangerouslySetInnerHTML`.
@@ -21,7 +22,7 @@ function Span({ span }: { span: InlineSpan }) {
     case "em":
       return <em {...dir}>{span.text}</em>;
     case "code":
-      return <code className="learning-reader-inline-code" dir={span.dir ?? "ltr"}>{span.text}</code>;
+      return <code className="learning-reader-inline-code" dir={span.dir ?? "ltr"}><AddressText text={span.text} /></code>;
     case "term":
       return <span className="learning-reader-term" {...dir}>{span.text}</span>;
     default:

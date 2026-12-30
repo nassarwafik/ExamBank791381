@@ -29,6 +29,7 @@ describe("the arithmetic", () => {
     expect(ipv4(parseIpv4("192.168.1.70")!)).toBe("192.168.1.70");
     for (const bad of ["1.2.3", "1.2.3.256", "1.2.3.4.5", "a.b.c.d", "1.2.3.04", "", "1..2.3"]) expect(parseIpv4(bad), bad).toBeNull();
     expect([parsePrefix("/26"), parsePrefix("26"), parsePrefix("255.255.255.192"), parsePrefix("255.0.255.0"), parsePrefix("33"), parsePrefix("x")]).toEqual([26, 26, 26, null, null, null]);
+    expect([parsePrefix("\u200e/24"), ipv4(parseIpv4("\u2066192.168.1.0\u2069")!)]).toEqual([24, "192.168.1.0"]);   // pasted from the page with its invisible marks
   });
   it("an exercise is a host of its network, never its first or last address", () => {
     for (const r of [0, 0.37, 0.5, 0.999999]) for (const p of [8, 12, 16, 20, 24, 26, 30]) {

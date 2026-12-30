@@ -387,7 +387,7 @@ const SUMMARY: Extra[] = [
     ord("m28-l06-p03-x01", "t", "رتّب أوامر `SSH` بحيث يعمل كل أمر عند كتابته. ابدأ باسم الجهاز، وجهّز المفتاح قبل الدخول إلى خطوط `vty`.", ["hostname R1", "ip domain-name school.local", "crypto key generate rsa", "line vty 0 4", "transport input ssh"], [3, 2, 0, 4, 1],
       ["المفتاح يحتاج اسمين قبله.", "أمر `transport input` يُكتب داخل خطوط الدخول عن بُعد. ما الأمر الذي يفتح هذه الخطوط؟", "صحيح.", "إنشاء المفتاح قبل الاسمين يعطي رسالة خطأ.", "الراوتر يسمّي المفتاح من اسم الجهاز واسم المجال. وأمر `transport input` يُكتب داخل خطوط `vty`."]),
     mc("m28-l06-p03-x02", "m", "المدير كتب إعدادًا كاملًا، وفحصه، ثم انقطعت الكهرباء وعاد الراوتر فارغًا. ماذا نسي؟", ["`service password-encryption`", "*`copy running-config startup-config`", "`show running-config`", "`copy startup-config running-config`"],
-      ["أين كان الإعداد أثناء العمل؟", "نحتاج نسخه من ذاكرة تضيع إلى ذاكرة تبقى.", "صحيح. نُقل من `RAM` إلى `NVRAM`.", "أمر `show` يعرض الإعداد، ولا يحفظه.", "`running-config` في `RAM` ويضيع عند إطفاء الجهاز. عند التشغيل يقرأ الراوتر `startup-config` من `NVRAM`."]),
+      ["أين كان الإعداد أثناء العمل؟", "نحتاج نسخه من ذاكرة تضيع إلى ذاكرة تبقى.", "صحيح. نُقل من `RAM` إلى `NVRAM`.", "أمر `show` يعرض الإعداد، ولا يحفظه. وانتبه إلى اتجاه `copy`: من الإعداد الجاري إلى المحفوظ، لا العكس.", "`running-config` في `RAM` ويضيع عند إطفاء الجهاز. عند التشغيل يقرأ الراوتر `startup-config` من `NVRAM`."]),
   ]),
   end("m28-l06-p04", [
     code("m28-l06-p04-x01", ["access-list 107 permit tcp 192.168.1.0 0.0.0.255 any eq 443", "access-list 107 permit udp 192.168.1.0 0.0.0.255 any eq 53", "interface g0/0", " ip access-group 107 in"]),
