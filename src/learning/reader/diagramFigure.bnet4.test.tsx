@@ -26,12 +26,15 @@ describe("BNET4 — the drawing of a question", () => {
     expect(img.getAttribute("src")).toBe("/learning-assets/791381b/x.png");
     expect(dialog.getByRole("status").textContent).toBe("150%");
     const more = dialog.getByRole("button", { name: "تكبير" }) as HTMLButtonElement, less = dialog.getByRole("button", { name: "تصغير" }) as HTMLButtonElement;
-    fireEvent.click(more); fireEvent.click(more);
+    // at an end the button says it is unavailable but stays focusable, so the keyboard is never thrown out of the window
+    more.focus(); fireEvent.click(more); fireEvent.click(more); fireEvent.click(more);
     expect(img.style.width).toBe("300%");
-    expect(more.disabled).toBe(true);
-    fireEvent.click(less); fireEvent.click(less); fireEvent.click(less);
+    expect([more.getAttribute("aria-disabled"), more.disabled, less.getAttribute("aria-disabled")]).toEqual(["true", false, "false"]);
+    expect(document.activeElement).toBe(more);
+    less.focus(); for (let i = 0; i < 4; i++) fireEvent.click(less);
     expect(img.style.width).toBe("100%");
-    expect(less.disabled).toBe(true);
+    expect([less.getAttribute("aria-disabled"), less.disabled]).toEqual(["true", false]);
+    expect(document.activeElement).toBe(less);
   });
   it("a drawing without `zoom` has neither the button nor the reminder", () => {
     render(<LearningPageRenderer header={header} body={{ kind: "ready", page: page() }} />);

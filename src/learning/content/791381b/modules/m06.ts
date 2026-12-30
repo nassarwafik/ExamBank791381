@@ -1354,7 +1354,7 @@ const m06: ContentModule = {
               "alt": "الراوتر R1: منفذه GigaEthernet0/1 موصول بسحابة ISP، ومنفذه GigaEthernet0/0 موصول بمفتاح Switch، والمفتاح موصول بثلاثة حواسيب PC0 وPC1 وPC2.",
               "origin": "book",
               "zoom": true,
-              "src": "/learning-assets/791381b/d3bb91c8e9806b63.png"
+              "src": "/learning-assets/791381b/59bafba190968d9c.png"
             },
             {
               "id": "m06-l02-p07-b03",

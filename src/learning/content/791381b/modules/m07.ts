@@ -6267,7 +6267,7 @@ const m07: ContentModule = {
               "alt": "ثلاثة راوترات في مثلّث: R1 وR2 في الأعلى وR3 في الأسفل، وكل راوترين موصولان بخط. R1 موصول بالمفتاح SW1 وبه الحاسوب PC1. R2 موصول بالمفتاح SW2 وبه الحاسوب PC2. R3 موصول بالمفتاح SW3 وبه الحاسوب PC3، وموصول مباشرة بالحاسوب المحمول LAPTOP-1.",
               "origin": "book",
               "zoom": true,
-              "src": "/learning-assets/791381b/ec8365be4fbcd2a9.png"
+              "src": "/learning-assets/791381b/31a7785dd763c7d1.png"
             },
             {
               "id": "m07-l04-p02-h01",

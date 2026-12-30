@@ -200,6 +200,7 @@
 .learning-reader-zoombox{ overflow:auto; max-block-size:65vh; border-radius:var(--eb-r); }
 .learning-reader-zoombox img{ display:block; max-width:none; height:auto; }
 .learning-reader-zoomstep{ align-self:center; }
+.learning-reader-zoom .eb-button[aria-disabled="true"]{ opacity:.55; cursor:default; }
 .learning-reader-recall > summary{ min-block-size:44px; display:flex; align-items:center; cursor:pointer; font-size:var(--eb-read-fs-small); color:var(--eb-read-accent-strong); text-decoration:underline; text-underline-offset:3px; }
 .learning-reader-caption{ color:var(--eb-muted); font-size:var(--eb-read-fs-small); }
 .learning-reader-diagram-missing{ display:flex; align-items:center; gap:var(--eb-space-2); padding:var(--eb-space-4); color:var(--eb-text-secondary); background:var(--eb-surface-2); border:1px dashed var(--eb-line-2); border-radius:var(--eb-r); font-size:var(--eb-read-fs-small); }
