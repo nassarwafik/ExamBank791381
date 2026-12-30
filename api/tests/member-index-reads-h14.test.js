@@ -409,6 +409,31 @@ describe("H1-4 C — every unsafe state falls back to the full read, says why, a
   }, 120000);
 });
 
+// ============================================================================================ E. the documented limitation (a pin)
+describe("H1-4 E — LIMITATION (design record §12 item 1, a PIN, not a guarantee): writes made with BOTH settings off leave no record", () => {
+  it("a move made with maintenance off AND the reads off is invisible to the gate; the owner rule (repair until settled) closes it", async () => {
+    const prep = await preparedWorld({ users: 500, seed: 87, steps: 30 });
+    const m = H.copySorted(prep.memory);
+    const [classId] = pickClasses(prep, 1);
+    const mover = studentsOf(m).find(u => u.classId !== classId && !u.archived && !(u.sharedClasses || []).length && prep.owners.get(u.classId) === prep.owners.get(classId));
+    // both settings off: the writer is exactly H1-3's plain write — nothing is recorded (reads OFF must stay byte-identical)
+    await H.withEnv({ MEMBER_INDEX_MAINTENANCE: undefined, MEMBER_INDEX_READS: undefined }, () => MI.mutateUser(m.container, mover.userId, u => ({ ...u, classId })));
+    expect(readJson(m, MI.STATE_NAME).unmaintained).toBeUndefined();
+    expect(readJson(m, MI.classEntryName(classId)).memberIds).not.toContain(mover.userId);
+    const ctx = ctxOf(prep, classId);
+    const full = await H.runRead("roster", H.copySorted(m), ctx, undefined);
+    const served = await H.runRead("roster", H.copySorted(m), ctx, "on");
+    const ids = r => r.body.students.map(s => s.userId);
+    expect(ids(full)).toContain(mover.userId);
+    expect(ids(served)).not.toContain(mover.userId);                   // THE GAP: why the owner must repair after such a period
+    // the owner rule: repair until settled (and verify) before shadow / on — the answer is the full read's again
+    clock.advance(AFTER_MARGIN);
+    await H.settleIndex(plainContainer(m), clock);
+    expect((await MI.verifyMemberIndex(m.container)).ok).toBe(true);
+    expect(await H.runRead("roster", H.copySorted(m), ctx, "on")).toEqual(await H.runRead("roster", H.copySorted(m), ctx, undefined));
+  }, 120000);
+});
+
 // =========================================================================================================== D. the shadow never leaks
 describe("H1-4 D — the shadow never changes an answer, a status or a request's success", () => {
   it("a comparator that throws, an index path whose every read fails, and a signal that cannot be written: answers identical to off", async () => {
