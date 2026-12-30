@@ -33,7 +33,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -51,7 +52,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -62,7 +64,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -73,7 +76,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -84,7 +88,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -95,7 +100,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -106,7 +112,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -117,7 +124,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -128,7 +136,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -139,7 +148,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -150,7 +160,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -161,7 +172,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -172,7 +184,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -183,7 +196,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -194,7 +208,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -205,7 +220,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -216,7 +232,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -227,7 +244,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -238,7 +256,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -249,7 +268,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -260,7 +280,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -271,7 +292,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -282,7 +304,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -293,29 +316,32 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
               "id": "791381b-m03-l02-p24",
-              "title": "السؤال 23 — أكملوا: المفتاح والراوتر",
+              "title": "السؤال 23 — أكملوا من المخزن: أجهزة الشبكة",
               "order": 24,
               "source": {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
               "id": "791381b-m03-l02-p25",
-              "title": "السؤال 24 — أكملوا: DNS وARP",
+              "title": "السؤال 24 — أكملوا من المخزن: أسماء البروتوكولات",
               "order": 25,
               "source": {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -333,7 +359,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -344,7 +371,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -355,7 +383,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -366,7 +395,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -377,7 +407,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -388,7 +419,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -399,7 +431,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -410,7 +443,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 15,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -421,7 +455,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 16,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -432,7 +467,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 17,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -443,7 +479,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 18,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -454,7 +491,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 19,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -465,7 +503,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 20,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+                "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -491,7 +530,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -509,7 +549,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -520,7 +561,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 2,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -531,7 +573,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 2,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -542,7 +585,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 2,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -553,7 +597,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 2,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -564,7 +609,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 2,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -575,7 +621,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -586,7 +633,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -597,7 +645,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -608,18 +657,20 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
               "id": "791381b-m02-l02-p11",
-              "title": "السؤال 11 — عناوين البثّ",
+              "title": "السؤال 11 — قولان عن عنوان MAC وعنوان IP",
               "order": 11,
               "source": {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -630,7 +681,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -641,7 +693,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -652,7 +705,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -663,7 +717,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -674,7 +729,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -685,7 +741,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -696,7 +753,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -707,7 +765,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -718,7 +777,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -729,7 +789,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -740,7 +801,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -758,7 +820,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -769,7 +832,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -780,18 +844,20 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
               "id": "791381b-m02-l03-p04",
-              "title": "السؤال 23 ج — رزمة لعنوان MAC غير معروف",
+              "title": "السؤال 23 ج — ماذا يفعل المفتاح بالرزمة",
               "order": 4,
               "source": {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -802,7 +868,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -813,7 +880,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -824,7 +892,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -835,18 +904,20 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
               "id": "791381b-m02-l03-p09",
-              "title": "السؤال 23 ح — DNS وطبقة النقل",
+              "title": "السؤال 23 ح — مشكلة في التصفّح ورسالة HTTPS",
               "order": 9,
               "source": {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -857,7 +928,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -868,7 +940,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -879,7 +952,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 15,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -890,7 +964,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 16,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025"
+                "sourceNote": "امتحان بجروت صيف 2025، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -916,7 +991,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -934,7 +1010,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 2,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -945,7 +1022,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -956,7 +1034,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -967,7 +1046,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -978,7 +1058,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -989,7 +1070,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1000,7 +1082,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1011,7 +1094,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1022,7 +1106,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1033,7 +1118,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1044,7 +1130,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1055,7 +1142,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1066,7 +1154,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1077,7 +1166,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1088,7 +1178,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1099,7 +1190,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1110,7 +1202,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1121,7 +1214,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1132,7 +1226,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1143,7 +1238,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1154,7 +1250,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1165,7 +1262,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1176,7 +1274,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1187,7 +1286,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1198,7 +1298,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -1216,7 +1317,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1227,7 +1329,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1238,7 +1341,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1249,7 +1353,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1260,7 +1365,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1271,7 +1377,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1282,7 +1389,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1293,7 +1401,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1304,7 +1413,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1315,7 +1425,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1326,7 +1437,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1337,7 +1449,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1348,7 +1461,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1359,7 +1473,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1370,7 +1485,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1381,7 +1497,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1392,7 +1509,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 15,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024"
+                "sourceNote": "امتحان بجروت صيف 2024، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -1418,7 +1536,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -1436,7 +1555,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1447,7 +1567,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1458,7 +1579,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1469,7 +1591,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1480,7 +1603,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1491,7 +1615,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1502,7 +1627,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1513,7 +1639,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1524,7 +1651,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1535,7 +1663,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1546,7 +1675,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1557,7 +1687,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -1575,7 +1706,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1586,7 +1718,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1597,7 +1730,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1608,7 +1742,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1619,7 +1754,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1630,7 +1766,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1641,7 +1778,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1652,7 +1790,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1663,7 +1802,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1674,7 +1814,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1685,7 +1826,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1696,7 +1838,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -1714,7 +1857,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1725,7 +1869,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1736,7 +1881,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1747,7 +1893,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1758,7 +1905,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 16,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1769,7 +1917,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 16,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1780,7 +1929,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 17,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1791,7 +1941,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 17,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023"
+                "sourceNote": "امتحان بجروت صيف 2023، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -1817,7 +1968,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -1835,7 +1987,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 2,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1846,7 +1999,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 2,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1857,7 +2011,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1868,7 +2023,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1879,7 +2035,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1890,7 +2047,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1901,7 +2059,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1912,7 +2071,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1923,7 +2083,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1934,7 +2095,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1945,7 +2107,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1956,7 +2119,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -1974,7 +2138,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1985,7 +2150,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -1996,7 +2162,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2007,7 +2174,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2018,7 +2186,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2029,7 +2198,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2040,7 +2210,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2051,7 +2222,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2062,7 +2234,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2073,7 +2246,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2084,7 +2258,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2095,7 +2270,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -2113,7 +2289,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2124,7 +2301,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2135,7 +2313,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2146,7 +2325,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2157,7 +2337,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 15,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2168,7 +2349,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 16,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2179,7 +2361,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 17,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2190,7 +2373,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 17,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022"
+                "sourceNote": "امتحان بجروت صيف موعد خاص 2022، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -2216,7 +2400,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -2234,7 +2419,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2245,7 +2431,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2256,7 +2443,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2267,7 +2455,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2278,7 +2467,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2289,7 +2479,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2300,7 +2491,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2311,7 +2503,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2322,7 +2515,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2333,7 +2527,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2344,7 +2539,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2355,7 +2551,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -2373,7 +2570,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2384,7 +2582,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2395,7 +2594,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2406,7 +2606,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2417,7 +2618,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2428,7 +2630,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2439,7 +2642,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2450,7 +2654,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2461,7 +2666,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2472,7 +2678,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2483,7 +2690,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2494,7 +2702,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2505,7 +2714,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2516,7 +2726,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2527,7 +2738,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2538,7 +2750,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2549,7 +2762,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2560,7 +2774,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2571,7 +2786,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 16,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2582,7 +2798,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 16,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2593,7 +2810,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 17,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2604,7 +2822,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 17,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2615,7 +2834,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 18,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2626,7 +2846,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 18,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -2644,7 +2865,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 19,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2655,7 +2877,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 19,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2666,7 +2889,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 20,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2677,7 +2901,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 20,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2688,7 +2913,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 20,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2699,7 +2925,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 21,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021"
+                "sourceNote": "امتحان بجروت صيف 2021، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -2725,7 +2952,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -2743,7 +2971,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2754,7 +2983,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2765,7 +2995,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2776,7 +3007,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2787,7 +3019,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2798,7 +3031,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2809,7 +3043,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2820,7 +3055,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2831,7 +3067,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2842,7 +3079,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2853,7 +3091,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2864,7 +3103,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -2876,13 +3116,14 @@ const manifest: LearningCourseManifest = {
           "pages": [
             {
               "id": "791381b-m07-l03-p01",
-              "title": "السؤال 3 أ — الأمر ping وعدد رسائله",
+              "title": "السؤال 3 أ — أمر فحص الاتّصال وعدد رسائله",
               "order": 1,
               "source": {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2893,7 +3134,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2904,7 +3146,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2915,7 +3158,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2926,7 +3170,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2937,7 +3182,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2948,7 +3194,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2959,7 +3206,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2970,7 +3218,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -2981,18 +3230,20 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
               "id": "791381b-m07-l03-p11",
-              "title": "السؤال 4 هـ — الأمر ping دون توقّف",
+              "title": "السؤال 4 هـ — الأمر ping مع الإضافة ⁦-t⁩",
               "order": 11,
               "source": {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3003,7 +3254,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3014,7 +3266,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3025,7 +3278,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3036,7 +3290,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3047,7 +3302,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3058,7 +3314,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3069,7 +3326,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 15,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3080,7 +3338,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 16,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3091,7 +3350,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 16,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3102,7 +3362,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 16,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3113,7 +3374,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 16,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3124,7 +3386,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 17,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3135,7 +3398,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 17,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -3153,7 +3417,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 18,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3164,7 +3429,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 19,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3175,7 +3441,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 19,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3186,7 +3453,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 21,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3197,7 +3465,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 22,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3208,7 +3477,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 22,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين"
+                "sourceNote": "امتحان بجروت صيف 2021 — موعد العاجزين، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -3234,7 +3504,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -3252,7 +3523,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3263,7 +3535,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3274,7 +3547,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3285,7 +3559,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3296,7 +3571,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3307,7 +3583,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3318,7 +3595,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3329,7 +3607,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3340,7 +3619,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3351,7 +3631,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -3369,7 +3650,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3380,7 +3662,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3391,7 +3674,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3402,7 +3686,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3413,7 +3698,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3424,7 +3710,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3435,7 +3722,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3446,7 +3734,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3457,7 +3746,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3468,7 +3758,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3479,7 +3770,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3490,7 +3782,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3501,7 +3794,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -3519,7 +3813,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 17,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3530,7 +3825,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 18,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3541,7 +3837,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 19,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3552,7 +3849,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 19,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+                "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -3578,7 +3876,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -3596,7 +3895,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3607,7 +3907,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3618,7 +3919,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3629,7 +3931,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3640,7 +3943,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3651,7 +3955,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3662,7 +3967,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3673,7 +3979,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3684,7 +3991,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3695,7 +4003,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -3713,7 +4022,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3724,7 +4034,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3735,7 +4046,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3746,7 +4058,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3757,7 +4070,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3768,7 +4082,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3779,7 +4094,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3790,7 +4106,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3801,7 +4118,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3812,7 +4130,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3823,7 +4142,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3834,7 +4154,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3845,7 +4166,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3856,7 +4178,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3867,7 +4190,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3878,7 +4202,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3889,7 +4214,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3900,7 +4226,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 12,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3911,7 +4238,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3922,7 +4250,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -3940,7 +4269,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3951,7 +4281,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 15,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3962,7 +4293,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 16,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3973,7 +4305,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 16,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             },
             {
@@ -3984,7 +4317,8 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 17,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019"
+                "sourceNote": "امتحان بجروت صيف 2019، نموذج 791381 (الترجمة إلى العربية)",
+                "exam": "official"
               }
             }
           ]
@@ -4010,7 +4344,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — مخزن أسئلة البجروت في هذا الكتاب (2019–2026) — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "امتحان تدريبي من إعداد الكتاب، وليس امتحان بجروت"
               }
             }
           ]
@@ -4028,7 +4362,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026، السؤال 4 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 4"
               }
             },
             {
@@ -4039,7 +4373,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 2,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 1 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 1"
               }
             },
             {
@@ -4050,7 +4384,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023، السؤال 1 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 1"
               }
             },
             {
@@ -4061,7 +4395,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 2 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 2"
               }
             },
             {
@@ -4072,7 +4406,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 3 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 3"
               }
             },
             {
@@ -4083,7 +4417,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022، السؤال 4 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 4"
               }
             },
             {
@@ -4094,7 +4428,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 20 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 20"
               }
             },
             {
@@ -4105,7 +4439,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026، السؤال 23 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 23"
               }
             },
             {
@@ -4116,7 +4450,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025، السؤال 1 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 1"
               }
             },
             {
@@ -4127,7 +4461,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 24 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 24"
               }
             },
             {
@@ -4138,7 +4472,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023، السؤال 16 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 16"
               }
             },
             {
@@ -4149,7 +4483,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022، السؤال 18 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 18"
               }
             },
             {
@@ -4160,7 +4494,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025، السؤال 23 هـ — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 هـ"
               }
             },
             {
@@ -4171,7 +4505,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026، السؤال 18 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 18"
               }
             }
           ]
@@ -4189,7 +4523,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026، السؤال 25 د — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 25 د"
               }
             },
             {
@@ -4200,7 +4534,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 17,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023، السؤال 32 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 32"
               }
             },
             {
@@ -4211,7 +4545,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025، السؤال 17 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 17"
               }
             },
             {
@@ -4222,7 +4556,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 11,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023، السؤال 23 — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 23"
               }
             },
             {
@@ -4233,7 +4567,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025، السؤال 23 أ — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 أ"
               }
             },
             {
@@ -4244,7 +4578,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 26 د — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 د"
               }
             },
             {
@@ -4255,7 +4589,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020، السؤال 5 أ — امتحان تدريبي 1 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 5 أ"
               }
             }
           ]
@@ -4281,7 +4615,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 1,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — مخزن أسئلة البجروت في هذا الكتاب (2019–2026) — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "امتحان تدريبي من إعداد الكتاب، وليس امتحان بجروت"
               }
             }
           ]
@@ -4299,7 +4633,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025، السؤال 21 — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 21"
               }
             },
             {
@@ -4310,7 +4644,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 18 — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 18"
               }
             },
             {
@@ -4321,7 +4655,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025، السؤال 10 — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 10"
               }
             },
             {
@@ -4332,7 +4666,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025، السؤال 7 — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 7"
               }
             },
             {
@@ -4343,7 +4677,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023، السؤال 4 — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 4"
               }
             },
             {
@@ -4354,7 +4688,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 5,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023، السؤال 6 — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 6"
               }
             },
             {
@@ -4365,7 +4699,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023، السؤال 14 — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 14"
               }
             },
             {
@@ -4376,7 +4710,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023، السؤال 11 — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 11"
               }
             },
             {
@@ -4387,7 +4721,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021 — موعد العاجزين، السؤال 2 أ — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 2 أ"
               }
             },
             {
@@ -4398,7 +4732,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026، السؤال 19 — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 19"
               }
             },
             {
@@ -4409,7 +4743,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 4,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020، السؤال 1 أ — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 1 أ"
               }
             },
             {
@@ -4420,7 +4754,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 10,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025، السؤال 23 هـ — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 هـ"
               }
             },
             {
@@ -4431,7 +4765,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 8,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 25 — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 25"
               }
             },
             {
@@ -4442,7 +4776,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 3,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 5 — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 5"
               }
             }
           ]
@@ -4460,7 +4794,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023، السؤال 13 — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 13"
               }
             },
             {
@@ -4471,7 +4805,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 6,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 13 — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 13"
               }
             },
             {
@@ -4482,7 +4816,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020، السؤال 6 — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 6"
               }
             },
             {
@@ -4493,7 +4827,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 13,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 26 ي ب — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 ي ب"
               }
             },
             {
@@ -4504,7 +4838,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 16,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025، السؤال 23 ي ب — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 ي ب"
               }
             },
             {
@@ -4515,7 +4849,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 20,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2021، السؤال 7 د — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 7 د"
               }
             },
             {
@@ -4526,7 +4860,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 9,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2019، السؤال 4 د — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2019، السؤال 4 د"
               }
             },
             {
@@ -4537,7 +4871,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 7,
-                "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022، السؤال 17 — امتحان تدريبي 2 — من مخزن الأسئلة"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 17"
               }
             }
           ]
