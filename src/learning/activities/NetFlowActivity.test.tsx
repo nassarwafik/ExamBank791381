@@ -73,7 +73,7 @@ describe("the player", () => {
     expect(said("الراوتر يبدّل عناوين MAC.")).toBe(true);
     expect(screen.getAllByText("تغيّر")).toHaveLength(2);
     press("التالي");
-    expect(screen.getByText("✓ وصلت")).toBeTruthy();
+    expect(screen.getByText("✓ تمّ بنجاح")).toBeTruthy();
     expect(screen.getByText("توقّعات صحيحة: 0 من 1")).toBeTruthy();
     press("السابق"); press("السابق"); press("التالي");
     press("عنوان MAC");   // a second answer to the same question does not rewrite the first
@@ -89,14 +89,14 @@ describe("the player", () => {
     act(() => { vi.advanceTimersByTime(60_000); });
     expect(screen.getByText("الخطوة 1 من 3")).toBeTruthy();
     press("تشغيل");
-    act(() => { vi.advanceTimersByTime(2400); });
+    act(() => { vi.advanceTimersByTime(6400); });
     act(() => { vi.advanceTimersByTime(60_000); });
     expect(screen.getByText("ما الذي يتغيّر؟")).toBeTruthy();
     press("عنوان MAC");
     press("تشغيل");
-    act(() => { vi.advanceTimersByTime(2400); });
-    act(() => { vi.advanceTimersByTime(2400); });
-    expect(screen.getByText("✓ وصلت")).toBeTruthy();
+    act(() => { vi.advanceTimersByTime(6400); });
+    act(() => { vi.advanceTimersByTime(6400); });
+    expect(screen.getByText("✓ تمّ بنجاح")).toBeTruthy();
     expect(vi.getTimerCount()).toBe(0);
   });
   it("without «اسألني قبل الخطوة» no question is asked", () => {
@@ -108,7 +108,7 @@ describe("the player", () => {
   it("a fault ends with what is seen, why, the commands and the check", () => {
     show(CFG);
     press("عطل"); press("التالي");
-    expect(screen.getByText("✕ لم تصل")).toBeTruthy();
+    expect(screen.getByText("✕ لم ينجح")).toBeTruthy();
     expect(screen.getByLabelText("أوامر التصحيح").textContent).toBe("R1(config-if)# no shutdown");
     expect(said("نعيد ping")).toBe(true);
   });

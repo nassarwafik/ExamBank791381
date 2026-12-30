@@ -75,7 +75,7 @@ function explain(s: Subnet, ip: number) {
       <div className="netlab-scroll" role="region" aria-label="الحساب بالثنائي" tabIndex={0}><table className="netlab-table" dir="ltr"><tbody>
         {[["IP", ip], ["Mask", maskOf(s.prefix)], ["AND", parseIpv4(s.network)!]].map(([name, n]) => <tr key={name}><th scope="row">{name}</th><td>{ipv4(n as number).split(".").map(x => binary(Number(x))).join(".")}</td></tr>)}
       </tbody></table></div></> },
-    { title: "عنوان البث", body: <>الشبكة التالية تبدأ من <L>{s.next ?? "—"}</L>. العنوان الذي قبلها هو عنوان البث: <L>{s.broadcast}</L>.</> },
+    { title: "عنوان البث", body: s.next ? <>الشبكة التالية تبدأ من <L>{s.next}</L>. العنوان الذي قبلها هو عنوان البث: <L>{s.broadcast}</L>.</> : <>هذه آخر شبكة في IPv4. نملأ بِتّات الأجهزة بـ 1 فنحصل على عنوان البث: <L>{s.broadcast}</L>.</> },
     { title: "عناوين الأجهزة", body: <>من <L>{s.first}</L> إلى <L>{s.last}</L>: كل ما بين عنوان الشبكة وعنوان البث.</> },
     { title: "عدد الأجهزة", body: <><L>{`2^${hostBits} - 2 = ${s.hosts}`}</L>. نطرح عنوان الشبكة وعنوان البث.</> },
     { title: "القناع المعكوس (Wildcard)", body: <><L>{`255.255.255.255 - ${s.mask} = ${s.wildcard}`}</L>. نستعمله في OSPF وفي ACL.</> },
@@ -100,14 +100,14 @@ function Try({ prefixes, onCheck }: { prefixes: readonly number[]; onCheck: (ok:
           return (
             <div key={k}>
               <label className="netlab-field">{name}<input dir="ltr" inputMode="decimal" autoComplete="off" spellCheck={false} value={said[k] ?? ""} onChange={e => { setSaid({ ...said, [k]: e.target.value }); setChecked(false); }} /></label>
-              {checked && v && <p className={"learning-trace-said " + (ok ? "is-right" : "is-wrong")}>{ok ? "✓ صحيح" : <>✕ {mistakeOf(s, k, v) ?? "راجع القفزة بين الشبكات: " + s.block + " في القسم " + (s.octet + 1) + "."}</>}</p>}
+              {checked && v && <p className={"learning-trace-said " + (ok ? "is-right" : "is-wrong")}>{ok ? "✓ صحيح" : <>✕ {mistakeOf(s, k, v) ?? (k === "hosts" ? `احسبه من بِتّات الأجهزة: عددها 32 − ${s.prefix} = ${32 - s.prefix}. ارفع 2 إلى هذا العدد ثم اطرح 2، واكتب الناتج بالأرقام فقط.` : "راجع القفزة بين الشبكات: " + s.block + " في القسم " + (s.octet + 1) + ".")}</>}</p>}
             </div>
           );
         })}
       </div>
       <div className="netlab-row">
         <button type="button" className="learning-trace-btn is-next" disabled={!ASK.some(([k]) => said[k]?.trim())} onClick={() => { setChecked(true); onCheck(score === ASK.length); }}>تحقّق</button>
-        <button type="button" className="learning-trace-btn" disabled={!checked} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "أخفِ الحل" : "أرِني الحل"}</button>
+        <button type="button" className="learning-trace-btn" disabled={!checked && !open} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "أخفِ الحل" : "أرِني الحل"}</button>
         <button type="button" className="learning-trace-btn" onClick={fresh}>أعداد جديدة</button>
       </div>
       <p role="status" className="learning-trace-counter">{checked ? `${score} من ${ASK.length} صحيحة` : ""}</p>
