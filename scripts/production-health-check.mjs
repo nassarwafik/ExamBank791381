@@ -15,6 +15,9 @@ export const REQUIRED_HEADERS = Object.freeze({
   "strict-transport-security": "max-age=",
   "referrer-policy": "strict-origin-when-cross-origin"
 });
+// The production Static Web App (the workflow azure-static-web-apps-white-grass-0ce642c10.yml deploys it on a push to main). Also the
+// production deny-list of the web rollback drill (scripts/rollback-drill-preview.mjs), which must never read it.
+export const DEFAULT_PRODUCTION_BASE_URL = "https://white-grass-0ce642c10.7.azurestaticapps.net";
 const TIMEOUT_MS = 10000, RETRY_PAUSE_MS = 20000;
 
 export function normalizeBase(raw) {
@@ -72,7 +75,7 @@ export async function runChecks(base, { fetchImpl = fetch, pause = ms => new Pro
 }
 
 if (process.argv[1] && import.meta.url === new URL("file://" + process.argv[1]).href) {
-  const base = normalizeBase(process.env.PRODUCTION_BASE_URL || "https://white-grass-0ce642c10.7.azurestaticapps.net");
+  const base = normalizeBase(process.env.PRODUCTION_BASE_URL || DEFAULT_PRODUCTION_BASE_URL);
   const results = await runChecks(base);
   const lines = results.map(r => (r.ok ? "PASS " : "FAIL ") + r.name + (r.ok ? "" : " — " + r.problems.join("; ")));
   console.log("Production health — " + base + "\n" + lines.join("\n"));

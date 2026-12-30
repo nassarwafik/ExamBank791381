@@ -1,5 +1,7 @@
 # Rollback: Coding Runner Pilot
 
+**Web app (Static Web App):** see `docs/operations-web-rollback.md`; this guide covers the Runner.
+
 **Principle:** roll back **configuration first**, code only when the defect is in code. Disabling the Runner never makes
 anything zero. Every behaviour below is verified in the current source.
 
@@ -52,6 +54,7 @@ sudo journalctl -u smartassess-runner -o cat --since "-24h" > /root/runner-incid
 - **Runner:** point the release symlink back, then `ln -sfn /opt/smartassess-runner/<previous-tag> /opt/smartassess-runner/current && systemctl restart smartassess-runner`.
   Rebuild and record images only if the worker Dockerfiles differ between the two tags.
 - **API / UI:** revert the offending PR on `main` through a reviewed PR (SWA redeploys). Never force-push `main`.
+  The full web procedure (decision, revert PR, storage-shape check, verification, record) is `docs/operations-web-rollback.md`.
 
 ## R7. Re-enable
 1. `readiness.sh --deep` → all PASS.
