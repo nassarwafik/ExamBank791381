@@ -217,7 +217,7 @@ const m32: ContentModule = {
               visualId: "791381/m18/encapsulation-stack", motion: true,
               source: src(98),
               title: "رسم توضيحي: التغليف عند الإرسال",
-              alt: "مستطيل Data في الوسط، يحيط به غلاف Segment (النقل، منافذ)، ثم غلاف Packet (الشبكة، IP) حول Segment، ثم غلاف Frame (ربط البيانات، MAC) حول Packet؛ وتحته السطر Data ← Segment ← Packet ← Frame.",
+              alt: "مخطط عنوانه «كل طبقة تضيف غلافًا حول ما قبله». في الوسط Data. حوله غلاف Segment «النقل: رقم المنفذ». حوله غلاف Packet «الشبكة: عنوان IP». حوله غلاف Frame «ربط البيانات: عنوان MAC». من Frame سهم إلى الأسفل نحو Bits: 1 0 1 1 0 0 1 0، وتحته «على الكابل تصبح الرسالة بتات: 0 و 1».",
               caption: "عند الإرسال: Data → Segment → Packet → Frame → Bits. الـ Segment فيه المنفذ Port، والـ Packet فيه عنوان IP، والـ Frame فيه عنوان MAC؛ وعند الاستقبال بالعكس.",
             },
           ],

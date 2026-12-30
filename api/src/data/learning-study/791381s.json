@@ -7351,11 +7351,19 @@
         },
         "m41-l02-p01-q4": {
           "kind": "shortInput",
-          "answer": "trunk"
+          "answer": "trunk",
+          "accept": [
+            "tr",
+            "tru"
+          ]
         },
         "m41-l02-p01-q5": {
           "kind": "shortInput",
           "answer": "vlan"
+        },
+        "m41-l02-p01-q6": {
+          "kind": "shortInput",
+          "answer": "native"
         }
       }
     },
@@ -7376,13 +7384,9 @@
         },
         "m41-l02-p02-q4": {
           "kind": "shortInput",
-          "answer": "0.0.0.255"
-        },
-        "m41-l02-p02-q5": {
-          "kind": "shortInput",
           "answer": "eigrp"
         },
-        "m41-l02-p02-q6": {
+        "m41-l02-p02-q5": {
           "kind": "shortInput",
           "answer": "20"
         }
@@ -7409,7 +7413,20 @@
         },
         "m41-l02-p03-q5": {
           "kind": "shortInput",
+          "answer": "0.0.255.255"
+        },
+        "m41-l02-p03-q6": {
+          "kind": "shortInput",
           "answer": "overload"
+        }
+      }
+    },
+    "791381s-m41-l02-p04": {
+      "moduleId": "791381s-m41",
+      "activities": {
+        "m41-l02-p04-q1": {
+          "kind": "trueFalse",
+          "answer": true
         }
       }
     },
@@ -7433,6 +7450,12 @@
           "correct": [
             "b"
           ]
+        },
+        "m41-l03-p01-q4": {
+          "kind": "multipleChoice",
+          "correct": [
+            "d"
+          ]
         }
       }
     },
@@ -7454,7 +7477,7 @@
         "m41-l03-p02-q3": {
           "kind": "multipleChoice",
           "correct": [
-            "c"
+            "a"
           ]
         },
         "m41-l03-p02-q4": {
@@ -7523,7 +7546,7 @@
         "m41-l04-p02-q1": {
           "kind": "multipleChoice",
           "correct": [
-            "c"
+            "a"
           ]
         },
         "m41-l04-p02-q2": {
@@ -7535,10 +7558,68 @@
         "m41-l04-p02-q3": {
           "kind": "multipleChoice",
           "correct": [
-            "a"
+            "b"
           ]
         },
         "m41-l04-p02-q4": {
+          "kind": "multipleChoice",
+          "correct": [
+            "a"
+          ]
+        }
+      }
+    },
+    "791381s-m41-l04-p03": {
+      "moduleId": "791381s-m41",
+      "activities": {
+        "m41-l04-p03-q1": {
+          "kind": "multipleChoice",
+          "correct": [
+            "c"
+          ]
+        },
+        "m41-l04-p03-q2": {
+          "kind": "multipleChoice",
+          "correct": [
+            "b"
+          ]
+        },
+        "m41-l04-p03-q3": {
+          "kind": "multipleChoice",
+          "correct": [
+            "d"
+          ]
+        },
+        "m41-l04-p03-q4": {
+          "kind": "multipleChoice",
+          "correct": [
+            "c"
+          ]
+        },
+        "m41-l04-p03-q5": {
+          "kind": "multipleChoice",
+          "correct": [
+            "d"
+          ]
+        },
+        "m41-l04-p03-q6": {
+          "kind": "multipleChoice",
+          "correct": [
+            "c"
+          ]
+        },
+        "m41-l04-p03-q7": {
+          "kind": "shortInput",
+          "answer": "show interfaces trunk",
+          "accept": [
+            "show interface trunk",
+            "sh int trunk",
+            "sh interfaces trunk",
+            "show int trunk",
+            "sh interface trunk"
+          ]
+        },
+        "m41-l04-p03-q8": {
           "kind": "multipleChoice",
           "correct": [
             "a"
@@ -7608,7 +7689,10 @@
         },
         "m41-l06-p01-q2": {
           "kind": "shortInput",
-          "answer": "10101000"
+          "answer": "10101000",
+          "accept": [
+            "1010 1000"
+          ]
         },
         "m41-l06-p01-q3": {
           "kind": "shortInput",
@@ -7636,7 +7720,64 @@
         },
         "m41-l06-p01-q9": {
           "kind": "shortInput",
-          "answer": "2001:db8::5"
+          "answer": "2001:db8:0:a0::10"
+        }
+      }
+    },
+    "791381s-m41-l06-p02": {
+      "moduleId": "791381s-m41",
+      "activities": {
+        "m41-l06-p02-q1": {
+          "kind": "shortInput",
+          "answer": "183"
+        },
+        "m41-l06-p02-q2": {
+          "kind": "shortInput",
+          "answer": "5e"
+        },
+        "m41-l06-p02-q3": {
+          "kind": "shortInput",
+          "answer": "2001:0db8:0000:0000:0000:0000:000a:0005"
+        },
+        "m41-l06-p02-q4": {
+          "kind": "shortInput",
+          "answer": "11001000"
+        },
+        "m41-l06-p02-q5": {
+          "kind": "matching",
+          "pairs": {
+            "l1": "r2",
+            "l2": "r1",
+            "l3": "r3"
+          }
+        },
+        "m41-l06-p02-q6": {
+          "kind": "shortInput",
+          "answer": "11"
+        },
+        "m41-l06-p02-q7": {
+          "kind": "shortInput",
+          "answer": "26",
+          "accept": [
+            "/26"
+          ]
+        },
+        "m41-l06-p02-q8": {
+          "kind": "shortInput",
+          "answer": "192.168.1.128",
+          "accept": [
+            "192.168.1.128/26"
+          ]
+        },
+        "m41-l06-p02-q9": {
+          "kind": "shortInput",
+          "answer": "10"
+        },
+        "m41-l06-p02-q10": {
+          "kind": "multipleChoice",
+          "correct": [
+            "a"
+          ]
         }
       }
     },
@@ -7708,7 +7849,7 @@
         "m41-l07-p02-q5": {
           "kind": "multipleChoice",
           "correct": [
-            "a"
+            "d"
           ]
         },
         "m41-l07-p02-q6": {
@@ -7754,6 +7895,139 @@
         "m41-l07-p03-q6": {
           "kind": "trueFalse",
           "answer": true
+        }
+      }
+    },
+    "791381s-m41-l08-p01": {
+      "moduleId": "791381s-m41",
+      "activities": {
+        "m41-l08-p01-q1": {
+          "kind": "multipleChoice",
+          "correct": [
+            "b"
+          ]
+        },
+        "m41-l08-p01-q2": {
+          "kind": "multipleChoice",
+          "correct": [
+            "a"
+          ]
+        },
+        "m41-l08-p01-q3": {
+          "kind": "matching",
+          "pairs": {
+            "l1": "r2",
+            "l2": "r1",
+            "l3": "r3"
+          }
+        },
+        "m41-l08-p01-q4": {
+          "kind": "multipleChoice",
+          "correct": [
+            "c"
+          ]
+        },
+        "m41-l08-p01-q5": {
+          "kind": "multipleChoice",
+          "correct": [
+            "c"
+          ]
+        },
+        "m41-l08-p01-q6": {
+          "kind": "shortInput",
+          "answer": "3c:52:82",
+          "accept": [
+            "3c-52-82",
+            "3c5282"
+          ]
+        },
+        "m41-l08-p01-q7": {
+          "kind": "multipleChoice",
+          "correct": [
+            "a"
+          ]
+        },
+        "m41-l08-p01-q8": {
+          "kind": "matching",
+          "pairs": {
+            "l1": "r2",
+            "l2": "r1",
+            "l3": "r4",
+            "l4": "r3"
+          }
+        }
+      }
+    },
+    "791381s-m41-l08-p02": {
+      "moduleId": "791381s-m41",
+      "activities": {
+        "m41-l08-p02-q1": {
+          "kind": "shortInput",
+          "answer": "192.168.2.1"
+        },
+        "m41-l08-p02-q2": {
+          "kind": "multipleChoice",
+          "correct": [
+            "b"
+          ]
+        },
+        "m41-l08-p02-q3": {
+          "kind": "multipleChoice",
+          "correct": [
+            "d"
+          ]
+        },
+        "m41-l08-p02-q4": {
+          "kind": "multipleChoice",
+          "correct": [
+            "b"
+          ]
+        }
+      }
+    },
+    "791381s-m41-l08-p03": {
+      "moduleId": "791381s-m41",
+      "activities": {
+        "m41-l08-p03-q1": {
+          "kind": "multipleChoice",
+          "correct": [
+            "a"
+          ]
+        }
+      }
+    },
+    "791381s-m41-l08-p04": {
+      "moduleId": "791381s-m41",
+      "activities": {
+        "m41-l08-p04-q1": {
+          "kind": "trueFalse",
+          "answer": true
+        },
+        "m41-l08-p04-q2": {
+          "kind": "matching",
+          "pairs": {
+            "l1": "r2",
+            "l2": "r1",
+            "l3": "r3"
+          }
+        },
+        "m41-l08-p04-q3": {
+          "kind": "multipleChoice",
+          "correct": [
+            "b"
+          ]
+        },
+        "m41-l08-p04-q4": {
+          "kind": "multipleChoice",
+          "correct": [
+            "c"
+          ]
+        },
+        "m41-l08-p04-q5": {
+          "kind": "multipleChoice",
+          "correct": [
+            "d"
+          ]
         }
       }
     }
