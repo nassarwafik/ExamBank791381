@@ -20,7 +20,7 @@ const say = (text: string) => isolateLtr(text, LTR);
 type Speed = "slow" | "normal" | "fast";
 const SPEEDS: [Speed, string][] = [["slow", "بطيء"], ["normal", "عادي"], ["fast", "سريع"]];
 /** A step of the network is read, not only seen: three times a program step's pace. */
-const stepMs = (s: Speed) => PLAY_SPEEDS[s] * 3;
+const stepMs = (s: Speed) => PLAY_SPEEDS[s] * 8;
 type Run = { epoch: number; scenario: number; at: number; playing: boolean; asked: boolean; chosen: number | null; answers: ReadonlyMap<string, boolean> };
 const begin = (epoch: number, scenario = 0, answers: Run["answers"] = new Map()): Run => ({ epoch, scenario, at: -1, playing: false, asked: false, chosen: null, answers });
 
@@ -82,7 +82,7 @@ export default function NetFlowActivity({ block, commands, emit, reducedMotion }
 
       <div aria-live="polite">{run.asked && next?.ask && <Question ask={next.ask} chosen={run.chosen} onChoose={answer} title="توقّع: ماذا يحدث الآن؟" />}</div>
 
-      <div aria-live="polite">
+      <div aria-live={run.playing ? "off" : "polite"}>
         {step ? <StepView key={run.at} steps={steps} at={run.at} /> : !run.asked && <p className="learning-trace-note">اضغط «التالي» لتتقدّم خطوة خطوة، أو «تشغيل» لتراها وحدها.</p>}
         {done && scenario.repair && (
           <div className="netlab-repair">
@@ -134,7 +134,7 @@ function StepView({ steps, at }: { steps: readonly NetFlowStep[]; at: number }) 
   return (
     <div className="netlab-step">
       <p className="learning-trace-note">{say(step.note)}</p>
-      {step.end && <p className={"netlab-end is-" + step.end}>{step.end === "delivered" ? "✓ وصلت" : "✕ لم تصل"}</p>}
+      {step.end && <p className={"netlab-end is-" + step.end}>{step.end === "delivered" ? "✓ تمّ بنجاح" : "✕ لم ينجح"}</p>}
       <div className="netlab-panels">
         {fields.length > 0 && (
           <div className="netlab-scroll" role="region" aria-label="حقول الرسالة" tabIndex={0}>

@@ -82,7 +82,7 @@ function explain(s: Subnet, ip: number, wildcard: boolean) {
       </tbody></table></div></> },
     { title: "عنوان البث", body: whole
       ? <>نكتب 255 في كل قسم تحته 0: <L>{s.broadcast}</L>.</>
-      : <>الشبكة التالية تبدأ من <L>{s.next ?? "—"}</L>. العنوان الذي قبلها هو عنوان البث: <L>{s.broadcast}</L>.</> },
+      : s.next ? <>الشبكة التالية تبدأ من <L>{s.next}</L>. العنوان الذي قبلها هو عنوان البث: <L>{s.broadcast}</L>.</> : <>هذه آخر شبكة في IPv4. نملأ بِتّات الأجهزة بـ 1 فنحصل على عنوان البث: <L>{s.broadcast}</L>.</> },
     { title: "عناوين الأجهزة", body: <>من <L>{s.first}</L> إلى <L>{s.last}</L>: كل ما بين عنوان الشبكة وعنوان البث.</> },
     { title: "عدد الأجهزة", body: <><L>{`2^${hostBits} - 2 = ${s.hosts}`}</L>. نطرح عنوان الشبكة وعنوان البث.</> },
     ...(wildcard ? [{ title: "القناع المعكوس (Wildcard)", body: <><L>{`255.255.255.255 - ${s.mask} = ${s.wildcard}`}</L>. نستعمله في OSPF وفي ACL.</> }] : []),
@@ -107,14 +107,14 @@ function Try({ prefixes, wildcard, onCheck }: { prefixes: readonly number[]; wil
           return (
             <div key={k}>
               <label className="netlab-field">{name}<input dir="ltr" inputMode="decimal" autoComplete="off" spellCheck={false} value={said[k] ?? ""} onChange={e => { setSaid({ ...said, [k]: e.target.value }); setChecked(false); }} /></label>
-              {checked && v && <p className={"learning-trace-said " + (ok ? "is-right" : "is-wrong")}>{ok ? "✓ صحيح" : <>✕ {mistakeOf(s, k, v) ?? (isWhole(s.prefix) ? "راجع القناع: القسم الذي تحته 255 يبقى كما هو." : "راجع القفزة بين الشبكات: " + s.block + " في القسم " + (s.octet + 1) + ".")}</>}</p>}
+              {checked && v && <p className={"learning-trace-said " + (ok ? "is-right" : "is-wrong")}>{ok ? "✓ صحيح" : <>✕ {mistakeOf(s, k, v) ?? (k === "hosts" ? `احسبه من بِتّات الأجهزة: عددها 32 − ${s.prefix} = ${32 - s.prefix}. ارفع 2 إلى هذا العدد ثم اطرح 2، واكتب الناتج بالأرقام فقط.` : isWhole(s.prefix) ? "راجع القناع: القسم الذي تحته 255 يبقى كما هو." : "راجع القفزة بين الشبكات: " + s.block + " في القسم " + (s.octet + 1) + ".")}</>}</p>}
             </div>
           );
         })}
       </div>
       <div className="netlab-row">
         <button type="button" className="learning-trace-btn is-next" disabled={!ASK.some(([k]) => said[k]?.trim())} onClick={() => { setChecked(true); onCheck(score === ASK.length); }}>تحقّق</button>
-        <button type="button" className="learning-trace-btn" disabled={!checked} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "أخفِ الحل" : "أرِني الحل"}</button>
+        <button type="button" className="learning-trace-btn" disabled={!checked && !open} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "أخفِ الحل" : "أرِني الحل"}</button>
         <button type="button" className="learning-trace-btn" onClick={fresh}>أعداد جديدة</button>
       </div>
       <p role="status" className="learning-trace-counter">{checked ? `${score} من ${ASK.length} صحيحة` : ""}</p>

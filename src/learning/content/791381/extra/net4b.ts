@@ -18,8 +18,8 @@ const vlan = flow(
       { id: "a1", kind: "pc", label: "Pc1", sub: ["192.168.10.1"], x: 60, y: 50 },
       { id: "a2", kind: "pc", label: "Pc2", sub: ["192.168.10.2"], x: 60, y: 150 },
       { id: "sw", kind: "switch", label: "Switch", x: 180, y: 100 },
-      { id: "g1", kind: "pc", label: "Pc1", sub: ["192.168.20.1"], x: 300, y: 50 },
-      { id: "g2", kind: "pc", label: "Pc2", sub: ["192.168.20.2"], x: 300, y: 150 },
+      { id: "g1", kind: "pc", label: "Pc1-GAZ", sub: ["192.168.20.1"], x: 300, y: 50 },
+      { id: "g2", kind: "pc", label: "Pc2-GAZ", sub: ["192.168.20.2"], x: 300, y: 150 },
     ],
     links: [{ a: "sw", b: "a1", aPort: "F0/1" }, { a: "sw", b: "a2", aPort: "F0/2" }, { a: "sw", b: "g1", aPort: "F0/11" }, { a: "sw", b: "g2", aPort: "F0/12" }],
     scenarios: [

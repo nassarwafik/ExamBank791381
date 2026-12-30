@@ -1,4 +1,4 @@
-// NET4 — the arithmetic of «مختبر الشبكات الفرعية» (IPv4 only, /1 to /30: the masks whose network has a first and a last host). Pure.
+// NET4 — the arithmetic of «مختبر الشبكات الفرعية» (IPv4 only; the lab accepts /8 to /30). For /31 and /32 `first`, `last` and `hosts` mean nothing: the caller refuses them. Pure.
 
 export type SubnetAnswer = "network" | "broadcast" | "first" | "last" | "hosts";
 export interface Subnet { ip: string; prefix: number; mask: string; wildcard: string; network: string; broadcast: string; first: string; last: string; hosts: number; next: string | null; /** the octet the mask cuts (0–3) and its step */ octet: number; block: number }
@@ -41,7 +41,7 @@ export function mistakeOf(s: Subnet, asked: SubnetAnswer, said: string): string 
     const n = Number(said.trim());
     if (n === s.hosts + 2) return "هذا عدد كل العناوين. اطرح 2: عنوان الشبكة وعنوان البث لا يُعطيان لجهاز.";
     if (n === s.hosts + 1) return "اطرح عنوانين لا عنوانًا واحدًا: عنوان الشبكة وعنوان البث.";
-    if (n === 2 ** (s.prefix % 8 || 8)) return "هذا حساب من بِتّات الشبكة. عدد الأجهزة يُحسب من بِتّات الأجهزة: 32 ناقص طول البادئة.";
+    if (n === 2 ** s.prefix || (s.prefix % 8 !== 0 && n === 2 ** (s.prefix % 8))) return "هذا حساب من بِتّات الشبكة. عدد الأجهزة يُحسب من بِتّات الأجهزة: 32 ناقص طول البادئة.";
     return null;
   }
   const n = parseIpv4(said);
