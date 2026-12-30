@@ -85,7 +85,7 @@ const trunk = flow(
         repair: { symptom: "الأجهزة على كل سويتش تتواصل، ولا تواصل بين السويتشين في VLAN نفسها.", cause: "طرف Trunk وطرف Access على الكابل نفسه.", commands: ["SW2(config)# interface g0/1", "SW2(config-if)# switchport mode trunk", "SW2(config-if)# end", "SW2# show interfaces trunk"], check: "يظهر المنفذ g0/1 في show interfaces trunk على السويتشين، و VLAN 10 و 20 في سطر الشبكات المسموحة." },
       },
     ],
-    challenge: ask("أربع شبكات VLAN بين سويتشين. كم كابلًا يلزم بلا Trunk، وكم مع Trunk؟", ["4 بلا Trunk، و 1 معه", "1 في الحالتين", "8 بلا Trunk، و 2 معه"], 0, "بلا Trunk كابل لكل VLAN. مع Trunk يحمل كابل واحد الأربع، والعلامة تفرّق بينها."),
+    challenge: ask("خمس شبكات VLAN بين سويتشين. كم كابلًا يلزم بلا Trunk، وكم مع Trunk؟", ["5 بلا Trunk، و 1 معه", "1 في الحالتين", "10 بلا Trunk، و 2 معه"], 0, "بلا Trunk كابل لكل VLAN. مع Trunk يحمل كابل واحد الخمس، والعلامة تفرّق بينها."),
     limits: "إطارات Native VLAN (وهي 1 في البداية) تعبر Trunk بلا علامة، ولا تظهر هنا.",
   });
 
@@ -231,7 +231,7 @@ const stdAcl = flow(
       {
         id: "permit", label: "PC-A مسموح",
         steps: [
-          { at: "a", to: ["r"], message: "إلى الخادم", fields: fields([["Source IP", "192.168.1.10"], ["Destination IP", "192.168.3.5"]]), note: "الرزمة تدخل الراوتر، ويختار لها المنفذ g0/0." },
+          { at: "a", to: ["r"], message: "إلى الخادم", fields: fields([["Source IP", "192.168.1.10"], ["Destination IP", "192.168.3.5"]]), note: "الرزمة تدخل الراوتر، ويختار لها الواجهة g0/0." },
           { at: "r", note: "على g0/0 قائمة في الاتجاه out، فتُفحص قبل الخروج. المصدر 192.168.1.10 يطابق السطر الأول.", table: aclTable(STD, 0), ask: ask("ماذا تفحص القائمة القياسية؟", ["المصدر فقط", "المصدر والوجهة", "المنفذ Port"], 0, "Standard ACL تنظر إلى عنوان المصدر وحده.") },
           { at: "r", to: ["s"], note: "permit: الرزمة تخرج إلى الخادم.", end: "delivered" },
         ],

@@ -32,4 +32,18 @@ describe("NET5 — the place of the right option", () => {
   it("leaves numbers in order, two options, and a question without one right option", () => {
     for (const o of [[opt("a", "8", true), opt("b", "16"), opt("c", "32")], [opt("a", "نعم", true), opt("b", "لا")], [opt("a", "x", true), opt("b", "y", true), opt("c", "z")]]) expect(placeOptions("q", o)).toBe(o);
   });
+  it("the longest option of our own questions does not show the right one", async () => {
+    const length = (o: PracticeOption) => o.text.replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g, "").length;
+    const own = (await Promise.all(Object.values(COURSE_MODULE_LOADERS["791381"]).map(async l => choices((await l()).default as ContentModule)))).flat()
+      .filter(q => /-x\d+$/.test(q.id) && q.options.length >= 3).map(q => [...q.options].sort((a, b) => length(b) - length(a)));
+    /** Of the questions whose longest option is at least `times` the second one (and longer than it), the part in which it is the right one. */
+    const share = (times: number) => {
+      const one = own.filter(([a, b]) => length(a) > length(b) && length(a) >= times * length(b));
+      expect(one.length).toBeGreaterThan(15);
+      return one.filter(([a]) => a.correct).length / one.length;
+    };
+    expect(own.length).toBeGreaterThan(190);
+    expect(share(1.25), "clearly longest").toBeLessThan(0.3);
+    expect(share(1), "longest").toBeLessThan(0.33);
+  });
 });

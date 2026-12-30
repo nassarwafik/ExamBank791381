@@ -2682,6 +2682,11 @@
       "reason": "NET3 (docs/enterprise-net3-visuals.md) — the drawings of book 791381 are redrawn, the one on the captured page of unit 1 among them; the rest of the page keeps its place."
     },
     {
+      "page": "learning-reader",
+      "viewport": "all",
+      "reason": "NET7 (docs/enterprise-net7-final.md) — a button «تكبير الرسم» under each drawing of book 791381, the one on the captured page of unit 1 among them, so what follows the drawing moves down by the button's height; nothing else on the page changes."
+    },
+    {
       "page": "learning",
       "viewport": "all",
       "reason": "BNET5 (docs/enterprise-bnet-excellence.md §4) — the book «791381 حلول امتحانات بجروت» (791381b) gains one section, «تدريب حسب النمط» (m12), so the section count on its card is one higher; only that number changes, nothing on the page moves."

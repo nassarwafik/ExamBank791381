@@ -1,0 +1,4 @@
+/* NET7 — the enlarged drawing fills the width of its step; the box scrolls from the drawing's start. */
+.eb-visual-frame.is-zoomed{ justify-content:flex-start; }
+.eb-visual-frame.is-zoomed > div{ flex:none; }
+.eb-visual-frame.is-zoomed .eb-visual{ max-width:none; }

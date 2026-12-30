@@ -29,6 +29,7 @@ describe("the arithmetic", () => {
     expect(ipv4(parseIpv4("192.168.1.70")!)).toBe("192.168.1.70");
     for (const bad of ["1.2.3", "1.2.3.256", "1.2.3.4.5", "a.b.c.d", "1.2.3.04", "", "1..2.3"]) expect(parseIpv4(bad), bad).toBeNull();
     expect([parsePrefix("/26"), parsePrefix("26"), parsePrefix("255.255.255.192"), parsePrefix("255.0.255.0"), parsePrefix("33"), parsePrefix("x")]).toEqual([26, 26, 26, null, null, null]);
+    expect([parsePrefix("\u200e/24"), ipv4(parseIpv4("\u2066192.168.1.0\u2069")!)]).toEqual([24, "192.168.1.0"]);   // pasted from the page with its invisible marks
   });
   it("an exercise is a host of its network, never its first or last address", () => {
     for (const r of [0, 0.37, 0.5, 0.999999]) for (const p of [8, 12, 16, 20, 24, 26, 30]) {
@@ -69,6 +70,36 @@ describe("the screen", () => {
     press("اعرض الحل كاملًا");
     expect(container.querySelectorAll(".netlab-solve li")).toHaveLength(7);
     for (const v of ["192.168.1.64", "192.168.1.127", "192.168.1.65", "192.168.1.126", "2^6 - 2 = 62"]) expect(container.textContent).toContain(v);
+  });
+  it("a mask of 255 and 0 only: no jump to count, neither in the solution nor in a wrong answer (NET7)", () => {
+    for (const [prefix, ip, network, broadcast] of [[8, "10.20.30.40", "10.0.0.0", "10.255.255.255"], [16, "172.16.40.25", "172.16.0.0", "172.16.255.255"], [24, "172.16.40.25", "172.16.40.0", "172.16.40.255"]] as const) {
+      const { container, unmount } = show({ ip, prefix, prefixes: [prefix] });
+      press("اعرض الحل كاملًا");
+      const said = container.querySelector(".netlab-solve")!.textContent!;
+      expect(container.querySelectorAll(".netlab-solve li")).toHaveLength(7);
+      for (const t of ["القناع هنا 255 أو 0 فقط", network, broadcast]) expect(said, String(prefix)).toContain(t);
+      for (const t of ["256 -", "مضاعف", "القفزة"]) expect(said, String(prefix)).not.toContain(t);
+      unmount();
+    }
+    expect(mistakeOf(at("10.20.30.40", 8), "network", "10.20.30.0")).toContain("255.0.0.0");
+    expect(mistakeOf(at("10.20.30.40", 8), "network", "10.20.30.0")).not.toContain("بمقدار");
+  });
+  it("`wildcard: false` leaves the wildcard mask out, in the solution and in the challenge; without it the step stays (NET7)", () => {
+    const cfg = { ip: "172.16.40.25", prefix: 24, prefixes: [24] };
+    const first = show(cfg);
+    press("اعرض الحل كاملًا");
+    expect(first.container.textContent).toContain("Wildcard");
+    first.unmount();
+    const { container } = show({ ...cfg, wildcard: false });
+    press("اعرض الحل كاملًا");
+    expect(container.querySelectorAll(".netlab-solve li")).toHaveLength(6);
+    expect(container.textContent).not.toContain("Wildcard");
+    press("جرّب وحدك");
+    fireEvent.change(screen.getByLabelText("عدد الأجهزة الممكن"), { target: { value: "254" } });
+    press("تحقّق");
+    press("أرِني الحل");
+    expect(container.querySelectorAll(".netlab-solve li")).toHaveLength(6);
+    expect(container.textContent).not.toContain("Wildcard");
   });
   it("a bad address or mask is said, and nothing is computed", () => {
     show();

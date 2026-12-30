@@ -30,7 +30,7 @@ const enter = ["enable", "configure terminal"];
 const iface = (name: string, address: string, mask: string, extra: string[] = []) => ["interface " + name, "ip address " + address + " " + mask, ...extra, "no shutdown", "exit"];
 
 // The WAN of the routing exercises: PC1 — R1 ═serial═ R2 — PC2 (the book's two-network example).
-const WAN_INTRO = "ابنِ راوترين R1 وR2 وحاسوبين. صِل PC1 بالمنفذ g0/0 في R1 وPC2 بالمنفذ g0/0 في R2، وصِل الراوترين بكابل تسلسلي من s0/0/0 إلى s0/0/0. العناوين: R1 g0/0 = 192.168.1.1 وR2 g0/0 = 192.168.2.1 (القناع 255.255.255.0)، والرابط التسلسلي: R1 s0/0/0 = 10.0.0.1 وR2 s0/0/0 = 10.0.0.2 (القناع 255.255.255.252)، وعلى R1 أضف clock rate 64000. PC1 = 192.168.1.10 وبوابته 192.168.1.1، PC2 = 192.168.2.10 وبوابته 192.168.2.1. ";
+const WAN_INTRO = "ابنِ راوترين R1 وR2 وحاسوبين. صِل PC1 بالمنفذ g0/0 في R1 وPC2 بالمنفذ g0/0 في R2، وصِل الراوترين بكابل تسلسلي من s0/0/0 إلى s0/0/0. العناوين: R1 g0/0 = 192.168.1.1 وR2 g0/0 = 192.168.2.1 (القناع 255.255.255.0)، والرابط التسلسلي: R1 s0/0/0 = 10.0.0.1 وR2 s0/0/0 = 10.0.0.2 (القناع 255.255.255.252)، وعلى R1 وحده أضف الأمر \u2066clock rate 64000\u2069. أعطِ الحاسوب PC1 العنوان \u2066192.168.1.10\u2069 والبوابة \u2066192.168.1.1\u2069، والحاسوب PC2 العنوان \u2066192.168.2.10\u2069 والبوابة \u2066192.168.2.1\u2069. ";
 const wanNet = () => net([dev("r1", "router", 0.25, 0.1), dev("r2", "router", 0.75, 0.1), dev("pc1", "pc", 0.25, 0.88), dev("pc2", "pc", 0.75, 0.88)],
   [cable(1, "r1", "s0/0/0", "r2", "s0/0/0"), cable(2, "r1", "g0/0", "pc1", "eth0"), cable(3, "r2", "g0/0", "pc2", "eth0")]);
 const wanBase = (r1Extra: string[], r2Extra: string[]) => [
@@ -266,7 +266,7 @@ const m30: ContentModule = {
       order: 3,
       pages: [
         page("791381-m30-l03-p01", "NAT / PAT إلى الإنترنت", 1, 258, ["NAT", "PAT", "overload", "ip nat inside"], [howTo("m30-l03-p01-how", ["inside = جهة الشبكة الخاصة، outside = جهة الإنترنت.", "جرّب show ip nat translations بعد ping."]), NAT]),
-        page("791381-m30-l03-p02", "شبكتان بـ IPv6", 2, 166, ["IPv6", "ipv6 unicast-routing", "2001:db8"], [howTo("m30-l03-p02-how", ["ipv6 unicast-routing أولًا.", "عنوان الحاسوب في نموذج IPv6 تحت سطح المكتب."]), IPV6]),
+        page("791381-m30-l03-p02", "شبكتان بـ IPv6", 2, 166, ["IPv6", "ipv6 unicast-routing", "2001:db8"], [howTo("m30-l03-p02-how", ["على الراوتر شغّل توجيه IPv6 قبل العناوين، ثم فكّر: ماذا يحدث لو نسيته؟", "عنوان الحاسوب في نموذج IPv6 تحت سطح المكتب."]), IPV6]),
       ],
     },
   ],

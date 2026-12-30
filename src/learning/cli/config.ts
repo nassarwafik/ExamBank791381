@@ -82,8 +82,12 @@ function readCondition(v: unknown): CliStateCondition | null {
     }
     case "acl": {
       if (!isAclNumber(c.number)) return null;
-      if (c.prop === "count") return intIn(0, 40)(c.value) ? { kind: "acl", number: c.number, prop: "count", value: c.value } : null;
-      return c.prop === "entry" && isAclEntryText(c.number)(c.value) ? { kind: "acl", number: c.number, prop: "entry", value: c.value as string } : null;
+      if (c.prop === "count") return c.after === undefined && intIn(0, 40)(c.value) ? { kind: "acl", number: c.number, prop: "count", value: c.value } : null;
+      const isEntry = isAclEntryText(c.number);
+      if (c.prop !== "entry" || !isEntry(c.value)) return null;
+      const entry = { kind: "acl", number: c.number, prop: "entry", value: c.value as string } as const;
+      if (c.after === undefined) return entry;
+      return Array.isArray(c.after) && c.after.length > 0 && c.after.every(x => isEntry(x) && x !== c.value) ? { ...entry, after: c.after as string[] } : null;
     }
     case "static-route": {
       if (c.prop === "count") return intIn(0, 40)(c.value) ? { kind: "static-route", prop: "count", value: c.value } : null;

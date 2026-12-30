@@ -229,10 +229,13 @@ describe("NET5 (d) — the CLI tasks run in the engine", () => {
     expect(goalStatus(ex, s.state).filter(g => !g.met).map(g => g.id)).toEqual(["g-3"]);
     expect(s.history.at(-1)!.output!.join("\n")).toMatch(/STUDENTS.*FastEthernet0\/3, FastEthernet0\/4/);
   });
-  it("OSPF, ACL lines in the wrong order: a list with the permit first is not what the task asks for", () => {
-    // the engine checks that both lines exist; the order is taught and checked in the ordering exercises
+  it("ACL lines in the wrong order: a list with the permit first blocks nothing, and does not complete the task (NET7)", () => {
     const list = ["access-list 25 permit any", "access-list 25 deny 172.16.0.0 0.0.255.255"];
     expect(acl(list, { src: "172.16.1.1" }).permit).toBe(true);
+    expect(run("m06-l01-p03-x03", [...list, "interface g0/0", "ip access-group 25 out"])).toEqual({ done: false, goals: ["g-permit"] });
+    const [telnet, http, rest, ...apply] = CASES["m06-l01-p01-x02"].right;
+    for (const wrong of [[rest, telnet, http], [telnet, rest, http], [http, rest, telnet]]) expect(run("m06-l01-p01-x02", [...wrong, ...apply]), wrong.join("|")).toEqual({ done: false, goals: ["g-rest"] });
+    expect(run("m06-l01-p01-x02", [http, telnet, rest, ...apply])).toEqual({ done: true, goals: [] });   // the two denies are free
   });
 });
 

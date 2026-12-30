@@ -322,15 +322,15 @@ const m06: ContentModule = {
             },
             {
               id: "m06-l01-p05-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [L("host 192.168.1.10"), T(" اختصار لـ «هذا الجهاز وحده» بدل كتابة "), L("wildcard 0.0.0.0"), T("؛ الصيغتان متكافئتان على الجهاز، والمهمّة أدناه تقبل صيغة "), L("host"), T(". الكتاب يكتب سطر التطبيق تحت "), L("(config-if)#"), T(" دون أن يسمّي الواجهة؛ في المهمّة أدناه اخترنا "), L("g0/0"), T(" كما في صفحة "), L("Standard ACL"), T(".")],
+              spans: [L("host 192.168.1.10"), T(" اختصار لـ «هذا الجهاز وحده» بدل كتابة "), L("wildcard 0.0.0.0"), T("؛ الصيغتان متكافئتان على الجهاز، والمهمّة أدناه تقبل صيغة "), L("host"), T(". الكتاب يكتب سطر التطبيق تحت "), L("(config-if)#"), T(" دون أن يسمّي الواجهة؛ في المهمّة أدناه اخترنا "), L("g0/1"), T("، لأن الشبكة "), L("192.168.1.0"), T(" خلفها في شبكة الدرس.")],
             },
             {
               id: "m06-l01-p05-sim", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
-              title: "مهمّة: جهاز واحد، شبكة كاملة، وتطبيق على g0/0",
-              description: "أنت في وضع الإعداد العام للراوتر. المطلوب حالة نهائية: القائمة 30 تسمح للجهاز 192.168.1.10 وحده، القائمة 40 تسمح للشبكة 192.168.1.0/24، والقائمة 40 مطبّقة على الواجهة g0/0 بالاتجاه in. الترتيب لك؛ لا تنسَ «الخطأ الشائع». اكتب الجهاز الواحد بالكلمة host. إن أخطأت في سطر فأعد ضبط المحاكي، ففيه لا يوجد أمر حذف. محاكاة تعليمية مبسّطة.",
+              title: "مهمّة: جهاز واحد، شبكة كاملة، وتطبيق على g0/1",
+              description: "أنت في وضع الإعداد العام للراوتر. المطلوب حالة نهائية: القائمة 30 تسمح للجهاز 192.168.1.10 وحده، القائمة 40 تسمح للشبكة 192.168.1.0/24، والقائمة 40 مطبّقة على الواجهة g0/1 بالاتجاه in. الترتيب لك؛ لا تنسَ «الخطأ الشائع». اكتب الجهاز الواحد بالكلمة host. إن أخطأت في سطر فأعد ضبط المحاكي، ففيه لا يوجد أمر حذف. محاكاة تعليمية مبسّطة.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "المهمّة: access-list 30 permit host 192.168.1.10 ثم access-list 40 permit 192.168.1.0 0.0.0.255 ثم interface g0/0 ثم ip access-group 40 in." },
+              fallback: { text: "المهمّة: access-list 30 permit host 192.168.1.10 ثم access-list 40 permit 192.168.1.0 0.0.0.255 ثم interface g0/1 ثم ip access-group 40 in." },
               config: EX({
                 kind: "task",
                 device: "router",
@@ -339,11 +339,11 @@ const m06: ContentModule = {
                 goals: [
                   { id: "g-host", label: "القائمة 30 تسمح للجهاز 192.168.1.10 وحده", condition: { kind: "acl", number: 30, prop: "entry", value: `permit host ${HOST}` } },
                   { id: "g-net", label: "القائمة 40 تسمح للشبكة 192.168.1.0/24", condition: { kind: "acl", number: 40, prop: "entry", value: `permit ${LAN}` } },
-                  { id: "g-apply", label: "القائمة 40 مطبّقة على g0/0 بالاتجاه in", condition: { kind: "interface", name: "g0/0", prop: "accessGroup", value: "40 in" } },
+                  { id: "g-apply", label: "القائمة 40 مطبّقة على g0/1 بالاتجاه in", condition: { kind: "interface", name: "g0/1", prop: "accessGroup", value: "40 in" } },
                   { id: "g-one30", label: "القائمة 30 فيها سطر واحد فقط", condition: { kind: "acl", number: 30, prop: "count", value: 1 } },
                   { id: "g-one40", label: "القائمة 40 فيها سطر واحد فقط", condition: { kind: "acl", number: 40, prop: "count", value: 1 } },
                 ],
-                hints: ["القائمتان تُكتبان في الإعداد العام؛ الكلمة host قبل عنوان الجهاز الواحد.", "التطبيق يكون داخل الواجهة g0/0 بـ ip access-group 40 in."],
+                hints: ["القائمتان تُكتبان في الإعداد العام؛ الكلمة host قبل عنوان الجهاز الواحد.", "التطبيق يكون داخل الواجهة g0/1 بـ ip access-group 40 in."],
                 completion: "✓ أحسنت، القائمتان مكتوبتان والقائمة 40 مطبّقة على الواجهة — لا «خطأ شائع» هنا.",
               }),
             },
