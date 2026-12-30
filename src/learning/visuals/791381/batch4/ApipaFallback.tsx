@@ -11,7 +11,7 @@ import { Base, Box, Cell, Fade, Frame, Group, Link, Mid, Msg, Stroke, Txt } from
 const Y = 64;
 export default function ApipaFallback({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 190">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 190">
       <Base c="caption-svg" x={190} y={42} s={14}>أريد عنوان IP</Base>
       <Link d={`M 96 ${Y} H 280 m -10 -6 l 10 6 l -10 6`} />
       {/* bounded causal cycle: the request goes out (nothing returns — no DHCP reply); on arrival the no-response mark

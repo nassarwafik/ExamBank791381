@@ -17,7 +17,7 @@ const STAGES: [string, number, boolean, string][] = [
 const OUT = "var(--eb-primary-strong)", BACK = "var(--eb-success-tx)";
 export default function DhcpDora({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 252">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 252">
       <Title>DORA: Discover · Offer · Request · ACK</Title>
       <Wire c="divider" x1={A} y1={62} x2={A} y2={244} />
       <Wire c="divider" x1={B} y1={62} x2={B} y2={244} />

@@ -13,7 +13,7 @@ const RUNGS: [string, string, string, string][] = [
 ];
 export default function WifiProtectionTechnologies(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 190">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 190">
       {RUNGS.map(([tech, rate, desc, tone], i) => {
         const y = 4 + i * 63;
         return (

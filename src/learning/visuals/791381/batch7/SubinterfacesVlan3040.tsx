@@ -23,7 +23,7 @@ const group = (x: number, vlan: number) => (
 );
 export default function SubinterfacesVlan3040(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 284">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 284">
       {/* the router and, inside it, the sub-interfaces of its one physical port g0/0 */}
       <g data-node="router">
         <Box c="node is-target" x={4} y={4} w={352} h={126} r={9} />

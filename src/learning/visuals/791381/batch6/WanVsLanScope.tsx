@@ -13,7 +13,7 @@ const BOX = (x: number, y: number, w: number, label: string) => (
 );
 export default function WanVsLanScope(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 208">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 208">
       <Title>‏LAN داخل المبنى، و WAN بين المدن</Title>
       <g data-scope="lan">
         <Box c="seg is-v4" x={8} y={34} w={134} h={164} />

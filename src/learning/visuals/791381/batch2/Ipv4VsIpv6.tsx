@@ -29,7 +29,7 @@ function Row({ label, parts, gap, cls, token, meta, reducedMotion, delay }:
 
 export default function Ipv4VsIpv6({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 212">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 212">
       <g transform="translate(0 24)"><Row label="IPv4" parts={["192", "168", "1", "5"]} gap={10} cls="is-v4" token="192.168.1.5" meta="4 مقاطع من الأرقام فقط، طولها 32 بت" reducedMotion={reducedMotion} delay={0} /></g>
       <Wire c="divider" x1={8} y1={106} x2={372} y2={106} />
       <g transform="translate(0 134)"><Row label="IPv6" parts={["2001", "0db8", "0", "0", "0", "0", "0", "1"]} gap={6} cls="is-v6" token="2001:db8::1" meta="8 مجموعات من أرقام وحروف، طولها 128 بت" reducedMotion={reducedMotion} delay={0.6} /></g>

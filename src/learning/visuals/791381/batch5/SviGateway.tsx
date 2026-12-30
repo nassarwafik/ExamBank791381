@@ -10,7 +10,7 @@ import { Base, Box, Cell, Frame, Group, Wire, Mid, Msg, Title, Txt } from "../..
 const DEVS = [88, 138];
 export default function SviGateway({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 212">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 212">
       <Title>‏Gateway: باب الخروج إلى الشبكات الأخرى</Title>
       <g data-vlan="10">
         <Box c="zone" x={10} y={34} w={116} h={140} r={12} />

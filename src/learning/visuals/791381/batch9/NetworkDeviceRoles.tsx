@@ -14,7 +14,7 @@ const DEVICES: { key: string; role: string; layer: string; n: number }[] = [
 ];
 export default function NetworkDeviceRoles(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 228">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 228">
       {DEVICES.map((d, i) => {
         const y = 4 + i * 45;
         return (

@@ -19,7 +19,7 @@ export default function BusCollision({ reducedMotion, ...svg }: LearningVisualPr
   );
   const run = { dur: "3s", repeatCount: "indefinite", keyPoints: "0;1;1", keyTimes: "0;0.6;1", calcMode: "linear" as const };
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 190">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 190">
       {/* the single shared bus line */}
       <Wire x1={10} y1={BUS_Y} x2={370} y2={BUS_Y} style={{ strokeWidth: 5 }} />
       {!reducedMotion ? (

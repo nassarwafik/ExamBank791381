@@ -13,7 +13,7 @@ const ROWS = [
 ];
 export default function PduAnatomy({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 254">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 254">
       <Title>‏كل وحدة تضيف حقولها حول الوحدة الأصغر</Title>
       {ROWS.map((r, i) => {
         const y = 54 + i * 66, innerW = r.extra ? 118 : 216;

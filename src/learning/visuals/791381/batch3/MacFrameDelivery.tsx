@@ -18,7 +18,7 @@ export default function MacFrameDelivery({ reducedMotion, ...svg }: LearningVisu
     </g>
   );
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 188">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 188">
       <Link d={`M 90 ${Y} H 150 m -9 -5 l 9 5 l -9 5`} />
       <Link d={`M 190 ${Y} H 286 m -9 -5 l 9 5 l -9 5`} />
       {!reducedMotion ? (

@@ -21,7 +21,7 @@ export default function CollisionDomains({ reducedMotion, ...svg }: LearningVisu
   const link = (p: { x: number; y: number }, c: { x: number; y: number }, k: number) => <Wire key={k} x1={p.x} y1={p.y} x2={c.x} y2={c.y} />;
   const sq = <Msg w={14} />;
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 260">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 260">
       {/* ── HUB panel: ONE shared collision domain ── */}
       <Base c="row-label" x={HUB.x} y={18} s={17}>Hub</Base>
       <g data-domain="shared"><Box c="zone" x={4} y={28} w={178} h={172} r={14} style={{ stroke: "var(--eb-danger)", strokeWidth: 2.5 }} /></g>

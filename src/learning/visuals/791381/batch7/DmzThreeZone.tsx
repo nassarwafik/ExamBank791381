@@ -23,7 +23,7 @@ const firewall = (n: number, x: number) => (
 );
 export default function DmzThreeZone({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 176">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 176">
       {zone("internet", 6, 106, "", ["الإنترنت", "خارج الشبكة", "الزائر يبدأ هنا"])}
       {zone("dmz", 136, 108, "is-v4", ["DMZ", "خدمات عامة", "Web · Mail · DNS"])}
       {zone("internal", 268, 106, "", ["الشبكة الداخلية", "محمية", "لا يصلها الزائر"])}

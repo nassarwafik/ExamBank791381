@@ -15,7 +15,7 @@ export default function StaticDynamicIp({ reducedMotion, ...svg }: LearningVisua
     </g>
   ));
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 216">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 216">
       <Wire c="divider" x1={188} y1={8} x2={188} y2={208} />
       {/* Static side: one device, its address pinned by hand */}
       <Base c="row-label" x={92} y={22} s={16}>Static</Base>

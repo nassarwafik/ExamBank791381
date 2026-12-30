@@ -22,7 +22,7 @@ export default function HijackingVsMitm({ reducedMotion, ...svg }: LearningVisua
     </>
   );
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 250">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 250">
       {/* ── Session Hijacking — direct session, attacker seizes it from the side ── */}
       {title(16, "Session Hijacking", "اختطاف الجلسة")}
       <Wire data-session="1" x1={60} y1={50} x2={320} y2={50} />

@@ -21,7 +21,7 @@ const outcome = (key: string, y1: number, y: number, tone: string, label: string
 };
 export default function StandardAclSource({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 166">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 166">
       <g data-node="source">
         <Box c="node is-target" x={4} y={74} w={100} h={52} r={7} />
         <Mid x={54} y={90} s={14}>المصدر</Mid>

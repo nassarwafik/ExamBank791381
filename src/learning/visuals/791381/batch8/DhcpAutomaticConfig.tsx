@@ -21,7 +21,7 @@ const source = (key: string, y: number, cls: string, name: string, note: string)
 );
 export default function DhcpAutomaticConfig({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
       {source("router", 30, "eb-visual-router", "الراوتر", "‏يعمل كخادم DHCP")}
       <Mid x={54} y={96}>أو</Mid>
       {source("server", 110, "eb-visual-server", "‏خادم DHCP", "جهاز مخصّص")}

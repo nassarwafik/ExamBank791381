@@ -16,7 +16,7 @@ const X0 = 6, GW = 84, GAP = 10.7, BW = 20;
 
 export default function HexToBinary({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 164">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 164">
       {GROUPS.map((g, i) => {
         const x = X0 + i * (GW + GAP), cx = x + GW / 2;
         return (

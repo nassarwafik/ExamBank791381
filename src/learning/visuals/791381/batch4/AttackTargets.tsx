@@ -14,7 +14,7 @@ const TARGETS = [
 ];
 export default function AttackTargets({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 222">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 222">
       {TARGETS.map((t, i) => <Link key={i} d={t.d} style={{ stroke: "var(--eb-danger)" }} />)}
       {/* a marker reaches each target IN TURN — a bounded CHAIN (target0 → target1 → target2 → repeat), not three
           independent infinite loops that would overlap after the first cycle. Each leg begins on the previous leg's end;

@@ -10,7 +10,7 @@ import { Base, Box, Cell, Fade, Frame, Wire, Mid, Start, Title, Txt } from "../.
 const STEPS = ["interface f0/1", "switchport mode access", "switchport access vlan 10"];
 export default function AccessPortToVlan({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 226">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 226">
       <Title>‏المنفذ يدخل VLAN 10 بعد الأمر الثالث</Title>
       {STEPS.map((s, i) => {
         const y = 38 + i * 38;
