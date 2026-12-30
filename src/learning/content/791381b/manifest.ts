@@ -2797,7 +2797,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "نموذج OSI ونموذج TCP/IP 2022"
+                "بروتوكولات طبقة النقل 2022"
               ]
             },
             {
@@ -4026,7 +4026,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل 2021"
+                "كلمات المرور والدخول إلى الأجهزة 2021"
               ]
             },
             {
@@ -4101,7 +4101,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل 2021"
+                "كلمات المرور والدخول إلى الأجهزة 2021"
               ]
             },
             {
@@ -4116,7 +4116,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل 2021"
+                "كلمات المرور والدخول إلى الأجهزة 2021"
               ]
             },
             {
@@ -4243,7 +4243,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل 2021"
+                "كلمات المرور والدخول إلى الأجهزة 2021"
               ]
             },
             {
@@ -4258,7 +4258,7 @@ const manifest: LearningCourseManifest = {
                 "exam": "official"
               },
               "keywords": [
-                "أوامر أجهزة Cisco وأوضاع العمل 2021"
+                "كلمات المرور والدخول إلى الأجهزة 2021"
               ]
             }
           ]
@@ -6047,8 +6047,8 @@ const manifest: LearningCourseManifest = {
               "source": {
                 "kind": "book",
                 "sourceId": "791381b",
-                "pdfPageStart": 11,
-                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 23"
+                "pdfPageStart": 7,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، قريب من: بجروت صيف 2026، السؤال 12"
               },
               "keywords": [
                 "أنواع الشبكات وأشكال التوصيل"
@@ -6117,8 +6117,8 @@ const manifest: LearningCourseManifest = {
               "source": {
                 "kind": "book",
                 "sourceId": "791381b",
-                "pdfPageStart": 5,
-                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 1 هـ"
+                "pdfPageStart": 11,
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 23"
               },
               "keywords": [
                 "أجهزة الشبكة"
@@ -7392,7 +7392,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 14,
-                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021 — موعد العاجزين، السؤال 5 د"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، قريب من: بجروت صيف 2021 — موعد العاجزين، السؤال 5 د"
               },
               "keywords": [
                 "الشبكة الواسعة WAN"
@@ -7616,7 +7616,7 @@ const manifest: LearningCourseManifest = {
                 "kind": "book",
                 "sourceId": "791381b",
                 "pdfPageStart": 19,
-                "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2021، السؤال 7 ب"
+                "sourceNote": "سؤال تدريبي من إعداد الكتاب، قريب من: بجروت صيف 2021، السؤال 7 ب"
               },
               "keywords": [
                 "أمان الشبكة والهجمات"
