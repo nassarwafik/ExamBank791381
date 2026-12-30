@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { createMemoryContainer } from "./fixtures/memory-container.js";
+import { EARLIER_IMAGES } from "../../scripts/build-791381b-graded-exams.mjs";
 
 // Tadris+ P5-C — risk S7, owner decision D10. TEST data only. GET /api/content-asset and the signed delivery around it:
 //   the signature is checked BEFORE any file is read (missing / expired / too far ahead / tampered / another path / a bank-image
@@ -93,6 +94,8 @@ describe("P5-C GET /api/content-asset", () => {
     const refs = new Set();
     for (const f of glob(path.resolve(__dirname, "../src/data")).filter(f => f.endsWith(".json"))) for (const s of strings(JSON.parse(readFileSync(f, "utf8")))) { const rel = CA.contentAssetPathOf(s); if (rel) refs.add(rel); }
     const onDisk = new Set(glob(ROOT).map(f => path.relative(ROOT, f).split(path.sep).join("/")));
+    // images of an earlier edition of a graded exam: exams assigned before still show them (declared, one by one, by the builder)
+    for (const [id, names] of Object.entries(EARLIER_IMAGES)) for (const name of names) refs.add("exam-library/" + id + "/" + name);
     expect(refs.size).toBeGreaterThan(0);
     for (const rel of refs) expect(onDisk.has(rel), rel).toBe(true);
     for (const rel of onDisk) expect(refs.has(rel), "orphan " + rel).toBe(true);

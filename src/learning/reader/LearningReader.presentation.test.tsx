@@ -8,6 +8,7 @@
 // the toggle, best-effort native fullscreen, and no regression of the normal Reader.
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, within, waitFor, act } from "@testing-library/react";
+import Dialog from "../../ui/Dialog";
 import LearningReader, { type ReaderContentApi } from "./LearningReader";
 import { makeImmediateApi } from "./readerFixtures";
 
@@ -80,6 +81,23 @@ describe("1–3 · enter, exit, Escape", () => {
     expect(root().classList.contains("is-presentation")).toBe(true);                    // still presenting
     key("Escape");
     await waitFor(() => expect(root().classList.contains("is-presentation")).toBe(false));
+  });
+
+  it("a window portalled to the page (the enlarged drawing) keeps its own Tab order: the presentation trap neither takes the focus out nor skips the scrolling box", async () => {
+    await openPresentation();
+    render(<Dialog open title="رسم السؤال" onClose={() => {}} footer={<button type="button">تكبير</button>}><div tabIndex={0} role="region" aria-label="الرسم مكبّرًا" /></Dialog>);
+    const dialog = screen.getByRole("dialog", { name: "رسم السؤال" });
+    expect(root().contains(dialog)).toBe(false);
+    const box = within(dialog).getByRole("region", { name: "الرسم مكبّرًا" });
+    for (const shiftKey of [false, true]) {
+      box.focus();
+      expect(key("Tab", box, { shiftKey })).toBe(true);                               // left to the browser: the next control of the window
+      expect(document.activeElement).toBe(box);
+    }
+    const last = within(dialog).getByRole("button", { name: "تكبير" });
+    last.focus(); key("Tab", last);
+    expect(dialog.contains(document.activeElement)).toBe(true);                        // the window's own trap still wraps
+    expect(document.activeElement).not.toBe(last);
   });
 });
 
