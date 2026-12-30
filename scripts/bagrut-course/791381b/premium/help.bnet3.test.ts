@@ -44,7 +44,7 @@ describe("791381b — BNET3: the staged help", () => {
     }
   });
   it("tells no answer of its page", () => {
-    const titles = new Map(modules.flatMap(m => m.lessons.flatMap(l => l.pages.map(p => [p.id, p.title] as const))));   // the button «راجع في الكتاب» prints one
+    const titles = new Map(modules.flatMap(m => m.lessons.flatMap(l => l.pages.map(p => [p.id, l.title + " — " + p.title] as const))));   // the button «راجع في الكتاب» prints one
     const told = asked.flatMap(p => (leaksOf(p, titles) as [string, string][]).map(([no, what]) => p.id + " " + (NO_LEAK.includes(p.id + " " + what) ? "" : no + " «" + what + "»"))).filter(s => s.includes("«"));
     expect(told).toEqual([]);
   });

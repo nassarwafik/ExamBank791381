@@ -51,8 +51,9 @@ export function trainUnit(exams, help) {
     ((byTopic[e.topic] ??= new Map()).get(u.title) ?? byTopic[e.topic].set(u.title, []).get(u.title)).push({ no: title.split(" — ")[0].replace(/^السؤال /, ""), level: e.level });
   }
   const year = t => t.replace(/^بجروت /, "");
-  // EIGRP and RIP: no exam question is about one of them alone, so the guide names the questions they are part of
+  // EIGRP and RIP: no exam page has one of them as its topic, so the guide names the questions they are part of
   for (const t of topics) if (!byTopic[t]) for (const q of TRAIN[t]) {
+    if (GUIDE_SKIPS.has(examPage(exams, q.from).id)) continue;
     const cut = q.from.lastIndexOf("، "), u = q.from.slice(0, cut), m = byTopic[t] ??= new Map();
     m.set(u, [...(m.get(u) ?? []), { no: q.from.slice(cut + 2).replace(/^السؤال /, ""), level: levelOf(exams, help, q.from) }]);
   }
@@ -86,10 +87,16 @@ export const trainingFor = (exams, help) => {
     const { id } = examPage(exams, q.from), topic = help[id.slice(0, 3)]?.[id.slice(4)]?.topic;
     if (!own.has(id) || (own.get(id).t !== topic && t === topic)) own.set(id, { t, i });
   }
-  return (id, topic) => { const at = own.get(id); return at ? trainPageId(at.t, TRAINING_TITLE_TELLS.has(id) ? 0 : at.i) : trainPageId(topic); };
+  return (id, topic) => { const at = own.get(id); if (SENT_TO[id]) return trainPageId(SENT_TO[id]); return at ? trainPageId(at.t, TRAINING_TITLE_TELLS.has(id) ? 0 : at.i) : trainPageId(topic); };
 };
 /** Exam questions that the title of their own training page would help to answer: they lead to the first page of that training's topic. */
-export const TRAINING_TITLE_TELLS = new Set(["m04-l03-p06", "m04-l04-p04", "m07-l03-p24", "m08-l03-p08", "m08-l03-p12", "m09-l03-p15", "m09-l03-p18"]);
+export const TRAINING_TITLE_TELLS = new Set(["m04-l03-p06", "m04-l04-p04", "m07-l03-p24", "m08-l03-p08", "m08-l03-p12", "m09-l03-p18"]);
+/** Exam questions sent to the first training of a topic chosen by hand: the topic (or title) of the training on their pattern IS the answer or half of it
+ *  («أيّ بروتوكول توجيه عُرِّف» under «بروتوكول EIGRP»), or another topic is closer than the one on their card. */
+export const SENT_TO = { "m09-l03-p17": "routing-general", "m09-l03-p15": "topology", "m09-l02-p10": "vlan", "m08-l02-p07": "trunk", "m07-l03-p06": "ports-services",
+  "m02-l03-p02": "trunk", "m05-l02-p11": "ping-troubleshoot", "m07-l03-p23": "vlan" };
+/** Exam questions that the guide does not name under EIGRP: the first asks for that name, the second is about OSPF. */
+const GUIDE_SKIPS = new Set(["m09-l03-p17", "m06-l03-p19"]);
 export const withTrainingLinks = (exams, help, to = trainingFor(exams, help)) => exams.map(u => ({ ...u, lessons: u.lessons.map((l, li) => ({ ...l, pages: l.pages.map((p, pi) => {
   const e = help["m" + pad(u.n)]?.["l" + pad(li + 1) + "-p" + pad(pi + 1)];
   if (!e) return p;

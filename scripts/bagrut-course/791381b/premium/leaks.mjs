@@ -2,7 +2,7 @@
 // BNET3 (docs/enterprise-bnet-excellence.md) — does the help before the answer tell an answer of its page?
 //   node scripts/bagrut-course/791381b/premium/leaks.mjs [m03 …]     lists what it finds; exit 1 when there is something
 // Everything the learner can see or open BEFORE answering (the card, the stages, the reason, the pages of the two books, the title on the button
-// «راجع في الكتاب») is compared with the key of
+// «راجع في الكتاب» and the topic that page opens under) is compared with the key of
 // every answer of the same page: a written answer or an accepted spelling; the whole text of a right option; a word that only the right option
 // has. What the exam itself prints on the page is no secret. A true / false statement is judged by words, not by a token: the help never uses them.
 import { fileURLToPath } from "node:url";
@@ -47,7 +47,7 @@ export function leaksOf(page, titles = new Map()) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const only = process.argv.slice(2);
   const { modules } = buildCourse(await loadCourse("791381b"));
-  const titles = new Map(modules.flatMap(m => m.lessons.flatMap(l => l.pages.map(p => [p.id, p.title]))));
+  const titles = new Map(modules.flatMap(m => m.lessons.flatMap(l => l.pages.map(p => [p.id, l.title + " — " + p.title]))));
   let n = 0;
   for (const m of modules) if (!only.length || only.some(o => m.id.endsWith("-" + o))) for (const l of m.lessons) for (const p of l.pages) for (const [no, what] of leaksOf(p, titles)) { n++; console.log(p.id.slice(8), no, "«" + what + "»"); }
   console.log(n ? n + " to look at" : "no leak");

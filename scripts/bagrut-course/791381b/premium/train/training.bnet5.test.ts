@@ -7,7 +7,7 @@ import { buildCourse, loadCourse } from "../../../../build-bagrut-course.mjs";
 // @ts-expect-error — plain ESM authoring data, untyped on purpose.
 import { HELP } from "../../index.mjs";
 // @ts-expect-error — plain ESM authoring data, untyped on purpose.
-import { ORDER_OF_TOPICS, TRAIN, TITLE_TELLS, TRAINING_TITLE_TELLS, trainPageId } from "./index.mjs";
+import { ORDER_OF_TOPICS, TRAIN, SENT_TO, TITLE_TELLS, TRAINING_TITLE_TELLS, trainPageId } from "./index.mjs";
 // @ts-expect-error — the API is plain CommonJS
 import { courseIndex } from "../../../../../api/src/lib/assistant/retrieval-index.js";
 
@@ -51,7 +51,9 @@ describe("791381b — BNET5: the training by pattern", () => {
       const name = "على نمط: " + unitTitle(p.id) + "، " + p.title.split(" — ")[0];
       const own = questions.flatMap(l => l.pages).filter(q => q.source.sourceNote!.replace(/[\u2066-\u2069]/g, "").endsWith(name));
       const first = "791381b-" + trainPageId(topicOf(p.id)!);
-      if (own.length && (TRAINING_TITLE_TELLS as Set<string>).has(p.id.slice(8))) expect(own.map(q => q.id.replace(/-p\d+$/, "-p01")), b.id).toContain(b.reviewPageId);
+      const sent = (SENT_TO as Record<string, string>)[p.id.slice(8)];
+      if (sent) expect(b.reviewPageId, b.id).toBe("791381b-" + trainPageId(sent));
+      else if (own.length && (TRAINING_TITLE_TELLS as Set<string>).has(p.id.slice(8))) expect(own.map(q => q.id.replace(/-p\d+$/, "-p01")), b.id).toContain(b.reviewPageId);
       else if (own.length) { expect(own.map(q => q.id), b.id).toContain(b.reviewPageId); exact++; }
       else expect(b.reviewPageId, b.id).toBe(first);
       linked++;
