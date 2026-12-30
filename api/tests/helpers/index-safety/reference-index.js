@@ -200,13 +200,23 @@ async function rebuild(container) {
   for (const name of [...await listBlobNames(container, CLASS_INDEX), ...await listBlobNames(container, TEACHER_INDEX)]) if (!wanted.has(name)) await deleteBlob(container, name);
 }
 
-/** The candidate the comparator checks: every stored entry, keyed by WHERE it is stored. */
+/**
+ * The candidate the comparator checks: every stored entry, keyed by WHERE it is stored.
+ * Hotfix H1-3 test cost — an entry is parsed once per (ETag, stored bytes) of its blob, per store, and the same entry object is handed
+ * again while neither changes (the oracle's memo, scenario-runner.js createChecker, reuses a verdict only for the same objects).
+ */
+const candidateCaches = new WeakMap();
 function loadCandidate(memory) {
+  let cache = candidateCaches.get(memory);
+  if (!cache) { cache = new Map(); candidateCaches.set(memory, cache); }
   const out = { classMembers: [], teacherClasses: [] };
   for (const [name, entry] of memory.store) {
     const prefix = name.startsWith(CLASS_INDEX) ? CLASS_INDEX : name.startsWith(TEACHER_INDEX) ? TEACHER_INDEX : null;
     if (!prefix || !name.endsWith(".json")) continue;
-    const target = prefix === CLASS_INDEX ? out.classMembers : out.teacherClasses;
+    const list = prefix === CLASS_INDEX ? out.classMembers : out.teacherClasses;
+    const kept = cache.get(name);
+    if (kept && kept.etag === entry.etag && kept.content === entry.content) { list.push(kept.item); continue; }
+    const target = { push: item => { cache.set(name, { etag: entry.etag, content: entry.content, item }); list.push(item); } };
     const key = name.slice(prefix.length, -".json".length);
     let doc;
     try { doc = JSON.parse(entry.content.toString("utf8")); } catch { target.push({ key, name, state: "unreadable", reason: "unparseable JSON" }); continue; }

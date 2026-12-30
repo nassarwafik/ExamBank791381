@@ -74,6 +74,7 @@ const OTHER_WRITES = {
   "lib/assignment-notification-outbox.js": "the notification outbox", "lib/assignment-reminder-sweep.js": "reminder notices",
   "lib/assistant/assignment-similarity.js": "the assistant's similarity records", "lib/assistant/exam-lock.js": "the assistant's lock records",
   "lib/coding/official-grading.js": "grading jobs and submissions", "lib/deleted-student-identity.js": "the deleted student's identity records",
+  "lib/member-index-reads.js": "the member index's read signal (H1-4: platform/member-index/reads-signal.json); it only READS student and class documents",
   "lib/message-read-state.js": "read markers", "lib/project-tracker/project-notices.js": "project notices",
   "lib/project-tracker/service.js": "project snapshots and progress", "lib/project-tracker/user-directory-cache.js": "nothing stored (a cache)",
   "lib/schools.js": "school documents", "lib/student-messaging-purge.js": "a deleted student's messaging data",

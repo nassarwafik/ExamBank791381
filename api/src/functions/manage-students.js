@@ -56,6 +56,10 @@ const { unenrollStudent, EnrollmentRefusal, pendingInSharedClasses, sharedPendin
 const { isSafeId, normalizeIdentityNumber, cleanText, LIMITS } = require("../lib/roster-input");
 const { createPendingGradingReader, pendingGradingMessage } = require("../lib/pending-grading");
 const { loadDocs, listJsonCached, loadEntries, listEntries } = require("../lib/classes-students-read-cache");
+// Phase H1-4 (PF-06) — the roster OF ONE CLASS (classId given) may read the class's students and the teacher's classes through the member
+// index while MEMBER_INDEX_READS is "shadow" or "on" (docs/enterprise-h1-4-index-reads.md). Off runs the full reads unchanged. The teacher-wide
+// listing (no classId) is NEVER switched: its visibility is each student's own owner (canSee), which no index population proves.
+const memberIndexReads = require("../lib/member-index-reads");
 // Roster polish R4 — the roster's «الواجبات» column: «سلّم س من م» per student of the listed class (owner decisions 2026-12-16).
 const { loadPublishedAssignmentsForClasses } = require("../lib/class-assignment-index");
 const { deriveStudentAssignmentProgress, excusedAssignments } = require("../lib/student-assignment-progress");
@@ -191,7 +195,9 @@ async function listStudents(container, classId, includeArchived = false, obs = n
   const memberIds = [];
   // Roadmap #27: list names first, then download with bounded concurrency (listing order preserved). Phase S.2: through the
   // ETag-verified cache — the listing still decides who is read, only an unchanged document is not downloaded again.
-  const userDocs = await loadDocs(container, USER_PREFIX);
+  // H1-4: only a class roster (classId) may use the index; the population it proves is the read's own (archived included when asked)
+  const viaIndex = !!classId && !memberIndexReads.isOff(opts.readDeps || {});
+  const userDocs = !viaIndex ? await loadDocs(container, USER_PREFIX) : await memberIndexReads.classUserDocs(container, { read: memberIndexReads.READS.ROSTER_MEMBERS, classIds: [classId], populations: [includeArchived ? "rosterWithArchived" : "membership"], fullScan: () => loadDocs(container, USER_PREFIX), deps: opts.readDeps, obs });
   for (const student of userDocs) {
     if (!student || student.role !== "student") continue;
     if (classId && isStudentInClass(student, classId)) memberIds.push(String(student.userId || ""));
@@ -1375,9 +1381,11 @@ async function manageStudentsHandler(request, deps = {}, obs = null) {
       // a student is accessible through their own owner stamp or, without one, through their class.
       const tenant = tenantOf(auth.user);
       let allowedClasses;
+      // H1-4: a class roster GET may load the teacher's classes through the teacher index (set below); every other path: the full listing
+      let classDocs = () => loadDocs(container, CLASS_PREFIX);
       const classOk = async classId => {
         if (!tenant) return true;
-        if (allowedClasses === undefined) allowedClasses = accessibleClassIds(await loadDocs(container, CLASS_PREFIX), tenant);
+        if (allowedClasses === undefined) allowedClasses = accessibleClassIds(await classDocs(), tenant);
         return classIdAllowed(allowedClasses, classId);
       };
       const studentOk = async student => {
@@ -1415,6 +1423,7 @@ async function manageStudentsHandler(request, deps = {}, obs = null) {
 
         const classId = String(url.searchParams.get("classId") || "").trim();
         const includeArchived = url.searchParams.get("includeArchived") === "1";
+        if (classId && !memberIndexReads.isOff(deps)) classDocs = () => memberIndexReads.tenantClassDocs(container, { read: memberIndexReads.READS.ROSTER_CLASSES, tenant, fullScan: () => loadDocs(container, CLASS_PREFIX), deps, obs });
         if (classId && (!isSafeId(classId) || !(await classOk(classId)))) return { status: 200, jsonBody: { ok: true, students: [] } };
         if (tenant) await classOk("");                // load the allowed classes once before the synchronous filter below
         const canSee = tenant ? student => (typeof student.ownerId === "string" && student.ownerId ? canAccessDocument(student, tenant) : classIdAllowed(allowedClasses, student.classId)) : null;
@@ -1423,7 +1432,7 @@ async function manageStudentsHandler(request, deps = {}, obs = null) {
         return {
           status: 200,
           headers: NO_STORE,
-          jsonBody: { ok: true, students: await listStudents(container, classId, includeArchived, obs, canSee, grants.has(ASSIGNMENTS_CAPABILITY), tenant ? id => classIdAllowed(allowedClasses, id) : null, { nowMs: deps.nowMs }) }
+          jsonBody: { ok: true, students: await listStudents(container, classId, includeArchived, obs, canSee, grants.has(ASSIGNMENTS_CAPABILITY), tenant ? id => classIdAllowed(allowedClasses, id) : null, { nowMs: deps.nowMs, readDeps: deps }) }
         };
       }
 

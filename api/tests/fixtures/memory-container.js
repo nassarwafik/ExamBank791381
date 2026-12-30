@@ -42,8 +42,17 @@ function conflict(statusCode, code) {
   return e;
 }
 
+// Hotfix H1-3 test cost — the store is a Map whose `version` grows on EVERY change (set, delete, clear), so a test oracle can tell in O(1)
+// that nothing was stored since it last looked (scenario-runner.js createChecker). It behaves exactly as a Map otherwise.
+class VersionedStore extends Map {
+  constructor() { super(); this.version = 0; }
+  set(key, value) { this.version = (this.version || 0) + 1; return super.set(key, value); }
+  delete(key) { this.version++; return super.delete(key); }
+  clear() { this.version++; return super.clear(); }
+}
+
 function createMemoryContainer(seed = {}, hooks = {}) {
-  const store = new Map();           // name -> { content: string, etag: string }
+  const store = new VersionedStore(); // name -> { content: string, etag: string }
   let counter = 0;
   const nextEtag = () => "etag-" + (++counter);
   const leaseTails = new Map();      // blob name -> promise chain of lease holders
