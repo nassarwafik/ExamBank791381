@@ -251,6 +251,8 @@ export interface PracticeBlock extends BlockBase, StudyEligibilityOptOut, Server
   /** 899371 P9 — the book page that teaches what this exercise practises (a page of the same course): the Reader shows
    *  «راجع في الكتاب: <title>» and opens it. Absent → no link (every other course, unchanged). */
   reviewPageId?: string;
+  /** BNET5 — that link appears only once this exercise is judged: the page it names may tell the answer. Absent → always shown (unchanged). */
+  reviewAfter?: true;
 }
 
 // ────────────────────────────────────────────────────────────────────────────

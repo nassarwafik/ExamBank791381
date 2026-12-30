@@ -140,7 +140,9 @@ const COURSES = [
       // added revision material (SNET2, docs/enterprise-snet2-quick-revision.md), not a section of the printed booklet; publishable, NEVER auto-published to any class.
       { moduleId: "791381s-m39", title: "المراجعة السريعة", order: 39 },
       // added revision material (SNET3, docs/enterprise-snet3-cisco-reference.md), not a section of the printed booklet; publishable, NEVER auto-published to any class.
-      { moduleId: "791381s-m40", title: "مرجع أوامر Cisco", order: 40 }
+      { moduleId: "791381s-m40", title: "مرجع أوامر Cisco", order: 40 },
+      // added revision material (SNET4, docs/enterprise-snet4-active-recall.md), not a section of the printed booklet; publishable, NEVER auto-published to any class.
+      { moduleId: "791381s-m41", title: "تدرّب واسترجع", order: 41 }
     ]
   },
   // 899371 P2 — «أسس علم الحاسوب» (مجمع أسئلة نموذج 899371, C#): module mNN = chapter NN of the book (m00 = its opening), generated
@@ -275,7 +277,8 @@ const COURSES = [
       { moduleId: "791381b-m08", title: "بجروت صيف 2020", order: 8 },
       { moduleId: "791381b-m09", title: "بجروت صيف 2019", order: 9 },
       { moduleId: "791381b-m10", title: "امتحان تدريبي 1 — من مخزن الأسئلة", order: 10 },
-      { moduleId: "791381b-m11", title: "امتحان تدريبي 2 — من مخزن الأسئلة", order: 11 }
+      { moduleId: "791381b-m11", title: "امتحان تدريبي 2 — من مخزن الأسئلة", order: 11 },
+      { moduleId: "791381b-m12", title: "تدريب حسب النمط — من إعداد الكتاب", order: 12 }
     ]
   },
   // END 791381b
