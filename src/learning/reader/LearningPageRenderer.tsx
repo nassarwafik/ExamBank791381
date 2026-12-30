@@ -473,12 +473,13 @@ function renderBlock(block: ContentBlock, ctx: ActivityRenderContext): ReactNode
       return <UnitOpenerView block={block} />;
     case "practice": {
       const answer = (onVerdict: ActivityRenderContext["onVerdict"]) => <PracticeBlockView question={block.question} activityId={block.id} pageId={ctx.pageId} study={ctx.study} serverCheck={block.serverCheck === true} studyEligible={block.studyEligible !== false} reveal={block.reveal === true} onVerdict={onVerdict} />;
-      const view = block.reveal && ctx.drawings?.length ? <Suspense fallback={<p className="learning-reader-status" role="status">جارٍ تحميل السؤال…</p>}><DiagramAfterVerdict blocks={ctx.drawings} onVerdict={ctx.onVerdict}>{answer}</DiagramAfterVerdict></Suspense> : answer(ctx.onVerdict);
+      const view = (onVerdict: ActivityRenderContext["onVerdict"]) => block.reveal && ctx.drawings?.length ? <Suspense fallback={<p className="learning-reader-status" role="status">جارٍ تحميل السؤال…</p>}><DiagramAfterVerdict blocks={ctx.drawings} onVerdict={onVerdict}>{answer}</DiagramAfterVerdict></Suspense> : answer(onVerdict);
       // 899371 P9 (plan §22): «راجع في الكتاب» — the lesson page this exercise practises, when that page is in this Reader's book.
       const target = block.reviewPageId && ctx.bookPages ? ctx.bookPages.title(block.reviewPageId) : null;
-      if (!target) return view;
+      if (!target) return view(ctx.onVerdict);
       const open = ctx.bookPages!.open, to = block.reviewPageId!;
-      return <>{view}<p className="learning-reader-practice-review"><button type="button" className="learning-reader-practice-reviewlink" onClick={() => open(to)}>راجع في الكتاب: {target}</button></p></>;
+      const link = <p className="learning-reader-practice-review"><button type="button" className="learning-reader-practice-reviewlink" onClick={() => open(to)}>راجع في الكتاب: {target}</button></p>;
+      return block.reviewAfter ? <AfterVerdict onVerdict={ctx.onVerdict} after={link}>{view}</AfterVerdict> : <>{view(ctx.onVerdict)}{link}</>;
     }
     case "practice-table":
       return <PracticeTableView block={block} pageId={ctx.pageId} study={ctx.study} />;
@@ -615,4 +616,11 @@ function LibraryTrainingView({ block, host }: { block: LibraryTrainingBlock; hos
       )}
     </section>
   );
+}
+
+/** BNET5 — what may tell an exercise's answer (`after`) waits for its verdict, and goes away when the learner starts again. */
+function AfterVerdict({ onVerdict, after, children }: { onVerdict: ActivityRenderContext["onVerdict"]; after: ReactNode; children: (onVerdict: ActivityRenderContext["onVerdict"]) => ReactNode }) {
+  const [judged, setJudged] = useState(false);
+  const report = useCallback((id: string, verdict: "right" | "wrong" | null) => { setJudged(verdict !== null); onVerdict?.(id, verdict); }, [onVerdict]);
+  return <>{children(report)}{judged && after}</>;
 }

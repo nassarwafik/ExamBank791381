@@ -3,7 +3,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 // @ts-expect-error — plain ESM authoring data, untyped on purpose.
-import { HELP } from "../index.mjs";
+import { ALL_HELP as HELP } from "../index.mjs";
 // @ts-expect-error — plain ESM authoring tool, untyped on purpose.
 import { afterText } from "./premium.mjs";
 
