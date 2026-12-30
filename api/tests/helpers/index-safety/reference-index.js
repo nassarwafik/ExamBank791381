@@ -21,6 +21,7 @@ const { downloadJsonWithEtagOrNull, uploadJsonConditional, uploadJson, deleteBlo
 const { isStudentInClass, studentClassIds } = require("../../../src/lib/class-membership.js");
 const { UNOWNED_KEY } = require("../../../src/lib/index-safety/membership-index-comparator.js");
 const { USER_PREFIX, CLASS_PREFIX, AT, userBlob, classBlob, studentDoc, classDoc } = require("./world.js");
+const { createCandidateLoader } = require("./candidate-loader.js");
 
 const INDEX_PREFIX = "platform/member-index/";
 const CLASS_INDEX = INDEX_PREFIX + "classes/";
@@ -200,20 +201,8 @@ async function rebuild(container) {
   for (const name of [...await listBlobNames(container, CLASS_INDEX), ...await listBlobNames(container, TEACHER_INDEX)]) if (!wanted.has(name)) await deleteBlob(container, name);
 }
 
-/** The candidate the comparator checks: every stored entry, keyed by WHERE it is stored. */
-function loadCandidate(memory) {
-  const out = { classMembers: [], teacherClasses: [] };
-  for (const [name, entry] of memory.store) {
-    const prefix = name.startsWith(CLASS_INDEX) ? CLASS_INDEX : name.startsWith(TEACHER_INDEX) ? TEACHER_INDEX : null;
-    if (!prefix || !name.endsWith(".json")) continue;
-    const target = prefix === CLASS_INDEX ? out.classMembers : out.teacherClasses;
-    const key = name.slice(prefix.length, -".json".length);
-    let doc;
-    try { doc = JSON.parse(entry.content.toString("utf8")); } catch { target.push({ key, name, state: "unreadable", reason: "unparseable JSON" }); continue; }
-    target.push({ key, name, state: "ok", doc });
-  }
-  return out;
-}
+/** The candidate the comparator checks: every stored entry, keyed by WHERE it is stored (parsed once per ETag: candidate-loader.js). */
+const loadCandidate = createCandidateLoader(CLASS_INDEX, TEACHER_INDEX);
 
 const referenceIndex = { name: "reference-index", apply, rebuild, loadCandidate };
 

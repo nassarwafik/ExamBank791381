@@ -12,6 +12,7 @@
 const storage = require("../../../src/lib/platform-storage.js");
 const MI = require("../../../src/lib/member-index.js");
 const { sharedClassIds, sharedClassEntries } = require("../../../src/lib/class-membership.js");
+const { createCandidateLoader } = require("./candidate-loader.js");
 const { AT, userBlob, classBlob, studentDoc, classDoc, createRng, generateHistory } = require("./world.js");
 
 class Refused extends Error { constructor(code) { super(code); this.code = code; } }
@@ -132,19 +133,9 @@ function createH13Adapter({ clock } = {}) {
   const rebuild = c => MI.repairMemberIndex(c, { apply: true, deps });
 
   /** The candidate the comparator checks: every stored entry, keyed by WHERE it is stored (read straight from the store). */
-  function loadCandidate(memory) {
-    const out = { classMembers: [], teacherClasses: [] };
-    for (const [name, entry] of memory.store) {
-      const prefix = name.startsWith(MI.CLASS_ENTRY_PREFIX) ? MI.CLASS_ENTRY_PREFIX : name.startsWith(MI.TEACHER_ENTRY_PREFIX) ? MI.TEACHER_ENTRY_PREFIX : null;
-      if (!prefix || !name.endsWith(".json")) continue;
-      const target = prefix === MI.CLASS_ENTRY_PREFIX ? out.classMembers : out.teacherClasses;
-      const key = name.slice(prefix.length, -".json".length);
-      let doc;
-      try { doc = JSON.parse(entry.content.toString("utf8")); } catch { target.push({ key, name, state: "unreadable", reason: "unparseable JSON" }); continue; }
-      target.push({ key, name, state: "ok", doc });
-    }
-    return out;
-  }
+  // every stored entry, keyed by WHERE it is stored, parsed once per ETag (candidate-loader.js)
+  const loadCandidate = createCandidateLoader(MI.CLASS_ENTRY_PREFIX, MI.TEACHER_ENTRY_PREFIX);
+
   return { name: "h13-member-index", apply, rebuild, loadCandidate, deps };
 }
 const summarize = r => ({ quarantine: r.quarantine, recheckAfterMs: r.recheckAfterMs, classMembers: r.indexes.classMembers, teacherClasses: r.indexes.teacherClasses });

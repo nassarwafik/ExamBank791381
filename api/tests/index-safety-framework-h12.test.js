@@ -732,3 +732,50 @@ describe("H1-2 C3 — forced races: safe after every step", () => {
     });
   }
 });
+
+// Hotfix H1-3 test cost (api/tests/helpers/index-safety/scenario-runner.js createChecker; candidate-loader.js) — the oracle's memo and
+// the shared operation context make the runner faster and change NO answer: the same scenario, with faults, a corrupted entry and
+// violations, gives the same step log, final report, first violation and outcomes with the memo off, on, and in "verify" mode (where
+// every check is computed from scratch AND compared with what the memo would have answered).
+describe("H1-2 D — the oracle's memo changes no answer (hotfix H1-3 test cost)", () => {
+  const scenarioOf = async (checkerMemo, users = 500, seed = 31) => {
+    const { world, memory } = await freshWorld(users, seed);
+    const ops = W.generateHistory(world, { seed: seed + 1, steps: 60 });
+    const victim = R.classEntryName(pickMember(memory).classId);
+    ops.splice(30, 0, { id: "op-corrupt", type: "corrupt", name: victim });
+    const faults = [
+      { type: "fail", kind: "write", rate: 0.04, times: Infinity },
+      { type: "lostResponse", kind: "write", rate: 0.03, times: Infinity },
+      { type: "etagConflict", kind: "write", prefix: R.INDEX_PREFIX, rate: 0.05, times: Infinity },
+      { type: "fail", kind: "read", rate: 0.02, times: Infinity }
+    ];
+    return runScenario({ name: "memo-" + checkerMemo, memory, adapter, ops, schedule: { kind: "seeded", seed: seed + 2, concurrency: 4 }, faults, faultSeed: seed + 3, checkerMemo });
+  };
+  const answers = r => ({ steps: r.steps, final: r.final, firstViolation: r.firstViolation, outcomes: r.outcomes, injected: r.injected, summary: r.summary });
+
+  it("off, on and verify give the same answers after every step, and every kind of reuse really happened", async () => {
+    const off = await scenarioOf(false), on = await scenarioOf(true), verify = await scenarioOf("verify");
+    expect(off.firstViolation).not.toBeNull();                       // the corrupted entry: the answers compared include violations
+    expect(answers(on)).toEqual(answers(off));
+    expect(answers(verify)).toEqual(answers(off));
+    expect(on.checks.calls).toBe(off.summary.steps + 1);              // one check after every step, and the final one
+    for (const kind of ["unchangedStore", "sameTruth", "sameVerdict"]) expect({ kind, used: verify.checks[kind] > 0 }).toEqual({ kind, used: true });
+  });
+
+  it("two scenarios run at the same time keep their gates apart (one shared operation context)", async () => {
+    const alone = [await scenarioOf(true, 500, 41), await scenarioOf(true, 500, 43)];
+    const together = await Promise.all([scenarioOf(true, 500, 41), scenarioOf(true, 500, 43)]);
+    expect(together.map(answers)).toEqual(alone.map(answers));
+  });
+
+  it("a checker sees bytes replaced under the same ETag (the store's change counter and the parse cache both notice)", async () => {
+    const { memory } = await freshWorld(500, 33);
+    const check = createChecker(memory, adapter);
+    expect(check().ok).toBe(true);
+    const name = R.classEntryName(pickMember(memory).classId), entry = memory.store.get(name);
+    memory.store.set(name, { ...entry, content: Buffer.from("{\"memberIds\":[", "utf8") });   // same ETag, other bytes
+    expect(kindsOf(check())).toContain("unreadable");
+    memory.store.set(name, entry);
+    expect(check().ok).toBe(true);
+  });
+});
