@@ -129,6 +129,7 @@ export const COURSE_MODULE_LOADERS: Record<string, Record<string, ModuleLoader>>
     "791381s-m38": () => import("./791381s/modules/m38"),
     "791381s-m39": () => import("./791381s/modules/m39"),
     "791381s-m40": () => import("./791381s/modules/m40"),
+    "791381s-m41": () => import("./791381s/modules/m41"),
   },
   // 899371 — «أسس علم الحاسوب»: module mNN = chapter NN (m00 = the opening), generated from the owner's Word source
   // (scripts/convert-899371.mjs). P2: m00–m04 · P3: m05–m12.

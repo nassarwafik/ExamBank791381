@@ -112,7 +112,7 @@ const m18: ContentModule = {
               visualId: "791381/m19/vtp-propagation", motion: true,
               source: src(52),
               title: "رسم متحرّك: من الـ Server إلى الـ Clients تلقائيًا",
-              alt: "رسم متحرّك: سويتش «Server · VLAN» في الأعلى تخرج منه ثلاث وصلات Trunk إلى ثلاثة سويتشات Client، وينتقل التحديث من الـ Server إلى كل Client.",
+              alt: "رسم متحرّك: في الأعلى سويتش Server مكتوب عليه «هنا نعرّف VLAN 10». تخرج منه ثلاث وصلات Trunk إلى ثلاثة سويتشات Client. ينتقل التحديث من الـ Server إلى الثلاثة معًا، ثم يظهر على كل Client «VLAN 10 ✓». وتحت الرسم: «تصل VLAN تلقائيًا إلى كل Client».",
               caption: "نعرّف VLAN في الـ Server مرة واحدة، فتصل للباقي تلقائيًا.",
             },
             {

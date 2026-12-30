@@ -54,7 +54,9 @@ describe("registry — the summary booklet course 791381s", () => {
       // added revision material (SNET2, docs/enterprise-snet2-quick-revision.md), not a section of the printed booklet; publishable, NEVER auto-published to any class.
       { moduleId: "791381s-m39", title: "المراجعة السريعة", order: 39 },
       // added revision material (SNET3, docs/enterprise-snet3-cisco-reference.md), not a section of the printed booklet; publishable, NEVER auto-published to any class.
-      { moduleId: "791381s-m40", title: "مرجع أوامر Cisco", order: 40 }
+      { moduleId: "791381s-m40", title: "مرجع أوامر Cisco", order: 40 },
+      // added revision material (SNET4, docs/enterprise-snet4-active-recall.md), not a section of the printed booklet; publishable, NEVER auto-published to any class.
+      { moduleId: "791381s-m41", title: "تدرّب واسترجع", order: 41 }
     ]);
     const book = new Set(listLearningModules("791381").map(m => m.moduleId));
     expect(course.modules.some(m => book.has(m.moduleId))).toBe(false);
@@ -63,7 +65,7 @@ describe("registry — the summary booklet course 791381s", () => {
     expect(validateLearningModuleIds("791381s", ["791381s-m36", "791381s-m00"])).toEqual(["791381s-m00", "791381s-m36"]);
     expect(() => validateLearningModuleIds("791381s", ["791381-m01"])).toThrow();
     expect(() => validateLearningModuleIds("791381", ["791381s-m01"])).toThrow();
-    expect(canonicalizeLearningModuleIds("791381s", ["791381s-m41", "791381s-m05", "791381-m05"])).toEqual(["791381s-m05"]);
+    expect(canonicalizeLearningModuleIds("791381s", ["791381s-m42", "791381s-m05", "791381-m05"])).toEqual(["791381s-m05"]);
   });
   it("899371: the C# book's ids are its own — m00–m12 (P2 + P3); a 791381 id or an id past the book is refused", () => {
     expect(listLearningCourses().find(c => c.courseId === "899371").modules.map(m => m.moduleId)).toEqual(Array.from({ length: 13 }, (_, n) => "899371-m" + String(n).padStart(2, "0")));
