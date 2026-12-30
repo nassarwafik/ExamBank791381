@@ -115,7 +115,7 @@
   padding: var(--eb-space-2); border: 1px solid var(--th-line); border-radius: var(--eb-r-lg);
 }
 
-/* ── 6. Printed boxes: one colour + one icon per family («تذكّر» «انتبه» «مثال» «الفكرة» «قاعدة» «لاحظ» «انتبه» …) ────── */
+/* ── 6. Printed boxes: one colour + one icon per family («تذكّر» «انتبه» «مثال» «الفكرة» «قاعدة» «لاحظ» «خطأ شائع» …) ────── */
 .learning-reader-page[data-course-theme="booklet"] .learning-reader-callout[data-callout-tone] {
   border-color: color-mix(in srgb, var(--co-tone) 30%, var(--eb-surface)); border-inline-start: 5px solid var(--co-tone); background: var(--co-soft);
 }

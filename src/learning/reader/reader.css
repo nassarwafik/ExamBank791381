@@ -161,6 +161,15 @@
 .learning-reader-code{ margin:0; padding:var(--eb-space-3); }
 .learning-reader-code code{ font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size:var(--eb-read-fs-code); line-height:var(--eb-lh-body); color:var(--eb-code-fg); white-space:pre; }
 
+/* NET6 — «نسخ الأوامر» under a command listing. */
+.learning-reader-cli-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); margin-block-start:var(--eb-space-2); }
+.learning-reader-cli-copy{ min-height:36px; padding-inline:12px; font:inherit; font-size:13px; color:var(--eb-primary-strong); background:transparent; border:1px solid var(--eb-line-2); border-radius:8px; cursor:pointer; }
+.learning-reader-cli-copy:hover{ background:var(--eb-primary-050, var(--eb-surface)); }
+.learning-reader-cli-copy:focus-visible{ outline:var(--eb-focus-ring); outline-offset:var(--eb-focus-offset); }
+.learning-reader-cli-status{ font-size:13px; color:var(--eb-text-secondary); }
+@media (pointer: coarse){ .learning-reader-cli-copy{ min-height:44px; } }
+@media print{ .learning-reader-cli-bar{ display:none; } }
+
 /* 899371 P1 — a C# program panel (CodeBlockView.tsx): a bar (language · status · «نسخ الكود»), then the program with its line
    numbers in a gutter that stays in view while a long line scrolls. Only the program scrolls, never the bar. */
 /* BGB-A11Y: a cli / config / text listing's scrolling wrapper takes keyboard focus; its ring is drawn inside the rounded box. */
@@ -173,11 +182,6 @@
 .learning-reader-code-copy:hover{ background:var(--eb-code-hover); }
 .learning-reader-code-copy:focus-visible, .is-csharp .learning-reader-code:focus-visible{ outline:2px solid var(--eb-code-type); outline-offset:-2px; }
 @media (pointer: coarse){ .learning-reader-code-copy{ min-height:44px; min-width:44px; } }
-/* SNET3 — «نسخ الأوامر» under an added CLI listing */
-.learning-reader-cli-copy{ display:flex; align-items:center; gap:var(--eb-space-3); margin:var(--eb-space-2) 0 0; font-size:var(--eb-fs-14); color:var(--eb-muted); }
-.learning-reader-cli-copy button{ min-height:44px; padding:0 var(--eb-space-4); font:inherit; font-weight:var(--eb-fw-semibold); color:var(--eb-primary-strong); background:var(--eb-surface); border:1px solid var(--eb-line); border-radius:var(--eb-r); cursor:pointer; }
-.learning-reader-cli-copy button:focus-visible{ outline:2px solid var(--eb-primary); outline-offset:2px; }
-@media print{ .learning-reader-cli-copy{ display:none; } }
 /* on a phone a long command of a revision page (791381s) wraps under itself instead of scrolling sideways */
 @media (max-width:600px){ .is-revision .is-enrichment.kind-code code.lang-cli{ white-space:pre-wrap; overflow-wrap:anywhere; } }
 .is-csharp .learning-reader-code{ display:flex; overflow-x:auto; padding-block:var(--eb-space-3); padding-inline:0; }
