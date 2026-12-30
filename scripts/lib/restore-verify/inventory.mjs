@@ -161,7 +161,10 @@ export const INVENTORY = Object.freeze([
   e("bank", "platform/member-index/teachers/", "json", REGEN, "medium", "cas", true, [L + "member-index.js"],
     "فهرس صفوف كل معلم: مؤشرات إلى مستندات الصفوف بمالكها المختوم", { regenerate: "يُعاد بناؤه من platform/classes/ بإصلاح المالك (repairMemberIndex)" }),
   e("bank", "platform/member-index/state.json", "json", OPS, "low", "cas", true, [L + "member-index.js"],
-    "آخر إصلاح للفهرس وحجر المداخل التالفة (لا بيانات أكاديمية)"),
+    "آخر إصلاح للفهرس وحجر المداخل التالفة وآخر كتابة لم تصنها الصيانة (لا بيانات أكاديمية)"),
+  // Phase H1-4 (docs/enterprise-h1-4-index-reads.md) — written only while the owner's server setting MEMBER_INDEX_READS is "shadow" or "on".
+  e("bank", "platform/member-index/reads-signal.json", "json", OPS, "low", "cas", true, [L + "member-index-reads.js"],
+    "عدّادات قراءات المعلم عبر فهرس الأعضاء (H1-4): مقارنات الظل وأسباب الرجوع إلى القراءة الكاملة، بأعداد ومفاتيح مموّهة فقط"),
   // DR1 Review Fix 1: the questions index was "regenerable" here; no tool in the repository rebuilds it, some entry fields live only in
   // it, and the question ownership check falls back to it (api/src/functions/bank-questions.js ownershipOf). A source of truth until a
   // rebuild tool exists, so --ignore-regenerable never skips it.
@@ -221,7 +224,7 @@ export const PARENT_FOLDERS = Object.freeze([
   Object.freeze({ fragment: "platform/system/", reason: "مجلد مستندات النظام؛ كل مستند فيه مدخل باسمه الكامل" }),
   Object.freeze({ fragment: "platform/catalog/", reason: "مجلد المكتبة؛ مداخله exam-library-* وlibrary-submissions*" }),
   Object.freeze({ fragment: "platform/assignment-index/", reason: "مجلد فهارس الواجبات؛ مداخله classes/ وcontrol.json وsummary-cache.json" }),
-  Object.freeze({ fragment: "platform/member-index/", reason: "مجلد فهرس الأعضاء (H1-3)؛ مداخله classes/ وteachers/ وstate.json" }),
+  Object.freeze({ fragment: "platform/member-index/", reason: "مجلد فهرس الأعضاء (H1-3، H1-4)؛ مداخله classes/ وteachers/ وstate.json وreads-signal.json" }),
   Object.freeze({ fragment: "platform/bagrut/", reason: "مجلد «بجروتي+»؛ مداخله data/ وcohorts/ وhomerooms/ وretention.json" }),
   Object.freeze({ fragment: "platform/owner/", reason: "مجلد المالك؛ مداخله تحته بأسمائها" }),
   Object.freeze({ fragment: "platform/messages/", reason: "مجلد الرسائل؛ مداخله direct/ وannouncements/ وshared/ وread-state/ وsend-keys/ وpurge/" }),

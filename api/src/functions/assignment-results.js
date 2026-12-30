@@ -26,6 +26,9 @@ const {isStudentInClass}=require("../lib/class-membership");
 // Phase H1-1 (PF-06) — the class's member list still comes from EVERY user document, listed on every request; an unchanged document is
 // read from the shared ETag-verified cache instead of downloaded again (docs/enterprise-h1-1-teacher-reads-cache.md).
 const {listJsonCached}=require("../lib/classes-students-read-cache");
+// Phase H1-4 (PF-06) — with MEMBER_INDEX_READS "shadow" or "on" the class's documents may come from the member index (docs/enterprise-h1-4-index-reads.md);
+// off (the default) runs the full read above, unchanged. The predicates below are applied to whatever documents are read, as before.
+const memberIndexReads=require("../lib/member-index-reads");
 // Phase 17C — a teacher-ended attempt records the official coding grading intent in the same CAS and dispatches after it.
 const {planCodingGrading,dispatchPlannedGrading,autoGradingPending,codingGradingStatus,teacherCodingSummary}=require("../lib/coding/official-grading");
 // Phase 17D-A — a server-derived AGGREGATE coding grading status per attempt ({pending,retryable,stale} counts, only while something
@@ -102,7 +105,7 @@ async function handler(request,deps={},obs=null){
    }
    // Roadmap #24: the gradebook population is CLASS MEMBERSHIP (canonical predicate) — a login-disabled
    // (active:false, non-archived) student keeps their row, results and pending-review visibility.
-   const allUsers=scopedStudent?null:await ls(c,UP);
+   const allUsers=scopedStudent?null:memberIndexReads.isOff(deps)?await ls(c,UP):await memberIndexReads.classUserDocs(c,{read:memberIndexReads.READS.GRADEBOOK,classIds:[String(a.classId||"")],populations:["membership","movedOut"],fullScan:()=>ls(c,UP),deps,obs});
    const users=scopedStudent?[scopedStudent]:allUsers.filter(x=>isStudentInClass(x,a.classId)),out=[];
    let submitted=0,pending=0,finalizedCount=0,notSubmitted=0,active=0,sum=0,highest=null,lowest=null;const codingSummary={pending:0,retryable:0,stale:0},codingEvidenceTotals={open:0,delayed:0,superseded:0},nowMs=Date.now();
    // Roadmap #27: fetch every member's submission with bounded concurrency (aligned with `users`), then aggregate in order.
@@ -145,7 +148,7 @@ async function handler(request,deps={},obs=null){
    if(normalizeAssignmentStatus(a)!=="published")return {status:409,jsonBody:{ok:false,error:"لا يمكن تذكير الطلاب إلا بواجب منشور."}};
    if(b.studentIds!==undefined&&(!Array.isArray(b.studentIds)||b.studentIds.some(x=>!SAFE_ID.test(String(x)))))return {status:400,jsonBody:{ok:false,error:"studentIds غير صالحة."}};
    const wanted=Array.isArray(b.studentIds)?new Set(b.studentIds.map(String)):null;
-   const users=(await ls(c,UP)).filter(x=>isStudentInClass(x,a.classId)&&(!wanted||wanted.has(String(x.userId))));
+   const users=(memberIndexReads.isOff(deps)?await ls(c,UP):await memberIndexReads.classUserDocs(c,{read:memberIndexReads.READS.REMIND,classIds:[String(a.classId||"")],populations:["membership"],fullScan:()=>ls(c,UP),deps,obs})).filter(x=>isStudentInClass(x,a.classId)&&(!wanted||wanted.has(String(x.userId))));
    const subs=await mapConcurrent(users,getReadConcurrency(),u=>dl(c,SP+id+"/"+u.userId+".json"));
    const nowMs=Date.now(),day=new Date(nowMs).toISOString().slice(0,10);
    let reminded=0,alreadyToday=0,notNeeded=0,failed=0;

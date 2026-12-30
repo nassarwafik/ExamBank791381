@@ -1,8 +1,11 @@
 // Phase H1-3 (docs/enterprise-h1-3-membership-index.md §6) — the owner's tool for the per-class member index and the per-teacher class
 // index (api/src/lib/member-index.js). Owner session only; every POST needs a recent second-factor check (step-up):
 //
-//   GET  /api/owner-member-index           → { ok, maintenance, setting, lastRepair, settled, recheckNotBefore, quarantined }
+//   GET  /api/owner-member-index           → { ok, maintenance, setting, lastRepair, settled, recheckNotBefore, quarantined, reads }
 //                                            read only; `settled`: the last repair was complete and no re-check is owed (H1-4 needs it)
+//                                            H1-4 `reads`: the MEMBER_INDEX_READS mode, whether the teacher reads may trust the index now
+//                                            (and the reason when not), the last recorded unmaintained write, this instance's counters and
+//                                            the stored shadow / fallback signal (counts and hashed keys only) — still read only
 //   POST /api/owner-member-index/verify    → { ok, report }     the index against the full scan (every population); writes nothing
 //   POST /api/owner-member-index/repair  { apply?, confirm?, reason? } → { ok, report }
 //        a DRY RUN unless `apply` is exactly true AND `confirm` is "REPAIR_MEMBER_INDEX" AND a reason is given; applying is refused while
@@ -10,13 +13,15 @@
 //        is RECORDED BEFORE it runs (P10-L, recordOwnerChange): a record that cannot be written is answered 503 AUDIT_UNAVAILABLE and
 //        the repair never starts; a repair that fails after its record gets a «not applied» mark with the same operation id.
 //
-// No read of the platform uses the index in this phase (H1-4 wires the reads). Nothing here runs by itself, and nothing here deletes
-// a source document: the repair writes only under platform/member-index/.
+// H1-4 wires the seven teacher reads (api/src/lib/member-index-reads.js); switching MEMBER_INDEX_READS is the owner's action on the server
+// setting, never a request. Nothing here runs by itself, and nothing here deletes a source document: the repair writes only under
+// platform/member-index/.
 const { app } = require("@azure/functions");
 const { withObservability } = require("../lib/observability");
 const { recordOwnerAuditEventStrict, recordOwnerChange } = require("../lib/audit-log");
 const { requireOwnerSession, stepUpDenial, NO_STORE } = require("../lib/identity/owner-session");
 const memberIndex = require("../lib/member-index");
+const memberIndexReads = require("../lib/member-index-reads");
 
 const CONFIRM = "REPAIR_MEMBER_INDEX";
 const MIN_REASON = 5, MAX_REASON = 500;
@@ -34,13 +39,14 @@ async function handler(request, deps = {}, obs = null) {
   if (!auth.ok) return auth.response;
   const { owner, session, container } = auth;
   const actor = "owner:" + owner.accountId;
-  const libDeps = deps.memberIndex ? { memberIndex: deps.memberIndex } : {};
+  const libDeps = { ...(deps.memberIndex ? { memberIndex: deps.memberIndex } : {}), ...(deps.memberIndexReads ? { memberIndexReads: deps.memberIndexReads } : {}) };
 
   try {
     if (method === "GET" && !action) {
       const { state } = await memberIndex.readState(container);
       const last = state.lastRepair || null;
-      return reply(200, { ok: true, maintenance: memberIndex.isMaintenanceEnabled(libDeps), setting: memberIndex.MAINTENANCE_SETTING, lastRepair: last, settled: !!last && last.settled === true, recheckNotBefore: last && Number(last.recheckNotBefore) > 0 ? new Date(last.recheckNotBefore).toISOString() : null, quarantined: Object.keys(state.quarantine || {}).sort() });
+      const reads = await memberIndexReads.readsStatus(container, libDeps, state);
+      return reply(200, { ok: true, maintenance: memberIndex.isMaintenanceEnabled(libDeps), setting: memberIndex.MAINTENANCE_SETTING, lastRepair: last, settled: !!last && last.settled === true, recheckNotBefore: last && Number(last.recheckNotBefore) > 0 ? new Date(last.recheckNotBefore).toISOString() : null, quarantined: Object.keys(state.quarantine || {}).sort(), reads });
     }
     if (method !== "POST" || !["verify", "repair"].includes(action)) return reply(404, { ok: false, code: "NOT_FOUND", error: "غير موجود." });
     const denial = stepUpDenial(session, nowMs);

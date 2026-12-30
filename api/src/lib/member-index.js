@@ -36,6 +36,14 @@
 //
 // FAIL CLOSED: maintenance off, a malformed entry, a storage error or a lost race never means «fewer members»; it means a failed write
 // (nothing committed), an extra pointer, or — for the reader of H1-4 — falling back to the full scan.
+//
+// Phase H1-4 (docs/enterprise-h1-4-index-reads.md) — the teacher reads use the index only through api/src/lib/member-index-reads.js,
+// and only while the server setting MEMBER_INDEX_READS is exactly "shadow" or "on". Two additions here serve that reader:
+//   - every repair records `scanStartedAt` in `lastRepair` (the reader trusts only a settled repair whose scan began late enough);
+//   - while MEMBER_INDEX_READS is "shadow" or "on", a writer that cannot maintain the index (maintenance off, or a key the index never
+//     holds) first RECORDS that an unmaintained write happens (`unmaintained.lastAt` in the state document); a failure to record fails
+//     the write. The reader then distrusts the index until a settled repair whose scan began after that mark. With MEMBER_INDEX_READS
+//     off (the default) the writers are exactly as in H1-3.
 const crypto = require("node:crypto");
 const storage = require("./platform-storage");
 const { sharedClassEntries, isStudentInClass, isStudentSharedIn } = require("./class-membership");
@@ -48,6 +56,8 @@ const TEACHER_ENTRY_PREFIX = "platform/member-index/teachers/";
 const STATE_NAME = "platform/member-index/state.json";
 /** The server setting that turns maintenance on. Anything but exactly "on" (absent included) is OFF. */
 const MAINTENANCE_SETTING = "MEMBER_INDEX_MAINTENANCE";
+/** H1-4 — the server setting of the teacher reads: exactly "shadow" or "on"; anything else (absent included) is "off". */
+const READS_SETTING = "MEMBER_INDEX_READS";
 const CLASS_POPULATION = "class-references-v1";
 const TEACHER_POPULATION = "class-owner-v1";
 const ENTRY_SCHEMA_VERSION = 1;
@@ -58,6 +68,14 @@ const PENDING_TTL_MS = 15 * 60 * 1000;
 const WRITER_DEADLINE_MS = 2 * 60 * 1000;
 /** A malformed entry is replaced only by a repair whose scan began this long after the entry was first seen malformed. */
 const QUARANTINE_MS = WRITER_DEADLINE_MS + 60 * 1000;
+/** H1-4 — one process records an unmaintained write at most this often (the record says «at or after this time»). */
+const UNMAINTAINED_MARK_THROTTLE_MS = 30 * 1000;
+/**
+ * H1-4 — the reader trusts a settled repair only when its scan began at least this long after the last recorded unmaintained write.
+ * An unmaintained write never starts a commit later than WRITER_DEADLINE_MS after the record that covers it (its guard), and H1-3
+ * already bounds one commit's flight by QUARANTINE_MS - WRITER_DEADLINE_MS; the throttle interval is added as slack for clock skew.
+ */
+const UNMAINTAINED_MARGIN_MS = UNMAINTAINED_MARK_THROTTLE_MS + QUARANTINE_MS;
 const SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
 const TEACHER_ID = /^[A-Za-z0-9][A-Za-z0-9._@-]{0,127}$/;
 const UNOWNED_KEY = "@unowned";
@@ -72,6 +90,8 @@ const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const sortedUnique = list => [...new Set(list)].sort(cmp);
 const isCanonicalId = v => typeof v === "string" && SAFE_ID.test(v);
 const isTeacherKey = v => v === UNOWNED_KEY || (typeof v === "string" && TEACHER_ID.test(v));
+/** H1-4 — a teacher ACCOUNT key (never the reserved «@unowned»): the only tenant whose classes the teacher index can name. */
+const isTeacherAccountKey = v => typeof v === "string" && TEACHER_ID.test(v);
 
 // ------------------------------------------------------------------------------------------------------------------ the switch
 /**
@@ -84,6 +104,59 @@ function isMaintenanceEnabled(deps = {}, env = process.env) {
   return !!env && env[MAINTENANCE_SETTING] === "on";
 }
 const nowOf = deps => (deps && isPlainObject(deps.memberIndex) && typeof deps.memberIndex.now === "function" ? deps.memberIndex.now() : Date.now());
+
+/**
+ * H1-4 — the mode of the teacher reads: "on" or "shadow" for exactly those values of MEMBER_INDEX_READS, "off" for anything else
+ * (absent, "", "ON", " on", "true" …). Tests may pass deps.memberIndexReads.mode (a string, parsed the same way); no request can.
+ */
+function readsModeOf(deps = {}, env = process.env) {
+  const own = deps && isPlainObject(deps.memberIndexReads) ? deps.memberIndexReads : null;
+  const raw = own && typeof own.mode === "string" ? own.mode : (env ? env[READS_SETTING] : undefined);
+  return raw === "on" ? "on" : raw === "shadow" ? "shadow" : "off";
+}
+
+// One record per process per throttle interval (keyed by the storage location when the client names one, else by the client object).
+const MARKED_BY_URL = new Map();
+const MARKED_BY_CLIENT = new WeakMap();
+const markKey = container => (container && typeof container.url === "string" && container.url ? container.url : null);
+function lastMarkOf(container) {
+  const url = markKey(container);
+  if (url) return MARKED_BY_URL.get(url);
+  return container && typeof container === "object" ? MARKED_BY_CLIENT.get(container) : undefined;
+}
+function rememberMark(container, at) {
+  const url = markKey(container);
+  if (url) MARKED_BY_URL.set(url, at);
+  else if (container && typeof container === "object") MARKED_BY_CLIENT.set(container, at);
+}
+/**
+ * H1-4 — records, in the state document, that an UNMAINTAINED write happens now (or that a reader saw maintenance off): `unmaintained`
+ * = { lastAt } (the latest such time; never moved back). Called only while the reads are "shadow" or "on". THROWS when it cannot record
+ * (the caller then fails before its own write: fail closed). At most once per UNMAINTAINED_MARK_THROTTLE_MS per process.
+ */
+async function recordUnmaintained(container, deps = {}) {
+  const at = nowOf(deps);
+  const last = lastMarkOf(container);
+  if (Number.isFinite(last) && at >= last && at - last < UNMAINTAINED_MARK_THROTTLE_MS) return { recorded: false, coveredAt: last };
+  await mutateState(container, s => {
+    const prev = isPlainObject(s.unmaintained) && Number.isFinite(s.unmaintained.lastAt) ? s.unmaintained.lastAt : -Infinity;
+    s.unmaintained = { lastAt: Math.max(prev, at) };
+    return s;
+  });
+  rememberMark(container, at);
+  return { recorded: true, coveredAt: at };
+}
+/**
+ * A writer that cannot maintain the index: nothing at all while the reads are off (H1-3 unchanged: exactly the caller's call); otherwise
+ * the strict record first, and a GUARD the write calls right before each commit attempt: it refuses once WRITER_DEADLINE_MS passed since
+ * the record that covers this write, so every unmaintained commit lands within QUARANTINE_MS of a recorded time (the margin's bound).
+ * → null (reads off) or the guard.
+ */
+async function beforeUnmaintainedWrite(container, deps) {
+  if (readsModeOf(deps) === "off") return null;
+  const { coveredAt } = await recordUnmaintained(container, deps);
+  return () => { if (nowOf(deps) - coveredAt >= WRITER_DEADLINE_MS) throw new MemberIndexError("INDEX_WRITER_DEADLINE", "an unmaintained write passed its deadline before the commit; nothing was written"); };
+}
 const tokenOf = deps => (deps && isPlainObject(deps.memberIndex) && typeof deps.memberIndex.token === "function" ? deps.memberIndex.token() : crypto.randomUUID());
 
 // ------------------------------------------------------------------------------------------------------------------ populations
@@ -259,7 +332,10 @@ async function maintainedMutate(spec, container, key, mutateFn, opts = {}) {
   const name = sourceName(spec, key);
   const deps = opts.deps || {};
   const plain = opts.mutate || storage.mutateJsonWithRetry;
-  if (!isMaintenanceEnabled(deps) || !spec.isSourceKey(key)) return plain(container, name, mutateFn);
+  if (!isMaintenanceEnabled(deps) || !spec.isSourceKey(key)) {
+    const guard = await beforeUnmaintainedWrite(container, deps);
+    return guard ? plain(container, name, current => { guard(); return mutateFn(current); }) : plain(container, name, mutateFn);
+  }
   const tokens = [];
   let committed = null;
   try {
@@ -291,7 +367,7 @@ async function maintainedMutate(spec, container, key, mutateFn, opts = {}) {
  */
 async function maintainedCreate(spec, container, key, doc, write, opts = {}) {
   const deps = opts.deps || {};
-  if (!isMaintenanceEnabled(deps) || !spec.isSourceKey(key)) return write();
+  if (!isMaintenanceEnabled(deps) || !spec.isSourceKey(key)) { const guard = await beforeUnmaintainedWrite(container, deps); if (guard) guard(); return write(); }
   const tokens = [];
   let written = false;
   try {
@@ -308,6 +384,7 @@ async function maintainedCreate(spec, container, key, doc, write, opts = {}) {
 /** A DELETE of a source document (`remove()` is the caller's own delete) with index maintenance. Maintenance OFF → exactly `remove()`. */
 async function maintainedDelete(spec, container, key, remove, opts = {}) {
   const deps = opts.deps || {};
+  // H1-4: an unmaintained DELETE needs no record — a deleted document can leave only an extra id (a false positive), never a missing one
   if (!isMaintenanceEnabled(deps) || !spec.isSourceKey(key)) return remove();
   let before = [];
   try { before = spec.refs(await storage.downloadJsonOrNull(container, sourceName(spec, key))); } catch { before = []; }   // only cleanliness depends on it
@@ -329,7 +406,7 @@ const deleteClass = (container, classId, remove, opts) => maintainedDelete(SPECS
  */
 async function maintainedConditionalWrite(spec, container, key, before, next, write, opts = {}) {
   const deps = opts.deps || {};
-  if (!isMaintenanceEnabled(deps) || !spec.isSourceKey(key)) return write();
+  if (!isMaintenanceEnabled(deps) || !spec.isSourceKey(key)) { const guard = await beforeUnmaintainedWrite(container, deps); if (guard) guard(); return write(); }
   const tokens = [];
   let written = false;
   const was = spec.refs(before), will = spec.refs(next);
@@ -414,6 +491,7 @@ function desiredFrom(scan) {
   const want = { classMembers: new Map(), teacherClasses: new Map() };
   const add = (map, key, id) => { if (!map.has(key)) map.set(key, new Set()); if (id !== undefined) map.get(key).add(id); };
   const issues = [];
+  add(want.teacherClasses, UNOWNED_KEY);                             // H1-4: «@unowned» always has an entry, empty when no class lacks an owner
   for (const rec of scan.users) {
     if (!rec.doc) { issues.push({ kind: "unreadableUser", name: rec.name }); continue; }
     if (rec.doc.userId !== rec.id || !isCanonicalId(rec.id)) { if (rec.doc.role === "student") issues.push({ kind: "userIdentity", name: rec.name }); continue; }
@@ -422,7 +500,7 @@ function desiredFrom(scan) {
   for (const rec of scan.classes) {
     if (!rec.doc) { issues.push({ kind: "unreadableClass", name: rec.name }); continue; }
     if (rec.doc.classId !== rec.id || !isCanonicalId(rec.id)) { issues.push({ kind: "classIdentity", name: rec.name }); continue; }
-    add(want.classMembers, rec.id);                                  // (a class with no member: no entry is needed; kept for counts)
+    add(want.classMembers, rec.id);                                  // a class with no member: an EMPTY entry (H1-4: a missing one is a fallback)
     const key = ownerKeyOf(rec.doc);
     if (key) add(want.teacherClasses, key, rec.id); else issues.push({ kind: "nonCanonicalOwner", name: rec.name });
   }
@@ -482,7 +560,7 @@ async function repairMemberIndex(container, { apply = false, deps = {} } = {}) {
   for (const spec of [SPECS.user, SPECS.class]) {
     const wanted = want[spec.name];
     const stored = new Map(candidate[spec.name].map(e => [e.key, e]));
-    const counts = { keys: 0, entries: stored.size, missingIds: 0, added: 0, extraIds: 0, removed: 0, kept: 0, deferred: 0, malformed: 0, prunedTokens: 0 };
+    const counts = { keys: 0, entries: stored.size, missingIds: 0, added: 0, extraIds: 0, removed: 0, kept: 0, deferred: 0, malformed: 0, prunedTokens: 0, created: 0 };
     const keys = sortedUnique([...wanted.keys(), ...stored.keys()]);
     for (const key of keys) {
       counts.keys++;
@@ -512,7 +590,10 @@ async function repairMemberIndex(container, { apply = false, deps = {} } = {}) {
       counts.missingIds += missing.length;
       counts.extraIds += extra.length;
       if (!live) continue;
-      if (missing.length || expired) {
+      // H1-4: a wanted key with NO entry gets one, empty if need be — the reads treat a missing entry as unknown (a fallback), never as empty
+      const create = !cur.exists && wanted.has(key);
+      if (create) counts.created++;
+      if (missing.length || expired || create) {
         await casEntry(container, spec, key, now => ({ ids: [...now.ids, ...missing], pending: livePending(now.pending, nowOf(deps)) }));
         counts.added += missing.length;
         counts.prunedTokens += expired;
@@ -535,7 +616,8 @@ async function repairMemberIndex(container, { apply = false, deps = {} } = {}) {
       // a re-check owed by an earlier repair stays owed until a repair whose scan began at or after its time (Review Fix 1, L4)
       const owed = s.lastRepair && Number.isFinite(s.lastRepair.recheckNotBefore) && s.lastRepair.recheckNotBefore > scanStartedAt ? s.lastRepair.recheckNotBefore : 0;
       const recheckNotBefore = Math.max(report.recheckAfterMs ? at + report.recheckAfterMs : 0, owed);
-      s.lastRepair = { at, complete, users: scan.users.length, classes: scan.classes.length, recheckAfterMs: report.recheckAfterMs, recheckNotBefore, settled: complete && recheckNotBefore === 0 };
+      // H1-4: scanStartedAt — the reader trusts a settled repair only when its scan began after the last unmaintained write (+ margin)
+      s.lastRepair = { at, scanStartedAt, complete, users: scan.users.length, classes: scan.classes.length, recheckAfterMs: report.recheckAfterMs, recheckNotBefore, settled: complete && recheckNotBefore === 0 };
       return s;
     });
   }
@@ -563,6 +645,7 @@ module.exports = {
   USER_PREFIX, CLASS_PREFIX, MEMBER_INDEX_PREFIX, CLASS_ENTRY_PREFIX, TEACHER_ENTRY_PREFIX, STATE_NAME, MAINTENANCE_SETTING,
   CLASS_POPULATION, TEACHER_POPULATION, PENDING_TTL_MS, WRITER_DEADLINE_MS, QUARANTINE_MS, UNOWNED_KEY, MAX_ATTEMPTS, SPECS,
   MemberIndexError, isMaintenanceEnabled, classReferences, ownerKeyOf, INDEX_POPULATION, READ_POPULATIONS,
+  READS_SETTING, UNMAINTAINED_MARK_THROTTLE_MS, UNMAINTAINED_MARGIN_MS, readsModeOf, recordUnmaintained, isCanonicalId, isTeacherAccountKey, parseState,
   classEntryName, teacherEntryName, parseEntry, entryDoc, strictAdd, clearToken, verifiedRemove,
   mutateUser, createUser, deleteUser, mutateClass, createClass, deleteClass, writeClassConditional, writeUserConditional,
   listAllNames, scanSources, loadCandidate, desiredFrom, readState, repairMemberIndex, verifyMemberIndex

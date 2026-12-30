@@ -35,10 +35,19 @@ async function freshWorld(users = 500, seed = 31) {
   await adapter.rebuild(plainContainer(memory));
   return { world, memory, clock, adapter };
 }
-/** A copy of a store with FRESH ETags (never two blobs' histories sharing an ETag), for one scenario of a family. */
+/**
+ * A copy of a store with FRESH ETags (never two blobs' histories sharing an ETag), for one scenario of a family. The source's documents
+ * are read once per source state (its change counter) and written into each copy as new JSON, exactly as before.
+ */
+const cloneSources = new WeakMap();
 function cloneMemory(memory) {
+  let src = cloneSources.get(memory);
+  if (!src || src.version !== memory.store.version) {
+    src = { version: memory.store.version, docs: [...memory.store].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([name, entry]) => [name, JSON.parse(entry.content.toString("utf8"))]) };
+    cloneSources.set(memory, src);
+  }
   const copy = createMemoryContainer();
-  for (const [name, entry] of [...memory.store].sort((a, b) => (a[0] < b[0] ? -1 : 1))) copy.setJson(name, JSON.parse(entry.content.toString("utf8")));
+  for (const [name, doc] of src.docs) copy.setJson(name, doc);
   return copy;
 }
 const check = (memory, adapter, options = POP) => createChecker(memory, adapter, options)();
@@ -633,6 +642,29 @@ function counting(memory) {
   };
   return { n, container, reset: () => { for (const k of Object.keys(n)) n[k] = 0; } };
 }
+
+// Hotfix H1-3 test cost — the oracle's memo (scenario-runner.js createChecker) changes no answer for the REAL index either: repairs
+// among four writers, a damaged entry and a writer facing it, with the memo off, on, and in "verify" mode (every check computed from
+// scratch AND compared with what the memo would have answered).
+describe("H1-3 E — the oracle's memo changes no answer (hotfix H1-3 test cost)", () => {
+  it("repairs among writers and a damaged entry: off, on and verify give the same answers after every step", async () => {
+    const run = async checkerMemo => {
+      const { world, memory, clock, adapter } = await freshWorld(150, 83);
+      const history = generateH13History(world, { seed: 83, steps: 30 });
+      const ops = [];
+      history.forEach((op, i) => { ops.push(op); if (i % 14 === 5) ops.push({ id: op.id + "rep", type: "repair" }); });
+      ops.splice(12, 0, { id: "op-damage", type: "corrupt", name: MI.classEntryName(pickMember(memory).classId) });
+      return runScenario({ name: "memo-" + checkerMemo, memory, adapter, ops, truthOptions: POP, clock, schedule: { kind: "seeded", seed: 83, concurrency: 4 }, checkerMemo });
+    };
+    const answers = r => ({ steps: r.steps, final: r.final, firstViolation: r.firstViolation, outcomes: r.outcomes, summary: r.summary });
+    const off = await run(false), on = await run(true), verify = await run("verify");
+    expect(off.firstViolation).not.toBeNull();
+    expect(answers(on)).toEqual(answers(off));
+    expect(answers(verify)).toEqual(answers(off));
+    expect(on.checks.calls).toBe(off.summary.steps + 1);
+    for (const kind of ["unchangedStore", "sameTruth", "sameVerdict"]) expect({ kind, used: verify.checks[kind] > 0 }).toEqual({ kind, used: true });
+  });
+});
 
 describe("H1-3 D — the performance note (counted, not timed): blob reads of a lookup, writes per membership change", () => {
   it("one class's members: the index lookup reads 1 entry + its members; the full scan lists and reads every user document", async () => {
