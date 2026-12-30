@@ -365,7 +365,7 @@ const CALLOUT_LABELS: Record<CalloutKind, string> = {
 
 /** Generic labelled/feature list. `cards` → a responsive grid (collapses on mobile); `checklist` → checked rows;
  *  `plain` → a simple list. Semantic <ul>/<li>; term is a real <strong>; text is safe spans, never raw HTML. */
-function ListView({ block }: { block: ListBlock }) {
+function ListView({ block, bookPages }: { block: ListBlock; bookPages?: ActivityRenderContext["bookPages"] }) {
   const variant = block.variant ?? "cards";
   // An "ordered" list is a real <ol> (numbered procedure); every other variant is a semantic <ul>.
   const ListTag = variant === "ordered" ? "ol" : "ul";
@@ -380,6 +380,7 @@ function ListView({ block }: { block: ListBlock }) {
               {it.term && <span className="learning-reader-list-term">{it.term}</span>}
               <span className="learning-reader-list-text" dir={block.dir}><RichTextRenderer spans={it.text} /></span>
               {it.note && <span className="learning-reader-list-note">{it.note}</span>}
+              {it.pageId && bookPages?.title(it.pageId) && <button type="button" className="learning-reader-practice-reviewlink" aria-label={"افتح الصفحة: " + bookPages.title(it.pageId)} onClick={() => bookPages.open(it.pageId!)}>افتح الصفحة</button>}
             </div>
           </li>
         ))}
@@ -472,7 +473,7 @@ function renderBlock(block: ContentBlock, ctx: ActivityRenderContext): ReactNode
           </div>
         );
     case "list":
-      return <ListView block={block} />;
+      return <ListView block={block} bookPages={ctx.bookPages} />;
     case "unit-opener":
       return <UnitOpenerView block={block} />;
     case "practice": {
