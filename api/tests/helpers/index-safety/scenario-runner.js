@@ -9,9 +9,15 @@
 //     several operations interleave in an order the schedule chooses — sequential, round robin, a seeded random order, or explicit
 //     phases that force one race;
 //   • a FAULT PLAN injects storage failures at chosen calls: a failed write, read or listing step (503), a lost response (the write is
-//     stored but the caller sees a time-out), an ETag conflict (a concurrent writer touched the blob just before a conditional write)
-//     and, by matching every write after the k-th one of an operation, a partial batch. A lock and an unlock are gated but NEVER
-//     faulted (lease refusal, expiry and a crash that keeps a lease are H1-3's: design record §13);
+//     stored but the caller sees a time-out), an ETag conflict (a concurrent writer touched the blob just before a conditional write;
+//     on a blob that does not exist yet, a concurrent creator won the create-only race → 409 BlobAlreadyExists, as real storage
+//     answers) and, by matching every write after the k-th one of an operation, a partial batch. H1-3 (design record
+//     docs/enterprise-h1-3-membership-index.md §8) added: a lease REFUSED (409 LeaseAlreadyPresent, as real storage refuses a second
+//     lease at once), a lease EXPIRED (the lock is granted although another operation still holds it: two holders), and a CRASH — the
+//     operation stops for ever at that call, before it (`crash`) or after it landed (`crashAfter`), with no handler and no `finally`
+//     (a lock it holds stays held);
+//   • H1-3 also added a FAKE CLOCK (`clock`, advanced by an { type: "advanceClock", ms } event) for code that reads the time, and the
+//     external events `externalDelete` (an entry deleted from outside) and `externalWrite` (well-formed JSON of the wrong shape);
 //   • after EVERY step the comparator (api/src/lib/index-safety/membership-index-comparator.js) checks the candidate index against the
 //     ground truth of a full scan of the stored documents — the oracle reads the store directly, never through a gate or a fault.
 //
@@ -35,7 +41,10 @@ async function settle(rounds = 3) { for (let i = 0; i < rounds; i++) await new P
  * A fault plan. Each spec: { type, kind: "read" | "write" | "delete" | "list", prefix?, op?, nth? (1-based, among the calls it matches),
  * times? (default 1; Infinity = every later match), rate? (a seeded probability instead of nth) }.
  * Types: "fail" (503 before the call), "lostResponse" (the call happens, then a 500 time-out), "etagConflict" (a conditional write
- * meets a blob a concurrent writer has just touched → 412 from the store itself). A listing step is named "list:<prefix>".
+ * meets a blob a concurrent writer has just touched → 412 from the store itself; 409 BlobAlreadyExists when the blob did not exist).
+ * A listing step is named "list:<prefix>". H1-3: "crash" / "crashAfter" (the operation stops for ever before / after the call),
+ * "leaseRefused" / "leaseExpired" (kind "lock" only: a 409, or a lease granted while another operation holds it) and "slow:<ms>"
+ * (the scenario's clock advances by ms during the call).
  */
 function createFaultPlan(specs = [], seed = 1) {
   const rng = createRng(seed);
@@ -46,6 +55,7 @@ function createFaultPlan(specs = [], seed = 1) {
     take(opId, desc) {
       for (const s of state) {
         const { spec } = s;
+        if (desc.kind === "lock" && spec.kind !== "lock") continue;      // only a spec that names the lock sees it (H1-3)
         if (spec.kind && spec.kind !== desc.kind) continue;
         if (spec.prefix && !String(desc.name).startsWith(spec.prefix)) continue;
         if (spec.op && spec.op !== opId) continue;
@@ -63,13 +73,20 @@ function createFaultPlan(specs = [], seed = 1) {
   };
 }
 
-async function performWithFault(type, desc, perform, memory) {
+const NEVER = () => new Promise(() => {});
+
+async function performWithFault(type, desc, perform, memory, onCrash, clock) {
   if (!type) return perform();
+  if (type.startsWith("slow:")) { if (!clock) throw new Error("a slow call needs the scenario's clock"); clock.advance(Number(type.slice(5))); return perform(); }
   if (type === "fail") throw storageError(503, "ServerBusy");
   if (type === "lostResponse") { await perform(); throw storageError(500, "OperationTimedOut"); }
+  if (type === "crash") { onCrash(); return NEVER(); }                       // stops before the call: nothing after it ever runs
+  if (type === "crashAfter") { await perform(); onCrash(); return NEVER(); }  // the call landed, then the operation stopped
+  if (type === "leaseRefused") throw storageError(409, "LeaseAlreadyPresent");
+  if (type === "leaseExpired") return undefined;                              // granted without waiting for the current holder
   if (type === "etagConflict") {
     const entry = memory.store.get(desc.name);
-    if (!entry) throw storageError(412, "ConditionNotMet");
+    if (!entry) throw storageError(409, "BlobAlreadyExists");                // a concurrent creator won the create-only race
     memory.store.set(desc.name, { ...entry, etag: entry.etag + "-touched" });   // the same bytes under a new ETag: a concurrent write
     return perform();
   }
@@ -77,7 +94,7 @@ async function performWithFault(type, desc, perform, memory) {
 }
 
 /** The gate and the gated container: the same surface as the in-memory container, every call one scheduled step. */
-function createGatedStorage(memory, faults) {
+function createGatedStorage(memory, faults, { onCrash = () => {}, clock = null } = {}) {
   const als = new AsyncLocalStorage();
   const pending = [];
   const base = memory.container;
@@ -86,8 +103,11 @@ function createGatedStorage(memory, faults) {
     if (!ctx) return perform();                                   // outside an operation (a rebuild between scenarios): not gated
     const item = { opId: ctx.opId, desc, fault: null, release: null };
     await new Promise(resolve => { item.release = resolve; pending.push(item); });
-    item.fault = desc.kind === "lock" || desc.kind === "unlock" ? null : faults.take(ctx.opId, desc);
-    return performWithFault(item.fault, desc, perform, memory);
+    item.fault = desc.kind === "unlock" ? null : faults.take(ctx.opId, desc);
+    // lock faults are lease faults only; a storage fault type on a lock, or a lease fault elsewhere, is ignored
+    const leaseFault = item.fault === "leaseRefused" || item.fault === "leaseExpired";
+    if ((desc.kind === "lock") !== leaseFault && item.fault !== "crash") item.fault = null;
+    return performWithFault(item.fault, desc, perform, memory, () => onCrash(ctx.opId), clock);
   }
   const container = {
     getBlobClient(name) {
@@ -126,8 +146,11 @@ function createGatedStorage(memory, faults) {
   return { container, pending, runOp: (opId, fn) => als.run({ opId }, fn) };
 }
 
-/** The oracle: the full scan of the stored documents (parsed once per ETag) and the adapter's candidate, compared. */
-function createChecker(memory, adapter) {
+/**
+ * The oracle: the full scan of the stored documents (parsed once per ETag) and the adapter's candidate, compared. `truthOptions` are the
+ * comparator's options (H1-3 passes the population its index stores).
+ */
+function createChecker(memory, adapter, truthOptions) {
   const cache = new Map();
   function records(prefix) {
     const out = [];
@@ -145,7 +168,7 @@ function createChecker(memory, adapter) {
     }
     return out;
   }
-  return () => compareMembershipIndex(computeMembershipTruth({ users: records(USER_PREFIX), classes: records(CLASS_PREFIX) }), adapter.loadCandidate(memory));
+  return (options = truthOptions) => compareMembershipIndex(computeMembershipTruth({ users: records(USER_PREFIX), classes: records(CLASS_PREFIX) }, options), adapter.loadCandidate(memory));
 }
 
 /** The order in which pending calls are released. */
@@ -186,10 +209,11 @@ function createPicker(schedule, ops) {
  * "sequential" } (default), { kind: "roundRobin" }, { kind: "seeded", seed, concurrency }, { kind: "phases", phases }.
  * `expect`: "ok" (default) asserts nothing itself — the caller reads `everyStepOk`, `firstViolation`, `final`.
  */
-async function runScenario({ name, memory, adapter, ops, schedule = { kind: "sequential" }, faults = [], faultSeed = 1, maxSteps = 200000 }) {
+async function runScenario({ name, memory, adapter, ops, schedule = { kind: "sequential" }, faults = [], faultSeed = 1, maxSteps = 200000, truthOptions, clock = null }) {
   const plan = createFaultPlan(faults, faultSeed);
-  const gated = createGatedStorage(memory, plan);
-  const check = createChecker(memory, adapter);
+  const crashed = new Set();
+  const gated = createGatedStorage(memory, plan, { onCrash: opId => crashed.add(opId), clock });
+  const check = createChecker(memory, adapter, truthOptions);
   const picker = createPicker(schedule, ops);
   const capacity = schedule.kind === "sequential" ? 1 : schedule.kind === "seeded" ? (schedule.concurrency || 3) : Infinity;
   const queue = [...ops], live = new Set(), finished = new Set(), outcomes = {};
@@ -207,7 +231,7 @@ async function runScenario({ name, memory, adapter, ops, schedule = { kind: "seq
   };
   const start = op => {
     live.add(op.id);
-    gated.runOp(op.id, () => adapter.apply(gated.container, op)).then(
+    gated.runOp(op.id, () => adapter.apply(gated.container, op, { clock })).then(
       result => { outcomes[op.id] = { type: op.type, outcome: "applied", ...(result || {}) }; },
       error => { outcomes[op.id] = { type: op.type, outcome: "failed", error: String((error && (error.code || error.name)) || "Error") }; }
     ).finally(() => { live.delete(op.id); finished.add(op.id); });
@@ -223,6 +247,22 @@ async function runScenario({ name, memory, adapter, ops, schedule = { kind: "seq
         observe({ op: op.id, kind: "corrupt", name: op.name }, check());
         continue;
       }
+      if (op.type === "externalWrite" || op.type === "externalDelete") {
+        const entry = memory.store.get(op.name);
+        if (entry && op.type === "externalDelete") memory.store.delete(op.name);
+        if (entry && op.type === "externalWrite") memory.store.set(op.name, { ...entry, content: Buffer.from(JSON.stringify(op.value), "utf8"), etag: entry.etag + "-external" });
+        outcomes[op.id] = { type: op.type, outcome: entry ? "applied" : "failed" };
+        finished.add(op.id);
+        observe({ op: op.id, kind: op.type, name: op.name }, check());
+        continue;
+      }
+      if (op.type === "advanceClock") {
+        if (!clock) throw new Error("scenario " + name + ": advanceClock without a clock");
+        clock.advance(op.ms);
+        outcomes[op.id] = { type: op.type, outcome: "applied" };
+        finished.add(op.id);
+        continue;
+      }
       start(op);
     }
   };
@@ -230,7 +270,10 @@ async function runScenario({ name, memory, adapter, ops, schedule = { kind: "seq
   fill();
   await settle();
   let stalled = 0;
+  // a crashed operation is abandoned: it never finishes, and it holds whatever it held (nothing runs its handlers)
+  const reap = () => { for (const id of crashed) if (live.has(id)) { live.delete(id); finished.add(id); outcomes[id] = { type: (ops.find(o => o.id === id) || {}).type, outcome: "crashed" }; } };
   while (summary.steps < maxSteps) {
+    reap();
     if (!gated.pending.length) {
       if (!live.size && !queue.length) break;
       if (!live.size) { fill(); await settle(); continue; }
@@ -243,6 +286,7 @@ async function runScenario({ name, memory, adapter, ops, schedule = { kind: "seq
     gated.pending.splice(gated.pending.indexOf(item), 1);
     item.release();
     await settle();
+    reap();
     observe({ op: item.opId, kind: item.desc.kind, name: item.desc.name, fault: item.fault }, check());
     picker.after(item, finished);
     fill();
@@ -268,4 +312,10 @@ async function runScenario({ name, memory, adapter, ops, schedule = { kind: "seq
  */
 function plainContainer(memory) { return createGatedStorage(memory, createFaultPlan([])).container; }
 
-module.exports = { runScenario, createFaultPlan, createGatedStorage, createChecker, plainContainer, settle, storageError };
+/** A deterministic fake clock (H1-3): { now(), advance(ms) }. */
+function createClock(startMs = Date.UTC(2026, 0, 5, 8, 0, 0)) {
+  let t = startMs;
+  return { now: () => t, advance: ms => { t += Number(ms) || 0; return t; } };
+}
+
+module.exports = { runScenario, createFaultPlan, createGatedStorage, createChecker, plainContainer, settle, storageError, createClock };

@@ -45,6 +45,9 @@ const { withCredentialLock, CredentialLockBusyError } = require("../lib/student-
 // Roadmap #25 — classroom.studentIds is a denormalized, repairable roster INDEX (never authoritative). All
 // index writes go through lib/class-roster-index (CAS + retry, idempotent, sync status instead of failure).
 const { addToRosterIndex, removeFromRosterIndex, reconcileRosterIndex } = require("../lib/class-roster-index");
+// Phase H1-3 — the member index's maintenance at every write that can change the classes a student document references (create, move,
+// edit-form move, delete). OFF unless the server setting MEMBER_INDEX_MAINTENANCE is "on": each call is then exactly the plain write.
+const memberIndex = require("../lib/member-index");
 const { isStudentInClass, isStudentSharedIn, sharedClassIds, sharedClassEntries } = require("../lib/class-membership");
 // Tadris+ P11-A — one student account in more than one class (docs/enterprise-shared-enrollment-p11a.md).
 const { unenrollStudent, EnrollmentRefusal, pendingInSharedClasses, sharedPendingMessage } = require("../lib/shared-enrollment");
@@ -513,7 +516,7 @@ async function createStudentRecord(container, classroom, input, options = {}) {
     catch (e2) { if (isConcurrencyConflict(e2)) throw duplicateRace(); throw e2; }
   }
   try {
-    await uploadJson(container, USER_PREFIX + userId + ".json", student);
+    await memberIndex.createUser(container, userId, student, () => uploadJson(container, USER_PREFIX + userId + ".json", student));
   } catch (e) {
     // Compensation: never leave the auth document just created without its student (it would block the identity).
     // Conditional on our own ETag; a failure here is reclaimable later through reclaimOrphanAuth.
@@ -661,7 +664,7 @@ async function moveStudent(container, student, targetClassId, obs = null) {
   // best-effort. (Previously the old-class index was edited before the user write, which could leave a member
   // missing from its own class index if the user write failed.)
   try {
-    await mutateJsonWithRetry(container, USER_PREFIX + student.userId + ".json", current => {
+    await memberIndex.mutateUser(container, student.userId, current => {
       if (!current) throw new SkipMutation();
       // Phase S.1 — a concurrent move (checked or not) is never written over: the pending-grading check and the
       // old-class index removal below are only valid for the class this request read.
@@ -672,7 +675,7 @@ async function moveStudent(container, student, targetClassId, obs = null) {
       current.updatedAt = new Date().toISOString();
       current.classJoinedAt = current.updatedAt;   // Roster polish R5 (decision 4) — when the student entered this home class
       return current;
-    });
+    }, { mutate: mutateJsonWithRetry });
   } catch (e) {
     if (!(e instanceof SkipMutation)) throw e;
     return { synced: true };
@@ -701,7 +704,7 @@ async function deleteStudent(container, student, obs = null, { purgeBudget = PUR
   if (code) {
     await container.getBlobClient(AUTH_PREFIX + studentCodeHash(code) + ".json").deleteIfExists();
   }
-  await container.getBlobClient(USER_PREFIX + student.userId + ".json").deleteIfExists();
+  await memberIndex.deleteUser(container, student.userId, () => container.getBlobClient(USER_PREFIX + student.userId + ".json").deleteIfExists());
   // Secondary cleanup: the CURRENT referenced photo revision first, then every other blob under the student's photo
   // namespace (older revisions / orphans). Best-effort by design — never blocks the core delete.
   try {
@@ -1253,7 +1256,7 @@ async function updateStudentProfile(container, userId, student, body, { newClass
     }
 
     try {
-      await mutateJsonWithRetry(container, studentBlobName, c => {
+      await memberIndex.mutateUser(container, userId, c => {
         if (!c || c.role !== "student") throw new StudentActionError(404, "الطالب غير موجود.");
         if (String(c.classId || "") !== oldClassId) throw new StudentActionError(409, CONCURRENT_MOVE);
         if (profileStale(c, body)) throw new StudentActionError(409, STUDENT_STALE, "STUDENT_STALE");   // QA-7 (the committing version)

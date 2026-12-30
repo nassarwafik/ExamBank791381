@@ -154,6 +154,14 @@ export const INVENTORY = Object.freeze([
     "مستند التحكم بفهرس الواجبات المنشورة", { regenerate: "عند فقده يعود القرّاء إلى قراءة الواجبات نفسها" }),
   e("bank", "platform/assignment-index/summary-cache.json", "json", REGEN, "low", "cas", true, [L + "assignment-summary-cache.js"],
     "ذاكرة مؤقتة لقائمة الواجبات", { regenerate: "تُعاد كتابتها عند أول قراءة بعد التحقق من الوسم" }),
+  // Phase H1-3 (docs/enterprise-h1-3-membership-index.md) — written only while the owner's server setting MEMBER_INDEX_MAINTENANCE is
+  // "on" (off by default: production writes none of these until the owner turns it on), and by the owner's repair.
+  e("bank", "platform/member-index/classes/", "json", REGEN, "medium", "cas", true, [L + "member-index.js"],
+    "فهرس أعضاء كل صف: مؤشرات إلى مستندات الطلاب الذين يشير مستندهم إلى الصف", { regenerate: "يُعاد بناؤه من platform/users/ بإصلاح المالك (repairMemberIndex)، ولا يقرؤه أي مسار في H1-3" }),
+  e("bank", "platform/member-index/teachers/", "json", REGEN, "medium", "cas", true, [L + "member-index.js"],
+    "فهرس صفوف كل معلم: مؤشرات إلى مستندات الصفوف بمالكها المختوم", { regenerate: "يُعاد بناؤه من platform/classes/ بإصلاح المالك (repairMemberIndex)" }),
+  e("bank", "platform/member-index/state.json", "json", OPS, "low", "cas", true, [L + "member-index.js"],
+    "آخر إصلاح للفهرس وحجر المداخل التالفة (لا بيانات أكاديمية)"),
   // DR1 Review Fix 1: the questions index was "regenerable" here; no tool in the repository rebuilds it, some entry fields live only in
   // it, and the question ownership check falls back to it (api/src/functions/bank-questions.js ownershipOf). A source of truth until a
   // rebuild tool exists, so --ignore-regenerable never skips it.
@@ -213,6 +221,7 @@ export const PARENT_FOLDERS = Object.freeze([
   Object.freeze({ fragment: "platform/system/", reason: "مجلد مستندات النظام؛ كل مستند فيه مدخل باسمه الكامل" }),
   Object.freeze({ fragment: "platform/catalog/", reason: "مجلد المكتبة؛ مداخله exam-library-* وlibrary-submissions*" }),
   Object.freeze({ fragment: "platform/assignment-index/", reason: "مجلد فهارس الواجبات؛ مداخله classes/ وcontrol.json وsummary-cache.json" }),
+  Object.freeze({ fragment: "platform/member-index/", reason: "مجلد فهرس الأعضاء (H1-3)؛ مداخله classes/ وteachers/ وstate.json" }),
   Object.freeze({ fragment: "platform/bagrut/", reason: "مجلد «بجروتي+»؛ مداخله data/ وcohorts/ وhomerooms/ وretention.json" }),
   Object.freeze({ fragment: "platform/owner/", reason: "مجلد المالك؛ مداخله تحته بأسمائها" }),
   Object.freeze({ fragment: "platform/messages/", reason: "مجلد الرسائل؛ مداخله direct/ وannouncements/ وshared/ وread-state/ وsend-keys/ وpurge/" }),
