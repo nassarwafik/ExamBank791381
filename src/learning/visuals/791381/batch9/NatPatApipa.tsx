@@ -1,44 +1,45 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, End, Frame, Wire, Mid, Start, Tip } from "../../kit";
 
 /**
- * «NAT · PAT · APIPA — ثلاثة مفاهيم منفصلة» (Book 791381, PDF 258) — the summary keeps three distinct ideas apart:
- * NAT translates private IPs to a public one, PAT shares ONE public IP across many devices by port (NAT + Ports), and
- * APIPA is NOT a translation mode at all but a self-assigned 169.254.x.x address that signals a DHCP failure. The two
- * translation concepts sit under one heading and APIPA under a separate one, split by a divider, so APIPA is never
- * implied to be a NAT mode. Purely still (no motion). Book scope: exactly the three printed distinctions.
+ * «NAT · PAT · APIPA» (Book 791381, PDF 258) — three separate ideas, each as a small path from left to right. NAT: a
+ * private address leaves as a public one. PAT: several devices share ONE public address, told apart by Ports. APIPA,
+ * in a family of its own under the divider: DHCP failed, so the device gives itself 169.254.x.x — it is never a
+ * translation. Static.
  */
-export default function NatPatApipa({ ariaLabel, className }: LearningVisualProps) {
-  const panel = (x: number, w: number, key: string, title: string, lines: string[]) => (
-    <g data-concept={key}>
-      <rect className="eb-visual-zone" x={x} y="64" width={w} height="94" rx="8" />
-      <text className="eb-visual-node-label" x={x + w / 2} y="82" textAnchor="middle" dominantBaseline="central" fontSize="12" direction="ltr">{title}</text>
-      {lines.map((ln, i) => (
-        <text key={i} className="eb-visual-meta" x={x + w / 2} y={104 + i * 16} textAnchor="middle" dominantBaseline="central">{ln}</text>
-      ))}
-    </g>
-  );
+const chip = (x: number, y: number, w: number, label: string, cls: string, inverse = false) => (
+  <g>
+    <rect className={cls} x={x} y={y} width={w} height={28} rx={6} />
+    <Mid c={"node-label" + (inverse ? " is-inverse" : "")} x={x + w / 2} y={y + 14} s={12}>{label}</Mid>
+  </g>
+);
+const path = (key: string, y: number, idea: string, from: string, via: string, to: string, viaCls = "eb-visual-router", inverse = true) => (
+  <g data-concept={key}>
+    <Box c="seg" x={4} y={y} w={352} h={64} />
+    <Start x={14} y={y + 15} s={15}>{key}</Start>
+    <End c="caption-svg" x={346} y={y + 15}>{idea}</End>
+    {chip(12, y + 30, 104, from, "eb-visual-seg is-v4")}
+    {chip(140, y + 30, 74, via, viaCls, inverse)}
+    {chip(238, y + 30, 110, to, "eb-visual-seg is-v6")}
+    <Wire x1={116} y1={y + 44} x2={130} y2={y + 44} />
+    <Tip x={139} y={y + 44} />
+    <Wire x1={214} y1={y + 44} x2={228} y2={y + 44} />
+    <Tip x={237} y={y + 44} />
+  </g>
+);
+export default function NatPatApipa(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 214"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="22" textAnchor="middle">‏ثلاثة مفاهيم منفصلة</text>
-
-      {/* translation family: NAT + PAT */}
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 262">
       <g data-family="translation">
-        <text className="eb-visual-part-label" x="124" y="50" textAnchor="middle">تحويل للخروج إلى الإنترنت</text>
-        {panel(18, 100, "NAT", "NAT", ["تحويل العنوان", "الخاص إلى العام"])}
-        {panel(128, 104, "PAT", "PAT", ["عنوان عام واحد", "لعدة أجهزة", "بالمنافذ (Ports)"])}
+        <End x={352} y={10}>تحويل العنوان للخروج إلى الإنترنت</End>
+        {path("NAT", 22, "العنوان الخاص يصبح عامًّا", "عنوان خاص", "الراوتر", "عنوان عام")}
+        {path("PAT", 92, "‏عنوان عام واحد لعدة أجهزة (Ports)", "عدة أجهزة", "الراوتر", "عنوان واحد + منفذ")}
       </g>
-
-      {/* the divider that keeps APIPA a separate idea */}
-      <line className="eb-visual-divider" x1="244" y1="46" x2="244" y2="162" stroke="var(--eb-line-2)" strokeDasharray="4 4" />
-
-      {/* fallback family: APIPA is NOT a NAT mode */}
+      <Wire c="divider" x1={4} y1={168} x2={356} y2={168} style={{ stroke: "var(--eb-muted)" }} />
       <g data-family="fallback">
-        <text className="eb-visual-part-label" x="312" y="50" textAnchor="middle">ليس تحويلًا — فشل DHCP</text>
-        {panel(258, 104, "APIPA", "APIPA", ["الجهاز يعطي نفسه", "169.254.x.x", "عند فشل DHCP"])}
+        <End x={352} y={182}>ليس تحويلًا: علامة على مشكلة</End>
+        {path("APIPA", 194, "الجهاز يعطي نفسه عنوانًا", "✕ فشل DHCP", "الجهاز", "169.254.x.x", "eb-visual-node is-target", false)}
       </g>
-
-      <text className="eb-visual-caption-svg" x="190" y="190" textAnchor="middle">‏NAT/PAT للخروج بعنوان عام · APIPA إشارة إلى مشكلة في DHCP</text>
-    </svg>
+    </Frame>
   );
 }

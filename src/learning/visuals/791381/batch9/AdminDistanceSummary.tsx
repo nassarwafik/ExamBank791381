@@ -1,38 +1,30 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, End, Frame, Wire, Mid, Start, Tip } from "../../kit";
 
 /**
- * «المسافة الإدارية AD» (Book 791381, PDF 252) — the summary-level, AD-ONLY view: Administrative Distance is the trust
- * in the SOURCE of a route, and the smaller the number the higher the priority. The book's exact values, ordered from
- * most to least trusted: Connected 0, Static 1, EIGRP 90, OSPF 110, RIP 120. Purely a still summary (no motion). Book
- * scope: PDF252's AD values and the "smaller = more trusted" rule ONLY — NO metric formulas, NO Bandwidth, NO Delay
- * (that Metric-vs-AD content lives on PDF213, not here).
+ * «المسافة الإدارية AD» (Book 791381, PDF 252) — the trust in the SOURCE of a route, the smaller the more trusted.
+ * The book's exact values from the most to the least trusted: Connected 0, Static 1, EIGRP 90, OSPF 110, RIP 120,
+ * with an arrow that says the direction. Static. AD only — the comparison with the other measure lives on PDF 213.
  */
-const AD: [string, string][] = [
-  ["Connected", "0"],
-  ["Static", "1"],
-  ["EIGRP", "90"],
-  ["OSPF", "110"],
-  ["RIP", "120"],
-];
-const X = 40, W = 300, RH = 30;
-export default function AdminDistanceSummary({ ariaLabel, className }: LearningVisualProps) {
+const AD: [string, string][] = [["Connected", "0"], ["Static", "1"], ["EIGRP", "90"], ["OSPF", "110"], ["RIP", "120"]];
+export default function AdminDistanceSummary(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 240"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="20" textAnchor="middle">‏المسافة الإدارية AD — الأصغر أوثق</text>
-      <text className="eb-visual-part-label" x="190" y="40" textAnchor="middle">الثقة في مصدر المسار — كلّما قلّ الرقم زادت الأولوية</text>
-
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 190">
+      <Mid x={180} y={11}>الرقم الأصغر أوثق، فيختاره الراوتر أولًا</Mid>
       {AD.map(([name, ad], i) => {
-        const y = 52 + i * RH;
+        const y = 24 + i * 33;
         return (
           <g key={name} data-ad={ad}>
-            <rect className="eb-visual-zone" x={X} y={y} width={W} height="26" rx="5" />
-            <text className="eb-visual-node-label" x={X + 12} y={y + 13} dominantBaseline="central" textAnchor="start" fontSize="11" direction="ltr">{name}</text>
-            <text className="eb-visual-token is-octet" x={X + W - 14} y={y + 13} dominantBaseline="central" textAnchor="end" fontSize="13" direction="ltr">{ad}</text>
+            <Box c={"seg" + (i === 0 ? " is-v4" : "")} x={4} y={y} w={240} h={28} r={6} style={i === 0 ? { strokeWidth: 2.5 } : undefined} />
+            <Start x={16} y={y + 14} s={14}>{name}</Start>
+            <End c="token" x={232} y={y + 14} s={16}>{ad}</End>
           </g>
         );
       })}
-      <text className="eb-visual-caption-svg" x="190" y="224" textAnchor="middle">‏عند تعدّد المسارات لنفس الشبكة يفوز الأقل AD</text>
-    </svg>
+      <Mid x={304} y={38} f="success-tx">الأكثر ثقة</Mid>
+      <Wire x1={304} y1={54} x2={304} y2={142} />
+      <Tip x={304} y={152} deg={90} />
+      <Mid x={304} y={170} f="danger-tx">الأقل ثقة</Mid>
+    </Frame>
   );
 }

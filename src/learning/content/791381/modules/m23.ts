@@ -71,7 +71,7 @@ const m23: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 8): SVG visual enrichment appended after the book content.
-              id: "m23-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m23-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m23/port-security-concept", motion: true,
               source: src(180),
               title: "مخطط: مفهوم Port Security",
@@ -144,11 +144,11 @@ const m23: ContentModule = {
             },
             {
               // ENRICHMENT (Batch 6): SVG visual enrichment appended after the book content.
-              id: "m23-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m23-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m23/port-security-scenario", motion: false,
               source: src(181),
               title: "مخطط: سيناريو Port Security",
-              alt: "مخطط يبيّن منفذ سويتش يسمح للجهازين المصرّح بهما PC0 و PC1 بالعمل، ويرفض جهازًا غريبًا.",
+              alt: "مخطط يبيّن سويتشًا يتصل به جهازان مصرّح بهما PC0 و PC1، كلٌّ على منفذه، فيعملان، وجهازًا غريبًا يرفضه المنفذ.",
               caption: "‏المنفذ يقبل الأجهزة المسموح بها فقط.",
             },
             {
@@ -213,6 +213,10 @@ const m23: ContentModule = {
               ],
             },
             {
+              id: "m23-l02-p01-n01", type: "callout", origin: "teacher-enrichment", kind: "warning", title: "تنبيه",
+              spans: [T("سطور الصندوق وحدها لا تشغّل الحماية. يجب أن نكتب داخل المنفذ أيضًا الأمر "), L("switchport port-security"), T(" وحده، دون أي قيمة بعده. من دونه تُحفظ القيم لكن المنفذ يقبل أي جهاز. نكتبه بعد "), L("switchport mode access"), T("، ثم سطر العنوان وسطر المخالفة.")],
+            },
+            {
               id: "m23-l02-p01-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [L("violation shutdown"), T(" يعني إغلاق المنفذ تمامًا عند دخول جهاز غير مسموح.")],
             },
@@ -224,21 +228,22 @@ const m23: ContentModule = {
               id: "m23-l02-p01-sim", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "مثال موجّه: MAC ثابت على المنفذ f0/1",
-              description: "نفّذ سطور صندوق الكتاب بالترتيب. المحاكي يتحقّق من الوضع ومن الأمر ويعطيك تلميحين عند الحاجة. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
+              description: "نفّذ سطور صندوق الكتاب بالترتيب، ومعها سطر تفعيل الحماية. المحاكي يتحقّق من الوضع ومن الأمر ويعطيك تلميحين عند الحاجة. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "المثال الموجّه: ادخل إلى الإعداد العام، اختر المنفذ f0/1، اجعله Access، اسمح فقط للعنوان 00A0.1234.5678، ثم اجعل الإجراء عند المخالفة shutdown." },
+              fallback: { text: "المثال الموجّه: ادخل إلى الإعداد العام، اختر المنفذ f0/1، اجعله Access، فعّل الحماية بالأمر switchport port-security، اسمح فقط للعنوان 00A0.1234.5678، ثم اجعل الإجراء عند المخالفة shutdown." },
               config: EX({
                 kind: "guided",
                 device: "switch",
                 startMode: "global",
-                intro: "أنت في وضع الإعداد العام. نفّذ سطور صندوق الكتاب بالترتيب.",
+                intro: "أنت في وضع الإعداد العام. نفّذ سطور صندوق الكتاب بالترتيب، ومعها سطر تفعيل الحماية.",
                 steps: [
                   { id: "s1", instruction: "حدّد المنفذ f0/1", expect: { command: "interface", args: { interfaces: ["f0/1"] } }, success: "✓ أحسنت، أنت الآن داخل المنفذ f0/1", hints: ["السطر الأول في صندوق الكتاب.", "الأمر يبدأ بـ interface ويليه اسم المنفذ."] },
                   { id: "s2", instruction: "اجعل المنفذ Access", expect: { command: "switchport-mode", args: { mode: "access" } }, hints: ["السطر الثاني في صندوق الكتاب.", "الأمر يبدأ بـ switchport mode."] },
+                  { id: "s-enable", instruction: "فعّل الحماية على المنفذ (سطر لا يطبعه صندوق الكتاب)", expect: { command: "switchport-port-security" }, hints: ["اقرأ صندوق «تنبيه» فوق المثال.", "الأمر switchport port-security وحده، بلا قيمة بعده."] },
                   { id: "s3", instruction: "اسمح فقط للعنوان 00A0.1234.5678", expect: { command: "port-security-mac-address", args: { mac: MAC } }, hints: ["السطر الثالث في صندوق الكتاب.", "الأمر يبدأ بـ switchport port-security mac-address ويليه العنوان."] },
                   { id: "s4", instruction: "اجعل الإجراء عند المخالفة إغلاق المنفذ", expect: { command: "port-security-violation", args: { action: "shutdown" } }, hints: ["السطر الأخير في صندوق الكتاب.", "الأمر يبدأ بـ switchport port-security violation."] },
                 ],
-                completion: "✓ أحسنت، نفّذت أوامر MAC الثابت كما في الكتاب.",
+                completion: "✓ أحسنت، الحماية مفعّلة: المنفذ f0/1 يقبل العنوان المكتوب فقط ويُغلق عند المخالفة.",
               }),
             },
             {
@@ -363,27 +368,28 @@ const m23: ContentModule = {
             },
             {
               id: "m23-l02-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",
-              spans: [T("الرقم بعد "), L("maximum"), T(" هو عدد عناوين "), L("MAC"), T(" التي يقبلها المنفذ؛ الجهاز الرابع في مثال الكتاب يسبّب مخالفة فيُغلق المنفذ. المهمة أدناه تجمع أوامر الصفحات الثلاث على منفذ واحد.")],
+              spans: [T("الرقم بعد "), L("maximum"), T(" هو عدد عناوين "), L("MAC"), T(" التي يقبلها المنفذ؛ الجهاز الرابع في مثال الكتاب يسبّب مخالفة فيُغلق المنفذ. تعمل هذه الأوامر فقط بعد تفعيل الحماية بالأمر "), L("switchport port-security"), T(". المهمة أدناه تجمع على منفذ واحد: التفعيل، والتعلّم التلقائي ("), L("Sticky"), T(")، والحد الأقصى، والإجراء عند المخالفة.")],
             },
             {
               id: "m23-l02-p03-sim", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "مهمة إعداد: أمّن المنفذ f0/1 كاملًا",
-              description: "ابدأ من وضع المستخدم واجمع أوامر الصفحات الثلاث على المنفذ f0/1. تكتمل المهمة فقط عندما تصبح كل النقاط موجودة على السويتش. محاكاة تعليمية مبسّطة.",
+              description: "ابدأ من وضع المستخدم واضبط المنفذ f0/1: تفعيل الحماية، التعلّم التلقائي (Sticky)، الحد الأقصى، والإجراء عند المخالفة. تكتمل المهمة فقط عندما تصبح كل النقاط موجودة على السويتش. محاكاة تعليمية مبسّطة.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "المهمة: المنفذ f0/1 في وضع Access، Port Security مفعّل عليه، الحد الأقصى ثلاثة أجهزة، والإجراء عند المخالفة shutdown." },
+              fallback: { text: "المهمة: المنفذ f0/1 في وضع Access، Port Security مفعّل عليه، التعلّم التلقائي Sticky مفعّل، الحد الأقصى ثلاثة أجهزة، والإجراء عند المخالفة shutdown." },
               config: EX({
                 kind: "task",
                 device: "switch",
-                intro: "أمّن المنفذ f0/1 بأوامر الصفحات الثلاث. تكتمل المهمة عندما تتحقّق كل النقاط التالية:",
+                intro: "أمّن المنفذ f0/1. تكتمل المهمة عندما تتحقّق كل النقاط التالية:",
                 goals: [
                   { id: "g1", label: "المنفذ f0/1 في وضع Access", condition: { kind: "interface", name: "f0/1", prop: "switchportMode", value: "access" } },
                   { id: "g2", label: "Port Security مفعّل على f0/1", condition: { kind: "port-security", name: "f0/1", prop: "enabled", value: true } },
                   { id: "g3", label: "الحد الأقصى ثلاثة أجهزة", condition: { kind: "port-security", name: "f0/1", prop: "maximum", value: 3 } },
                   { id: "g4", label: "الإجراء عند المخالفة shutdown", condition: { kind: "port-security", name: "f0/1", prop: "violation", value: "shutdown" } },
+                  { id: "g5", label: "التعلّم التلقائي (Sticky) مفعّل على f0/1", condition: { kind: "port-security", name: "f0/1", prop: "sticky", value: true } },
                 ],
                 hints: ["انتقل إلى الإعداد العام، ثم ادخل إلى المنفذ f0/1 قبل أي أمر switchport.", "أوامر الحماية كلها تبدأ بـ switchport port-security، وتفعيلها هو الأمر بلا قيم إضافية."],
-                completion: "✓ أحسنت، المنفذ f0/1 مؤمَّن: Access، حماية مفعّلة، ثلاثة أجهزة، وإغلاق عند المخالفة.",
+                completion: "✓ أحسنت، المنفذ f0/1 مؤمَّن: Access، حماية مفعّلة، تعلّم تلقائي، ثلاثة أجهزة، وإغلاق عند المخالفة.",
               }),
             },
             {

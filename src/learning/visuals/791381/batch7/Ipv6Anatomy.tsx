@@ -1,35 +1,30 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, Cell, Frame, Wire, Mid, Start } from "../../kit";
 
 /**
- * «IPv6 — عنوان الجيل الجديد» (Book 791381, PDF 166) — IPv6 anatomy as THIS page presents it: a 128-bit address (versus
- * IPv4's 32 bits), written in hexadecimal, which gives a vast number of addresses — it came because IPv4 addresses
- * became insufficient. Static diagram (no motion): a short IPv4 32-bit bar against a long IPv6 128-bit bar (four times
- * as many bits), labelled hexadecimal. Book scope for PDF 166 ONLY: the 128-bit length, the IPv4=32 contrast and the
- * hexadecimal notation — this page prints NO example address and NO grouping/hextets, and NO compression / "::"
- * (compression is entirely PDF 167).
+ * «IPv6 — عنوان الجيل الجديد» (Book 791381, PDF 166) — the two lengths drawn to scale: IPv4 is 32 bits, IPv6 is 128
+ * bits, four times as long, written with the sixteen hexadecimal digits. Static. Scope of PDF 166 only: no example
+ * address and no compression (PDF 167).
  */
-export default function Ipv6Anatomy({ ariaLabel, className }: LearningVisualProps) {
+export default function Ipv6Anatomy(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 190"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="22" textAnchor="middle">‏IPv6 = 128 بت · IPv4 = 32 بت</text>
-
-      {/* IPv4 — 32-bit bar (short) */}
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 190">
       <g data-proto="ipv4">
-        <text className="eb-visual-part-label" x="20" y="56">IPv4</text>
-        <rect className="eb-visual-seg" x="64" y="44" width="72" height="26" rx="5" />
-        <text className="eb-visual-token" x="100" y="57" textAnchor="middle" dominantBaseline="central" fontSize="11">32 بت</text>
+        <Start x={8} y={12} s={14}>IPv4</Start>
+        <Cell c="seg is-v4" x={8} y={24} w={86} h={30} r={5}>32 بت</Cell>
       </g>
-
-      {/* IPv6 — 128-bit bar (four times as long) */}
       <g data-proto="ipv6">
-        <text className="eb-visual-part-label" x="20" y="102">IPv6</text>
-        <rect className="eb-visual-seg is-v6" x="64" y="90" width="292" height="26" rx="5" />
-        <text className="eb-visual-token" x="210" y="103" textAnchor="middle" dominantBaseline="central" fontSize="11">128 بت</text>
+        <Start x={8} y={72} s={14}>IPv6</Start>
+        <Box c="seg is-v6" x={8} y={84} w={344} h={30} r={5} />
+        {[94, 180, 266].map(x => <Wire key={x} c="divider" x1={x} y1={84} x2={x} y2={x === 180 ? 91 : 114} style={{ stroke: "var(--eb-info)" }} />)}
+        <Mid x={180} y={99}>128 بت = 4 مرات 32</Mid>
       </g>
-
-      <text className="eb-visual-part-label" x="190" y="146" textAnchor="middle">‏يُكتب بالميزان السادس عشر Hexadecimal</text>
-      <text className="eb-visual-caption-svg" x="190" y="172" textAnchor="middle">‏طوله 128 بت فيعطي عددًا هائلًا من العناوين — جاء لأن عناوين IPv4 لم تعد كافية</text>
-    </svg>
+      <Mid c="caption-svg" x={180} y={138} s={13}>‏يُكتب بالميزان السادس عشر Hexadecimal</Mid>
+      {"0123456789abcdef".split("").map((d, i) => (
+        <g key={d}>
+          <Cell c={"seg " + (i > 9 ? "is-v6" : "")} x={8.5 + i * 21.5} y={154} w={20} h={26} r={4} t="token" s={14}>{d}</Cell>
+        </g>
+      ))}
+    </Frame>
   );
 }

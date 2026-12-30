@@ -1,59 +1,50 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Cell, Frame, Group, Wire, Title } from "../../kit";
 
 /**
- * «ما هو Trunk؟» (Book 791381, PDF 147) — a Trunk is ONE cable between two switches that carries SEVERAL VLANs; each
- * frame keeps a Tag that says which VLAN it belongs to (VLAN 10 · VLAN 20 · VLAN 30 in the page's own example). The
- * contrast the page draws: WITHOUT a trunk you would need a separate cable per VLAN. Motion TEACHES the core idea:
- * the three differently-tagged frames travel the SAME single trunk cable (Switch 1 → Switch 2), staggered so each
- * Tag stays readable; ONE-SHOT (freeze) so the frames come to rest arrived at Switch 2. Reduced motion ⇒ the three
- * tagged frames are parked along the one cable (a complete, correct still frame — same direction, same labels). Book
- * scope only: Switch 1 / Switch 2, VLAN 10/20/30, Tag — no Dot1Q term (PDF 152), no sub-interfaces, no router
- * (PDF 150+).
+ * «ما هو Trunk؟» (Book 791381, PDF 147) — ONE cable between Switch 1 and Switch 2 carries VLAN 10, 20 and 30; every frame keeps its
+ * Tag. Below, the page's contrast: without a Trunk, a separate cable per VLAN. Motion: the three frames travel Switch 1 →
+ * Switch 2 on the same cable and come to rest one behind the other, so all three Tags stay readable; one-shot (freeze). Reduced
+ * motion ⇒ the same final frame. No Dot1Q term (PDF 152).
  */
 const VLANS = [10, 20, 30];
-const START_X = 104, END_X = 276, LANE_Y = 70;   // the single trunk cable path, Switch 1 → Switch 2
-export default function TrunkMultiVlan({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+const START_X = 106, LANE_Y = 74;
+const parkedX = (i: number) => 118 + i * 72;
+const SW = (y: number, h: number) => [1, 2].map(n => (
+  <g key={n}>
+    <Cell c="switch-box" x={n === 1 ? 6 : 302} y={y} w={72} h={h} r={6} t="node-label is-inverse">Switch {n}</Cell>
+  </g>
+));
+export default function TrunkMultiVlan({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 210"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="20" textAnchor="middle">‏Trunk = كابل واحد يحمل عدة VLAN</text>
-
-      {/* the two switches and the single trunk cable between them */}
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 230">
+      <Title>‏Trunk: كابل واحد يحمل عدة VLAN</Title>
       <g data-trunk="1">
-        <line className="eb-visual-link is-strong" x1="86" y1={LANE_Y} x2="294" y2={LANE_Y} strokeWidth="4" />
-        <text className="eb-visual-zone-label" x="190" y="50" textAnchor="middle">Trunk</text>
+        <Wire x1={78} y1={LANE_Y} x2={302} y2={LANE_Y} style={{ strokeWidth: 5 }} />
+        <Base c="zone-label" x={190} y={48} s={13}>Trunk</Base>
       </g>
-      <rect className="eb-visual-switch-box" x="40" y="56" width="46" height="28" rx="6" />
-      <text className="eb-visual-node-label is-inverse" x="63" y={LANE_Y} textAnchor="middle" dominantBaseline="central">Switch 1</text>
-      <rect className="eb-visual-switch-box" x="294" y="56" width="46" height="28" rx="6" />
-      <text className="eb-visual-node-label is-inverse" x="317" y={LANE_Y} textAnchor="middle" dominantBaseline="central">Switch 2</text>
-
-      {/* the three tagged frames on the ONE trunk cable — each keeps its VLAN Tag and travels Switch 1 → Switch 2.
-          Motion staggers them (0.3s apart) so every Tag is readable; one-shot (freeze) leaves them arrived at Switch 2.
-          Under reduced motion each frame is parked at a fixed point along the SAME cable (a complete still frame). */}
-      {VLANS.map((v, i) => {
-        const parkedX = START_X + i * 58;               // still-frame position along the cable
-        return (
-          <g key={v} data-tagvlan={v} className="eb-visual-packet" transform={`translate(${reducedMotion ? parkedX : START_X} ${LANE_Y})`}>
-            <rect x="-22" y="-13" width="44" height="26" rx="5" />
-            <text className="eb-visual-token is-inverse" x="0" y="0" textAnchor="middle" dominantBaseline="central" fontSize="11">Tag {v}</text>
-            {!reducedMotion && (
-              <animateTransform attributeName="transform" type="translate" begin={`${0.3 + i * 0.6}s`} dur="1.6s"
-                fill="freeze" from={`${START_X} ${LANE_Y}`} to={`${END_X} ${LANE_Y}`} />
-            )}
-          </g>
-        );
-      })}
-
-      {/* the three VLANs the one trunk carries (numbers kept explicit) */}
-      <text className="eb-visual-part-label" x="190" y="112" textAnchor="middle">‏VLAN 10 · VLAN 20 · VLAN 30 — على نفس الكابل</text>
-
-      {/* the contrast: without a trunk, one cable per VLAN */}
-      <text className="eb-visual-part-label" x="190" y="150" textAnchor="middle">‏بدون Trunk: كابل منفصل لكل VLAN</text>
+      {/* the leading frame (VLAN 30) leaves first; each rests at its own place on the cable */}
       {VLANS.map((v, i) => (
-        <line key={v} className="eb-visual-link is-faint" x1={120 + i * 68} y1="162" x2={172 + i * 68} y2="162" />
+        <Group key={v} data-tagvlan={v} c="packet" transform={`translate(${reducedMotion ? parkedX(i) : START_X} ${LANE_Y})`}>
+          <Cell x={-28} y={-14} w={56} h={28} r={5} style={{ stroke: "var(--eb-surface)", strokeWidth: 1.5 }} t="node-label is-inverse">Tag {v}</Cell>
+          {!reducedMotion && (
+            <animateTransform attributeName="transform" type="translate" begin={`${0.3 + (2 - i) * 0.7}s`} dur={`${0.5 + i * 0.6}s`}
+              fill="freeze" from={`${START_X} ${LANE_Y}`} to={`${parkedX(i)} ${LANE_Y}`} />
+          )}
+        </Group>
       ))}
-      <text className="eb-visual-caption-svg" x="190" y="200" textAnchor="middle">‏كابل واحد + Tag لكل حزمة يميّز VLAN · Access لجهاز واحد، Trunk لعدة VLAN</text>
-    </svg>
+      {SW(LANE_Y - 18, 36)}
+      <Base c="caption-svg" x={190} y={112}>VLAN 10 · VLAN 20 · VLAN 30</Base>
+
+      <Wire c="divider" x1={8} y1={126} x2={372} y2={126} />
+      <Base x={190} y={146}>‏بدون Trunk: كابل منفصل لكل VLAN</Base>
+      {VLANS.map((v, i) => (
+        <g key={v}>
+          <Wire x1={78} y1={168 + i * 22} x2={302} y2={168 + i * 22} />
+          <Cell x={156} y={159 + i * 22} w={68} h={18} r={4} style={{ fill: "var(--eb-surface-2)" }}>VLAN {v}</Cell>
+        </g>
+      ))}
+      {SW(156, 68)}
+    </Frame>
   );
 }

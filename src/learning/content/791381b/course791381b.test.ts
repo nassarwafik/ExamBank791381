@@ -98,6 +98,8 @@ describe("791381b — the bodies", () => {
         // BGB-P1 (§15): the question map the generator adds to «عن الامتحان», and the stem of a practice exam's question, are the solver's
         else if (b.type === "table" && b.caption === "خريطة الأسئلة") expect(b.origin, b.id).toBe("teacher-enrichment");
         else if (b.type === "text" && practiceExam) expect(b.origin, b.id).toBe("teacher-enrichment");
+        // BNET3: the card and the staged help of a question page are the solver's
+        else if (/-[th]\d\d$/.test(b.id)) expect([b.origin, b.revision], b.id).toEqual(["teacher-enrichment", true]);
         // BNET1: a practice exam is the book's own, its drawings too; a given of the exam repeated on a later page (`-gNN`) is an added block
         else if (practiceExam || /-g\d\d$/.test(b.id)) expect(b.origin, b.id).toBe("teacher-enrichment");
         // BGB-D1: a network drawing is the solver's, and only a practice exam has one
@@ -116,7 +118,7 @@ describe("791381b — the bodies", () => {
   });
   it("BGB-P1: the exam books keep the questions of their PDFs; only the two practice exams hold the solver's own stems", async () => {
     for (const mod of await loadAll()) {
-      const own = pagesOf([mod]).flatMap(p => p.blocks).filter(b => b.type === "text" && b.origin === "teacher-enrichment");
+      const own = pagesOf([mod]).flatMap(p => p.blocks).filter(b => b.type === "text" && b.origin === "teacher-enrichment" && !/-t\d\d$/.test(b.id));   // BNET3: the card is no stem
       if (PRACTICE_EXAMS.some(m => mod.id === CID + "-" + m)) expect(own.length, mod.id).toBeGreaterThan(0);
       else expect(own, mod.id).toEqual([]);
     }
@@ -561,7 +563,7 @@ describe("791381b — BGB-P1: the practice exams, the exam map and the skin", ()
       });
       // on a page with a drawing, the page's own blocks keep their numbers b01, b02 … as before: the drawing takes none of them
       if (p.blocks.some(b => b.type === "visual")) {
-        const nums = p.blocks.filter(b => b.type !== "visual").map(b => Number(b.id.slice(b.id.lastIndexOf("-b") + 2)));
+        const nums = p.blocks.filter(b => b.type !== "visual" && !/-[th]\d\d$/.test(b.id)).map(b => Number(b.id.slice(b.id.lastIndexOf("-b") + 2)));
         expect(nums, p.id).toEqual(nums.map((_, k) => k + 1));
       }
     }
