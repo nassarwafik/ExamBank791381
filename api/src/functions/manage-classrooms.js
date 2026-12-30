@@ -8,6 +8,10 @@ const { mutateJsonWithRetry, StorageConflictError, uploadJsonConditional, isConc
 // Roadmap #25 — explicit, teacher-triggered roster-index repair (the only O(all-users) path in this function;
 // the normal class list stays O(classes) and reads the cheap studentIds count).
 const { canonicalMemberIds, reconcileRosterIndex } = require("../lib/class-roster-index");
+// Phase H1-4 (PF-06) — the class guards (archive's two pending-grading checks, reconcileRoster) may read the class's students through the member
+// index while MEMBER_INDEX_READS is "shadow" or "on" (docs/enterprise-h1-4-index-reads.md); off runs the full read unchanged. canonicalMemberIds
+// applies the membership predicate to whatever documents are read, as before.
+const memberIndexReads = require("../lib/member-index-reads");
 const { normalizeClassStatus, applyClassLifecycleAction } = require("../lib/class-lifecycle");
 const { recordAuditEvent, recordAuditEventStrict } = require("../lib/audit-log");
 // Phase 21G.0 — teacher tenancy: a teacher sees and changes only their own classes (shared pre-tenancy classes stay visible).
@@ -218,13 +222,15 @@ async function updateClassLabels(container, classId, input, { mut, record }) {
   return { status: 200, jsonBody: { ok: true, classId, changed: Boolean(updated), ...fields.value } };
 }
 
-async function changeClassLifecycle(container, classId, action, { mut, ls, record, actor }) {
+async function changeClassLifecycle(container, classId, action, { mut, ls, record, actor, deps = {}, obs = null }) {
   const blobName = CLASS_PREFIX + classId + ".json";
+  // H1-4: off → exactly `ls(container, USER_PREFIX)`; shadow / on → through the member index (with the full read as its fallback)
+  const memberDocs = () => (memberIndexReads.isOff(deps) ? ls(container, USER_PREFIX) : memberIndexReads.classUserDocs(container, { read: memberIndexReads.READS.ARCHIVE_CHECK, classIds: [classId], populations: ["membership"], fullScan: () => ls(container, USER_PREFIX), deps, obs }));
 
   // Phase S.1 (AGENTS.md §10) — an archived class takes its members' open attempts out of reach (submissions are
   // refused) and its pending results out of the day's follow-up: refused while a CURRENT member has such work.
   if (action !== "unarchive" && isSafeId(classId)) {
-    const memberIds = canonicalMemberIds(await ls(container, USER_PREFIX), classId);
+    const memberIds = canonicalMemberIds(await memberDocs(), classId);
     const pending = memberIds.length ? await pendingForClassMembers(createPendingGradingReader(container), classId, memberIds) : 0;
     if (pending > 0) return { status: 409, jsonBody: { ok: false, code: "PENDING_GRADING", pendingCount: pending, error: pendingClassMessage(action, pending) } };
   }
@@ -247,7 +253,7 @@ async function changeClassLifecycle(container, classId, action, { mut, ls, recor
   // nothing changed them since) and refused like the pre-check. The start side re-reads the class after it commits, so at least one
   // side sees the other.
   if (action !== "unarchive" && isSafeId(classId) && beforeLifecycle) {
-    const memberIds = canonicalMemberIds(await ls(container, USER_PREFIX), classId);
+    const memberIds = canonicalMemberIds(await memberDocs(), classId);
     const pendingAfter = memberIds.length ? await pendingForClassMembers(createPendingGradingReader(container), classId, memberIds) : 0;
     if (pendingAfter > 0) {
       const LIFECYCLE = ["status", "active", "archivedAt", "archivedBy", "archiveReason", "graduationYear", "updatedAt"];
@@ -753,7 +759,7 @@ async function handler(request, deps = {}, obs = null) {
       const classroom = await dl(container, CLASS_PREFIX + classId + ".json");
       if (!classroom) return { status: 404, jsonBody: { ok: false, error: "الصف غير موجود." } };
       const scanStartedAt = Date.now();
-      const memberIds = canonicalMemberIds(await ls(container, USER_PREFIX), classId);
+      const memberIds = canonicalMemberIds(memberIndexReads.isOff(deps) ? await ls(container, USER_PREFIX) : await memberIndexReads.classUserDocs(container, { read: memberIndexReads.READS.RECONCILE, classIds: [classId], populations: ["membership"], fullScan: () => ls(container, USER_PREFIX), deps, obs }), classId);
       const result = await reconcileRosterIndex(container, classId, memberIds, { scanStartedAt, obs, operation: "reconcileRoster" });
       if (!result.synced) return { status: 503, jsonBody: { ok: false, error: CONFLICT_MESSAGE } };
       if (result.changed) {
@@ -768,7 +774,7 @@ async function handler(request, deps = {}, obs = null) {
     if (action === "archive" || action === "unarchive" || action === "graduateandarchive") {
       const classId = String(body?.classId || "").trim();
       if (!classId) return { status: 400, jsonBody: { ok: false, error: "classId is required." } };
-      return await changeClassLifecycle(container, classId, action, { mut, ls, record: ev => rec(container, { actor: auth.user?.sub, ...ev }), actor: auth.user?.sub });
+      return await changeClassLifecycle(container, classId, action, { mut, ls, record: ev => rec(container, { actor: auth.user?.sub, ...ev }), actor: auth.user?.sub, deps, obs });
     }
 
     return { status: 400, jsonBody: { ok: false, error: "Unsupported classroom action." } };

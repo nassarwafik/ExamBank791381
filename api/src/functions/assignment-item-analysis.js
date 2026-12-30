@@ -9,6 +9,8 @@ const {tenantOf,classAccessible}=require("../lib/teacher-tenancy");
 const {isStudentInClass}=require("../lib/class-membership");   // Tadris+ P11-A: shared students are in the population
 // Phase H1-1 (PF-06) — every user document is still listed on every request; an unchanged one comes from the shared ETag-verified cache.
 const {listJsonCached}=require("../lib/classes-students-read-cache");
+// Phase H1-4 (PF-06) — MEMBER_INDEX_READS "shadow"/"on": the class's documents may come from the member index; off runs the full read unchanged.
+const memberIndexReads=require("../lib/member-index-reads");
 const {questionAutoGradingPending}=require("../lib/coding/official-grading");
 // QA2-5 — the QA-9 rule per question: a grade still open for a TECHNICAL reason (coding execution open, a render-failure hold the teacher has
 // not marked) is not a provisional 0 in the question's average, correct rate or difficulty; the per-student grid already shows it as pending.
@@ -32,7 +34,7 @@ async function handler(request,deps={},obs=null){
   const questions=Array.isArray(a.examSnapshot?.questions)?a.examSnapshot.questions:[];
   // Roadmap #24: analyzed population is CLASS MEMBERSHIP (canonical predicate) — a login-disabled student's
   // historical submission stays part of the teacher's item analysis; archived students stay excluded.
-  const users=(await ls(c,UP)).filter(x=>isStudentInClass(x,a.classId));
+  const users=(memberIndexReads.isOff(deps)?await ls(c,UP):await memberIndexReads.classUserDocs(c,{read:memberIndexReads.READS.ITEM_ANALYSIS,classIds:[String(a.classId||"")],populations:["membership"],fullScan:()=>ls(c,UP),deps,obs})).filter(x=>isStudentInClass(x,a.classId));
   // Only the latest submitted attempt per student is analyzed — a student with several attempts
   // must not outweigh a student with a single attempt (see Phase 13 spec).
   const latestAttempts=[],latestByStudent=[];
