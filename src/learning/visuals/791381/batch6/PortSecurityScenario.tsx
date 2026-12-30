@@ -9,7 +9,7 @@ import { Base, Cell, Frame, Wire, Mid, Title } from "../../kit";
 const OK = "var(--eb-success-tx)", NO = "var(--eb-danger-tx)";
 export default function PortSecurityScenario(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 216">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 216">
       <Title>‏المسموح يعمل، والغريب يُرفض</Title>
       {["PC0", "PC1"].map((id, i) => {
         const y = 56 + i * 50;

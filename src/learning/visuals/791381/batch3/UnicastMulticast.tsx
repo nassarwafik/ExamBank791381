@@ -43,7 +43,7 @@ export default function UnicastMulticast({ reducedMotion, ...svg }: LearningVisu
     );
   };
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 184">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 184">
       {panel(5, "Unicast", "تصفّح موقع", [1], "unicast")}
       <Wire c="divider" x1={190} y1={8} x2={190} y2={178} />
       {panel(197, "Multicast", "بث فيديو لمشتركين", [0, 2], "multicast")}

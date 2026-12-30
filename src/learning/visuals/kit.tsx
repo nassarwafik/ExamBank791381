@@ -10,10 +10,10 @@ import type { LearningVisualProps } from "./types";
 const cls = (c?: string) => (c === undefined ? undefined : "eb-visual-" + c);
 const fill = (f?: string) => (f === undefined ? undefined : { fill: `var(--eb-${f})` });
 
-type FrameProps = Omit<LearningVisualProps, "reducedMotion"> & { reducedMotion?: boolean } & Pick<SVGProps<SVGSVGElement>, "role" | "viewBox" | "preserveAspectRatio" | "children">;
+type FrameProps = Omit<LearningVisualProps, "reducedMotion"> & { reducedMotion?: boolean } & Pick<SVGProps<SVGSVGElement>, "viewBox" | "preserveAspectRatio" | "children">;
 /** The drawing's root. A still drawing passes its props as they are, so `reducedMotion` is dropped here. */
 export const Frame = ({ ariaLabel, className, reducedMotion: _still, ...rest }: FrameProps) =>
-  <svg className={"eb-visual" + (className ? " " + className : "")} aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" {...rest} />;
+  <svg className={"eb-visual" + (className ? " " + className : "")} aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" role="img" {...rest} />;
 
 type LabelProps = Omit<SVGProps<SVGTextElement>, "className" | "style"> & { c?: string; s?: number; f?: string; style?: CSSProperties };
 /** Text centred on (x, y) in both directions. */

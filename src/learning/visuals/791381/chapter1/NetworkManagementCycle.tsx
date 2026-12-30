@@ -17,7 +17,7 @@ const pt = (deg: number) => ({ x: CX + R * Math.cos((deg * Math.PI) / 180), y: C
 
 export default function NetworkManagementCycle({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 272">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 272">
       {/* the cycle ring — a <path>, because a dot cannot follow a <circle> */}
       <Stroke id="mc-ring" c="ring" d={`M ${CX} ${CY - R} A ${R} ${R} 0 0 1 ${CX} ${CY + R} A ${R} ${R} 0 0 1 ${CX} ${CY - R}`} />
       {[-45, 45, 135, 225].map(a => (

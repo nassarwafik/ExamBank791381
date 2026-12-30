@@ -15,7 +15,7 @@ const cell = (x: number, y: number, v: string, cls: string) => (
 );
 export default function WildcardInversion({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 162">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 162">
       <Mid c="caption-svg" x={180} y={10} s={13}>القاعدة لكل خانة: 255 ناقص خانة القناع</Mid>
       <Start x={4} y={44}>Mask</Start>
       <Start x={4} y={138}>Wildcard</Start>

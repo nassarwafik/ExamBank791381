@@ -13,7 +13,7 @@ const WAYS = [
 ];
 export default function DeviceAccessPaths(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 256">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 256">
       <Title>‏طرق الدخول إلى جهاز Cisco</Title>
       <path d="M 93 100 V 136 H 124 m 0 -6 v 12 l 10 -6 z" style={{ stroke: "var(--eb-primary)", strokeWidth: 2.5, fill: "none" }} />
       <path d="M 287 100 V 136 H 256" strokeDasharray="6 4" style={{ stroke: "var(--eb-primary)", strokeWidth: 2.5, fill: "none" }} />

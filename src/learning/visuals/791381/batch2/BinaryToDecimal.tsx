@@ -14,7 +14,7 @@ const X0 = 9, CW = 40, GAP = 6, Y = 40, H = 46;
 export default function BinaryToDecimal({ reducedMotion, ...svg }: LearningVisualProps) {
   let order = 0;
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 156">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 156">
       {WEIGHTS.map((w, i) => {
         const x = X0 + i * (CW + GAP);
         const on = BITS[i] === 1;

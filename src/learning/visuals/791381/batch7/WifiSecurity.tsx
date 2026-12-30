@@ -27,7 +27,7 @@ const card = (key: string, x: number, open: boolean, title: string, head: string
 };
 export default function WifiSecurity(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 186">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 186">
       {card("protected", 4, false, "شبكة محمية", "تشفير وكلمة مرور قوية", ["البيانات مشفّرة", "الدخول بكلمة مرور فقط", "يصعب التنصّت عليها"])}
       {card("open", 184, true, "شبكة مفتوحة", "بلا كلمة مرور", ["التنصّت على البيانات", "الدخول دون إذن", "‏Spoofing: انتحال الهوية"])}
     </Frame>

@@ -16,7 +16,7 @@ export default function ProtocolAgreement({ reducedMotion, ...svg }: LearningVis
     </g>
   );
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 190">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 190">
       <Link d="M 88 40 H 118 m -9 -5 l 9 5 l -9 5" />
       <Link d="M 260 40 H 290 m -9 -5 l 9 5 l -9 5" />
       {!reducedMotion ? (

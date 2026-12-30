@@ -14,7 +14,7 @@ const STEPS = [
 ];
 export default function CliModeLadder({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 250">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 250">
       <Title>‏الموجّه يتغيّر بعد كل أمر</Title>
       {STEPS.map((s, i) => {
         const y = 34 + i * 72, last = i === STEPS.length - 1;

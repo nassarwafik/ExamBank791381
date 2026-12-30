@@ -23,7 +23,7 @@ export default function MessageStructure({ reducedMotion, ...svg }: LearningVisu
     </Box>
   );
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 230">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 230">
       <Txt x={372} y={20} textAnchor="end" s={15}>رسالة Unicast من PC1 إلى PC2</Txt>
       {FIELDS.map((f, i) => (
         <g key={i}>

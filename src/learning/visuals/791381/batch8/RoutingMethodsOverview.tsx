@@ -13,7 +13,7 @@ const METHODS: [string, string, string, string][] = [
 ];
 export default function RoutingMethodsOverview(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 214">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 214">
       <Mid x={180} y={12}>التوجيه: اختيار الطريق إلى الشبكة المطلوبة</Mid>
       {METHODS.map(([key, name, desc, badge], i) => {
         const y = 28 + i * 62;

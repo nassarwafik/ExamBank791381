@@ -23,7 +23,7 @@ const Y0 = 34, RH = 30, GAP = 5, OX = 212, CW = 162, TX = 6;
 export default function OsiVsTcpIp({ reducedMotion, ...svg }: LearningVisualProps) {
   const rowY = (i: number) => Y0 + i * (RH + GAP);
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 282">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 282">
       <Base c="row-label" x={TX + CW / 2} y={20} s={16}>TCP/IP · 4</Base>
       <Base c="row-label" x={OX + CW / 2} y={20} s={16}>OSI · 7</Base>
       {/* TCP/IP 4 boxes spanning matching OSI rows, joined to each of them */}

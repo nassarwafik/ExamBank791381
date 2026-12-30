@@ -9,7 +9,7 @@ import { Box, Cell, Frame, Wire, Mid, Tip } from "../../kit";
 const CLIENTS = [46, 92, 138];
 export default function DedicatedDhcpServer(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
       <Box c="zone" x={4} y={14} w={352} h={156} r={10} />
       <Cell x={92} y={4} w={176} h={20} r={0} f="surface-2">‏الشبكة <tspan style={{ fontFamily: "var(--eb-font-mono)" }}>192.168.10.0/24</tspan></Cell>
 

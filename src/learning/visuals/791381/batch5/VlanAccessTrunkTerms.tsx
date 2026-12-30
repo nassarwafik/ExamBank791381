@@ -14,7 +14,7 @@ const VLANS = [
 ];
 export default function VlanAccessTrunkTerms({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 242">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 242">
       <Title>‏Access مقابل Trunk</Title>
       <Base x={190} y={46}>‏Trunk: كابل واحد</Base>
       <Base x={190} y={64} s={12}>VLAN 10 + VLAN 20</Base>

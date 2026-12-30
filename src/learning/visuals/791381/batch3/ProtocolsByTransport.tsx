@@ -29,7 +29,7 @@ export default function ProtocolsByTransport({ reducedMotion, ...svg }: Learning
     </g>
   );
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 240">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 240">
       {col(4, "TCP", "موثوق: يصل كاملًا", TCP, "is-v4")}
       {col(196, "UDP", "سريع: رسائل قصيرة", UDP, "is-v6")}
     </Frame>

@@ -8,7 +8,7 @@ import { Base, Box, Cell, Frame, Wire, Mid, Start, Stroke, Title } from "../../k
  */
 export default function RouterOnAStick(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 256">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 256">
       <Title>Router on a Stick</Title>
       <Cell c="router" x={110} y={32} w={160} h={28} r={7} t="node-label is-inverse">Router</Cell>
       {["g0/0.10", "g0/0.20"].map((s, i) => (

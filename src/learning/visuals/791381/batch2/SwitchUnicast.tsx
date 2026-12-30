@@ -15,7 +15,7 @@ const SW = { x: 158, y: 106 }, PX = 264;   // PX = left edge of the receivers
 
 export default function SwitchUnicast({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 246">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 246">
       <Link d={`M 76 ${SW.y} H ${SW.x - 38} m -9 -5 l 9 5 l -9 5`} />
       {PORTS.map((p, i) => (p.dest
         ? <Link key={i} d={`M ${SW.x} ${SW.y} H ${PX - 2} m -9 -5 l 9 5 l -9 5`} />

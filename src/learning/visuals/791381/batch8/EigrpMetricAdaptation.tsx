@@ -14,7 +14,7 @@ const card = (x: number, y: number, w: number, label: string, cls: string, inver
 );
 export default function EigrpMetricAdaptation(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 226">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 226">
       <Mid x={180} y={12} s={16}>EIGRP</Mid>
       <Mid c="caption-svg" x={180} y={31}>Enhanced Interior Gateway Routing Protocol</Mid>
       <g data-badge="distance-vector">

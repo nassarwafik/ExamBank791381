@@ -20,7 +20,7 @@ export default function StorageUnits({ reducedMotion, ...svg }: LearningVisualPr
   const h = (i: number) => 30 + i * 23, cx = (i: number) => X0 + i * P + BW / 2;
   const stops = STEPS.map((_, i) => `${cx(i)} ${BASE - h(i) - 10}`);
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 256">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 256">
       <Wire c="axis" x1={2} y1={BASE} x2={378} y2={BASE} />
       {STEPS.map((s, i) => (
         <g key={s.u}>

@@ -25,7 +25,7 @@ const both = (x1: number, y1: number, x2: number, y2: number) => {
 
 export default function NetworkConnectedDevices({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 240">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 240">
       {NODES.map((n, i) => {
         const sx = Math.sign(n.x - HUB.x), sy = Math.sign(n.y - HUB.y);
         return <Link key={i} d={both(HUB.x + sx * 35, HUB.y + sy * 21, n.x - sx * 35, n.y - sy * 27)} />;

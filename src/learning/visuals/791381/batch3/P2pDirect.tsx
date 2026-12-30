@@ -14,7 +14,7 @@ export default function P2pDirect({ reducedMotion, ...svg }: LearningVisualProps
     </g>
   );
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 140">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 140">
       <Base c="row-label" x={190} y={24} s={18}>P2P</Base>
       {/* the single DIRECT link, two-way */}
       <Link d="M 100 72 H 280 m -10 -6 l 10 6 l -10 6 M 110 66 l -10 6 l 10 6" />

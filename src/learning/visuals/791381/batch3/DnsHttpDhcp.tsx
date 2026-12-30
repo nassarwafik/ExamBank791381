@@ -17,7 +17,7 @@ export default function DnsHttpDhcp({ reducedMotion, ...svg }: LearningVisualPro
   // RTL reading: step 1 on the right
   const xOf = (i: number) => 374 - (i + 1) * W - i * GAP, cOf = (i: number) => xOf(i) + W / 2;
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 172">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 172">
       <Wire c="link" x1={cOf(0)} y1={22} x2={cOf(2)} y2={22} />
       {/* the marker runs along the line, under the numbers, and rests at each step */}
       {!reducedMotion && (

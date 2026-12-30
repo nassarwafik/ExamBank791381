@@ -14,7 +14,7 @@ const FIELDS = [
 ];
 export default function BroadcastMessageStructure({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 290">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 290">
       <Title>‏MAC الهدف في رسالة Broadcast</Title>
       {FIELDS.map(f => (
         <g key={f.y}>
