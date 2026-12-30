@@ -4,8 +4,12 @@ import type { ContentModule } from "../../types";
 import { enrich, type Extra } from "./enrich";
 import { NET4_A } from "./net4a";
 import { NET4_B } from "./net4b";
+import { NET2_A } from "./net2a";
+import { NET2_B } from "./net2b";
+import { NET2_C } from "./net2c";
+import { NET2_D } from "./net2d";
 
-export const EXTRAS: readonly Extra[] = [...NET4_A, ...NET4_B];
+export const EXTRAS: readonly Extra[] = [...NET4_A, ...NET4_B, ...NET2_A, ...NET2_B, ...NET2_C, ...NET2_D];
 
 const done = new WeakMap<ContentModule, ContentModule>();
 /** The loader of a module of this book: the same object at every call, like a plain import. */
