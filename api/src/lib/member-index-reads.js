@@ -7,8 +7,9 @@
 //           original expression unchanged, so not one storage call differs (and this module is not entered at all).
 //   shadow  the full read is SERVED, exactly as before. Then the index answer is computed too and compared with it, with the H1-2
 //           comparator under the read's own population (member-index READ_POPULATIONS) and by the read's own predicate on the documents
-//           themselves. A difference or ANY throw is counted as a violation. The shadow work is wrapped so that nothing it does — a
-//           storage error, a malformed entry, a comparator throw — can change the answer, its status or the request's success.
+//           themselves. A difference (unless it is a race, §6 of the record) or ANY throw is a violation. The shadow work is wrapped
+//           so that nothing it does — a storage error, a malformed entry, a comparator throw — can change the answer, its status or
+//           the request's success.
 //   on      the documents are read through the index ONLY when every fallback condition is clear; otherwise the full read is served
 //           and the reason counted. The index only NARROWS which documents are read: each read keeps its own per-document checks
 //           (tenancy, archived flags, membership) on the documents it is given, exactly as on the full read.
@@ -170,26 +171,31 @@ function mergeInto(target, delta) {
 const emptySignal = at => ({ schemaVersion: SIGNAL_SCHEMA_VERSION, kind: "member-index-reads-signal", since: new Date(at).toISOString(), updatedAt: new Date(at).toISOString(), reads: {}, recent: [] });
 const validSignal = v => isPlainObject(v) && v.schemaVersion === SIGNAL_SCHEMA_VERSION && v.kind === "member-index-reads-signal" && isPlainObject(v.reads) && Array.isArray(v.recent);
 
-/** Best effort: the pending counters and recent violations into the signal document (ETag CAS). Never throws. */
+/**
+ * Best effort: the pending counters and recent violations into the signal document (ETag CAS). Never throws. The batch is TAKEN first:
+ * a count or a violation recorded while this flush is in flight goes to the next flush (never lost, never counted twice); a batch that
+ * could not be written goes back into the pending one.
+ */
 async function flush(container, deps, s) {
   const at = nowOf(deps);
-  if (!Object.keys(s.pending).length && !s.recent.length) { s.lastFlushAt = at; return; }
+  s.lastFlushAt = at;
+  if (!Object.keys(s.pending).length && !s.recent.length) return;
+  const batch = s.pending, recent = s.recent;
+  s.pending = {}; s.recent = [];
   try {
     for (let attempt = 0; attempt < FLUSH_ATTEMPTS; attempt++) {
       let value = null, etag = null;
       try { ({ value, etag } = await storage.downloadJsonWithEtagOrNull(container, SIGNAL_NAME)); } catch (e) { if (!(e instanceof SyntaxError)) throw e; value = null; etag = await storage.blobEtagOrNull(container, SIGNAL_NAME); }
       const next = validSignal(value) ? value : emptySignal(at);
-      mergeInto(next.reads, s.pending);
-      next.recent = [...next.recent, ...s.recent].slice(-RECENT_MAX);
+      mergeInto(next.reads, batch);
+      next.recent = [...next.recent, ...recent].slice(-RECENT_MAX);
       next.updatedAt = new Date(at).toISOString();
-      try {
-        await storage.uploadJsonConditional(container, SIGNAL_NAME, next, etag);
-        s.pending = {}; s.recent = []; s.lastFlushAt = at;
-        return;
-      } catch (e) { if (!storage.isConcurrencyConflict(e)) throw e; }
+      try { await storage.uploadJsonConditional(container, SIGNAL_NAME, next, etag); return; }
+      catch (e) { if (!storage.isConcurrencyConflict(e)) throw e; }
     }
-  } catch { /* kept for the next flush */ }
-  s.lastFlushAt = at;
+  } catch { /* kept for the next flush (below) */ }
+  mergeInto(s.pending, batch);
+  s.recent = [...recent, ...s.recent].slice(-RECENT_MAX);
 }
 async function maybeFlush(container, deps, s, force) {
   const at = nowOf(deps);

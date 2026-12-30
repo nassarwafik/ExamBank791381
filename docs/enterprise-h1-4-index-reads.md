@@ -151,6 +151,8 @@ read of `platform/member-index/` failing, a synchronous throw from the storage c
 **Counters** per read and per storage location: on {served, fallback by reason}; shadow {trusted equal / different / raced, untrusted
 equal / different by reason, throws}. **The signal document** `platform/member-index/reads-signal.json` is flushed best effort (ETag
 compare-and-set, three attempts), at most once a minute per process and at once after a violation, with at most 20 recent violations.
+A flush takes its batch first: a count or a violation recorded while a flush is in flight goes to the next flush, and a batch that
+could not be written goes back, so nothing is lost or counted twice.
 
 **Privacy.** Counts and opaque keys only: a recent violation holds its time, the read's name, its kind, counts (false negatives,
 structural issues, missing, extra), and the first differing class as the first 12 hex characters of its SHA-256. Never a name, an
@@ -191,8 +193,10 @@ several. In each: **on answers exactly as the full read, serves nothing from the
 trusted difference for the gradebook and not for the item analysis; an archived student removed is a difference for the roster with
 archived students and not for the plain roster.
 
-**Fail-first:** not applicable — the phase adds a feature (no defect of `main` is fixed). The tests that pin `main`'s behaviour (the off
-traces) are pins.
+**Fail-first:** the phase adds a feature, so no defect of `main` is fixed; the tests that pin `main`'s behaviour (the off traces) are
+pins. One defect of the phase's own first version was found in self-review and fixed fail-first: a flush of the signal reset the
+pending counters after its upload, so a count recorded while the upload was in flight was lost. The test «the signal loses nothing»
+failed on that version (`expected { equal: 1, … } to deeply equal { equal: 2, … }`) and passes now.
 
 **Mutation (§9)**, and **cold cost (§11).**
 

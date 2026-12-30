@@ -488,6 +488,35 @@ describe("H1-4 D — the shadow never changes an answer, a status or a request's
     expect(await diff("roster", y)).toBe(0);                                                          // membership only
   }, 120000);
 
+  it("the signal loses nothing: a count recorded while a flush is in flight reaches the stored signal with the next flush", async () => {
+    const prep = await preparedWorld({ users: 500, seed: 89, steps: 20 });
+    const [bad, good] = pickClasses(prep, 2);
+    const m = H.copySorted(prep.memory);
+    // the entry of `bad` lacks a member (an index fault, still «settled»): each shadow read of it is a violation (an immediate flush)
+    const e = readJson(m, MI.classEntryName(bad));
+    const victim = e.memberIds.find(id => studentsOf(m).some(u => u.userId === id && !u.archived && u.classId === bad));
+    m.setJson(MI.classEntryName(bad), { ...e, memberIds: e.memberIds.filter(id => id !== victim) });
+    // the signal's next upload waits until a trusted-EQUAL read (no flush of its own: within the minute) has been counted
+    let gate = null, release = null;
+    const c = m.container;
+    const gated = { ...c, getBlockBlobClient: n => {
+      const b = c.getBlockBlobClient(n);
+      return n === R.SIGNAL_NAME && gate ? { upload: async (...a) => { const g = gate; gate = null; await g; return b.upload(...a); } } : b;
+    } };
+    await H.runRead("roster", gated, ctxOf(prep, good), "shadow");                                   // 1st flush: the signal exists
+    gate = new Promise(r => { release = r; });
+    const inFlight = H.runRead("roster", gated, ctxOf(prep, bad), "shadow");                         // a violation: its flush waits
+    for (let i = 0; i < 50 && gate; i++) await new Promise(r => setImmediate(r));
+    expect(gate).toBe(null);                                                                          // the upload is in flight
+    await H.runRead("roster", gated, ctxOf(prep, good), "shadow");                                   // counted while it is in flight
+    release();
+    await inFlight;
+    await H.runRead("roster", gated, ctxOf(prep, bad), "shadow");                                    // a second violation: flushes again
+    const stored = readJson(m, R.SIGNAL_NAME).reads["manage-students.roster.members"].shadow.trusted;
+    expect(stored).toEqual({ equal: 2, different: 2, raced: 0 });
+    expect(readJson(m, R.SIGNAL_NAME).recent.length).toBe(2);
+  }, 120000);
+
   it("a RACE is not a violation: a writer that changes a member between the full read and the index read is counted as raced", async () => {
     const prep = await preparedWorld({ users: 500, seed: 83, steps: 20 });
     const [classId] = pickClasses(prep, 1);
