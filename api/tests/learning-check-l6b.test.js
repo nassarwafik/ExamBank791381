@@ -58,7 +58,7 @@ const keyValues = key => key.kind === "multipleChoice" ? key.correct : key.kind 
 describe("L.6b — the check index and the pure checker", () => {
   it("covers the whole book: 479 checkable blocks (257 MC, 91 T/F, 67 short, 64 tables) in all 28 modules; 4 self-checks; the added exercises are self-checks only", () => {
     const kinds = {}, own = all.filter(a => !ADDED.test(a.activityId)), added = everything.filter(a => ADDED.test(a.activityId));
-    expect(added.length).toBeGreaterThan(0);
+    expect(added.length).toBe(363);                                                  // update with every added or removed exercise
     expect(added.filter(a => a.study)).toEqual([]);                                 // the book's study activities are the ones it had
     for (const a of own) kinds[a.key.kind] = (kinds[a.key.kind] || 0) + 1;
     expect(kinds).toEqual({ multipleChoice: 257, trueFalse: 91, shortInput: 67, "practice-table": 64 });
