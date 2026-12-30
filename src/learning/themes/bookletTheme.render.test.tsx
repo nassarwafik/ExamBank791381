@@ -81,7 +81,7 @@ describe("booklet skin — the index", () => {
       <LearningReaderToc manifest={manifest791381s} selectedPageId="791381s-m01-l01-p01" activeModuleId="791381s-m01" onSelectPage={() => {}} idPrefix="t" />,
     );
     const mods = [...container.querySelectorAll(".learning-reader-toc-module")];
-    expect(mods).toHaveLength(41);   // + «ابنِ الشبكة» (m37, m38)
+    expect(mods).toHaveLength(41);   // + «ابنِ الشبكة» (m37, m38) and the added revision modules
     expect(mods[0].getAttribute("data-theme-tone")).toBe("intro");
     expect(mods[1].getAttribute("data-theme-tone")).toBe("b1");
     expect(mods[36].getAttribute("data-theme-tone")).toBe("summary");
