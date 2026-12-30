@@ -26,7 +26,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 3,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -300,7 +301,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 4,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -326,7 +328,7 @@ const m08: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " أكمل الجملة التالية: البروتوكول ____ يَستخدِم المَنْفَذَيْن (הפורטים) 67 وَ 68 للعمل في الشبكة."
+                  "text": " أكمل الجملة التالية: البروتوكول …… …… يَستخدِم المَنْفَذَيْن (הפורטים) 67 وَ 68 للعمل في الشبكة."
                 }
               ],
               "origin": "book"
@@ -358,7 +360,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 4,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -403,7 +406,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 4,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -422,23 +426,14 @@ const m08: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": " في شبكة __"
-                },
-                {
-                  "text": "، بينما يعمل بروتوكول ",
-                  "style": "term"
+                  "text": " في شبكة …… ……، بينما يعمل بروتوكول "
                 },
                 {
                   "text": "CSMA/CA",
-                  "dir": "ltr",
-                  "style": "term"
+                  "dir": "ltr"
                 },
                 {
-                  "text": " في شبكة ",
-                  "style": "term"
-                },
-                {
-                  "text": "__."
+                  "text": " في شبكة …… ……."
                 }
               ],
               "origin": "book"
@@ -457,6 +452,8 @@ const m08: ContentModule = {
                   "السلكيّة",
                   "السلكية",
                   "ethernet",
+                  "إيثرنت",
+                  "الإيثرنت",
                   "wired",
                   "lan سلكية"
                 ],
@@ -483,8 +480,10 @@ const m08: ContentModule = {
                   "اللاسلكيّة",
                   "اللاسلكية",
                   "wireless",
+                  "wireless lan",
                   "wi-fi",
                   "wifi",
+                  "واي فاي",
                   "wlan"
                 ],
                 "feedback": {
@@ -503,7 +502,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 4,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -548,7 +548,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 5,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -593,7 +594,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 5,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -660,7 +662,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 6,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -672,14 +675,7 @@ const m08: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " أكمل الجملة التالية: البروتوكول __"
-                },
-                {
-                  "text": " يسمح بنشر تعريفات الـ VLANs لجميع المفاتيح (מתגים) التي تعمل في نفس المجال (domain) في الشبكة ",
-                  "style": "term"
-                },
-                {
-                  "text": "__."
+                  "text": " أكمل الجملة التالية: البروتوكول …… …… يسمح بنشر تعريفات الـ VLANs لجميع المفاتيح (מתגים) التي تعمل في نفس المجال (domain) في الشبكة …… ……."
                 }
               ],
               "origin": "book"
@@ -721,7 +717,7 @@ const m08: ContentModule = {
                   "المحلّيّة (LAN)"
                 ],
                 "feedback": {
-                  "explanation": "المفاتيح التي تتبادل تعريفات الـ VLANs هي مفاتيح الشبكة المحلّيّة (LAN) نفسها، المربوطة بينها بمنافذ Trunk وفي نفس مجال VTP.\n\nملاحظة للمعلم: الفراغ الثاني غير واضح في نصّ الامتحان. الإجابة المعتمدة هنا «المحلّيّة» (LAN). البند يُفحص أساسًا بالفراغ الأول."
+                  "explanation": "المفاتيح التي تتبادل تعريفات الـ VLANs هي مفاتيح الشبكة المحلّيّة (LAN) نفسها، المربوطة بينها بمنافذ Trunk وفي نفس مجال VTP.\nالفراغ غير واضح في نصّ الامتحان، وكذلك في الأصل العبري. الإجابة المقصودة في هذا الكتاب «المحلّيّة»، لأنّها الكلمة التي تكمل «في الشبكة …» والمعنى صحيح. لم نجد مفتاح إجابة رسميًّا.\n\nملاحظة للمعلم: يُستحسن أن يُفحص البند أساسًا بالفراغ الأول، وأن تُقبل في الثاني كل كلمة معناها الشبكة المحلّيّة (LAN)."
                 }
               },
               "origin": "teacher-enrichment"
@@ -736,7 +732,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 6,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -781,7 +778,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 6,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -826,7 +824,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 6,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -878,7 +877,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 7,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -904,14 +904,7 @@ const m08: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " أكمل الجملة التالية: الأمر __"
-                },
-                {
-                  "text": " يُرسِل – كافتراض (ברירת מחדל) – ",
-                  "style": "term"
-                },
-                {
-                  "text": "__ رسائل من نوع ECHO من أجل فحص سلامة الاتّصال بين المصدر والهدف."
+                  "text": " أكمل الجملة التالية: الأمر …… …… يُرسِل – كافتراض (ברירת מחדל) – …… …… رسائل من نوع ECHO من أجل فحص سلامة الاتّصال بين المصدر والهدف."
                 }
               ],
               "origin": "book"
@@ -961,7 +954,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 7,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -980,7 +974,7 @@ const m08: ContentModule = {
               "type": "code",
               "language": "cli",
               "dir": "ltr",
-              "code": "C:\\Users\\User>ipconfig /all\n\nWindows IP Configuration\n\n   Host Name . . . . . . . . . . . . : Talmid Haham\n   Primary Dns Suffix  . . . . . . . :\n   Node Type . . . . . . . . . . . . : Hybrid\n   IP Routing Enabled. . . . . . . . : No\n   WINS Proxy Enabled. . . . . . . . : No\n\nWireless LAN adapter Local Area Connection* 1:\n\n   Media State . . . . . . . . . . . : Media disconnected\n   Connection-specific DNS Suffix  . :\n   Description . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter\n   Physical Address. . . . . . . . . : 88-B1-11-06-ED-3A\n   DHCP Enabled. . . . . . . . . . . : Yes\n   Autoconfiguration Enabled . . . . : Yes\n   IPv4 Address. . . . . . . . . . . : 0.0.0.0\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Lease Obtained. . . . . . . . . . :\n   Lease Expires . . . . . . . . . . :\n   Default Gateway . . . . . . . . . : 0.0.0.0\n\nWireless LAN adapter Wi-Fi:\n\n   Connection-specific DNS Suffix  . :\n   Description . . . . . . . . . . . : Intel(R) Dual Band Wireless-AC 7265\n   Physical Address. . . . . . . . . : 88-B1-11-06-ED-39\n   DHCP Enabled. . . . . . . . . . . : Yes\n   Autoconfiguration Enabled . . . . : Yes\n   Link-local IPv6 Address . . . . . : fe80::a8fb:4d94:2c60:171c%16(Preferred)\n   IPv4 Address. . . . . . . . . . . : 192.168.43.96(Preferred)\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Lease Obtained. . . . . . . . . . : Thursday, 06 February 2020 07:50:00\n   Lease Expires . . . . . . . . . . : Thursday, 06 February 2020 09:20:00\n   Default Gateway . . . . . . . . . : 192.168.43.85\n   DHCP Server . . . . . . . . . . . : 192.168.43.85\n   DHCPv6 IAID . . . . . . . . . . . : 76052595\n   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-21-76-40-98-F4-30-B9-AE-E8-D2\n   DNS Servers . . . . . . . . . . . : 192.168.43.85\n   NetBIOS over Tcpip. . . . . . . . : Enabled",
+              "code": "C:\\Users\\User>ipconfig /all\n\nWindows IP Configuration\n\n   Host Name . . . . . . . . . . . . : Talmid Haham\n   Primary Dns Suffix  . . . . . . . :\n   Node Type . . . . . . . . . . . . : Hybrid\n   IP Routing Enabled. . . . . . . . : No\n   WINS Proxy Enabled. . . . . . . . : No\n\nWireless LAN adapter توصيل محلّيّ* 1:\n\n   Media State . . . . . . . . . . . : Media disconnected\n   Connection-specific DNS Suffix  . :\n   Description . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter\n   Physical Address. . . . . . . . . : 88-B1-11-06-ED-3A\n   DHCP Enabled. . . . . . . . . . . : Yes\n   Autoconfiguration Enabled . . . . : Yes\n   IPv4 Address. . . . . . . . . . . : 0.0.0.0\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Lease Obtained. . . . . . . . . . :\n   Lease Expires . . . . . . . . . . :\n   Default Gateway . . . . . . . . . : 0.0.0.0\n\nWireless LAN adapter Wi-Fi:\n\n   Connection-specific DNS Suffix  . :\n   Description . . . . . . . . . . . : Intel(R) Dual Band Wireless-AC 7265\n   Physical Address. . . . . . . . . : 88-B1-11-06-ED-39\n   DHCP Enabled. . . . . . . . . . . : Yes\n   Autoconfiguration Enabled . . . . : Yes\n   Link-local IPv6 Address . . . . . : fe80::a8fb:4d94:2c60:171c%16(Preferred)\n   IPv4 Address. . . . . . . . . . . : 192.168.43.96(Preferred)\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Lease Obtained. . . . . . . . . . : يوم الخميس 06 شباط 2020 07:50:00\n   Lease Expires . . . . . . . . . . : يوم الخميس 06 شباط 2020 09:20:00\n   Default Gateway . . . . . . . . . : 192.168.43.85\n   DHCP Server . . . . . . . . . . . : 192.168.43.85\n   DHCPv6 IAID . . . . . . . . . . . : 76052595\n   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-21-76-40-98-F4-30-B9-AE-E8-D2\n   DNS Servers . . . . . . . . . . . : 192.168.43.85\n   NetBIOS over Tcpip. . . . . . . . : Enabled",
               "origin": "book"
             },
             {
@@ -1076,7 +1070,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 9,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1128,7 +1123,7 @@ const m08: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "السرعة (speed 100) عُرّفت على الواجهة GigabitEthernet 0/1. الأمر show interface مع اسم الواجهة يعرض تفاصيلها كلّها، ومنها السرعة وطريقة الإرسال: Full-duplex, 100Mb/s.\nshow ip route يعرض جدول التوجيه، وshow interface serial 0/0/1 يعرض واجهة أخرى، وshow ip interface brief يعرض لكل واجهة عنوانها وحالتها فقط، بلا سرعة."
+                  "explanation": "السرعة (speed 100) عُرّفت على الواجهة GigabitEthernet 0/1. الأمر show interface مع اسم الواجهة يعرض تفاصيلها كلّها، ومنها السرعة وطريقة الإرسال: Full-duplex, 100Mb/s.\nshow ip route يعرض جدول التوجيه، وshow interface serial 0/0/1 يعرض واجهة أخرى، وshow ip interface brief يعرض لكل واجهة عنوانها وحالتها فقط، بلا سرعة.\nانتبه: في الأمر ⁦ip address 192.168.1.1. 255.255.255.0⁩ طُبعت نقطة زائدة بعد العنوان؛ في الراوتر الحقيقي يُكتب بلا هذه النقطة، وإلّا يرفضه الراوتر. هذا لا يغيّر الجواب."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1143,7 +1138,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 9,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1188,7 +1184,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 9,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1218,7 +1215,7 @@ const m08: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "قواعد عنوان IPv6: 8 مجموعات، في كل مجموعة حتى 4 أرقام ست عشريّة (0–9 وA–F فقط)، والاختصار :: مسموح مرّة واحدة فقط.\n1. فيه :: مرّتين — غير قانوني (لا نعرف كم صفرًا في كل مكان).\n2. سبع مجموعات و:: مرّة واحدة تعوّض المجموعة الناقصة، وكل الرموز ست عشريّة — قانوني.\n3. فيه الحرف G في المجموعة A1AG — ليس رقمًا ست عشريًّا.\n4. فيه الحرف W في المجموعة W067 — ليس رقمًا ست عشريًّا."
+                  "explanation": "قواعد عنوان IPv6: 8 مجموعات، في كل مجموعة حتى 4 أرقام ست عشريّة (0–9 وA–F فقط)، والاختصار :: مسموح مرّة واحدة فقط.\n1. فيه :: مرّتين — غير قانوني (لا نعرف كم مجموعة أصفار في كل مكان). وفيه أيضًا المجموعة 012c2001 من 8 أرقام، والمسموح 4 على الأكثر.\n2. سبع مجموعات و:: مرّة واحدة تعوّض المجموعة الناقصة، وكل الرموز ست عشريّة — قانوني.\n3. فيه الحرف G في المجموعة A1AG — ليس رقمًا ست عشريًّا.\n4. فيه الحرف W في المجموعة W067 — ليس رقمًا ست عشريًّا."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1233,7 +1230,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 10,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1281,7 +1279,7 @@ const m08: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "قاعدتا الاختصار:\n1. نحذف الأصفار في بداية كل مجموعة فقط: 0db8 → db8، و0700 → 700، و0004 → 4. الأصفار في وسط المجموعة أو في آخرها لا تُحذف: 400F تبقى 400F، و700 لا تصبح 7.\n2. مجموعات متتالية كلّها أصفار، مثل ⁦0000:0000⁩، نكتبها :: مرّة واحدة.\nالنتيجة: fd15:db8::700:4:400F:572B — الإمكانية 3.\nالإمكانية 1 لم تختصر، والإمكانيتان 2 و4 حذفتا أصفارًا من وسط المجموعة أو آخرها (7 و4F) فغيّرتا العنوان. (ثم إنّ الإمكانيات 1، 2، 4 تنتهي بـ 527B بدل 572B.)"
+                  "explanation": "قاعدتا الاختصار:\n1. نحذف الأصفار في بداية كل مجموعة فقط: 0db8 → db8، و0700 → 700، و0004 → 4. الأصفار في وسط المجموعة أو في آخرها لا تُحذف: 400F تبقى 400F، و700 لا تصبح 7.\n2. مجموعات متتالية كلّها أصفار، مثل ⁦0000:0000⁩، نكتبها :: مرّة واحدة.\nالنتيجة: fd15:db8::700:4:400F:572B — الإمكانية 3.\nالإمكانية 1 اختصرت جزئيًّا فقط (700 و4): بقي الصفر في 0db8 وبقيت المجموعتان ⁦0000:0000⁩. والإمكانيتان 2 و4 حذفتا أصفارًا من وسط المجموعة أو آخرها (7 و4F) فغيّرتا العنوان. (ثم إنّ الإمكانيات 1، 2، 4 تنتهي بـ 527B بدل 572B.)"
                 }
               },
               "origin": "teacher-enrichment"
@@ -1296,7 +1294,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 10,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1326,7 +1325,7 @@ const m08: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "TCP (ومعه UDP) بروتوكول طبقة النقل — الطبقة 4: يقسم المعطيات إلى مقاطع، يرقّمها، يتأكّد من وصولها ويستعمل أرقام المنافذ (ports).\nطبقة ربط البيانات لـ Ethernet وعناوين MAC، والطبقة الفعليّة للكوابل والإشارات."
+                  "explanation": "TCP (ومعه UDP) بروتوكول طبقة النقل — الطبقة 4: يقسم المعطيات إلى مقاطع، يرقّمها، يتأكّد من وصولها ويستعمل أرقام المنافذ (ports).\nطبقة الجلسة (الطبقة 5) تفتح المحادثة بين برنامجين وتديرها وتغلقها، ولا تنقل المقاطع. طبقة ربط البيانات لـ Ethernet وعناوين MAC، والطبقة الفعليّة للكوابل والإشارات."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1341,7 +1340,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 10,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1408,7 +1408,7 @@ const m08: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "PC0 موصول بالمنفذ Fa0/2 في SW1 وهو في VLAN 10، وPC5 موصول بالمنفذ Fa0/4 في SW2 وهو أيضًا في VLAN 10. إذن هما في نفس الـ VLAN، ويجب أن ينتقل الـ VLAN 10 بين المفتاحين.\nالخط بين المفتاحين يجب أن يكون trunk في الطرفين لكي يحمل أكثر من VLAN واحد. في SW1 المنفذ Fa0/1 هو trunk، لكن في SW2 المنفذ Fa0/1 هو access (في VLAN 1 كافتراض)، فإطارات VLAN 10 لا تمرّ.\nالحل: تعريف Fa0/1 في SW2 كـ trunk.\nالإمكانية 1: الواجهات في SW2 كلّها access أصلًا — هذا هو الخلل. الإمكانية 3: خط access في الطرفين يحمل VLAN واحدًا فقط (VLAN 1)، وليس VLAN 10. الإمكانية 4: Fa0/3 موصول بحاسوب، ولا علاقة له بالخط بين المفتاحين."
+                  "explanation": "PC0 موصول بالمنفذ Fa0/2 في SW1 وهو في VLAN 10، وPC5 موصول بالمنفذ Fa0/4 في SW2 وهو أيضًا في VLAN 10. إذن هما في نفس الـ VLAN، ويجب أن ينتقل الـ VLAN 10 بين المفتاحين.\nالخط بين المفتاحين يجب أن يكون trunk في الطرفين لكي يحمل أكثر من VLAN واحد. في SW1 المنفذ Fa0/1 هو trunk، لكن في SW2 المنفذ Fa0/1 هو access (في VLAN 1 كافتراض)، فإطارات VLAN 10 لا تمرّ.\nالحل: تعريف Fa0/1 في SW2 كـ trunk. الأوامر في SW2، بعد ⁦configure terminal⁩: ⁦interface fa0/1⁩ ثم ⁦switchport mode trunk⁩.\nالإمكانية 1: الواجهات في SW2 كلّها access أصلًا — هذا هو الخلل. الإمكانية 3: خط access في الطرفين يحمل VLAN واحدًا فقط (VLAN 1)، وليس VLAN 10. الإمكانية 4: Fa0/3 موصول بحاسوب، ولا علاقة له بالخط بين المفتاحين.\nللتحقّق في SW2: ⁦show interfaces trunk⁩ — نرى Fa0/1 في القائمة بالحالة trunking؛ ثم ping من PC0 إلى PC5."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1431,7 +1431,7 @@ const m08: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "ابنِ مفتاحين وحاسوبين: أضف SW1 أوّلًا ثم SW2، ثم PC1 ثم PC2. في المختبر PC1 يقوم مقام PC0 من الرسم، وPC2 يقوم مقام PC5. صِل ⁦SW1 f0/1⁩ بـ ⁦SW2 f0/1⁩ (الخطّ بين المفتاحين)، وPC1 بـ ⁦SW1 f0/2⁩، وPC2 بـ ⁦SW2 f0/4⁩ (في الامتحان Fa 0/1 وFa 0/2 وFa 0/4). الامتحان لا يعطي عناوين، فخذ هذين: ⁦PC1 = 192.168.10.1⁩ و⁦PC2 = 192.168.10.2⁩، والقناع ⁦255.255.255.0⁩ (بلا بوّابة). اكتب الإعدادات كما في المخرَج: في SW1: ⁦interface f0/1⁩ ثم ⁦switchport mode trunk⁩ ثم ⁦exit⁩، ثم ⁦interface f0/2⁩ ثم ⁦switchport access vlan 10⁩ ثم ⁦switchport mode access⁩. وفي SW2: ⁦interface f0/1⁩ ثم ⁦switchport mode access⁩، ثم ⁦exit⁩، ثم ⁦interface f0/4⁩ ثم ⁦switchport access vlan 10⁩ ثم ⁦switchport mode access⁩. جرّب من PC1 أن تصل إلى ⁦192.168.10.2⁩: كما في السؤال، الحاسوبان لا يتواصلان. ثم أصلح الخلل كما في جوابك عن السؤال.",
+                  "intro": "ابنِ مفتاحين وحاسوبين: أضف SW1 أوّلًا ثم SW2، ثم PC1 ثم PC2. في المختبر PC1 يقوم مقام PC0 من الرسم، وPC2 يقوم مقام PC5 (انتبه: ليسا PC1 وPC2 اللذين في الرسم). صِل ⁦SW1 f0/1⁩ بـ ⁦SW2 f0/1⁩ (الخطّ بين المفتاحين)، وPC1 بـ ⁦SW1 f0/2⁩، وPC2 بـ ⁦SW2 f0/4⁩ (في الامتحان Fa 0/1 وFa 0/2 وFa 0/4). الامتحان لا يعطي عناوين، فخذ هذين: ⁦PC1 = 192.168.10.1⁩ و⁦PC2 = 192.168.10.2⁩، والقناع ⁦255.255.255.0⁩ (بلا بوّابة). اكتب الإعدادات كما في المخرَج: في SW1: ⁦interface f0/1⁩ ثم ⁦switchport mode trunk⁩ ثم ⁦exit⁩، ثم ⁦interface f0/2⁩ ثم ⁦switchport access vlan 10⁩ ثم ⁦switchport mode access⁩. وفي SW2: ⁦interface f0/1⁩ ثم ⁦switchport mode access⁩، ثم ⁦exit⁩، ثم ⁦interface f0/4⁩ ثم ⁦switchport access vlan 10⁩ ثم ⁦switchport mode access⁩. جرّب من PC1 أن تصل إلى ⁦192.168.10.2⁩: كما في السؤال، الحاسوبان لا يتواصلان. ثم أصلح الخلل كما في جوابك عن السؤال.",
                   "goals": [
                     {
                       "id": "g1",
@@ -1720,7 +1720,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 12,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1765,7 +1766,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 12,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1798,6 +1800,9 @@ const m08: ContentModule = {
                 "kind": "shortInput",
                 "prompt": "بناءً على المُخْرَج (output)، ما هو رقم الـ VLAN الذي أنتجه مدير الشبكة؟",
                 "answer": "1000",
+                "accept": [
+                  "VLAN 1000"
+                ],
                 "feedback": {
                   "explanation": "في كل مفتاح Cisco توجد VLANs افتراضية من المصنع: VLAN 1 باسم default، والـ VLANs من 1002 إلى 1005: fddi-default، وtoken-ring-default، وfddinet-default، وtrnet-default.\nالـ VLAN الوحيد غير الافتراضي هو 1000 باسم R&D، وفيه المنفذ Fa0/10 — هذا ما أنتجه المدير."
                 }
@@ -1814,7 +1819,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 12,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1823,7 +1829,7 @@ const m08: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "أيّ بروتوكول من البروتوكولات التالية يحمي بأفضل وجه الاتّصالات في شبكة لا سلكيّة؟",
+                "prompt": "أيّ بروتوكول من البروتوكولات التالية يحمي بأفضل وحه الاتّصالات في شبكة لا سلكيّة؟",
                 "options": [
                   {
                     "id": "o1",
@@ -1844,7 +1850,7 @@ const m08: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "WEP هو أقدم بروتوكول حماية لـ Wi-Fi، وكسره سهل. WPA جاء بعده وهو أفضل، وWPA2 (بتشفير AES) هو الأقوى بينها.\nTCP بروتوكول نقل وليس بروتوكول حماية لاسلكيّة."
+                  "explanation": "WEP هو أقدم بروتوكول حماية لـ Wi-Fi، وكسره سهل. WPA جاء بعده وهو أفضل، وWPA2 (بتشفير AES) هو الأقوى بينها.\nTCP بروتوكول نقل وليس بروتوكول حماية لاسلكيّة. (في السؤال طُبع «وحه»، والمقصود «وجه».)"
                 }
               },
               "origin": "teacher-enrichment"
@@ -1859,7 +1865,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 13,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1889,7 +1896,7 @@ const m08: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "بناءً على الصورة، أيّ قول من الأقوال التالية هو الصحيح؟",
+                "prompt": "بناءً على الصورة، أَحِط بدائرة الرقم الذي يُمَثِّل القول الصحيح.",
                 "options": [
                   {
                     "id": "o1",
@@ -1925,7 +1932,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 14,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -2052,7 +2060,7 @@ const m08: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "في السطور التي تبدأ بـ R (مسارات RIP) يظهر ⁦[120/1]⁩ أو ⁦[120/2]⁩: العدد الأول هو البعد الإداري، والثاني هو الـ metric.\nالبعد الإداري لـ RIP هو 120. أمّا 90 فهو البعد الإداري لـ EIGRP، و172 جزء من عنوان، و0.0.0.0 عنوان المسار الافتراضي."
+                  "explanation": "في السطور التي تبدأ بـ R (مسارات RIP) يظهر ⁦[120/1]⁩ أو ⁦[120/2]⁩: العدد الأول هو البعد الإداري، والثاني هو الـ metric.\nالبعد الإداري لـ RIP هو 120. أمّا 90 فهو البعد الإداري لـ EIGRP، و172 أوّل خانة في عنوان، و0.0.0.0 عنوان وليس بُعدًا إداريًّا."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2063,7 +2071,7 @@ const m08: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "ج. أكمل الجملة التالية: العدد 2 الذي يظهر في التعبير ⁦[120/2]⁩ يشير إلى عدد الـ ____ التي يجب عبورها إلى شبكة الهدف.",
+                "prompt": "ج. أكمل الجملة التالية: العدد 2 الذي يظهر في التعبير ⁦[120/2]⁩ يشير إلى عدد الـ …… …… التي يجب عبورها إلى شبكة الهدف.",
                 "answer": "القفزات (hops)",
                 "accept": [
                   "hops",
@@ -2073,6 +2081,10 @@ const m08: ContentModule = {
                   "قفزة",
                   "الراوترات",
                   "راوترات",
+                  "الراوتر",
+                  "راوتر",
+                  "الموجّه",
+                  "الموجه",
                   "الموجهات",
                   "الموجّهات",
                   "routers",
@@ -2111,7 +2123,7 @@ const m08: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "حسب قائمة Codes: * - candidate default. السطر R* 0.0.0.0/0 هو المسار الافتراضي (default route): إليه تُرسل كل رزمة لا يوجد لهدفها مسار آخر في الجدول.\nويؤكّد ذلك السطر Gateway of last resort is 172.16.0.2 to network 0.0.0.0."
+                  "explanation": "حسب قائمة Codes: * - candidate default. السطر R* 0.0.0.0/0 هو المسار الافتراضي (default route): إليه تُرسل كل رزمة لا يوجد لهدفها مسار آخر في الجدول.\nويؤكّد ذلك السطر الذي يبدأ بـ Gateway of last resort في أعلى الجدول."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2165,7 +2177,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 17,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -2276,7 +2289,7 @@ const m08: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "على الواجهة مسموح عنوان MAC واحد فقط (maximum 1)، وهو aaaa.bbbb.cccc. عنوان المصدر 1111.2222.3333 غير مسموح، فهذا خرق أمني (violation).\nلم يُكتب أمر switchport port-security violation، إذن يعمل الافتراض: shutdown. المفتاح لا يمرّر الإطار، ويغلق الواجهة (حالة err-disabled) حتى يعيد المدير تشغيلها.\nالإمكانية 4 (لا يمرّر والواجهة تبقى فعّالة) تصف الحالتين protect وrestrict، وهما ليستا الافتراض."
+                  "explanation": "على الواجهة مسموح عنوان MAC واحد فقط (maximum 1)، وهو aaaa.bbbb.cccc. عنوان المصدر 1111.2222.3333 غير مسموح، فهذا خرق أمني (violation).\nلم يُكتب أمر switchport port-security violation، إذن يعمل الافتراض: shutdown. المفتاح لا يمرّر الإطار، ويغلق الواجهة (حالة err-disabled) حتى يعيد المدير تشغيلها.\nالإمكانية 4 (لا يمرّر والواجهة تبقى فعّالة) تصف الحالتين protect وrestrict، وهما ليستا الافتراض.\nللتحقّق: ⁦show port-security interface fastEthernet 0/2⁩ — نرى Port Status بالحالة Secure-shutdown، وViolation Mode بالوضع Shutdown."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2553,7 +2566,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 18,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -2635,7 +2649,7 @@ const m08: ContentModule = {
               },
               "config": {
                 "task": {
-                  "intro": "ابنِ راوترًا وحاسوبين وخادمًا: أضف R1 أوّلًا، ثم PC1 ثم PC2، ثم الخادم SRV1. PC1 يقوم مقام حواسيب VLAN 10، وPC2 يقوم مقام PC4 من VLAN 20، وSRV1 هو WEB SERVER. في الرسم R1 موصول بالمفتاح SW1 بخطّ واحد؛ في المختبر نصل كل شبكة بمنفذ خاصّ بها: ⁦R1 g0/0⁩ بـ PC1، و⁦R1 g0/1⁩ بـ PC2، و⁦R1 g0/2⁩ بـ SRV1. العناوين (القناع ⁦255.255.255.0⁩ في كل مكان، والبوّابات اخترناها نحن لأنّ الامتحان لا يعطيها): ⁦R1 g0/0 = 10.10.10.254⁩، ⁦R1 g0/1 = 10.10.20.254⁩، ⁦R1 g0/2 = 10.10.30.254⁩؛ ⁦PC1 = 10.10.10.1⁩ وبوّابته ⁦10.10.10.254⁩، ⁦PC2 = 10.10.20.1⁩ وبوّابته ⁦10.10.20.254⁩، ⁦SRV1 = 10.10.30.100⁩ وبوّابته ⁦10.10.30.254⁩، وشغّل HTTP في خدمات SRV1 لكي ترى صفحة الموقع في المتصفّح (الأهداف تفحص هل تمرّ حركة HTTP إلى الخادم، لا هل الخدمة تعمل). المختبر يقبل القوائم المرقّمة فقط، لذلك القائمة ALLOW-HTTP هنا هي القائمة 100، وسطراها كما في المخرَج: ⁦access-list 100 permit tcp 10.10.10.0 0.0.0.255 host 10.10.30.100 eq www⁩ ثم ⁦access-list 100 deny ip any any⁩. طبّقها على المنفذ نحو الخادم للخارج: ⁦interface g0/2⁩ ثم ⁦ip access-group 100 out⁩. لا تنسَ ⁦no shutdown⁩ في كل منفذ. ثم افتح ⁦http://10.10.30.100⁩ في متصفّح PC1 وفي متصفّح PC2.",
+                  "intro": "ابنِ راوترًا وحاسوبين وخادمًا: أضف R1 أوّلًا، ثم PC1 ثم PC2، ثم الخادم SRV1. PC1 يقوم مقام حواسيب VLAN 10، وPC2 يقوم مقام PC4 من VLAN 20 (انتبه: ليس PC2 الذي في الرسم)، وSRV1 هو WEB SERVER. في الرسم R1 موصول بالمفتاح SW1 بخطّ واحد؛ في المختبر نصل كل شبكة بمنفذ خاصّ بها: ⁦R1 g0/0⁩ بـ PC1، و⁦R1 g0/1⁩ بـ PC2، و⁦R1 g0/2⁩ بـ SRV1. العناوين (القناع ⁦255.255.255.0⁩ في كل مكان، والبوّابات اخترناها نحن لأنّ الامتحان لا يعطيها): ⁦R1 g0/0 = 10.10.10.254⁩، ⁦R1 g0/1 = 10.10.20.254⁩، ⁦R1 g0/2 = 10.10.30.254⁩؛ ⁦PC1 = 10.10.10.1⁩ وبوّابته ⁦10.10.10.254⁩، ⁦PC2 = 10.10.20.1⁩ وبوّابته ⁦10.10.20.254⁩، ⁦SRV1 = 10.10.30.100⁩ وبوّابته ⁦10.10.30.254⁩، وشغّل HTTP في خدمات SRV1 لكي ترى صفحة الموقع في المتصفّح (الأهداف تفحص هل تمرّ حركة HTTP إلى الخادم، لا هل الخدمة تعمل). المختبر يقبل القوائم المرقّمة فقط، لذلك القائمة ALLOW-HTTP هنا هي القائمة 100، وسطراها كما في المخرَج: ⁦access-list 100 permit tcp 10.10.10.0 0.0.0.255 host 10.10.30.100 eq www⁩ ثم ⁦access-list 100 deny ip any any⁩. طبّقها على المنفذ نحو الخادم للخارج: ⁦interface g0/2⁩ ثم ⁦ip access-group 100 out⁩. لا تنسَ ⁦no shutdown⁩ في كل منفذ. ثم افتح ⁦http://10.10.30.100⁩ في متصفّح PC1 وفي متصفّح PC2.",
                   "goals": [
                     {
                       "id": "g1",
@@ -2936,7 +2950,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 19,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -2984,7 +2999,7 @@ const m08: ContentModule = {
                 "prompt": "الفراغ الثاني (البروتوكول):",
                 "answer": "udp",
                 "feedback": {
-                  "explanation": "في Extended ACL نكتب بعد permit البروتوكول. DNS يعمل على المنفذ 53، والاستعلامات والإجابات العاديّة تُرسل بـ UDP.\nإذن: access-list 101 permit udp host 8.8.8.8 any eq 53.\n\nملاحظة للمعلم: DNS يستعمل TCP أيضًا على المنفذ 53 (إجابات كبيرة ونقل المناطق)، فإجابة «tcp» يمكن قبولها عند التصحيح اليدوي؛ الإجابة المعتمدة هنا «udp». وانتبه: في الأمر كما طُبع، eq 53 جاء بعد any، أي أنه منفذ الهدف؛ للمعطيات التي مصدرها خادم DNS يكون 53 منفذ المصدر (⁦host 8.8.8.8 eq 53 any⁩). هذا لا يغيّر الفراغين المطلوبين."
+                  "explanation": "في Extended ACL نكتب بعد permit البروتوكول. DNS يعمل على المنفذ 53، والاستعلامات والإجابات العاديّة تُرسل بـ UDP.\nلماذا udp وليس tcp؟ حواسيب الشبكة المحلّيّة تسأل خادم DNS أسئلة قصيرة (ما عنوان هذا الاسم؟)، والسؤال والجواب يمرّان عادةً بـ UDP. TCP يستعمله DNS في حالات خاصّة فقط: جواب كبير جدًّا أو نقل معلومات بين خوادم DNS. لذلك الجواب المطلوب هنا udp.\nالأمر كما طلبه الامتحان: access-list 101 permit udp host 8.8.8.8 any eq 53.\nانتبه: الأمر المطبوع غير دقيق. في القائمة الموسّعة، eq بعد الهدف (any) يفحص منفذ الهدف. لكنّ جواب خادم DNS يخرج من المنفذ 53، أي أنّ 53 منفذ المصدر. في راوتر حقيقي نكتب المنفذ بعد المصدر: ⁦access-list 101 permit udp host 8.8.8.8 eq 53 any⁩. هذا لا يغيّر الفراغين.\nللتحقّق: ⁦show access-lists 101⁩ — نرى سطر السماح وعدد الرزم التي طابقته.\n\nملاحظة للمعلم: الفحص يقبل «udp» فقط. الصيغة مع «tcp» يقبلها الراوتر أيضًا، لكنّها لا تسمح بأجوبة DNS العاديّة التي تُرسل بـ UDP."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2999,7 +3014,8 @@ const m08: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 19,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020"
+            "sourceNote": "امتحان بجروت صيف 2020، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -3051,7 +3067,7 @@ const m08: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "للدخول إلى حالة السماح (enable) عُرّفت كلمتان: enable password class وenable secret cisco.\nعندما تُعرَّف الاثنتان معًا، المفتاح يطلب كلمة enable secret فقط — وهي مشفّرة وأقوى. إذن: cisco.\nclass هي أيضًا كلمة خطوط vty للارتباط بـ Telnet، وpassword هي كلمة خط console، وlogin أمر وليس كلمة مرور."
+                  "explanation": "للدخول إلى حالة السماح (enable) عُرّفت كلمتان: enable password class وenable secret cisco.\nعندما تُعرَّف الاثنتان معًا، المفتاح يطلب كلمة enable secret فقط — وهي مشفّرة وأقوى. إذن: cisco.\nclass كُتبت مع enable password، وهذه لا تُستعمل ما دامت enable secret موجودة. password هي كلمة خط console، وlogin أمر وليس كلمة مرور.\nللتحقّق: ⁦show running-config⁩ — نرى السطر enable secret وبعده نصّ مشفّر بدل الكلمة."
                 }
               },
               "origin": "teacher-enrichment"

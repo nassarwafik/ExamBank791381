@@ -92,7 +92,7 @@ export const ACL60_PC2 = BUILD({
     "بعد سطر المنع أضف سطرًا يسمح بكل الباقي — بدونه يمنع الـ deny الخفيّ كل شيء. جرّب `show access-lists`.",
   ],
   explanation: "القائمة 60 قائمة Standard تفحص عنوان المصدر فقط. السطر الأول يمنع ما مصدره PC2 وحده، والسطر الثاني يسمح بكل ما عداه، لأنّ في نهاية كل قائمة منعًا خفيًّا لكل شيء. القائمة على المنفذ نحو Router1 للخارج (out)، لذلك PC2 لا يخرج من R1 إلى الخادم، لكنّه ما زال يصل إلى الراوتر R1 نفسه (القائمة للخارج لا تفحص ما يصل إلى الراوتر)، وPC1 ما زال يصل إلى الخادم. "
-    + "انتبه: المختبر لا يفحص رقم القائمة ما دام الرقم في `ip access-group` هو رقمها (قائمة معياريّة برقم آخر تعمل كذلك)، ويقبل أيضًا `permit 192.168.1.0 0.0.0.255` بدل `permit any` لأنّ كل الحواسيب هنا في هذه الشبكة؛ جواب السؤال هو القائمة 60 و`permit any`.",
+    + "انتبه: المختبر لا يفحص رقم القائمة ما دام الرقم في `ip access-group` هو رقمها (قائمة معياريّة برقم آخر تعمل كذلك)، ويقبل أيضًا `permit 192.168.1.0 0.0.0.255` بدل `permit any` لأنّ كل الحواسيب هنا في هذه الشبكة؛ جواب السؤال هو القائمة 60 و`permit any`. والسؤال يطلب كتابتها في Router0، أي R1: المختبر يفحص من يصل ومن لا يصل، ولا يفحص في أيّ راوتر كُتبت القائمة.",
   solution: { config: aclNet(), actions: aclBase(ACL60) },
 });
 
@@ -200,8 +200,9 @@ export const PROOFS = [
     network: { config: aclNet(), actions: aclBase(["access-list 60 deny 192.168.1.5 0.0.0.0", "access-list 60 permit 192.168.1.4 0.0.0.0"]) }, fails: ["pc3web"] },
   { of: ACL60_PC2, why: "the list written in R2 instead of R1, out on its server port (review RF4): PC2 still reaches R2 itself",
     network: { config: aclNet(), actions: aclBase([], [], ["access-list 60 deny 192.168.1.5 0.0.0.0", "access-list 60 permit any", "interface g0/0", "ip access-group 60 out", "exit"]) }, fails: ["pc2r2"] },
-  { of: ACL60_PC2, why: "the list written in R2, in on its port from R1 (review RF4): the lab passes a packet to that port's own address",
-    network: { config: aclNet(), actions: aclBase([], [], ["access-list 60 deny 192.168.1.5 0.0.0.0", "access-list 60 permit any", "interface g0/1", "ip access-group 60 in", "exit"]) }, fails: ["pc2r2"] },
+  // The same list in R2, inbound on its port from R1, is no proof here. Today's lab refuses it only because it does not check an inbound list
+  // when the packet's destination is the address of that very port; a real router checks it, and then no goal of this network tells the two
+  // apart (a goal judges what arrives, not where a line is typed). The exam names Router0 (R1), and the explanation says so.
   { of: STATIC_PC1, why: "no static route in R1: PC1's network is unknown",
     network: { config: staticNet(), actions: staticBase([]) }, fails: ["route", "ping"] },
   { of: STATIC_PC1, why: "the wrong exit interface (g0/0, towards Server0): the route is in the table but the packets never reach R2",

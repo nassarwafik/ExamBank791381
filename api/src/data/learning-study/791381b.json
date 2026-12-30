@@ -1196,7 +1196,10 @@
       "activities": {
         "m02-l02-p16-b03": {
           "kind": "shortInput",
-          "answer": "15.0.0.0"
+          "answer": "15.0.0.0",
+          "accept": [
+            "15.0.0.0/8"
+          ]
         }
       }
     },
@@ -1205,7 +1208,11 @@
       "activities": {
         "m02-l02-p17-b05": {
           "kind": "shortInput",
-          "answer": "ip address 192.168.8.254 255.255.255.0"
+          "answer": "ip address 192.168.8.254 255.255.255.0",
+          "accept": [
+            "ip add 192.168.8.254 255.255.255.0",
+            "ip addr 192.168.8.254 255.255.255.0"
+          ]
         }
       }
     },
@@ -1236,7 +1243,11 @@
       "activities": {
         "m02-l02-p20-b01": {
           "kind": "shortInput",
-          "answer": "255.255.255.0"
+          "answer": "255.255.255.0",
+          "accept": [
+            "/24",
+            "255.255.255.0/24"
+          ]
         }
       }
     },
@@ -1756,7 +1767,14 @@
             "ip route 192.168.2.0 255.255.255.0 fastethernet0/4",
             "ip route 192.168.2.0 255.255.255.0 fastethernet 0/4",
             "ip route 192.168.2.0 255.255.255.0 fa 0/4",
-            "ip route 192.168.2.0 255.255.255.0 f0/4"
+            "ip route 192.168.2.0 255.255.255.0 f0/4",
+            "ip route 192.168.2.0 255.255.255.0 f 0/4",
+            "ip route 192.168.2.1 255.255.255.255 fa0/4",
+            "ip route 192.168.2.1 255.255.255.255 fa 0/4",
+            "ip route 192.168.2.1 255.255.255.255 fastethernet0/4",
+            "ip route 192.168.2.1 255.255.255.255 fastethernet 0/4",
+            "ip route 192.168.2.1 255.255.255.255 f0/4",
+            "ip route 192.168.2.1 255.255.255.255 f 0/4"
           ]
         },
         "m02-l03-p11-b06": {
@@ -3038,6 +3056,9 @@
           "kind": "shortInput",
           "answer": "e:a3:ff",
           "accept": [
+            "ee:a3:ff",
+            "ee-a3-ff",
+            "eea3ff",
             "0e:a3:ff",
             "0e-a3-ff",
             "e-a3-ff",
@@ -3258,7 +3279,10 @@
       "activities": {
         "m04-l03-p09-b01": {
           "kind": "shortInput",
-          "answer": "ssh"
+          "answer": "ssh",
+          "accept": [
+            "secure shell"
+          ]
         }
       }
     },
@@ -3701,7 +3725,10 @@
         },
         "m04-l04-p05-b07": {
           "kind": "shortInput",
-          "answer": "ip address 172.31.10.1 255.255.255.0"
+          "answer": "ip address 172.31.10.1 255.255.255.0",
+          "accept": [
+            "ip add 172.31.10.1 255.255.255.0"
+          ]
         }
       }
     },
@@ -4174,11 +4201,23 @@
       "activities": {
         "m05-l02-p10-b02": {
           "kind": "shortInput",
-          "answer": "48"
+          "answer": "48",
+          "accept": [
+            "48 bits",
+            "48 bit",
+            "48 بت",
+            "48 بتًّا"
+          ]
         },
         "m05-l02-p10-b03": {
           "kind": "shortInput",
-          "answer": "32"
+          "answer": "32",
+          "accept": [
+            "32 bits",
+            "32 bit",
+            "32 بت",
+            "32 بتًّا"
+          ]
         }
       }
     },
@@ -4238,7 +4277,10 @@
       "activities": {
         "m05-l03-p03-b01": {
           "kind": "shortInput",
-          "answer": "12.13.0.0"
+          "answer": "12.13.0.0",
+          "accept": [
+            "12.13.0.0/16"
+          ]
         }
       }
     },
@@ -4247,7 +4289,11 @@
       "activities": {
         "m05-l03-p04-b03": {
           "kind": "shortInput",
-          "answer": "1"
+          "answer": "1",
+          "accept": [
+            "واحد",
+            "واحدة"
+          ]
         }
       }
     },
@@ -4407,7 +4453,98 @@
             "ospf 8",
             "ospf 9",
             "ospf 10",
-            "ospf 100"
+            "ospf 11",
+            "ospf 12",
+            "ospf 13",
+            "ospf 14",
+            "ospf 15",
+            "ospf 16",
+            "ospf 17",
+            "ospf 18",
+            "ospf 19",
+            "ospf 20",
+            "ospf 21",
+            "ospf 22",
+            "ospf 23",
+            "ospf 24",
+            "ospf 25",
+            "ospf 26",
+            "ospf 27",
+            "ospf 28",
+            "ospf 29",
+            "ospf 30",
+            "ospf 31",
+            "ospf 32",
+            "ospf 33",
+            "ospf 34",
+            "ospf 35",
+            "ospf 36",
+            "ospf 37",
+            "ospf 38",
+            "ospf 39",
+            "ospf 40",
+            "ospf 41",
+            "ospf 42",
+            "ospf 43",
+            "ospf 44",
+            "ospf 45",
+            "ospf 46",
+            "ospf 47",
+            "ospf 48",
+            "ospf 49",
+            "ospf 50",
+            "ospf 51",
+            "ospf 52",
+            "ospf 53",
+            "ospf 54",
+            "ospf 55",
+            "ospf 56",
+            "ospf 57",
+            "ospf 58",
+            "ospf 59",
+            "ospf 60",
+            "ospf 61",
+            "ospf 62",
+            "ospf 63",
+            "ospf 64",
+            "ospf 65",
+            "ospf 66",
+            "ospf 67",
+            "ospf 68",
+            "ospf 69",
+            "ospf 70",
+            "ospf 71",
+            "ospf 72",
+            "ospf 73",
+            "ospf 74",
+            "ospf 75",
+            "ospf 76",
+            "ospf 77",
+            "ospf 78",
+            "ospf 79",
+            "ospf 80",
+            "ospf 81",
+            "ospf 82",
+            "ospf 83",
+            "ospf 84",
+            "ospf 85",
+            "ospf 86",
+            "ospf 87",
+            "ospf 88",
+            "ospf 89",
+            "ospf 90",
+            "ospf 91",
+            "ospf 92",
+            "ospf 93",
+            "ospf 94",
+            "ospf 95",
+            "ospf 96",
+            "ospf 97",
+            "ospf 98",
+            "ospf 99",
+            "ospf 100",
+            "ospf 200",
+            "ospf 1000"
           ]
         },
         "m05-l04-p03-b07": {
@@ -7137,7 +7274,8 @@
           "kind": "shortInput",
           "answer": "arp -a",
           "accept": [
-            "arp -g"
+            "arp -g",
+            "arp /a"
           ]
         }
       }
@@ -7823,6 +7961,8 @@
             "السلكيّة",
             "السلكية",
             "ethernet",
+            "إيثرنت",
+            "الإيثرنت",
             "wired",
             "lan سلكية"
           ]
@@ -7839,8 +7979,10 @@
             "اللاسلكيّة",
             "اللاسلكية",
             "wireless",
+            "wireless lan",
             "wi-fi",
             "wifi",
+            "واي فاي",
             "wlan"
           ]
         }
@@ -8204,7 +8346,10 @@
       "activities": {
         "m08-l03-p10-b03": {
           "kind": "shortInput",
-          "answer": "1000"
+          "answer": "1000",
+          "accept": [
+            "vlan 1000"
+          ]
         }
       }
     },
@@ -8256,6 +8401,10 @@
             "قفزة",
             "الراوترات",
             "راوترات",
+            "الراوتر",
+            "راوتر",
+            "الموجّه",
+            "الموجه",
             "الموجهات",
             "الموجّهات",
             "routers",
@@ -8852,7 +9001,10 @@
       "activities": {
         "m09-l03-p05-b01": {
           "kind": "shortInput",
-          "answer": "13.14.0.0"
+          "answer": "13.14.0.0",
+          "accept": [
+            "13.14.0.0/16"
+          ]
         }
       }
     },
@@ -8897,11 +9049,16 @@
           "answer": "خاصة",
           "accept": [
             "خاصّة",
+            "خاص",
+            "خاصّ",
+            "خاصة (private)",
+            "خاصّة (private)",
             "الخاصة",
             "الخاصّة",
             "خاصه",
             "الخاصه",
             "private",
+            "داخلي",
             "داخلية",
             "الداخلية",
             "داخليّة"
@@ -8912,6 +9069,12 @@
           "answer": "عمومية",
           "accept": [
             "عموميّة",
+            "عمومي",
+            "عموميّ",
+            "عمومية (public)",
+            "عموميّة (public)",
+            "عام",
+            "عامّ",
             "العمومية",
             "العموميّة",
             "عموميه",
@@ -8962,6 +9125,7 @@
             "running",
             "running config",
             "show running-config",
+            "show running",
             "show run",
             "running-configuration"
           ]
@@ -10112,9 +10276,8 @@
         "m10-l03-p02-b01": {
           "kind": "wordBank",
           "answers": {
-            "b1": "⁦switchport mode access⁩",
-            "b2": "⁦switchport access vlan 30⁩",
-            "b3": "⁦switchport mode trunk⁩"
+            "b1": "⁦switchport access vlan 30⁩",
+            "b2": "⁦switchport mode trunk⁩"
           }
         },
         "m10-l03-p02-b02": {

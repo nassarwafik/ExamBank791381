@@ -97,14 +97,15 @@ export function buildCourse({ COURSE, UNITS }) {
           const blocks = merged.map(b => (b && b._teacher !== undefined && b.type === undefined ? null : b)).map((b, bi) => {
             if (b === null) return null;
             if (b._net === true) { drawings.push(b); const { _net, ...d } = b; return clean({ id: pid + "-d" + pad(drawings.length), ...d }); }
-            if (own[b._own] !== undefined) return clean({ id: pid + "-" + b._own + pad(++own[b._own]), ...b });
-            const id = pid + "-b" + pad(bi + 1 - drawings.length - own.w - own.h - own.g - own.t - own.k);
+            // BNET1 — a drawing of the exam printed again as a reminder of the givens (`AGAIN`) is an own block (`-gNN`) and still a drawing
+            const id = own[b._own] !== undefined ? pid + "-" + b._own + pad(++own[b._own]) : pid + "-b" + pad(bi + 1 - drawings.length - own.w - own.h - own.g - own.t - own.k);
             if (b._fig) {
               if (!/^[a-f0-9]{16}$/.test(b._fig)) throw new Error("a drawing names its image by sha256-16: " + b._fig);
               if (!existsSync(join(imageDir(COURSE.id), b._fig + ".png"))) throw new Error("missing image " + b._fig + ".png for " + COURSE.id);
               figures.add(b._fig + ".png");
               return clean({ id, ...b, src: "/learning-assets/" + COURSE.id + "/" + b._fig + ".png" });
             }
+            if (own[b._own] !== undefined) return clean({ id, ...b });
             // BGB3 Review Fix 4 — an exercise that follows the exam's questions waits for EVERY earlier page of its lesson too (one part
             // of the exam): its hints, explanation and judge may answer a question of an earlier page (§12.8)
             // Review Fix 5 — and the later pages or other lessons of the same exam it names (`waitAlso`: "p08", "l03-p12"), when its hints
@@ -191,10 +192,13 @@ function addExamMap(lessons) {
 // so and prints nothing as the exam's. The exam's first page ends with two derived blocks of ids of their own (`-sNN`): what is the
 // exam's and what is the book's, and the map «what the exam asks → how it is answered here». Neither tells an answer.
 function examSource(u, p, blocks) {
-  if (!["official", "mock"].includes(u.exam?.kind) || !u.exam.source?.trim()) throw new Error("an exam names its kind and its source: " + u.title);
+  if (u.practice === true) { if (!p.own) throw new Error("a page of a practice exam is the book's own: " + p.title); if (p.from === undefined) return { sourceNote: "امتحان تدريبي من إعداد الكتاب، وليس امتحان بجروت" }; }
+  else if (!["official", "mock"].includes(u.exam?.kind) || !u.exam.source?.trim()) throw new Error("an exam names its kind and its source: " + u.title);
   if (!p.own) return { sourceNote: plain(u.exam.source), exam: u.exam.kind };
   const printed = blocks.find(b => b.origin === "book");
   if (printed) throw new Error("a page of the book's own prints a block as the exam's: " + p.title + " " + printed.id);
+  // BNET1 — a question of a practice exam (`from`): written for the book, on the pattern of one Bagrut question; never called a question of the exam
+  if (p.from !== undefined) return { sourceNote: "سؤال تدريبي من إعداد الكتاب، على نمط: " + plain(p.from) };
   return { sourceNote: "صفحة من إعداد الكتاب، على سؤال من: " + plain(u.exam.source) };
 }
 const ASKED = {
