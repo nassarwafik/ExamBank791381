@@ -92,6 +92,8 @@ const TREE = build({
     linkCheck("up2", "SW3 موصول بالسويتش الرئيسي SW1", "sw1", "sw3"),
     linkCheck("d1", "PC1 موصول بسويتش الطابق الأول SW2", "sw2", "pc1"),
     linkCheck("d2", "PC2 موصول بسويتش الطابق الثاني SW3", "sw3", "pc2"),
+    { id: "a1", label: "عنوان PC1 هو 192.168.5.1", weight: 1, kind: "host.address", deviceId: "pc1", adapter: "eth0", value: "192.168.5.1" },
+    { id: "a2", label: "عنوان PC2 هو 192.168.5.2", weight: 1, kind: "host.address", deviceId: "pc2", adapter: "eth0", value: "192.168.5.2" },
     reach("floors", "PC1 يصل إلى PC2 بين الطابقين", "pc1", "pc2"),
   ],
   hints: [

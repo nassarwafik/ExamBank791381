@@ -48,6 +48,8 @@ const TWO_NETWORKS = buildExercise({
     linkCheck("l1", "PC1 موصول بالسويتش SW1", "sw1", "pc1"),
     linkCheck("l2", "PC2 موصول بالسويتش SW1", "sw1", "pc2"),
     linkCheck("l3", "PC3 موصول بالسويتش SW1", "sw1", "pc3"),
+    { id: "a1", label: "عنوان PC1 هو 192.168.1.10", weight: 1, kind: "host.address", deviceId: "pc1", adapter: "eth0", value: "192.168.1.10" },
+    { id: "a2", label: "عنوان PC2 هو 192.168.1.11", weight: 1, kind: "host.address", deviceId: "pc2", adapter: "eth0", value: "192.168.1.11" },
     { id: "a3", label: "عنوان PC3 هو 192.168.2.10", weight: 1, kind: "host.address", deviceId: "pc3", adapter: "eth0", value: "192.168.2.10" },
     reach("same", "PC1 يصل إلى PC2: الشبكة نفسها", "pc1", "pc2"),
     reach("apart", "PC1 لا يصل إلى PC3: شبكة أخرى بلا راوتر", "pc1", "pc3", false),
