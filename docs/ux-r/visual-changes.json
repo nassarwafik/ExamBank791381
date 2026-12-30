@@ -2654,6 +2654,11 @@
     {
       "page": "learning-search",
       "viewport": "all",
+      "reason": "«الاستعداد للامتحان» in the summary booklet (docs/enterprise-snet5-exam-preparation.md) — the search for «الشبكة» also lists the pages of the booklet's added revision module 791381s-m42, and the total of pages grows; the result list is taller, nothing else on the page moves."
+    },
+    {
+      "page": "learning-search",
+      "viewport": "all",
       "reason": "«مرجع أوامر Cisco» in the summary booklet (docs/enterprise-snet3-cisco-reference.md) — the search for «الشبكة» also lists the pages of the booklet's added revision module 791381s-m40, and the total of pages grows; the result list is taller, nothing else on the page moves."
     },
     {

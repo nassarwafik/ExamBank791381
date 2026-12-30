@@ -111,6 +111,8 @@ export function validateLearningCourseContent(content: LearningCourseContent): C
   if (modules.length === 0) add("empty-modules", "course has no modules", { courseId });
   // 899371 P9 — an exercise's «راجع في الكتاب» link must name a real page of this course that is not an exercise page itself.
   const reviewLinks: { pageId: unknown; loc: Loc }[] = [];
+  const listLinks: { pageId: unknown; loc: Loc }[] = [];   // SNET5 — a list item may open any page of the course, an exercise page too
+  const allPages = new Set<string>();
   const linkablePages = new Set<string>();
   checkSiblingOrders(modules, add, { courseId });
 
@@ -147,7 +149,9 @@ export function validateLearningCourseContent(content: LearningCourseContent): C
         if (blocks.length === 0) add("page-no-blocks", "page has no blocks", pLoc);
         for (const b of blocks) checkBlock(b, courseId, add, { ...pLoc, blockId: b?.id }, noteId);
         checkPageLayout(p, blocks, add, pLoc);
+        if (isNonEmptyString(p?.id)) allPages.add(p.id);
         if (isNonEmptyString(p?.id) && p.layout !== "practice" && p.layout !== "opener") linkablePages.add(p.id);
+        for (const b of blocks) if (b?.type === "list" && Array.isArray(b.items)) for (const it of b.items) if (it?.pageId !== undefined) listLinks.push({ pageId: it.pageId, loc: { ...pLoc, blockId: b.id } });
         for (const b of blocks) if (b?.type === "practice" && (b as { reviewPageId?: unknown }).reviewPageId !== undefined) reviewLinks.push({ pageId: (b as { reviewPageId?: unknown }).reviewPageId, loc: { ...pLoc, blockId: b.id } });
       }
     }
@@ -155,6 +159,7 @@ export function validateLearningCourseContent(content: LearningCourseContent): C
   for (const r of reviewLinks) {
     if (typeof r.pageId !== "string" || !linkablePages.has(r.pageId)) add("invalid-review-page", `reviewPageId "${String(r.pageId)}" is not a lesson page of this course`, r.loc);
   }
+  for (const r of listLinks) if (typeof r.pageId !== "string" || !allPages.has(r.pageId)) add("invalid-review-page", `a list item's pageId "${String(r.pageId)}" is not a page of this course`, r.loc);
   return issues;
 }
 
