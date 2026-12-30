@@ -1059,7 +1059,7 @@ const m11: ContentModule = {
                 "prompt": "أ. عنوان MAC مبنيّ من 48 بتًّا.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "عنوان MAC: 6 بايتات = 48 بتًّا، تُكتب 12 خانة ست عشريّة (مثل 00:1A:2B:3C:4D:5E).\nالنصف الأول (24 بتًّا) يعرّف المُنتِج.\n\nكيف تتحقّق؟ 12 خانة ست عشريّة، وفي كل خانة 4 بتّات: 12 × 4 = 48."
+                  "explanation": "الجواب: صحيح.\nعنوان MAC: 6 بايتات = 48 بتًّا، تُكتب 12 خانة ست عشريّة (مثل 00:1A:2B:3C:4D:5E).\nالنصف الأول (24 بتًّا) يعرّف المُنتِج.\n\nكيف تتحقّق؟ 12 خانة ست عشريّة، وفي كل خانة 4 بتّات: 12 × 4 = 48."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1087,7 +1087,7 @@ const m11: ContentModule = {
                 "prompt": "ج. عنوان IPv4 مبنيّ من 32 بتًّا، أي أربع خانات من 8 بتّات.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "مثل 192.168.1.10: أربع خانات عشريّة، كل خانة 8 بتّات (0–255)، والمجموع 32 بتًّا.\n\nكيف تتحقّق؟ أكبر قيمة في خانة عشريّة هي 255، وهي ثمانية بتّات قيمتها 1."
+                  "explanation": "الجواب: صحيح.\nمثل 192.168.1.10: أربع خانات عشريّة، كل خانة 8 بتّات (0–255)، والمجموع 32 بتًّا.\n\nكيف تتحقّق؟ أكبر قيمة في خانة عشريّة هي 255، وهي ثمانية بتّات قيمتها 1."
                 }
               },
               "origin": "teacher-enrichment",
@@ -1222,7 +1222,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l14-p01",
+              "reviewPageId": "791381b-m12-l14-p02",
               "reviewAfter": true
             }
           ]
@@ -1377,7 +1377,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l07-p01",
+              "reviewPageId": "791381b-m12-l07-p02",
               "reviewAfter": true
             }
           ]
@@ -1465,12 +1465,12 @@ const m11: ContentModule = {
                   "text": "المشكلة التي تنشأ على وسيط مشترك تفسّر لماذا نحتاج الطريقة."
                 },
                 "lesson": {
-                  "text": "كتاب 791381: «عنوان MAC Address»، في وحدة «الكوابل وعنوان MAC»"
+                  "text": "كتاب 791381: «الشبكات السلكية التقليدية»، في وحدة «أنواع شبكات الاتصال»"
                 },
                 "path": [
                   {
                     "label": "افهم الفكرة",
-                    "text": "كتاب 791381: «عنوان MAC Address»، في وحدة «الكوابل وعنوان MAC»"
+                    "text": "كتاب 791381: «الشبكات السلكية التقليدية»، في وحدة «أنواع شبكات الاتصال»"
                   },
                   {
                     "label": "التفاصيل أو مثال",
@@ -1686,7 +1686,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l08-p01",
+              "reviewPageId": "791381b-m12-l17-p02",
               "reviewAfter": true
             }
           ]
@@ -1835,7 +1835,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l04-p01",
+              "reviewPageId": "791381b-m12-l23-p01",
               "reviewAfter": true
             }
           ]
@@ -2020,7 +2020,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l10-p01",
+              "reviewPageId": "791381b-m12-l10-p02",
               "reviewAfter": true
             }
           ]
@@ -2151,7 +2151,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l13-p01",
+              "reviewPageId": "791381b-m12-l13-p02",
               "reviewAfter": true
             }
           ]
@@ -2476,7 +2476,7 @@ const m11: ContentModule = {
                   "i8": "g1"
                 },
                 "feedback": {
-                  "explanation": "الفكرة: نسأل عن كل أمر: هل يخصّ الجهاز كلّه، أم منفذًا واحدًا؟\nوضع التعريف العامّ ⁦(config)#⁩ — يخصّ الجهاز كلّه:\n⁦hostname R1⁩ اسم الجهاز، و⁦enable secret class⁩ كلمة مرور الوضع المميّز، و⁦router ospf 1⁩ تشغيل بروتوكول توجيه، و⁦ip route 0.0.0.0 0.0.0.0 10.0.0.1⁩ مسار ثابت.\nوضع المنفذ ⁦(config-if)#⁩ — بعد الأمر interface:\n⁦ip address 10.0.0.2 255.255.255.0⁩ عنوان المنفذ، و⁦no shutdown⁩ تشغيله، و⁦switchport mode access⁩ وضعه في المفتاح، و⁦ip access-group 10 in⁩ ربط قائمة وصول به.\nانتبه: كتابة قائمة الوصول نفسها (⁦access-list⁩) تكون في الوضع العامّ. فقط ربطها بمنفذ يكون في وضع المنفذ.\n\nخطأ شائع: وضع ⁦ip access-group 10 in⁩ في الوضع العامّ. كتابة القائمة عامّة، وربطها يخصّ منفذًا.\n\nكيف تتحقّق؟ في المختبر اكتب الأمر في وضع خاطئ: يظهر ⁦% Invalid input detected⁩. انظر دائمًا إلى بداية السطر قبل الكتابة."
+                  "explanation": "الفكرة: نسأل عن كل أمر: هل يخصّ الجهاز كلّه، أم منفذًا واحدًا؟\nوضع التعريف العامّ ⁦(config)#⁩ — يخصّ الجهاز كلّه:\n⁦hostname R1⁩ اسم الجهاز، و⁦enable secret class⁩ كلمة مرور الوضع المميّز، و⁦router ospf 1⁩ تشغيل بروتوكول توجيه، و⁦ip route 0.0.0.0 0.0.0.0 10.0.0.1⁩ مسار ثابت.\nوضع المنفذ ⁦(config-if)#⁩ — بعد الأمر interface:\n⁦ip address 10.0.0.2 255.255.255.0⁩ عنوان المنفذ، و⁦no shutdown⁩ تشغيله، و⁦switchport mode access⁩ وضعه في المفتاح، و⁦ip access-group 10 in⁩ ربط قائمة وصول به.\nانتبه: كتابة قائمة الوصول نفسها (⁦access-list⁩) تكون في الوضع العامّ. فقط ربطها بمنفذ يكون في وضع المنفذ.\n\nخطأ شائع: وضع ⁦ip access-group 10 in⁩ في الوضع العامّ. كتابة القائمة عامّة، وربطها يخصّ منفذًا.\n\nكيف تتحقّق؟ في المختبر اكتب أمر منفذ، مثل ⁦no shutdown⁩، في الوضع ⁦(config)#⁩: الجهاز يرفضه. العكس لا يصلح للفحص: أمر عامّ مثل ⁦hostname R1⁩ يُقبل أيضًا من وضع المنفذ، ويرجعك إلى الوضع العامّ."
                 }
               },
               "origin": "teacher-enrichment",
@@ -2676,7 +2676,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l17-p01",
+              "reviewPageId": "791381b-m12-l17-p03",
               "reviewAfter": true
             },
             {
@@ -3230,7 +3230,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l25-p01",
+              "reviewPageId": "791381b-m12-l25-p02",
               "reviewAfter": true
             }
           ]
@@ -3541,7 +3541,7 @@ const m11: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l28-p01",
+              "reviewPageId": "791381b-m12-l27-p02",
               "reviewAfter": true
             },
             {
@@ -4010,7 +4010,7 @@ const m11: ContentModule = {
                 "prompt": "ب. في نهاية كل قائمة وصول منع خفيّ: كل رزمة لم تطابق أيّ سطر تُمنع.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "الجواب: صحيح.\nالراوتر يقرأ الأسطر من الأعلى. إذا وصل إلى النهاية ولم يطابق أيّ سطر، يمنع الرزمة. هذا سطر ⁦deny any⁩ خفيّ (Implicit Deny) لا نراه في القائمة.\nالنتيجة: قائمة فيها أسطر deny فقط تمنع كل شيء. لكي نمنع جهازًا واحدًا فقط، نضيف في آخرها ⁦permit any⁩.\n\nخطأ شائع: كتابة سطر deny وحده لمنع جهاز واحد، فتتوقّف كل الأجهزة.\n\nكيف تتحقّق؟ في التمرين تحت السؤال احذف السطر ⁦permit any⁩ وجرّب ⁦ping⁩ من حاسوب مسموح: لا يصل. هذا هو المنع الخفيّ."
+                  "explanation": "الجواب: صحيح.\nالراوتر يقرأ الأسطر من الأعلى. إذا وصل إلى النهاية ولم يطابق أيّ سطر، يمنع الرزمة. هذا سطر ⁦deny any⁩ خفيّ (Implicit Deny) لا نراه في القائمة.\nالنتيجة: قائمة فيها أسطر deny فقط تمنع كل شيء. لكي نمنع جهازًا واحدًا فقط، نضيف في آخرها ⁦permit any⁩.\n\nخطأ شائع: كتابة سطر deny وحده لمنع جهاز واحد، فتتوقّف كل الأجهزة.\n\nكيف تتحقّق؟ في التمرين تحت السؤال احذف القائمة كلّها بالأمر ⁦no access-list 10⁩، واكتب من جديد سطر deny وحده، بلا ⁦permit any⁩. ثم جرّب ⁦ping⁩ من حاسوب مسموح إلى الخادم: لا يصل. هذا هو المنع الخفيّ."
                 }
               },
               "origin": "teacher-enrichment"

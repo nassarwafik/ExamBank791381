@@ -7,7 +7,9 @@ import { buildCourse, loadCourse } from "../../../../build-bagrut-course.mjs";
 // @ts-expect-error — plain ESM authoring data, untyped on purpose.
 import { HELP } from "../../index.mjs";
 // @ts-expect-error — plain ESM authoring data, untyped on purpose.
-import { ORDER_OF_TOPICS, TRAIN, SENT_TO, trainPageId } from "./index.mjs";
+import { ORDER_OF_TOPICS, TRAIN, SENT_TO, sentTo, trainPageId } from "./index.mjs";
+// @ts-expect-error — plain ESM authoring data, untyped on purpose.
+import { DRAWINGS } from "../training-drawings/specs.mjs";
 // @ts-expect-error — the API is plain CommonJS
 import { courseIndex } from "../../../../../api/src/lib/assistant/retrieval-index.js";
 
@@ -34,7 +36,7 @@ describe("791381b — BNET5: the training by pattern", () => {
   it("a page is the book's: it says so, names the pattern's exam question and leads to that page; it gives no study points", () => {
     for (const l of questions) for (const p of l.pages) {
       expect(p.source.exam, p.id).toBeUndefined();
-      expect(p.source.sourceNote, p.id).toMatch(/^سؤال تدريبي من إعداد الكتاب، على نمط: بجروت /);
+      expect(p.source.sourceNote, p.id).toMatch(/^سؤال تدريبي من إعداد الكتاب، (على نمط|قريب من): بجروت /);
       expect(p.revision, p.id).toBe(true);
       const answers = p.blocks.filter(b => b.type === "practice");
       expect(answers.length, p.id).toBeGreaterThan(0);
@@ -51,7 +53,7 @@ describe("791381b — BNET5: the training by pattern", () => {
       const own = questions.flatMap(l => l.pages).filter(q => q.source.sourceNote!.replace(/[\u2066-\u2069]/g, "").endsWith(name));
       const first = "791381b-" + trainPageId(topicOf(p.id)!);
       const sent = (SENT_TO as Record<string, string>)[p.id.slice(8)];
-      if (sent) expect(b.reviewPageId, b.id).toBe("791381b-" + trainPageId(sent));
+      if (sent) expect(b.reviewPageId, b.id).toBe("791381b-" + sentTo(p.id.slice(8)));
       else if (own.length) { expect(own.map(q => q.id), b.id).toContain(b.reviewPageId); exact++; }
       else expect(b.reviewPageId, b.id).toBe(first);
       linked++;
@@ -67,6 +69,20 @@ describe("791381b — BNET5: the training by pattern", () => {
   it("a page is found by its topic, and an exam question by its year too", () => {
     for (const m of exams) for (const p of m.lessons.flatMap(l => l.pages)) if (topicOf(p.id)) expect(p.keywords?.[0], p.id).toMatch(new RegExp("\\S+.* " + m.title.match(/20\d\d/)![0] + "$"));
     for (const l of questions) for (const p of l.pages) expect(p.keywords, p.id).toEqual([l.title]);
+  });
+  it("BNET6 — a drawing is the book's, its image is named in images.json, and it says every label it draws in its text", () => {
+    const images = JSON.parse(readFileSync("scripts/bagrut-course/791381b/premium/training-drawings/images.json", "utf8")) as Record<string, string>;
+    const drawings = DRAWINGS as Record<string, { nodes: Record<string, [string, number, number, ...string[]]>; links: [string, string, ...string[]][] }>;
+    expect(Object.keys(images)).toEqual(Object.keys(drawings));
+    const drawn = questions.flatMap(l => l.pages).flatMap(p => p.blocks.filter(b => b.type === "diagram").map(b => ({ p, b: b as Block & { alt: string; src: string; zoom?: boolean } })));
+    expect(drawn).toHaveLength(Object.keys(drawings).length);
+    for (const [key, d] of Object.entries(drawings)) {
+      const [topic, n] = key.split("/"), { b } = drawn.find(x => x.p.id === "791381b-" + trainPageId(topic, Number(n) - 1))!;
+      expect(b.src, key).toContain(images[key]);
+      expect([b.id.slice(-3), b.origin, b.zoom], key).toEqual(["g01", "teacher-enrichment", true]);
+      const said = b.alt.replace(/[\u2066-\u2069]/g, ""), labels = [...Object.values(d.nodes).flatMap(([, , , ...t]) => t), ...d.links.flatMap(([, , ...t]) => t)].flatMap(t => t.replace(/^\^/, "").split(" · ")).filter(t => /[A-Za-z0-9]/.test(t));
+      for (const t of labels) if (!/^([BC]\d|Router|Switch)$/.test(t)) expect(said, key).toContain(t);
+    }
   });
   it("no question is copied: neither from an exam nor from another training page", () => {
     const seen = new Set(pagesOf(modules.filter(m => m !== training)).flatMap(p => p.blocks).map(b => b.question?.prompt)), twice: string[] = [];

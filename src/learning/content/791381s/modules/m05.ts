@@ -182,6 +182,17 @@ const m05: ContentModule = {
                 { text: " في الشبكات الحديثة بدل Hub." },
               ],
             },
+            {
+              id: "m05-l01-p02-rv1", origin: "teacher-enrichment", revision: true, type: "table", caption: "مثال: جدول MAC في السويتش", headers: ["المنفذ","عنوان MAC"],
+              columnDirs: ["ltr","ltr"], dir: "ltr",
+              rows: [
+                ["Fa0/1","AA:11"],
+                ["Fa0/2","BB:22"],
+              ],
+            },
+            {
+              id: "m05-l01-p02-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "إطار هدفه " }, { text: "BB:22", style: "code" }, { text: " يخرج من المنفذ " }, { text: "Fa0/2", style: "code" }, { text: " فقط. إطار هدفه " }, { text: "CC:33", style: "code" }, { text: " غير موجود في الجدول، فيخرج من كل المنافذ ما عدا المنفذ الذي دخل منه. العناوين هنا مختصرة للشرح." }],
+            },
           ],
         },
         {
@@ -307,7 +318,7 @@ const m05: ContentModule = {
             },
             {
               id: "m05-l02-p01-q07", type: "practice", origin: "teacher-enrichment", reveal: true,
-              question: { kind: "trueFalse", prompt: "الراوتر يتعامل مع عناوين MAC وليس مع عناوين IP.", answer: false, feedback: { explanation: "الراوتر يعمل غالبًا في طبقة الشبكة، ويتعامل مع عناوين IP (وليس MAC)." } },
+              question: { kind: "trueFalse", prompt: "الراوتر يتعامل مع عناوين MAC وليس مع عناوين IP.", answer: false, feedback: { explanation: "الراوتر يعمل غالبًا في طبقة الشبكة، ويختار الطريق حسب عنوان IP. لكن لكل منفذ فيه عنوان MAC أيضًا، ويستعمله لإرسال الإطار إلى الجهاز التالي." } },
             },
             {
               id: "m05-l02-p01-q08", type: "practice", origin: "teacher-enrichment", reveal: true,
@@ -373,6 +384,13 @@ const m05: ContentModule = {
             // Phase 8C-3 — an advanced exam item (private store api/src/data/learning-exam-items/791381s.json; the official grader judges it).
             { id: "m05-l02-p01-x-adv-devices", type: "exam-item", origin: "teacher-enrichment", itemId: "m05-adv-devices", label: "تدريب متقدّم: Hub و Switch والراوتر" },
             { id: "m05-l02-p01-lib-t06", type: "library-training", origin: "teacher-enrichment", trainingId: "T06", label: "تدريب 6", requiredModuleId: "791381s-m05" },
+            {
+              id: "m05-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l02-p01" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l08-p01" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p01" },
+              ],
+            },
           ],
         },
       ],

@@ -227,7 +227,7 @@ const m18: ContentModule = {
             },
             {
               id: "m18-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "الشروط ثلاثة: الوصلة بين السويتشات Trunk، ونفس الـ Domain، ونفس كلمة المرور. والحروف الكبيرة والصغيرة مهمة: " }, { text: "HFA", style: "code" }, { text: " ليس " }, { text: "hfa", style: "code" }, { text: ". وللفحص نكتب " }, { text: "show vtp status", style: "code" }, { text: "." }],
+              spans: [{ text: "الشروط ثلاثة: الوصلة بين السويتشات Trunk، ونفس الـ Domain، ونفس كلمة المرور. والحروف الكبيرة والصغيرة مهمة: " }, { text: "HFA", style: "code" }, { text: " ليس " }, { text: "hfa", style: "code" }, { text: ". للفحص: " }, { text: "show vtp status", style: "code" }, { text: " للوضع والمجال، و " }, { text: "show vtp password", style: "code" }, { text: " لكلمة المرور، و " }, { text: "show interfaces trunk", style: "code" }, { text: " للوصلة." }],
             },
           ],
         },
@@ -364,7 +364,7 @@ const m18: ContentModule = {
             },
             {
               id: "m18-l02-p01-q08", type: "practice", origin: "teacher-enrichment", reveal: true,
-              question: { kind: "trueFalse", prompt: "في شبكة VTP نضبط كل السويتشات كـ Server.", answer: false, feedback: { explanation: "كل السويتشات يجب أن تكون داخل نفس الـ Domain، وكل سويتش Client ما عدا الـ Server." } },
+              question: { kind: "trueFalse", prompt: "في شبكة VTP نضبط كل السويتشات كـ Server.", answer: false, feedback: { explanation: "كل السويتشات يجب أن تكون داخل نفس الـ Domain، وكل سويتش Client ما عدا الـ Server. انتبه: السويتش يكون Server من البداية، لذلك نكتب vtp mode client على الباقي." } },
             },
             {
               id: "m18-l02-p01-q09", type: "practice", origin: "teacher-enrichment", reveal: true,
@@ -418,6 +418,15 @@ const m18: ContentModule = {
               },
             },
             { id: "m18-l02-p01-lib-t16", type: "library-training", origin: "teacher-enrichment", trainingId: "T16", label: "تدريب 16", requiredModuleId: "791381s-m18" },
+            {
+              id: "m18-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l04-p04" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l03-p03" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l07-p02" },
+                { id: "i4", text: [{ text: "مختبر: ابنِ الشبكة بنفسك" }], pageId: "791381s-m37-l01-p03" },
+                { id: "i5", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p03" },
+              ],
+            },
           ],
         },
       ],

@@ -93,6 +93,9 @@ const m33: ContentModule = {
                 { text: ": ARP · DHCP · RIP." },
               ],
             },
+            {
+              id: "m33-l01-p01-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "RIP الإصدار 1 يرسل Broadcast. أما RIP الإصدار 2 فيرسل Multicast إلى العنوان 224.0.0.9. في الامتحان اعتمد قائمة الكتاب، إلا إذا ذكر السؤال الإصدار 2." }],
+            },
           ],
         },
         {
@@ -283,12 +286,18 @@ const m33: ContentModule = {
               columnDirs: ["ltr", "rtl"],
             },
             {
+              id: "m33-l01-p04-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "العنوان العام في IPv6 اسمه Global Unicast، ويبدأ بـ 2 أو 3، أي " }, { text: "2000::/3", style: "code" }, { text: ". يُستعمل في الإنترنت. أما " }, { text: "2001:db8::/32", style: "code" }, { text: " فمحجوز للأمثلة في الكتب." }],
+            },
+            {
               id: "m33-l01-p04-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [
                 { text: "لا يوجد " },
                 { text: "Broadcast", style: "strong" },
                 { text: " في IPv6." },
               ],
+            },
+            {
+              id: "m33-l01-p04-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "مثالان آخران: " }, { text: "2001:0DB8:0000:00A0:0000:0000:0000:0010", style: "code" }, { text: " يصبح " }, { text: "2001:DB8:0:A0::10", style: "code" }, { text: ". و " }, { text: "FE80:0000:0000:0000:0000:0000:0000:0001", style: "code" }, { text: " يصبح " }, { text: "FE80::1", style: "code" }, { text: "." }],
             },
           ],
         },
@@ -490,6 +499,16 @@ const m33: ContentModule = {
             },
             // Phase 8C-3 — an advanced exam item (private store api/src/data/learning-exam-items/791381s.json; the official grader judges it).
             { id: "m33-l02-p01-x-adv-hosts", type: "exam-item", origin: "teacher-enrichment", itemId: "m33-adv-hosts", label: "تدريب متقدّم: عدد الأجهزة القابلة للاستخدام" },
+            {
+              id: "m33-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l08-p03" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l06-p02" },
+                { id: "i3", text: [{ text: "حساب الشبكة خطوة بخطوة" }], pageId: "791381s-m42-l05-p02" },
+                { id: "i4", text: [{ text: "بطاقة: الأقنعة العكسية" }], pageId: "791381s-m39-l08-p05" },
+                { id: "i5", text: [{ text: "مقارنة IPv4 و IPv6" }], pageId: "791381s-m39-l07-p03" },
+                { id: "i6", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p06" },
+              ],
+            },
           ],
         },
       ],

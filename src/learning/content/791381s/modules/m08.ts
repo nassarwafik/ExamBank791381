@@ -127,6 +127,9 @@ const m08: ContentModule = {
               spans: [{ text: "هذه القاعدة للأقنعة " }, { text: "/8", style: "code" }, { text: " و" }, { text: "/16", style: "code" }, { text: " و" }, { text: "/24", style: "code" }, { text: ". وعندما لا يعرف الجهاز شبكته بعد، مثل حاسوب يبحث عن خادم DHCP، يستعمل عنوان البث العام " }, { text: "255.255.255.255", style: "code" }, { text: "." }],
             },
             {
+              id: "m08-l01-p01-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "مع قناع آخر نضع 1 في كل بتات الجهاز. مثال: الشبكة " }, { text: "192.168.1.0/26", style: "code" }, { text: ": بقي 6 بتات للجهاز، فعنوان البث " }, { text: "192.168.1.63", style: "code" }, { text: ". الطريقة كاملة في صفحة «حساب الشبكة» في الاستعداد للامتحان." }],
+            },
+            {
               id: "m08-l01-p01-ip-table", type: "table", origin: "book",
               headers: ["عنوان الشبكة", "القناع", "عنوان البث"],
               rows: [
@@ -260,7 +263,7 @@ const m08: ContentModule = {
             },
             {
               id: "m08-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "في هذا الجدول تكبر الوحدات " }, { text: "كلما نزلنا", style: "strong" }, { text: " من Bit إلى TB. من وحدة صغيرة إلى كبيرة نقسم، ومن كبيرة إلى صغيرة نضرب. مثال: " }, { text: "3 MB = 3 × 1024 = 3072 KB", style: "code" }, { text: "." }],
+              spans: [{ text: "انتبه: الجملة السابقة معكوسة.", style: "strong" }, { text: " في هذا الجدول تكبر الوحدات كلما نزلنا من Bit إلى TB. من وحدة صغيرة إلى كبيرة نقسم، ومن كبيرة إلى صغيرة نضرب. مثال: " }, { text: "3 MB = 3 × 1024 = 3072 KB", style: "code" }, { text: "." }],
             },
             {
               id: "m08-l01-p03-v-ladder", type: "visual", origin: "teacher-enrichment",
@@ -406,6 +409,13 @@ const m08: ContentModule = {
               },
             },
             { id: "m08-l02-p01-lib-t09", type: "library-training", origin: "teacher-enrichment", trainingId: "T09", label: "تدريب 9", requiredModuleId: "791381s-m08" },
+            {
+              id: "m08-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l02-p04" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l06-p02" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p01" },
+              ],
+            },
           ],
         },
       ],

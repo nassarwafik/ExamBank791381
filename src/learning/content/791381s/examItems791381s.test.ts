@@ -92,7 +92,7 @@ describe("the cards in the units", () => {
           expect(studyActivityOf(b), b.id).toEqual({ activityId: b.id, key: { kind: "exam-item", itemId: b.itemId } });
           expect(studyActivityIds(page), b.id).toContain(b.id);
           expect(page.blocks.slice(0, at).every(x => x.type === "practice" || x.type === "practice-table"), b.id + " follows the questions").toBe(true);
-          expect(page.blocks.slice(at + 1).every(x => x.type === "simulation" || x.type === "library-training"), b.id + " precedes only labs / library cards").toBe(true);
+          expect(page.blocks.slice(at + 1).every(x => x.type === "simulation" || x.type === "library-training" || x.revision === true), b.id + " precedes only labs / library cards").toBe(true);
         });
       }
     }

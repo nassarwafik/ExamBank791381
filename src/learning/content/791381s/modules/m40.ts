@@ -214,7 +214,7 @@ const content: ContentModule = {
               ].join("\n"),
             },
             {
-              id: "m40-l02-p03-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "من الحاسوب", style: "strong" }, { text: " نكتب في نافذة الأوامر: " }, { text: "ssh -l admin 192.168.1.1", style: "code" }, { text: ". ويجب أن نكتب على الراوتر " }, { text: "enable secret class123", style: "code" }, { text: "، وإلا لا نستطيع الانتقال إلى " }, { text: "R1#", style: "code" }, { text: " بعد الدخول. وفي بعض نسخ Packet Tracer نكتب " }, { text: "crypto key generate rsa", style: "code" }, { text: " فقط، ثم ندخل الرقم 1024 عندما يسأل." }],
+              id: "m40-l02-p03-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "من الحاسوب", style: "strong" }, { text: " نكتب في نافذة الأوامر: " }, { text: "ssh -l admin 192.168.1.1", style: "code" }, { text: ". قبل ذلك يجب أن يكون لواجهة الراوتر هذا العنوان وأن تعمل. ويجب أن نكتب على الراوتر " }, { text: "enable secret class123", style: "code" }, { text: "، وإلا لا نستطيع الانتقال إلى " }, { text: "R1#", style: "code" }, { text: " بعد الدخول. وفي بعض نسخ Packet Tracer نكتب " }, { text: "crypto key generate rsa", style: "code" }, { text: " فقط، ثم ندخل الرقم 1024 عندما يسأل." }],
             },
             {
               id: "m40-l02-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " إذا لم نغيّر الاسم الأصلي " }, { text: "Router", style: "code" }, { text: "، يرفض الجهاز إنشاء المفتاح ويطلب تغيير الاسم." }],
@@ -272,6 +272,17 @@ const content: ContentModule = {
                 "Switch# show port-security interface f0/1",
                 "Switch# show port-security address",
               ].join("\n"),
+            },
+            {
+              id: "m40-l02-p04-d1", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "Port Security : Enabled",
+                "Port Status : Secure-shutdown",
+                "Violation Mode : Shutdown",
+                "Maximum MAC Addresses : 1",
+              ].join("\n"),
+            },
+            {
+              id: "m40-l02-p04-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "Secure-shutdown", style: "code" }, { text: " تعني أن المنفذ أُغلق بسبب مخالفة. و " }, { text: "Secure-up", style: "code" }, { text: " تعني أنه يعمل والحماية مشغّلة." }],
             },
             {
               id: "m40-l02-p04-h2", origin: "teacher-enrichment", type: "heading", level: 3, text: "إعادة فتح منفذ أُغلق بسبب مخالفة",
@@ -391,7 +402,22 @@ const content: ContentModule = {
               ].join("\n"),
             },
             {
+              id: "m40-l03-p02-d1", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "Port    Status    Native vlan",
+                "Gig0/1  trunking  99",
+                "",
+                "Port    Vlans allowed on trunk",
+                "Gig0/1  10,20,99",
+              ].join("\n"),
+            },
+            {
+              id: "m40-l03-p02-n2", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "في المخرج نقرأ ثلاثة أشياء: هل الحالة trunking؟ ما رقم الـ Native؟ وأي شبكات مسموحة؟" }],
+            },
+            {
               id: "m40-l03-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " " }, { text: "switchport trunk allowed vlan 30", style: "code" }, { text: " بدون كلمة " }, { text: "add", style: "code" }, { text: " " }, { text: "يستبدل", style: "strong" }, { text: " القائمة كلها، فتتوقّف 10 و 20." }],
+            },
+            {
+              id: "m40-l03-p02-n3", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "لاختيار Root Bridge في STP:", style: "strong" }, { text: " " }, { text: "spanning-tree vlan 1 priority 4096", style: "code" }, { text: " على السويتش الذي نريده. للفحص: " }, { text: "show spanning-tree", style: "code" }, { text: "." }],
             },
             {
               id: "m40-l03-p02-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -454,6 +480,16 @@ const content: ContentModule = {
               ].join("\n"),
             },
             {
+              id: "m40-l03-p03-d1", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "VTP Operating Mode     : Client",
+                "VTP Domain Name        : SCHOOL",
+                "Configuration Revision : 3",
+              ].join("\n"),
+            },
+            {
+              id: "m40-l03-p03-n2", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "نقرأ ثلاثة أشياء: الوضع، واسم المجال، ورقم المراجعة. يجب أن يتساوى رقم المراجعة على Server و Client." }],
+            },
+            {
               id: "m40-l03-p03-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " سويتش قديم رقم المراجعة (Revision) عنده أكبر قد يمسح قائمة VLAN من كل الشبكة. اجعله Transparent قبل توصيله، ثم أعده." }],
             },
             {
@@ -469,6 +505,13 @@ const content: ContentModule = {
           blocks: [
             {
               id: "m40-l03-p04-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "متى؟", style: "strong" }, { text: " عندما نريد أن تتواصل شبكات VLAN مع بعضها، وعندنا راوتر بكابل واحد." }],
+            },
+            {
+              id: "m40-l03-p04-d1", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "VLAN 10 --+",
+                "          [SW]g0/1 --- g0/0[R]",
+                "VLAN 20 --+     Trunk",
+              ].join("\n"),
             },
             {
               id: "m40-l03-p04-h1", origin: "teacher-enrichment", type: "heading", level: 3, text: "على السويتش (المنفذ نحو الراوتر)",
@@ -488,10 +531,10 @@ const content: ContentModule = {
                 "Router(config-if)# no shutdown",
                 "Router(config-if)# interface g0/0.10",
                 "Router(config-subif)# encapsulation dot1Q 10",
-                "Router(config-subif)# ip address 192.168.10.1 255.255.255.0",
+                "Router(config-subif)# ip address 192.168.10.254 255.255.255.0",
                 "Router(config-subif)# interface g0/0.20",
                 "Router(config-subif)# encapsulation dot1Q 20",
-                "Router(config-subif)# ip address 192.168.20.1 255.255.255.0",
+                "Router(config-subif)# ip address 192.168.20.254 255.255.255.0",
               ].join("\n"),
             },
             {
@@ -513,13 +556,65 @@ const content: ContentModule = {
               ].join("\n"),
             },
             {
+              id: "m40-l03-p04-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "يمكن أن تكون البوابة أي عنوان صالح في الشبكة، مثل 1 أو 254. المهم أن تكتب على الحاسوب نفس عنوان الواجهة الفرعية." }],
+            },
+            {
               id: "m40-l03-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " نكتب " }, { text: "encapsulation dot1Q", style: "code" }, { text: " " }, { text: "قبل", style: "strong" }, { text: " " }, { text: "ip address", style: "code" }, { text: ". بالترتيب المعكوس يرفض الراوتر العنوان." }],
             },
             {
               id: "m40-l03-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "multipleChoice", prompt: "حاسوب في VLAN 20 عنوانه 192.168.20.5. ما بوابته؟", options: [{ id: "a", text: "192.168.10.1" }, { id: "b", text: "192.168.20.1", correct: true }, { id: "c", text: "192.168.20.255" }, { id: "d", text: "عنوان السويتش" }],
+              question: { kind: "multipleChoice", prompt: "حاسوب في VLAN 20 عنوانه 192.168.20.5. ما بوابته؟", options: [{ id: "a", text: "192.168.10.254" }, { id: "b", text: "192.168.20.254", correct: true }, { id: "c", text: "192.168.20.255" }, { id: "d", text: "عنوان السويتش" }],
                 feedback: { explanation: "البوابة هي عنوان الواجهة الفرعية g0/0.20." } },
               reviewPageId: "791381s-m19-l01-p06",
+            },
+          ],
+        },
+        {
+          id: "791381s-m40-l03-p05", title: "عنوان الإدارة للسويتش (SVI)", order: 5, revision: true, source: src(48),
+          blocks: [
+            {
+              id: "m40-l03-p05-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "متى؟", style: "strong" }, { text: " عندما نريد إدارة السويتش عن بُعد (ping أو Telnet أو SSH). السويتش ينقل البيانات أيضًا بدون هذا العنوان." }],
+            },
+            {
+              id: "m40-l03-p05-c1", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
+                "SW1# configure terminal",
+                "SW1(config)# interface vlan 1",
+                "SW1(config-if)# ip address 192.168.1.2 255.255.255.0",
+                "SW1(config-if)# no shutdown",
+                "SW1(config-if)# exit",
+                "SW1(config)# ip default-gateway 192.168.1.1",
+              ].join("\n"),
+            },
+            {
+              id: "m40-l03-p05-tb1", origin: "teacher-enrichment", type: "table", caption: "شرح الأوامر", headers: ["الأمر","ماذا يفعل؟"],
+              columnDirs: ["ltr","rtl"],
+              rows: [
+                ["interface vlan 1","واجهة افتراضية، وليست منفذًا حقيقيًا"],
+                ["ip address","عنوان السويتش نفسه"],
+                ["no shutdown","يشغّل الواجهة"],
+                ["ip default-gateway","عنوان الراوتر، حتى يجيب السويتش شبكات أخرى"],
+              ],
+            },
+            {
+              id: "m40-l03-p05-h1", origin: "teacher-enrichment", type: "heading", level: 3, text: "للفحص",
+            },
+            {
+              id: "m40-l03-p05-c2", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
+                "SW1# show ip interface brief",
+                "SW1# show interfaces vlan 1",
+              ].join("\n"),
+            },
+            {
+              id: "m40-l03-p05-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "إذا كانت شبكة الإدارة هي VLAN 10 نكتب " }, { text: "interface vlan 10", style: "code" }, { text: "، ويجب أن تكون VLAN 10 موجودة وفيها منفذ يعمل." }],
+            },
+            {
+              id: "m40-l03-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " عنوان السويتش للإدارة فقط. بوابة الحواسيب (Default Gateway) تبقى عنوان الراوتر." }],
+            },
+            {
+              id: "m40-l03-p05-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "multipleChoice", prompt: "المدير في شبكة أخرى لا يستطيع الدخول إلى السويتش بـ Telnet، وزميله في نفس الشبكة يستطيع. ما الناقص غالبًا؟", options: [{ id: "a", text: "ip default-gateway على السويتش", correct: true }, { id: "b", text: "no shutdown على interface vlan 1" }, { id: "c", text: "كلمة مرور على line vty" }, { id: "d", text: "switchport mode access" }],
+                feedback: { explanation: "من نفس الشبكة ينجح الدخول، إذن الواجهة وكلمة المرور تعملان. السويتش لا يعرف كيف يعيد الجواب إلى شبكة أخرى." } },
+              reviewPageId: "791381s-m16-l01-p06",
             },
           ],
         },
@@ -594,6 +689,14 @@ const content: ContentModule = {
               id: "m40-l04-p02-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "متى؟", style: "strong" }, { text: " عندما تخرج أجهزة بعناوين خاصة إلى الإنترنت (PAT)، أو عندما ننشر خادمًا للخارج (Static NAT)." }],
             },
             {
+              id: "m40-l04-p02-d1", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "LAN                    Internet",
+                "192.168.1.0/24",
+                "  ------ g0/0[R1]g0/1 ------",
+                "      inside    outside",
+              ].join("\n"),
+            },
+            {
               id: "m40-l04-p02-h1", origin: "teacher-enrichment", type: "heading", level: 3, text: "أجهزة كثيرة بعنوان عام واحد: PAT",
             },
             {
@@ -640,6 +743,17 @@ const content: ContentModule = {
               ].join("\n"),
             },
             {
+              id: "m40-l04-p02-tb2", origin: "teacher-enrichment", type: "table", caption: "مثال لجدول الترجمة في PAT", headers: ["Inside local","Inside global"],
+              columnDirs: ["ltr","ltr"], dir: "ltr",
+              rows: [
+                ["192.168.1.10:50001","203.0.113.1:50001"],
+                ["192.168.1.11:50002","203.0.113.1:50002"],
+              ],
+            },
+            {
+              id: "m40-l04-p02-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "العنوان العام واحد، ورقم المنفذ مختلف. بهذا الرقم يعرف الراوتر لمن يعيد الجواب." }],
+            },
+            {
               id: "m40-l04-p02-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " بدون " }, { text: "ip nat inside", style: "code" }, { text: " و " }, { text: "ip nat outside", style: "code" }, { text: " على الواجهتين لا يحدث أي تحويل." }],
             },
             {
@@ -660,6 +774,14 @@ const content: ContentModule = {
           blocks: [
             {
               id: "m40-l05-p01-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "متى؟", style: "strong" }, { text: " في شبكة صغيرة لا تتغيّر، أو كطريق افتراضي إلى الإنترنت." }],
+            },
+            {
+              id: "m40-l05-p01-d1", origin: "teacher-enrichment", type: "code", language: "text", dir: "ltr", code: [
+                "192.168.1.0/24   192.168.2.0/24",
+                "      |                |",
+                "    [R1]------------[R2]",
+                "    10.0.0.1   10.0.0.2",
+              ].join("\n"),
             },
             {
               id: "m40-l05-p01-c1", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
@@ -833,6 +955,20 @@ const content: ContentModule = {
               id: "m40-l05-p04-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "أين نضع القائمة؟", style: "strong" }, { text: " في المثالين الواجهة g0/0 موصولة بشبكتنا 192.168.1.0. قائمة Standard نضعها قريبًا من الهدف، وقائمة Extended قريبًا من المصدر." }],
             },
             {
+              id: "m40-l05-p04-h3", origin: "teacher-enrichment", type: "heading", level: 3, text: "القائمة ذات الاسم (Named ACL)",
+            },
+            {
+              id: "m40-l05-p04-c3", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
+                "R1# configure terminal",
+                "R1(config)# ip access-list extended NO-WEB",
+                "R1(config-ext-nacl)# deny tcp 192.168.1.0 0.0.0.255 any eq 80",
+                "R1(config-ext-nacl)# permit ip any any",
+                "R1(config-ext-nacl)# exit",
+                "R1(config)# interface g0/0",
+                "R1(config-if)# ip access-group NO-WEB in",
+              ].join("\n"),
+            },
+            {
               id: "m40-l05-p04-n2", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "ترتيب الأجزاء في Extended:", style: "strong" }, { text: " الرقم، ثم permit أو deny، ثم البروتوكول، ثم المصدر، ثم الهدف، ثم " }, { text: "eq", style: "code" }, { text: " ورقم المنفذ." }],
             },
             {
@@ -847,22 +983,93 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m40-l05-p04-h3", origin: "teacher-enrichment", type: "heading", level: 3, text: "للفحص",
+              id: "m40-l05-p04-h4", origin: "teacher-enrichment", type: "heading", level: 3, text: "للفحص",
             },
             {
-              id: "m40-l05-p04-c3", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
+              id: "m40-l05-p04-c4", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
                 "R1# show access-lists",
                 "R1# show ip interface g0/0",
               ].join("\n"),
             },
             {
-              id: "m40-l05-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " الترتيب مهم. إذا كتبنا " }, { text: "permit ip any any", style: "code" }, { text: " أولًا، لا يصل الراوتر أبدًا إلى أسطر " }, { text: "deny", style: "code" }, { text: " بعده." }],
+              id: "m40-l05-p04-n3", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "لمنع ping فقط:", style: "strong" }, { text: " " }, { text: "access-list 100 deny icmp 192.168.1.0 0.0.0.255 any echo", style: "code" }, { text: " ثم " }, { text: "access-list 100 permit ip any any", style: "code" }, { text: ". لا نكتب " }, { text: "eq", style: "code" }, { text: "، لأن ICMP بلا منافذ." }],
+            },
+            {
+              id: "m40-l05-p04-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " الترتيب مهم. إذا كتبنا " }, { text: "permit ip any any", style: "code" }, { text: " أولًا، لا يصل الراوتر أبدًا إلى أسطر " }, { text: "deny", style: "code" }, { text: " بعده. وكل سطر جديد يُضاف في آخر القائمة. لتصحيح الترتيب نحذف القائمة كلها بالأمر " }, { text: "no access-list 100", style: "code" }, { text: "، ثم نكتبها من جديد." }],
             },
             {
               id: "m40-l05-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
               question: { kind: "multipleChoice", prompt: "القائمة: السطر الأول access-list 100 permit ip any any، والثاني deny للمنفذ 80. هل يُمنع الويب؟", options: [{ id: "a", text: "نعم" }, { id: "b", text: "نعم، بعد إعادة التشغيل" }, { id: "c", text: "يُمنع نصفه" }, { id: "d", text: "لا، لأن السطر الأول يسمح بكل شيء ويتوقّف الفحص", correct: true }],
                 feedback: { explanation: "الراوتر يقرأ من الأعلى ويتوقّف عند أول سطر مناسب." } },
               reviewPageId: "791381s-m30-l01-p04",
+            },
+          ],
+        },
+        {
+          id: "791381s-m40-l05-p05", title: "واجهة Serial وعناوين IPv6", order: 5, revision: true, source: src(63),
+          blocks: [
+            {
+              id: "m40-l05-p05-t1", origin: "teacher-enrichment", type: "text", spans: [{ text: "متى؟", style: "strong" }, { text: " عندما نربط راوترين بكابل تسلسلي (Serial)، أو عندما تعمل الشبكة بعناوين IPv6. تحتاج هذه الأوامر في مختبرات الوحدة 38." }],
+            },
+            {
+              id: "m40-l05-p05-h1", origin: "teacher-enrichment", type: "heading", level: 3, text: "كابل Serial بين راوترين",
+            },
+            {
+              id: "m40-l05-p05-c1", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
+                "R1# configure terminal",
+                "R1(config)# interface s0/0/0",
+                "R1(config-if)# ip address 10.0.0.1 255.255.255.252",
+                "R1(config-if)# clock rate 64000",
+                "R1(config-if)# no shutdown",
+              ].join("\n"),
+            },
+            {
+              id: "m40-l05-p05-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "clock rate", style: "code" }, { text: " نكتبه على جهة واحدة من الكابل فقط: جهة DCE. الجهة الثانية (DTE) بلا هذا السطر." }],
+            },
+            {
+              id: "m40-l05-p05-n2", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "على منفذ Serial في Cisco يعمل HDLC وحده. لاختيار PPP نكتب داخل المنفذ، على الطرفين: " }, { text: "encapsulation ppp", style: "code" }, { text: ". وللرجوع: " }, { text: "encapsulation hdlc", style: "code" }, { text: ". للفحص: " }, { text: "show interfaces s0/0/0", style: "code" }, { text: "، ونبحث عن كلمة Encapsulation." }],
+            },
+            {
+              id: "m40-l05-p05-h2", origin: "teacher-enrichment", type: "heading", level: 3, text: "عناوين IPv6 ومسار ثابت",
+            },
+            {
+              id: "m40-l05-p05-c2", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
+                "R1# configure terminal",
+                "R1(config)# ipv6 unicast-routing",
+                "R1(config)# interface g0/0",
+                "R1(config-if)# ipv6 address 2001:db8:1::1/64",
+                "R1(config-if)# no shutdown",
+                "R1(config-if)# exit",
+                "R1(config)# ipv6 route 2001:db8:2::/64 2001:db8:12::2",
+              ].join("\n"),
+            },
+            {
+              id: "m40-l05-p05-tb1", origin: "teacher-enrichment", type: "table", caption: "شرح الأوامر", headers: ["الأمر","ماذا يفعل؟"],
+              columnDirs: ["ltr","rtl"],
+              rows: [
+                ["ipv6 unicast-routing","يشغّل توجيه IPv6 على الراوتر"],
+                ["ipv6 address","عنوان الواجهة وطول الشبكة، بلا قناع"],
+                ["ipv6 route","الشبكة البعيدة، ثم عنوان الراوتر التالي"],
+              ],
+            },
+            {
+              id: "m40-l05-p05-h3", origin: "teacher-enrichment", type: "heading", level: 3, text: "للفحص",
+            },
+            {
+              id: "m40-l05-p05-c3", origin: "teacher-enrichment", type: "code", language: "cli", dir: "ltr", code: [
+                "R1# show ipv6 interface brief",
+                "R1# show ipv6 route",
+                "R1# show controllers s0/0/0",
+              ].join("\n"),
+            },
+            {
+              id: "m40-l05-p05-w1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "انتبه:", style: "strong" }, { text: " في IPv6 لا نكتب قناعًا بعد العنوان. نكتب طول الشبكة، مثل " }, { text: "/64", style: "code" }, { text: "." }],
+            },
+            {
+              id: "m40-l05-p05-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
+              question: { kind: "shortInput", prompt: "واجهات R1 تعمل ولها عناوين IPv6، لكنه لا ينقل الحزم بين الشبكتين. أي أمر ناقص؟", answer: "ipv6 unicast-routing",
+                feedback: { explanation: "بدونه تأخذ الواجهات عناوينها، لكن الراوتر لا يوجّه حزم IPv6. نكتبه مرة واحدة في وضع الإعدادات العامة." } },
+              reviewPageId: "791381s-m38-l03-p02",
             },
           ],
         },
@@ -890,6 +1097,10 @@ const content: ContentModule = {
                 ["أي MAC على أي منفذ؟","show mac address-table"],
                 ["هل المنفذ محميّ؟","show port-security interface f0/1"],
                 ["ما العناوين التي وزّعها DHCP؟","show ip dhcp binding"],
+                ["من جيران EIGRP؟","show ip eigrp neighbors"],
+                ["أي أجهزة Cisco موصولة بي مباشرة؟","show cdp neighbors"],
+                ["من هو Root Bridge؟ وأي منفذ يغلقه STP؟","show spanning-tree"],
+                ["أي منافذ السويتش موصولة؟ وفي أي VLAN؟","show interfaces status"],
                 ["ما التحويلات الحالية؟","show ip nat translations"],
                 ["كم حزمة طابقت كل سطر في ACL؟","show access-lists"],
                 ["من جيران OSPF؟","show ip ospf neighbor"],
