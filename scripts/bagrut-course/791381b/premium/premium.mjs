@@ -13,14 +13,11 @@ const isAnswer = b => b?.type === "practice";
 const at = ([unit, title]) => "«" + title + "»، في وحدة «" + unit + "»";
 const inTeach = id => "كتاب 791381: " + at(TEACH[id]), inSheets = id => "أوراق التلخيص 791381s: " + at(SHEETS[id]);
 
-/** `read` of a question on something the teaching book has no page on (CSMA/CD). */
-export const NOTEBOOK = "notebook";
-
 /** The pages of the two books for a topic, in the order to use them; empty for a topic the books have no page on. */
 export function pathOf(topic, read, only = false, sheetOf) {
   const [, , concept, d, s, train, lab] = TOPICS[topic], [detail, sheet] = only ? [] : [d, sheetOf ?? s];   // `only`: the topic's other pages teach another command; `sheet`: the summary sheet of THIS question
   return [
-    read !== NOTEBOOK && (read ?? concept) && ["افهم الفكرة", inTeach(read ?? concept)], detail && detail !== read && ["التفاصيل أو مثال", inTeach(detail)], sheet && ["راجع بسرعة", inSheets(sheet)],
+    (read ?? concept) && ["افهم الفكرة", inTeach(read ?? concept)], detail && detail !== read && ["التفاصيل أو مثال", inTeach(detail)], sheet && ["راجع بسرعة", inSheets(sheet)],
     train && ["تدرّب", inSheets(train)], lab && ["جرّب في المختبر", inTeach(lab)],
   ].filter(Boolean).map(([label, text]) => ({ label, text }));
 }
@@ -31,7 +28,7 @@ export const cardOf = e => ({ _own: "t", type: "text", origin: "teacher-enrichme
   { text: "المهارة: ", style: "strong" }, { text: plain(e.skill) + "." }] });
 
 export function helpBlock(e) {
-  const concept = e.read === NOTEBOOK ? null : e.read ?? TOPICS[e.topic][2];   // `read`: the page of 791381 that teaches THIS question, where the topic's first page does not
+  const concept = e.read ?? TOPICS[e.topic][2];   // `read`: the page of 791381 that teaches THIS question, where the topic's first page does not
   return {
     _own: "h", type: "guided", revision: true, guidedType: "staged-help", version: 1, origin: "teacher-enrichment", title: "مساعدة على مراحل",
     steps: [{ id: "s1", text: [{ text: "تلميح" }] }], capabilities: { reset: true, interactive: true },
@@ -53,7 +50,7 @@ export function withPremium(units, extra, { stages = true } = {}) {
       delete entries[id];
       for (const k of FIELDS) if (!e[k]) throw new Error(where + ": «" + k + "» is missing");
       if (!TOPICS[e.topic] || !LEVELS[e.level]) throw new Error(where + ": unknown topic or level");
-      if (e.read && e.read !== NOTEBOOK && !TEACH[e.read]) throw new Error(where + ": unknown page to read: " + e.read);
+      if (e.read && !TEACH[e.read]) throw new Error(where + ": unknown page to read: " + e.read);
       const after = { ...e.after };
       let n = 0;
       const blocks = p.blocks.map(b => {
