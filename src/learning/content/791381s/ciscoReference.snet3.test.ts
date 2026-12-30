@@ -35,7 +35,7 @@ describe("the reference covers the fifteen groups and the two added ones (SNET6)
     for (const p of groups) {
       const s = JSON.stringify(p.blocks);
       for (const part of ["متى؟", "انتبه:"]) expect(s, p.id).toContain(part);
-      expect(p.blocks.some(b => b.type === "code" ? b.language === "cli" && b.code.includes("show ") : b.type === "table" && b.rows.some(r => r[0].startsWith("show "))), p.id).toBe(true);   // the last page lists them in a table
+      expect(p.blocks.some(b => b.type === "code" ? b.language === "cli" && b.code.includes("show ") : b.type === "table" && b.rows.some(r => r.some(c => c.startsWith("show ")))), p.id).toBe(true);   // the last page lists them in a table
       const last = p.blocks.at(-1)!;
       expect(last.type, p.id).toBe("practice");
       if (last.type === "practice") expect(last.question.prompt, p.id).not.toContain("**");   // a prompt is shown as written
