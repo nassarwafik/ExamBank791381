@@ -161,6 +161,10 @@ const m23: ContentModule = {
                 { text: " يعني إغلاق المنفذ تمامًا عند دخول جهاز غير مسموح. وكلمة violation معناها: مخالفة." },
               ],
             },
+            {
+              id: "m23-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "القيم الأصلية:", style: "strong" }, { text: " حتى إذا لم نكتب " }, { text: "maximum", style: "code" }, { text: " ولا " }, { text: "violation", style: "code" }, { text: "، يسمح المنفذ بجهاز واحد وتكون العقوبة shutdown. ويجب أن يكون المنفذ Access أولًا، وإلا يرفض السويتش الأمر." }],
+            },
           ],
         },
         {
@@ -190,6 +194,10 @@ const m23: ContentModule = {
                   text: [{ text: "sticky", style: "strong" }, { text: ": السويتش يتعلّم عنوان MAC تلقائيًا ويحفظه." }],
                 },
               ],
+            },
+            {
+              id: "m23-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "يحفظ sticky العنوان في الإعداد الحالي فقط. حتى يبقى بعد إطفاء السويتش نكتب " }, { text: "copy running-config startup-config", style: "code" }, { text: "." }],
             },
             {
               id: "m23-l01-p03-sim-sticky", type: "simulation", origin: "teacher-enrichment",
@@ -243,6 +251,10 @@ const m23: ContentModule = {
                 },
                 { id: "m23-l01-p04-s2", text: [{ text: "إذا زاد العدد تحدث مخالفة، فيُغلق المنفذ." }] },
               ],
+            },
+            {
+              id: "m23-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "المنفذ المغلق بسبب مخالفة يدخل حالة " }, { text: "err-disabled", style: "code" }, { text: " " }, { text: "ولا يعود وحده", style: "strong" }, { text: ". نُبعد الجهاز الغريب، ثم ندخل إلى المنفذ ونكتب " }, { text: "shutdown", style: "code" }, { text: " ثم " }, { text: "no shutdown", style: "code" }, { text: "." }],
             },
             {
               id: "m23-l01-p04-sim-maximum", type: "simulation", origin: "teacher-enrichment",

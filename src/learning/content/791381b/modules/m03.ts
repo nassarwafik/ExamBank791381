@@ -26,7 +26,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 3,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -258,12 +259,12 @@ const m03: ContentModule = {
                 ],
                 [
                   "السؤال 23",
-                  "أكملوا: المفتاح والراوتر",
+                  "أكملوا من المخزن: أجهزة الشبكة",
                   "إجابة مكتوبة (2)"
                 ],
                 [
                   "السؤال 24",
-                  "أكملوا: DNS وARP",
+                  "أكملوا من المخزن: أسماء البروتوكولات",
                   "إجابة مكتوبة (2)"
                 ],
                 [
@@ -350,7 +351,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 4,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -395,7 +397,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 4,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -440,7 +443,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 5,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -470,7 +474,7 @@ const m03: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "المنفذ الذي يربط بين مفتاحين ويحمل إطارات من عدّة VLANs هو منفذ Trunk: switchport mode trunk.\nswitchport mode access يجعل المنفذ تابعًا لـ VLAN واحد فقط (لحاسوب)، وswitchport access vlan 10 يحدّد هذا الـ VLAN الواحد.\nip routing يشغّل التوجيه في مفتاح من الطبقة 3، ولا علاقة له بنقل VLANs بين مفتاحين."
+                  "explanation": "المنفذ الذي يربط بين مفتاحين ويحمل إطارات من عدّة VLANs هو منفذ Trunk: switchport mode trunk.\nswitchport mode access يجعل المنفذ تابعًا لـ VLAN واحد فقط (لحاسوب)، وswitchport access vlan 10 يحدّد هذا الـ VLAN الواحد.\nip routing يشغّل التوجيه في مفتاح من الطبقة 3، ولا علاقة له بنقل VLANs بين مفتاحين.\nنكتب الأمر داخل حالة المنفذ (config-if)، بعد الأمر interface للمنفذ الذي بين المفتاحين.\nللتحقّق: ⁦show interfaces trunk⁩ — يظهر المنفذ في القائمة، ومعه أرقام الـ VLANs التي يحملها."
                 }
               },
               "origin": "teacher-enrichment"
@@ -485,7 +489,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 5,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -530,7 +535,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 5,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -575,7 +581,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 5,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -620,7 +627,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 6,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -670,7 +678,7 @@ const m03: ContentModule = {
                 "prompt": "ج. عنوان الـ Loopback في IPv4 هو 127.0.0.1",
                 "answer": true,
                 "feedback": {
-                  "explanation": "127.0.0.1 (ويسمّى أيضًا Localhost) هو عنوان الحاسوب لنفسه، ويُستعمل لفحص بطاقة الشبكة وبرامج الحاسوب نفسه."
+                  "explanation": "127.0.0.1 (ويسمّى أيضًا Localhost) هو عنوان الحاسوب لنفسه، ويُستعمل لفحص برامج الشبكة (⁦TCP/IP⁩) في الحاسوب نفسه.\nالرزمة إلى هذا العنوان لا تصل إلى بطاقة الشبكة ولا إلى الكابل، لذلك نجاح ⁦ping 127.0.0.1⁩ لا يفحص البطاقة."
                 }
               },
               "origin": "teacher-enrichment"
@@ -685,7 +693,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 6,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -750,7 +759,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 6,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -795,7 +805,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 6,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -840,7 +851,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 7,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -885,7 +897,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 7,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -930,7 +943,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 7,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -975,7 +989,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 7,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1031,7 +1046,7 @@ const m03: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "العنوان المحفور في بطاقة الشبكة من المصنع هو عنوان فيزيائي، لأنه مرتبط بالقطعة نفسها.\nالعنوان المنطقي (IP) يُعطى للجهاز في الشبكة ويمكن تغييره."
+                  "explanation": "العنوان المحفور في بطاقة الشبكة من المصنع هو عنوان فيزيائي، لأنه مرتبط بالقطعة نفسها.\nالعنوان المنطقي يُعطى للجهاز عند تعريفه في الشبكة، ويمكن تغييره."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1070,7 +1085,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 8,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1113,7 +1129,7 @@ const m03: ContentModule = {
                 "prompt": "ب) قناع الشبكة الفرعيّة (מסכת תת-הרשת) لهذا العنوان هو: 255.255.255.0",
                 "answer": true,
                 "feedback": {
-                  "explanation": "⁦/24⁩ = 24 بتًّا بقيمة 1 = 255.255.255.0."
+                  "explanation": "⁦/24⁩ تعني: أول 24 بتًّا في القناع قيمتها 1، والباقي 0.\n24 = 8 + 8 + 8، أي ثلاث خانات كاملة فيها 11111111 = 255، والخانة الرابعة أصفار = 0.\nإذن القناع 255.255.255.0."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1142,7 +1158,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 8,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1187,7 +1204,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 8,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1223,7 +1241,7 @@ const m03: ContentModule = {
                 "prompt": "أ. مُسطَّح العمل (שולחן העבודה) لـ Windows، مع شريط المهامّ والأيقونات، هو مثال على واجهة (ממשק) الـ CLI.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "سطح المكتب بالأيقونات والنوافذ والفأرة هو واجهة رسومية — GUI.\nCLI هي شاشة نكتب فيها أوامر نصّية، مثل cmd أو واجهة الراوتر."
+                  "explanation": "سطح المكتب بالأيقونات والنوافذ والفأرة هو واجهة رسومية — GUI.\nالقول يخلط بين الواجهتين."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1266,7 +1284,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 9,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1328,7 +1347,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 10,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1373,7 +1393,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 10,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1418,7 +1439,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 10,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1463,7 +1485,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 10,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1508,7 +1531,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 11,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1547,13 +1571,14 @@ const m03: ContentModule = {
         },
         {
           "id": "791381b-m03-l02-p24",
-          "title": "السؤال 23 — أكملوا: المفتاح والراوتر",
+          "title": "السؤال 23 — أكملوا من المخزن: أجهزة الشبكة",
           "order": 24,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 11,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1586,7 +1611,7 @@ const m03: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "داخل الشبكة المحلّيّة، الجهاز الذي يربط بين جميع الحواسيب يُسمّى ____",
+                "prompt": "داخل الشبكة المحلّيّة، الجهاز الذي يربط بين جميع الحواسيب يُسمّى ……",
                 "answer": "SWITCH",
                 "feedback": {
                   "explanation": "داخل الشبكة المحلّيّة (LAN) كل الحواسيب موصولة بمفتاح — SWITCH — وهو يربط بينها.\nHOST هو اسم لحاسوب في الشبكة وليس جهاز ربط، وFIREWALL يحمي الشبكة ولا يربط حواسيبها."
@@ -1600,7 +1625,7 @@ const m03: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "من أجل الخروج من الشبكة المحلّيّة إلى الإنترنت، يجب أن نستخدم الـ ____",
+                "prompt": "من أجل الخروج من الشبكة المحلّيّة إلى الإنترنت، يجب أن نستخدم الـ ……",
                 "answer": "ROUTER",
                 "feedback": {
                   "explanation": "الراوتر — ROUTER — يربط بين شبكات مختلفة، ومنها الشبكة المحلّيّة والإنترنت. هو البوّابة الافتراضيّة لحواسيب الشبكة.\nHTTP بروتوكول لصفحات الإنترنت وليس جهازًا."
@@ -1612,13 +1637,14 @@ const m03: ContentModule = {
         },
         {
           "id": "791381b-m03-l02-p25",
-          "title": "السؤال 24 — أكملوا: DNS وARP",
+          "title": "السؤال 24 — أكملوا من المخزن: أسماء البروتوكولات",
           "order": 25,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 11,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1651,10 +1677,10 @@ const m03: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "من أجل ترجمة اسم موقع إنترنت إلى عنوان رقميّ (כתובת מספרית) (عنوان IP) يفهمه الحاسوب، نستخدم البروتوكول ____",
+                "prompt": "من أجل ترجمة اسم موقع إنترنت إلى عنوان رقميّ (כתובת מספרית) (عنوان IP) يفهمه الحاسوب، نستخدم البروتوكول ……",
                 "answer": "DNS",
                 "feedback": {
-                  "explanation": "DNS يترجم اسم الموقع، مثل www.education.gov.il، إلى عنوان IP."
+                  "explanation": "الحاسوب يرسل الرزم إلى عناوين IP، لكنّنا نكتب في المتصفّح اسمًا، مثل www.education.gov.il.\nDNS هو البروتوكول الذي يترجم الاسم إلى عنوان IP.\nNVRAM ذاكرة، وPING أمر للفحص؛ لا يترجم أيّ منهما أسماء."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1665,7 +1691,7 @@ const m03: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "من أجل إيجاد عنوان MAC لحاسوب بحسب عنوان الـ IP الخاصّ به، نستخدم البروتوكول ____",
+                "prompt": "من أجل إيجاد عنوان MAC لحاسوب بحسب عنوان الـ IP الخاصّ به، نستخدم البروتوكول ……",
                 "answer": "ARP",
                 "feedback": {
                   "explanation": "ARP يرسل بثًّا يسأل «من صاحب هذا الـ IP؟»، وصاحبه يردّ بعنوان MAC الخاصّ به.\n(SHCP في مخزن الكلمات خطأ مطبعي على ما يبدو لـ DHCP، وهو لا يلائم أيًّا من الفراغين.)"
@@ -1690,7 +1716,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 12,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1729,7 +1756,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 12,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1831,7 +1859,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 12,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1876,7 +1905,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 13,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1921,7 +1951,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 13,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -1983,7 +2014,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 14,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -2028,7 +2060,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 14,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -2073,7 +2106,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 15,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -2162,13 +2196,13 @@ const m03: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "الفراغ في السطر الأخير: ⁦R0 (config)#ip dhcp ____ 192.168.1.100⁩",
+                "prompt": "الفراغ في السطر الأخير: ⁦R0 (config)#ip dhcp …… 192.168.1.100⁩",
                 "answer": "excluded-address",
                 "accept": [
                   "excluded-address 192.168.1.100"
                 ],
                 "feedback": {
-                  "explanation": "لكي لا يوزّع الخادم العنوان 192.168.1.100 (لأنّه محفوظ للطابعة)، نستثنيه بالأمر في حالة التعريف العامّة:\nip dhcp excluded-address 192.168.1.100."
+                  "explanation": "لكي لا يوزّع الخادم العنوان 192.168.1.100 (لأنّه محفوظ للطابعة)، نستثنيه بالأمر في حالة التعريف العامّة:\nip dhcp excluded-address 192.168.1.100.\nللتحقّق: ⁦show ip dhcp binding⁩ — تظهر العناوين التي وُزّعت، والعنوان 192.168.1.100 ليس بينها."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2490,7 +2524,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 16,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -2569,7 +2604,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 17,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -2683,7 +2719,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 18,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -2727,7 +2764,7 @@ const m03: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "السطر الثاني: ⁦network 192.168.2.0 ____ area 0⁩",
+                "prompt": "السطر الثاني: ⁦network 192.168.2.0 …… area 0⁩",
                 "answer": "0.0.0.255",
                 "feedback": {
                   "explanation": "في OSPF بعد عنوان الشبكة نكتب الـ wildcard، وهو عكس القناع.\nالقناع لـ ⁦/24⁩ هو 255.255.255.0، وعكسه: 255.255.255.255 − 255.255.255.0 = 0.0.0.255."
@@ -2741,7 +2778,7 @@ const m03: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "السطر الثالث: ⁦network __ __ area 0⁩ (شبكة ثانية موصولة بالراوتر R3)",
+                "prompt": "السطر الثالث: ⁦network …… …… area 0⁩ (شبكة ثانية موصولة بالراوتر R3)",
                 "answer": "200.8.8.0 0.0.0.255",
                 "accept": [
                   "200.3.3.0 0.0.0.255"
@@ -2758,7 +2795,7 @@ const m03: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "shortInput",
-                "prompt": "السطر الرابع: ⁦network __ __ area 0⁩ (الشبكة الأخرى)",
+                "prompt": "السطر الرابع: ⁦network …… …… area 0⁩ (الشبكة الأخرى)",
                 "answer": "200.3.3.0 0.0.0.255",
                 "accept": [
                   "200.8.8.0 0.0.0.255"
@@ -2784,7 +2821,7 @@ const m03: ContentModule = {
                   "text": " عن طريق R2. أكمِلوا الأمر التالي (يُمنَع استخدام 0.0.0.0): "
                 },
                 {
-                  "text": "Ip route ____ ____ ____",
+                  "text": "Ip route …… …… ……",
                   "dir": "ltr"
                 }
               ],
@@ -2813,7 +2850,7 @@ const m03: ContentModule = {
                 "prompt": "الفراغ الثاني (القناع):",
                 "answer": "255.255.255.0",
                 "feedback": {
-                  "explanation": "⁦/24⁩ = 255.255.255.0."
+                  "explanation": "الشبكة الهدف مكتوبة مع ⁦/24⁩: أول 24 بتًّا قيمتها 1، أي ثلاث خانات من 255 ثم 0.\nإذن القناع 255.255.255.0. في ip route نكتب القناع نفسه، وليس الـ wildcard كما في OSPF."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2827,7 +2864,7 @@ const m03: ContentModule = {
                 "prompt": "الفراغ الثالث (عنوان القفزة التالية — R2):",
                 "answer": "200.3.3.1",
                 "feedback": {
-                  "explanation": "المطلوب أن يمرّ النقل عن طريق R2، إذن القفزة التالية هي عنوان R2 على الخط بين R2 وR3: 200.3.3.1.\nالأمر الكامل: ip route 192.168.1.0 255.255.255.0 200.3.3.1.\n(لو كتبنا 200.8.8.1 لمرّ النقل مباشرة عن طريق R1، وهذا ليس المطلوب.)\n\nملاحظة للمعلم: في رسم الامتحان مكتوب «10.8» في وسط المثلّث دون أيّ معنى واضح، وعنوان R3 على الخط إلى R2 غير مكتوب. الحل يعتمد على العنوان 200.3.3.1/24 المكتوب بجانب R2: القفزة التالية 200.3.3.1."
+                  "explanation": "المطلوب أن يمرّ النقل عن طريق R2، إذن القفزة التالية هي عنوان R2 على الخط بين R2 وR3: 200.3.3.1.\nالأمر الكامل: ip route 192.168.1.0 255.255.255.0 200.3.3.1.\n(لو كتبنا 200.8.8.1 لمرّ النقل مباشرة عن طريق R1، وهذا ليس المطلوب.)\nللتحقّق: ⁦show ip route⁩ في R3 — سطر يبدأ بالحرف S للشبكة 192.168.1.0/24، ومعه via 200.3.3.1.\n\nملاحظة للمعلم: في رسم الامتحان مكتوب «10.8» في وسط المثلّث دون أيّ معنى واضح، وعنوان R3 على الخط إلى R2 غير مكتوب. الحل يعتمد على العنوان 200.3.3.1/24 المكتوب بجانب R2: القفزة التالية 200.3.3.1."
                 }
               },
               "origin": "teacher-enrichment"
@@ -3356,7 +3393,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 19,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {
@@ -3463,7 +3501,7 @@ const m03: ContentModule = {
                   "8.8.8.5/24"
                 ],
                 "feedback": {
-                  "explanation": "NAT في هذا الاتّجاه يغيّر عنوان الهدف فقط. المصدر يبقى عنوان الخادم: 8.8.8.5."
+                  "explanation": "NAT في هذا الاتّجاه يغيّر عنوان الهدف فقط. المصدر يبقى عنوان الخادم: 8.8.8.5.\nللتحقّق في الراوتر: ⁦show ip nat translations⁩ — يظهر العنوان الداخلي 172.16.1.100 في عمود Inside local، والعنوان 100.2.3.2 في عمود Inside global."
                 }
               },
               "origin": "teacher-enrichment"
@@ -3845,7 +3883,8 @@ const m03: ContentModule = {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 20,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026"
+            "sourceNote": "امتحان بجروت صيف 2026، نموذج 791381 (الترجمة إلى العربية)",
+            "exam": "official"
           },
           "blocks": [
             {

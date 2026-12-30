@@ -70,6 +70,10 @@ const m07: ContentModule = {
               ],
             },
             {
+              id: "m07-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "للتذكّر: حرف U في UTP يعني غير محمي (Unshielded)، وحرف S في STP يعني محمي (Shielded). وانتبه: STP هو أيضًا اسم بروتوكول في الوحدة 12، وهو شيء آخر." }],
+            },
+            {
               id: "m07-l01-p01-rule", type: "callout", origin: "book", kind: "summary", title: "قاعدة",
               spans: [
                 { text: "كلما زادت " },
@@ -128,6 +132,10 @@ const m07: ContentModule = {
                 { id: "m07-l01-p02-pt3", text: [{ text: "يعمل في " }, { text: "الطبقة الثانية", style: "strong" }, { text: " من نموذج OSI." }] },
                 { id: "m07-l01-p02-pt4", text: [{ text: "يستخدمه " }, { text: "Switch", style: "strong" }, { text: " لمعرفة الجهاز المقصود." }] },
               ],
+            },
+            {
+              id: "m07-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "كل رمز Hex يساوي 4 بتات، إذن " }, { text: "طول عنوان MAC هو 48 بتًّا", style: "strong" }, { text: " (12 × 4)، أي 6 بايتات. أول 3 أزواج هي رقم الشركة المنتجة، وآخر 3 أزواج هي رقم الكرت. للمقارنة: IPv4 طوله 32 بتًّا." }],
             },
             { id: "m07-l01-p02-mac", type: "code", origin: "book", language: "text", dir: "ltr", code: "A0:02:AF:2D:10:22" },
             {
@@ -189,6 +197,10 @@ const m07: ContentModule = {
                 ["طبقة OSI", "الثالثة (الشبكة)", "الثانية (ربط البيانات)"],
                 ["الجهاز الذي يستعمله", "Router", "Switch"],
               ],
+            },
+            {
+              id: "m07-l01-p02-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "المقصود في السطر الأخير: حسب أي عنوان يقرّر الجهاز إلى أين يرسل. السويتش يقرّر حسب MAC، والراوتر حسب IP. والحاسوب والراوتر لكل منهما عنوان IP وعنوان MAC." }],
             },
           ],
         },
@@ -299,9 +311,9 @@ const m07: ContentModule = {
               id: "m07-l02-p01-q12", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
                 kind: "wordBank", prompt: "أكمل الفراغات من مخزن الكلمات:",
-                segments: ["كلما زادت ", { blank: "b1" }, " و", { blank: "b2" }, "، كان الكابل أفضل ضد التشويش وفقدان البيانات. الألياف البصرية تستعمل ", { blank: "b3" }, "، لذلك سرعتها عالية جدًا."],
-                bank: ["الضوء", "الحماية", "الإشارات الكهربائية", "الجودة"],
-                answers: { b1: "الحماية", b2: "الجودة", b3: "الضوء" },
+                segments: ["كلما زادت ", { blank: "b1" }, " والجودة، كان الكابل أفضل ضد ", { blank: "b2" }, " وفقدان البيانات. الألياف البصرية تستعمل ", { blank: "b3" }, "، لذلك سرعتها عالية جدًا."],
+                bank: ["الضوء", "الحماية", "الإشارات الكهربائية", "التشويش"],
+                answers: { b1: "الحماية", b2: "التشويش", b3: "الضوء" },
                 feedback: { explanation: "قاعدة: كلما زادت الحماية والجودة، كان الكابل أفضل ضد التشويش وفقدان البيانات. الألياف البصرية تستعمل الضوء، لذلك سرعتها عالية جدًا." },
               },
             },

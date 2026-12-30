@@ -134,6 +134,10 @@ const m15: ContentModule = {
               ],
             },
             {
+              id: "m15-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الأمر " }, { text: "exit", style: "code" }, { text: " يرجع خطوة واحدة، والأمر " }, { text: "end", style: "code" }, { text: " يرجع مباشرة إلى " }, { text: "Switch#", style: "code" }, { text: ". أوامر " }, { text: "show", style: "code" }, { text: " نكتبها في " }, { text: "Switch#", style: "code" }, { text: ". وإذا نسيت أمرًا اكتب " }, { text: "?", style: "code" }, { text: " لترى الأوامر الممكنة." }],
+            },
+            {
               // ENRICHMENT: CLI simulation — the booklet's own «Switch CLI» box (① enable ② configure terminal ③ vlan 10).
               id: "m15-l01-p02-sim", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
@@ -141,17 +145,17 @@ const m15: ContentModule = {
               title: "مثال موجّه: الدخول إلى وضع البرمجة",
               description: "اكتب أوامر صندوق Switch CLI الثلاثة بالترتيب وراقب الموجّه بعد كل أمر. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "المثال الموجّه: Switch> enable ثم Switch# configure terminal ثم Switch(config)# vlan 10، فيصبح الموجّه Switch(config-vlan)#." },
+              fallback: { text: "المثال الموجّه: \u2066Switch>\u2069 enable ثم \u2066Switch#\u2069 configure terminal ثم \u2066Switch(config)#\u2069 vlan 10، فيصبح الموجّه \u2066Switch(config-vlan)#\u2069." },
               config: {
                 kind: "guided",
                 device: "switch",
-                intro: "أنت في وضع المستخدم Switch>. نفّذ أوامر الصندوق الثلاثة بالترتيب، ولاحظ كيف يتغيّر الموجّه بعد كل أمر.",
+                intro: "أنت في وضع المستخدم \u2066Switch>\u2069. نفّذ أوامر الصندوق الثلاثة بالترتيب، ولاحظ كيف يتغيّر الموجّه بعد كل أمر.",
                 steps: [
-                  { id: "s1", instruction: "ادخل إلى وضع الأوامر المتقدّم", expect: { command: "enable" }, success: "✓ أحسنت — تغيّر الموجّه من Switch> إلى Switch#", hints: ["السطر ① في صندوق Switch CLI.", "كلمة واحدة: enable."] },
-                  { id: "s2", instruction: "ادخل إلى وضع الإعدادات حتى تستطيع تغيير إعدادات السويتش", expect: { command: "configure-terminal" }, success: "✓ أحسنت — الموجّه الآن Switch(config)#: وضع الإعدادات العامة", hints: ["السطر ② في الصندوق.", "كلمتان: configure terminal."] },
-                  { id: "s3", instruction: "عرّف VLAN رقم 10", expect: { command: "vlan", args: { vlanId: 10 } }, success: "✓ أحسنت — الموجّه الآن Switch(config-vlan)#: أنت داخل VLAN", hints: ["السطر ③ في الصندوق.", "الكلمة vlan ثم الرقم 10."] },
+                  { id: "s1", instruction: "ادخل إلى وضع الأوامر المتقدّم", expect: { command: "enable" }, success: "✓ أحسنت — تغيّر الموجّه من \u2066Switch>\u2069 إلى \u2066Switch#\u2069", hints: ["السطر ① في صندوق Switch CLI.", "كلمة واحدة: enable."] },
+                  { id: "s2", instruction: "ادخل إلى وضع الإعدادات حتى تستطيع تغيير إعدادات السويتش", expect: { command: "configure-terminal" }, success: "✓ أحسنت — الموجّه الآن \u2066Switch(config)#\u2069: وضع الإعدادات العامة", hints: ["السطر ② في الصندوق.", "كلمتان: configure terminal."] },
+                  { id: "s3", instruction: "عرّف VLAN رقم 10", expect: { command: "vlan", args: { vlanId: 10 } }, success: "✓ أحسنت — الموجّه الآن \u2066Switch(config-vlan)#\u2069: أنت داخل VLAN", hints: ["السطر ③ في الصندوق.", "الكلمة vlan ثم الرقم 10."] },
                 ],
-                completion: "✓ أحسنت — صعدت من Switch> إلى Switch# ثم Switch(config)# ثم Switch(config-vlan)#. للرجوع خطوة إلى الوراء نكتب exit.",
+                completion: "✓ أحسنت — صعدت من \u2066Switch>\u2069 إلى \u2066Switch#\u2069 ثم \u2066Switch(config)#\u2069 ثم \u2066Switch(config-vlan)#\u2069. للرجوع خطوة إلى الوراء نكتب exit.",
               },
             },
           ],
@@ -215,6 +219,10 @@ const m15: ContentModule = {
               ],
             },
             {
+              id: "m15-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الخطوة 3 لمنفذ Access فقط:", style: "strong" }, { text: " " }, { text: "switchport access vlan 10", style: "code" }, { text: ". أما منفذ Trunk فينقل عدة VLAN، ونحدّد له قائمة: " }, { text: "switchport trunk allowed vlan 10,20", style: "code" }, { text: "." }],
+            },
+            {
               id: "m15-l01-p04-cards", type: "list", origin: "book", variant: "cards",
               items: [
                 {
@@ -258,9 +266,9 @@ const m15: ContentModule = {
             {
               id: "m15-l02-p01-q03", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
-                kind: "multipleChoice", prompt: "أي أمر يُدخلنا إلى وضع الأوامر المتقدّم، فيتغيّر الموجّه من Switch> إلى Switch#؟",
+                kind: "multipleChoice", prompt: "أي أمر يُدخلنا إلى وضع الأوامر المتقدّم، فيتغيّر الموجّه من \u2066Switch>\u2069 إلى \u2066Switch#\u2069؟",
                 options: [{ id: "a", text: "configure terminal" }, { id: "b", text: "vlan 10" }, { id: "c", text: "enable", correct: true }, { id: "d", text: "exit" }],
-                feedback: { explanation: "enable يُدخلنا إلى وضع الأوامر المتقدّم (الموجّه يتغيّر من > إلى #)، أما configure terminal فيُدخلنا إلى وضع الإعدادات." },
+                feedback: { explanation: "enable يُدخلنا إلى وضع الأوامر المتقدّم (الموجّه يتغيّر من \u2066Switch>\u2069 إلى \u2066Switch#\u2069)، أما configure terminal فيُدخلنا إلى وضع الإعدادات." },
               },
             },
             {
@@ -273,7 +281,7 @@ const m15: ContentModule = {
             },
             {
               id: "m15-l02-p01-q05", type: "practice", origin: "teacher-enrichment", reveal: true,
-              question: { kind: "trueFalse", prompt: "الموجّه Switch(config-if-range)# يعني أننا داخل منفذ واحد فقط.", answer: false, feedback: { explanation: "Switch(config-if-range)# يعني أننا داخل مجموعة منافذ (بعد interface range)، أما داخل منفذ واحد (بعد interface) فالموجّه Switch(config-if)#." } },
+              question: { kind: "trueFalse", prompt: "الموجّه \u2066Switch(config-if-range)#\u2069 يعني أننا داخل منفذ واحد فقط.", answer: false, feedback: { explanation: "\u2066Switch(config-if-range)#\u2069 يعني أننا داخل مجموعة منافذ (بعد interface range)، أما داخل منفذ واحد (بعد interface) فالموجّه \u2066Switch(config-if)#\u2069." } },
             },
             {
               id: "m15-l02-p01-q06", type: "practice", origin: "teacher-enrichment", reveal: true,
@@ -282,7 +290,7 @@ const m15: ContentModule = {
                 left: [{ id: "user", text: "Switch>" }, { id: "priv", text: "Switch#" }, { id: "conf", text: "Switch(config)#" }, { id: "if", text: "Switch(config-if)#" }, { id: "vlan", text: "Switch(config-vlan)#" }],
                 right: [{ id: "r1", text: "داخل منفذ واحد (بعد interface)" }, { id: "r2", text: "وضع المستخدم: أوامر بسيطة فقط" }, { id: "r3", text: "داخل VLAN (بعد vlan 10)" }, { id: "r4", text: "الوضع المتقدّم (بعد enable)" }, { id: "r5", text: "وضع الإعدادات العامة (بعد configure terminal)" }],
                 pairs: { user: "r2", priv: "r4", conf: "r5", if: "r1", vlan: "r3" },
-                feedback: { explanation: "Switch> وضع المستخدم، Switch# الوضع المتقدّم (بعد enable)، Switch(config)# وضع الإعدادات العامة (بعد configure terminal)، Switch(config-if)# داخل منفذ واحد (بعد interface)، Switch(config-vlan)# داخل VLAN (بعد vlan 10)." },
+                feedback: { explanation: "\u2066Switch>\u2069 وضع المستخدم، \u2066Switch#\u2069 الوضع المتقدّم (بعد enable)، \u2066Switch(config)#\u2069 وضع الإعدادات العامة (بعد configure terminal)، \u2066Switch(config-if)#\u2069 داخل منفذ واحد (بعد interface)، \u2066Switch(config-vlan)#\u2069 داخل VLAN (بعد vlan 10)." },
               },
             },
             {
@@ -291,7 +299,7 @@ const m15: ContentModule = {
                 kind: "ordering", prompt: "رتّب أوامر صندوق Switch CLI للوصول إلى تعريف VLAN 10:",
                 items: [{ id: "vlan", text: "vlan 10" }, { id: "en", text: "enable" }, { id: "conf", text: "configure terminal" }],
                 order: ["en", "conf", "vlan"],
-                feedback: { explanation: "① Switch> enable ② Switch# configure terminal ③ Switch(config)# vlan 10 — نصعد من وضع إلى وضع بأوامر خاصة، مثل الطوابق." },
+                feedback: { explanation: "① \u2066Switch>\u2069 enable ② \u2066Switch#\u2069 configure terminal ③ \u2066Switch(config)#\u2069 vlan 10 — نصعد من وضع إلى وضع بأوامر خاصة، مثل الطوابق." },
               },
             },
             {
@@ -323,10 +331,10 @@ const m15: ContentModule = {
             {
               id: "m15-l02-p01-q11", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
-                kind: "ordering", prompt: "رتّب خطوات برمجة أي منفذ:",
-                items: [{ id: "vlan", text: "نربط المنفذ بـ VLAN المناسبة." }, { id: "port", text: "نحدّد المنفذ أو مجموعة منافذ." }, { id: "type", text: "نحدّد نوع المنفذ: Access أو Trunk." }],
+                kind: "ordering", prompt: "رتّب خطوات برمجة منفذ لحاسوب (Access):",
+                items: [{ id: "vlan", text: "نربط المنفذ بـ VLAN المناسبة." }, { id: "port", text: "نحدّد المنفذ أو مجموعة منافذ." }, { id: "type", text: "نجعل المنفذ من نوع Access." }],
                 order: ["port", "type", "vlan"],
-                feedback: { explanation: "مثل تسجيل طالب في صف: نختار الطالب، نحدّد نوعه، ثم نضعه في الصف المناسب — نحدّد المنفذ، ثم نوعه (Access أو Trunk)، ثم نربطه بـ VLAN." },
+                feedback: { explanation: "مثل تسجيل طالب في صف: نختار الطالب، نحدّد نوعه، ثم نضعه في الصف المناسب — نحدّد المنفذ، ثم نجعله Access، ثم نربطه بـ VLAN. أما منفذ Trunk فينقل عدة VLAN ولا نكتب عليه أمر الربط بواحدة." },
               },
             },
             {
