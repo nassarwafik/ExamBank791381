@@ -34,7 +34,7 @@ const ENRICHMENT_BLOCKS = new Set(["practice", "practice-table", "visual", "simu
   "library-training",
   // Phase 8C-3 (§11.4): a metadata-only pointer to an advanced exam item in the API's private store.
   "exam-item"]);
-/** The ordinary blocks a `revision` page is also written from (SNET2). */
+/** The ordinary blocks a `revision` page is also written from (SNET2), and an added block marked `revision` next to the book (SNET6). */
 const REVISION_BLOCKS = new Set(["text", "heading", "list", "table", "code"]);
 const DIAGRAM_SRC = /^\/learning-assets\/791381s\/[0-9a-f]{16}\.png$/;
 
@@ -116,7 +116,7 @@ describe("791381s — the bodies", () => {
       expect(["book", "teacher-enrichment"], where).toContain(b.origin);
       if (b.origin === "teacher-enrichment") {
         // SNET2: a `revision` page (a quick-revision card, a comparison, a reference) is written from ordinary blocks too; never a page of the book
-        expect(ENRICHMENT_BLOCKS.has(b.type) || (revisionPages.has(page) && REVISION_BLOCKS.has(b.type)), where + " enrichment type " + b.type).toBe(true);
+        expect(ENRICHMENT_BLOCKS.has(b.type) || ((revisionPages.has(page) || b.revision === true) && REVISION_BLOCKS.has(b.type)), where + " enrichment type " + b.type).toBe(true);
         if (b.type === "callout") expect((b as Extract<ContentBlock, { type: "callout" }>).kind, where).toBe("clarification");
         expect(b.id.startsWith(page.slice(CID.length + 1) + "-"), where).toBe(true);
         continue;

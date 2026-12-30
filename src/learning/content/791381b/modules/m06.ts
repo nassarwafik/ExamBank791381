@@ -536,7 +536,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l19-p01",
+              "reviewPageId": "791381b-m12-l19-p02",
               "reviewAfter": true
             }
           ]
@@ -997,7 +997,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l15-p01",
+              "reviewPageId": "791381b-m12-l12-p03",
               "reviewAfter": true
             }
           ]
@@ -1614,7 +1614,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l20-p01",
+              "reviewPageId": "791381b-m12-l22-p01",
               "reviewAfter": true
             }
           ]
@@ -1702,15 +1702,11 @@ const m06: ContentModule = {
                   "text": "كل عدد حتى 255 هو مجموع واحد فقط من هذه القيم، فالطرح من الأكبر إلى الأصغر يعطي البتّات بالترتيب."
                 },
                 "lesson": {
-                  "text": "كتاب 791381: «تحويل من الثنائي للعشري»، في وحدة «الأعداد والموازين»"
+                  "text": "كتاب 791381: «تحويل من العشري للثنائي»، في وحدة «الأعداد والموازين»"
                 },
                 "path": [
                   {
                     "label": "افهم الفكرة",
-                    "text": "كتاب 791381: «تحويل من الثنائي للعشري»، في وحدة «الأعداد والموازين»"
-                  },
-                  {
-                    "label": "التفاصيل أو مثال",
                     "text": "كتاب 791381: «تحويل من العشري للثنائي»، في وحدة «الأعداد والموازين»"
                   },
                   {
@@ -1759,7 +1755,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l11-p01",
+              "reviewPageId": "791381b-m12-l11-p03",
               "reviewAfter": true
             }
           ]
@@ -2030,7 +2026,7 @@ const m06: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر ipconfig»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "أوراق التلخيص 791381s: «الأمر ping»، في وحدة «أوامر فحص الشبكة»"
                   },
                   {
                     "label": "تدرّب",
@@ -2807,12 +2803,12 @@ const m06: ContentModule = {
                   "text": "الطريق على الرسم هو الطريق الذي تسير فيه الرزمة عند الخروج من الشبكة."
                 },
                 "lesson": {
-                  "text": "كتاب 791381: «بروتوكولات التوجيه»، في وحدة «بروتوكولات التوجيه»"
+                  "text": "كتاب 791381: «البوابة الافتراضية Default Gateway»، في وحدة «Class و Subnet و CIDR»"
                 },
                 "path": [
                   {
                     "label": "افهم الفكرة",
-                    "text": "كتاب 791381: «بروتوكولات التوجيه»، في وحدة «بروتوكولات التوجيه»"
+                    "text": "كتاب 791381: «البوابة الافتراضية Default Gateway»، في وحدة «Class و Subnet و CIDR»"
                   },
                   {
                     "label": "التفاصيل أو مثال",
@@ -3154,7 +3150,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l09-p01",
+              "reviewPageId": "791381b-m12-l09-p02",
               "reviewAfter": true
             }
           ]
@@ -3604,7 +3600,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l07-p01",
+              "reviewPageId": "791381b-m12-l07-p02",
               "reviewAfter": true
             }
           ]
@@ -3692,12 +3688,12 @@ const m06: ContentModule = {
                   "text": "لا حاجة إلى تحويل العدد كلّه إلى عشريّ، فكل مجموعة تُحسب وحدها."
                 },
                 "lesson": {
-                  "text": "كتاب 791381: «تحويل من الثنائي للعشري»، في وحدة «الأعداد والموازين»"
+                  "text": "كتاب 791381: «من الثنائي إلى السادس عشر»، في وحدة «الأعداد والموازين»"
                 },
                 "path": [
                   {
                     "label": "افهم الفكرة",
-                    "text": "كتاب 791381: «تحويل من الثنائي للعشري»، في وحدة «الأعداد والموازين»"
+                    "text": "كتاب 791381: «من الثنائي إلى السادس عشر»، في وحدة «الأعداد والموازين»"
                   },
                   {
                     "label": "التفاصيل أو مثال",
@@ -3734,7 +3730,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l11-p01",
+              "reviewPageId": "791381b-m12-l11-p02",
               "reviewAfter": true
             }
           ]
@@ -4223,7 +4219,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l15-p01",
+              "reviewPageId": "791381b-m12-l15-p02",
               "reviewAfter": true
             },
             {
@@ -4640,7 +4636,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l20-p01",
+              "reviewPageId": "791381b-m12-l21-p01",
               "reviewAfter": true
             }
           ]
@@ -4821,7 +4817,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l05-p01",
+              "reviewPageId": "791381b-m12-l04-p02",
               "reviewAfter": true
             }
           ]
@@ -5101,7 +5097,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l20-p01",
+              "reviewPageId": "791381b-m12-l21-p01",
               "reviewAfter": true
             }
           ]
@@ -5521,7 +5517,7 @@ const m06: ContentModule = {
                   },
                   {
                     "label": "راجع بسرعة",
-                    "text": "أوراق التلخيص 791381s: «الأمر ipconfig»، في وحدة «أوامر فحص الشبكة»"
+                    "text": "أوراق التلخيص 791381s: «الأمر ping»، في وحدة «أوامر فحص الشبكة»"
                   },
                   {
                     "label": "تدرّب",
@@ -6066,7 +6062,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l26-p01",
+              "reviewPageId": "791381b-m12-l29-p02",
               "reviewAfter": true
             }
           ]
@@ -9209,7 +9205,7 @@ const m06: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l31-p01",
+              "reviewPageId": "791381b-m12-l31-p02",
               "reviewAfter": true
             }
           ]
@@ -9445,12 +9441,12 @@ const m06: ContentModule = {
                   "text": "الإمكانيات متشابهة، فكتابة الأمر من الذاكرة قبل المقارنة تمنع الخلط في الترتيب."
                 },
                 "lesson": {
-                  "text": "كتاب 791381: «طرق الدخول إلى أجهزة Cisco»، في وحدة «حماية أجهزة Cisco»"
+                  "text": "كتاب 791381: «تشفير كلمات المرور»، في وحدة «حماية أجهزة Cisco»"
                 },
                 "path": [
                   {
                     "label": "افهم الفكرة",
-                    "text": "كتاب 791381: «طرق الدخول إلى أجهزة Cisco»، في وحدة «حماية أجهزة Cisco»"
+                    "text": "كتاب 791381: «تشفير كلمات المرور»، في وحدة «حماية أجهزة Cisco»"
                   },
                   {
                     "label": "التفاصيل أو مثال",

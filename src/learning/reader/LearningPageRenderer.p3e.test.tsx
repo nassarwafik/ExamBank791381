@@ -65,8 +65,9 @@ describe("Phase 3E — technical tokens render LTR in the DOM", () => {
     for (const addr of ["127.11.10.1", "169.169.10.10", "169.254.10.234"]) expect(container.textContent).not.toContain(addr);
   });
 
-  it("PDF 29: interactive worksheet — العنوان first (RTL order), five LTR address cells, a neutral «اختر...» choice per row, السبب blank, no verdict and no key before a choice", () => {
+  it("PDF 29: interactive worksheet — العنوان first (RTL order), five LTR address cells, a neutral «اختر...» choice per row, السبب blank, no verdict and no key before a choice", async () => {
     const { container } = draw(pageBy("791381-m07-l01-p05"));
+    await screen.findAllByRole("combobox");   // the worksheet is a lazy file (NET6b)
     const heads = [...container.querySelectorAll("thead th")].map(th => th.textContent);
     expect(heads).toEqual(["العنوان", "صالح / غير صالح", "السبب"]);
     expect(ltrCells(container)).toEqual(["192.168.10.1", "192.255.10.10", "127.11.10.1", "169.169.10.10", "169.254.10.234"]);
@@ -89,8 +90,9 @@ describe("Phase 3E — technical tokens render LTR in the DOM", () => {
     expect(container.closest("body")!.querySelector(".learning-reader-tablewrap")).toBeTruthy();    // scrolls inside itself
   });
 
-  it("PDF 29: choosing gives an immediate, retryable, non-colour-only verdict (127.11.10.1 → غير صالح); reset clears everything; nothing persists", () => {
+  it("PDF 29: choosing gives an immediate, retryable, non-colour-only verdict (127.11.10.1 → غير صالح); reset clears everything; nothing persists", async () => {
     const { container } = draw(pageBy("791381-m07-l01-p05"));
+    await screen.findAllByRole("combobox");   // the worksheet is a lazy file (NET6b)
     const selects = [...container.querySelectorAll("tbody select")] as HTMLSelectElement[];
     fireEvent.change(selects[2], { target: { value: "صالح" } });
     const cell = selects[2].closest("td") as HTMLElement;
@@ -120,8 +122,9 @@ describe("Phase 3E — technical tokens render LTR in the DOM", () => {
     expect(ltrCodes(container)).toContain("192.168");
   });
 
-  it("PDF 32: PC1–PC5 rows with LTR addresses, the خاص/عام column as a neutral choice, the 192.167 warning LTR; 192.167.100.2 → عام checks in place", () => {
+  it("PDF 32: PC1–PC5 rows with LTR addresses, the خاص/عام column as a neutral choice, the 192.167 warning LTR; 192.167.100.2 → عام checks in place", async () => {
     const { container } = draw(pageBy("791381-m07-l02-p03"));
+    await screen.findAllByRole("combobox");   // the worksheet is a lazy file (NET6b)
     const cells = ltrCells(container);
     for (const tok of ["PC1", "192.167.100.2", "PC3", "172.16.32.30", "220.100.100.100", "9.10.11.12"]) expect(cells).toContain(tok);
     const selects = [...container.querySelectorAll("tbody select")] as HTMLSelectElement[];

@@ -197,6 +197,9 @@ const m04: ContentModule = {
                 task: { prompt: "مهمة: اختر عنوانًا لجهاز آخر في نفس الشبكة (جزء الشبكة نفسه، وجزء الجهاز مختلف).", pick: "اختر" },
               },
             },
+            {
+              id: "m04-l01-p03-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "في الامتحان قد يُكتب جزء الجهاز بكلمة " }, { text: "host", style: "strong" }, { text: "، وعنوان الشبكة باسم «معرّف الشبكة» (Network ID). مثال: ما الجزء host في " }, { text: "192.168.7.200/24", style: "code" }, { text: " بالثنائي؟ القناع \u2066/24\u2069، إذن الجزء host هو القسم الأخير فقط: " }, { text: "200 = 128 + 64 + 8", style: "code" }, { text: "، أي " }, { text: "11001000", style: "code" }, { text: "." }],
+            },
           ],
         },
         {
@@ -229,7 +232,7 @@ const m04: ContentModule = {
             },
             {
               id: "m04-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "من أين يأتي عدد الأجهزة؟", style: "strong" }, { text: " بتات الجهاز = 32 ناقص الرقم بعد الشرطة. عدد الأجهزة = 2 أس بتات الجهاز، ناقص 2 (عنوان الشبكة وعنوان البث). مثال " }, { text: "/24", style: "code" }, { text: ": يبقى 8 بتات، إذن " }, { text: "256 − 2 = 254", style: "code" }, { text: " جهازًا. ومع " }, { text: "/16", style: "code" }, { text: " العدد 65,534." }],
+              spans: [{ text: "من أين يأتي عدد الأجهزة؟", style: "strong" }, { text: " بتات الجهاز = 32 ناقص الرقم بعد الشرطة. عدد الأجهزة = 2 أس بتات الجهاز، ناقص 2 (عنوان الشبكة وعنوان البث). مثال " }, { text: "/24", style: "code" }, { text: ": يبقى 8 بتات، إذن " }, { text: "256 − 2 = 254", style: "code" }, { text: " جهازًا. ومع " }, { text: "/16", style: "code" }, { text: " العدد 65,534. انتبه للكتابة: الشرطة قبل الرقم، مثل " }, { text: "/24", style: "code" }, { text: "." }],
             },
             {
               id: "m04-l01-p04-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
@@ -289,6 +292,9 @@ const m04: ContentModule = {
                 ["20.113.0.0/16", "255.255.0.0", "20.113.0.1 → 20.113.255.254"],
               ],
               columnDirs: ["ltr", "ltr", "ltr"],
+            },
+            {
+              id: "m04-l01-p05-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "كيف نجد عنوان الشبكة من عنوان جهاز؟", style: "strong" }, { text: " نُبقي جزء الشبكة، ونكتب 0 في كل أقسام جزء الجهاز. ولعنوان البث نكتب 255 في هذه الأقسام. مثال: الجهاز " }, { text: "10.10.10.10/8", style: "code" }, { text: ": عنوان الشبكة " }, { text: "10.0.0.0", style: "code" }, { text: "، وعنوان البث " }, { text: "10.255.255.255", style: "code" }, { text: ". هذا للأقنعة " }, { text: "/8", style: "code" }, { text: " و " }, { text: "/16", style: "code" }, { text: " و " }, { text: "/24", style: "code" }, { text: ". للأقنعة الأخرى استعمل صفحة «حساب الشبكة» في الاستعداد للامتحان." }],
             },
           ],
         },
@@ -420,6 +426,9 @@ const m04: ContentModule = {
                 ["Gateway", "الباب الذي يخرج منه الجهاز إلى الخارج (الراوتر)."],
               ],
             },
+            {
+              id: "m04-l01-p07-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "كلمة «خاص» في الخلاصة تعني رقمًا يميّز الجهاز في شبكته. العنوان نفسه قد يكون خاصًا (Private) أو عامًا (Public)." }],
+            },
           ],
         },
       ],
@@ -465,14 +474,14 @@ const m04: ContentModule = {
               question: {
                 kind: "multipleChoice", prompt: "عنوان PC1 هو 172.18.10.10/16. أيّ عنوان مناسب لـ PC2؟",
                 options: [{ id: "a", text: "172.19.50.7" }, { id: "b", text: "172.18.10.10" }, { id: "c", text: "10.18.50.7" }, { id: "d", text: "172.18.50.7", correct: true }],
-                feedback: { explanation: "القناع 16/ ← نُبقي 172.18 ونغيّر الباقي، فعنوان مناسب لـ PC2 هو 172.18.50.7. ولا تستعمل نفس عنوان PC1!" },
+                feedback: { explanation: "القناع \u2066/16\u2069 ← نُبقي 172.18 ونغيّر الباقي، فعنوان مناسب لـ PC2 هو 172.18.50.7. ولا تستعمل نفس عنوان PC1!" },
               },
             },
             {
               id: "m04-l02-p01-q05", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
                 kind: "multipleChoice", prompt: "ما وظيفة البوابة الافتراضية (Default Gateway)؟",
-                options: [{ id: "a", text: "تحديد فئة العنوان من الرقم الأول." }, { id: "b", text: "إخراج البيانات من الشبكة المحلية إلى الإنترنت أو إلى شبكة أخرى.", correct: true }, { id: "c", text: "إعطاء كل الأجهزة نفس العنوان." }, { id: "d", text: "كتابة القناع بطريقة مختصرة مثل 24/." }],
+                options: [{ id: "a", text: "تحديد فئة العنوان من الرقم الأول." }, { id: "b", text: "إخراج البيانات من الشبكة المحلية إلى الإنترنت أو إلى شبكة أخرى.", correct: true }, { id: "c", text: "إعطاء كل الأجهزة نفس العنوان." }, { id: "d", text: "كتابة القناع بطريقة مختصرة مثل \u2066/24\u2069." }],
                 feedback: { explanation: "البوابة الافتراضية هي غالبًا عنوان الراوتر. وظيفتها: إخراج البيانات من الشبكة المحلية إلى الإنترنت أو إلى شبكة أخرى." },
               },
             },
@@ -514,14 +523,14 @@ const m04: ContentModule = {
                 kind: "matching", prompt: "خلاصة الدفعة الأولى: صِل كل مصطلح بمعناه:",
                 left: [{ id: "net", text: "الشبكة" }, { id: "ip", text: "IP" }, { id: "mask", text: "Subnet Mask" }, { id: "cidr", text: "CIDR" }, { id: "gw", text: "Gateway" }],
                 right: [
-                  { id: "r1", text: "طريقة مختصرة لكتابة القناع، مثل 24/." },
+                  { id: "r1", text: "طريقة مختصرة لكتابة القناع، مثل \u2066/24\u2069." },
                   { id: "r2", text: "الباب الذي يخرج منه الجهاز إلى الخارج (الراوتر)." },
                   { id: "r3", text: "أجهزة متصلة لتبادل المعلومات." },
                   { id: "r4", text: "يحدّد جزء الشبكة وجزء الجهاز." },
-                  { id: "r5", text: "عنوان خاص لكل جهاز." },
+                  { id: "r5", text: "رقم يميّز كل جهاز في الشبكة (خاص أو عام)." },
                 ],
                 pairs: { net: "r3", ip: "r5", mask: "r4", cidr: "r1", gw: "r2" },
-                feedback: { explanation: "الشبكة: أجهزة متصلة لتبادل المعلومات. IP: عنوان خاص لكل جهاز. Subnet Mask: يحدّد جزء الشبكة وجزء الجهاز. CIDR: طريقة مختصرة لكتابة القناع، مثل 24/. Gateway: الباب الذي يخرج منه الجهاز إلى الخارج (الراوتر)." },
+                feedback: { explanation: "الشبكة: أجهزة متصلة لتبادل المعلومات. IP: رقم يميّز كل جهاز في الشبكة، وقد يكون خاصًا أو عامًا. Subnet Mask: يحدّد جزء الشبكة وجزء الجهاز. CIDR: طريقة مختصرة لكتابة القناع، مثل \u2066/24\u2069. Gateway: الباب الذي يخرج منه الجهاز إلى الخارج (الراوتر)." },
               },
             },
             {
@@ -542,6 +551,13 @@ const m04: ContentModule = {
             // Phase 8C-3 — an advanced exam item (private store api/src/data/learning-exam-items/791381s.json; the official grader judges it).
             { id: "m04-l02-p01-x-adv-classes", type: "exam-item", origin: "teacher-enrichment", itemId: "m04-adv-classes", label: "تدريب متقدّم: الفئات وقناع الشبكة" },
             { id: "m04-l02-p01-lib-t05", type: "library-training", origin: "teacher-enrichment", trainingId: "T05", label: "تدريب 5", requiredModuleId: "791381s-m04" },
+            {
+              id: "m04-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l01-p04" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l06-p02" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p01" },
+              ],
+            },
           ],
         },
       ],

@@ -117,7 +117,7 @@ const m14: ContentModule = {
             },
             {
               id: "m14-l01-p01-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "عنوان IP يبقى نفسه من المرسل إلى الهدف. أما عنوان MAC فهو عنوان " }, { text: "المحطة التالية فقط", style: "strong" }, { text: "، ولذلك يصنع كل راوتر Frame جديدًا بعنواني MAC جديدين." }],
+              spans: [{ text: "عنوان IP يبقى نفسه في الطريق من المرسل إلى الهدف، إلا إذا غيّره NAT عند الخروج إلى الإنترنت. أما عنوان MAC فهو عنوان " }, { text: "المحطة التالية فقط", style: "strong" }, { text: "، ولذلك يصنع كل راوتر Frame جديدًا بعنواني MAC جديدين." }],
             },
             {
               id: "m14-l01-p01-memo", type: "callout", origin: "book", kind: "summary", title: "احفظ",
@@ -186,6 +186,9 @@ const m14: ContentModule = {
             {
               id: "m14-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "المصافحة " }, { text: "تفتح", style: "strong" }, { text: " الاتصال فقط. أما موثوقية TCP فتأتي مما يحدث بعدها: يرقّم القطع، ويطلب تأكيدًا على وصولها، ويعيد إرسال ما ضاع، ويرتّبها." }],
+            },
+            {
+              id: "m14-l01-p02-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "الترتيب بالأرقام: 1 هي SYN، ثم 2 هي SYN-ACK، ثم 3 هي ACK." }],
             },
           ],
         },
@@ -309,6 +312,13 @@ const m14: ContentModule = {
               },
             },
             { id: "m14-l02-p01-lib-t14", type: "library-training", origin: "teacher-enrichment", trainingId: "T14", label: "تدريب 14", requiredModuleId: "791381s-m14" },
+            {
+              id: "m14-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l03-p06" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l05-p01" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p02" },
+              ],
+            },
           ],
         },
       ],

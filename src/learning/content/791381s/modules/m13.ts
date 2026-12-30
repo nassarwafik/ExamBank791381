@@ -316,6 +316,14 @@ const m13: ContentModule = {
                 feedback: { explanation: "الهجمات: DoS و DDoS و Session Hijacking و MitM و Phishing و Spoofing. الاتصالات الآمنة: VPN و SSL/TLS و HTTPS و SSH — كلها تستخدم التشفير لحماية البيانات أثناء انتقالها." },
               },
             },
+            {
+              id: "m13-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l03-p05" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l01-p05" },
+                { id: "i3", text: [{ text: "أسئلة قصيرة: عناوين وأوامر وأمان" }], pageId: "791381s-m41-l08-p04" },
+                { id: "i4", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p02" },
+              ],
+            },
           ],
         },
       ],

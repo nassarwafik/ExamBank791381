@@ -10,7 +10,6 @@ import CalloutToneIcon from "../themes/CalloutToneIcon";
 import { calloutTone, type PageTheme } from "../themes/courseTheme";
 import LearningActivityHost from "../activities/LearningActivityHost";
 import type { DiagramAfterVerdictProps } from "./DiagramFigure";
-import PracticeTableView from "./PracticeTableView";
 import PracticeBlockView from "./PracticeBlockView";
 import CodeBlockView from "./CodeBlockView";
 import VisualBlockView from "../visuals/VisualBlockView";
@@ -85,6 +84,10 @@ const plainFigure = (block: DiagramBlock) => (
 );
 const DiagramFigure = lazy(() => import("./DiagramFigure").catch(() => ({ default: ({ block }: { block: DiagramBlock }) => plainFigure(block) })));
 const DiagramAfterVerdict = lazy(() => import("./DiagramFigure").then(m => ({ default: m.DiagramAfterVerdict }), () => ({ default: ({ children, onVerdict }: DiagramAfterVerdictProps) => <>{children(onVerdict)}</> })));
+
+// NET6b — the worksheet of a `practice-table` block, loaded only for a page that has one, so the Reader's first load does not carry it. A failed load
+// (offline, or a tab older than the last deployment) says so in the exercise's place; the page and the answers on it stay, and nothing reloads by itself.
+const PracticeTableView = lazy(() => import("./PracticeTableView").catch(() => ({ default: () => <p className="learning-reader-status" role="alert">تعذّر تحميل التمرين. أعد تحميل الصفحة.</p> })));
 
 /** BNET4 — the drawings the learner may enlarge (`zoom`), offered again under each answer of the page. */
 const drawingsOf = (page: ContentPage) => page.blocks.filter((b): b is DiagramBlock => b.type === "diagram" && b.zoom === true && Boolean(b.src));
@@ -483,7 +486,7 @@ function renderBlock(block: ContentBlock, ctx: ActivityRenderContext): ReactNode
       return block.reviewAfter ? <AfterVerdict onVerdict={ctx.onVerdict} after={link}>{view}</AfterVerdict> : <>{view(ctx.onVerdict)}{link}</>;
     }
     case "practice-table":
-      return <PracticeTableView block={block} pageId={ctx.pageId} study={ctx.study} />;
+      return <Suspense fallback={<p className="learning-reader-status" role="status">جارٍ تحميل التمرين…</p>}><PracticeTableView block={block} pageId={ctx.pageId} study={ctx.study} /></Suspense>;
     case "visual":
       return <VisualBlockView block={block} />;
     case "library-training":

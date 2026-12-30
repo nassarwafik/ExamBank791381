@@ -9,7 +9,7 @@ const pages = m40.lessons.flatMap(l => l.pages);
 
 describe("«نسخ الأوامر» on the reference", () => {
   it("every listing offers the button, and copies each of its commands without the prompt", () => {
-    const listings = pages.flatMap(p => p.blocks.filter((b): b is CodeBlock => b.type === "code"));
+    const listings = pages.flatMap(p => p.blocks.filter((b): b is CodeBlock => b.type === "code" && b.language === "cli"));
     expect(listings.length).toBeGreaterThan(30);
     for (const { id, code } of listings) {
       const lines = code.split("\n"), out = typedCommands(code).split("\n");
@@ -28,14 +28,14 @@ describe("the phone wrap", () => {
   });
 });
 
-describe("the reference covers the fifteen groups", () => {
-  it("each group page has a when, a check command, a mistake and a question, and the question is plain text", () => {
+describe("the reference covers the fifteen groups and the two added ones (SNET6)", () => {
+  it("each group page has a when, a listing, a check listing, a mistake and a question, and the question is plain text", () => {
     const groups = pages.slice(1);
-    expect(groups).toHaveLength(15);
+    expect(groups).toHaveLength(17);
     for (const p of groups) {
       const s = JSON.stringify(p.blocks);
       for (const part of ["متى؟", "انتبه:"]) expect(s, p.id).toContain(part);
-      expect(s, p.id).toMatch(/show /);
+      expect(p.blocks.some(b => b.type === "code" ? b.language === "cli" && b.code.includes("show ") : b.type === "table" && b.rows.some(r => r.some(c => c.startsWith("show ")))), p.id).toBe(true);   // the last page lists them in a table
       const last = p.blocks.at(-1)!;
       expect(last.type, p.id).toBe("practice");
       if (last.type === "practice") expect(last.question.prompt, p.id).not.toContain("**");   // a prompt is shown as written

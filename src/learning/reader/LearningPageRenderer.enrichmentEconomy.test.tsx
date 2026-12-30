@@ -94,7 +94,7 @@ describe("enrichment economy — no duplicated labels", () => {
 });
 
 describe("enrichment economy — functional behaviour preserved", () => {
-  it("practice stays interactive (radiogroup); practice-table stays interactive (select); visual + activity render", () => {
+  it("practice stays interactive (radiogroup); practice-table stays interactive (select); visual + activity render", async () => {
     const page: ContentPage = {
       ...richPage,
       blocks: [
@@ -112,7 +112,7 @@ describe("enrichment economy — functional behaviour preserved", () => {
     expect(container.querySelector(".is-enrichment.kind-practice [role='radiogroup']")).not.toBeNull();
     // practice-table interactive surface (native select)
     const ptable = container.querySelector(".is-enrichment.kind-practice-table")!;
-    expect(within(ptable as HTMLElement).getAllByRole("combobox").length).toBeGreaterThan(0);
+    expect((await within(ptable as HTMLElement).findAllByRole("combobox")).length).toBeGreaterThan(0);
     // visual figure intact
     const vis = container.querySelector(".is-enrichment.kind-visual")!;
     expect(vis.querySelector(".eb-visual-figure")).not.toBeNull();

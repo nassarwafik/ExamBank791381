@@ -282,6 +282,20 @@ const m16: ContentModule = {
               spans: [{ text: "إذا نسينا ربط منفذ فإنه يبقى في VLAN 1. ومنفذ Trunk العامل لا يظهر في هذه القائمة، ونراه بالأمر " }, { text: "show interfaces trunk", style: "code" }, { text: "." }],
             },
             {
+              id: "m16-l01-p05-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "text", dir: "ltr", code: [
+                "VLAN Name    Status Ports",
+                "1    default active Fa0/11, Fa0/12",
+                "10   MNG     active Fa0/1, Fa0/2,",
+                "                    Fa0/3, Fa0/4,",
+                "                    Fa0/5, Fa0/6,",
+                "                    Fa0/7, Fa0/8,",
+                "                    Fa0/9, Fa0/10",
+              ].join("\n"),
+            },
+            {
+              id: "m16-l01-p05-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "هكذا نقرأ مخرج " }, { text: "show vlan brief", style: "code" }, { text: ": الرقم، ثم الاسم، ثم الحالة، ثم المنافذ التابعة. المثال مختصر: المنافذ من 13 تظهر أيضًا مع VLAN 1." }],
+            },
+            {
               // ENRICHMENT: CLI simulation — the page's «مثال: منفذ واحد فقط» box (interface f0/1 → mode access → access vlan 10)
               // + the «للتأكد» command show vlan brief. VLAN 10 / 20 are preset with the names created on the previous page.
               // (The range box is not simulated: the simulator prints Switch(config-if)# after interface range, while the
@@ -381,6 +395,9 @@ const m16: ContentModule = {
                 ],
                 completion: "✓ أحسنت — الواجهة SVI لـ VLAN 10 تعمل بالعنوان 192.168.10.254، ويمكن أن يكون هذا العنوان Gateway لأجهزة VLAN 10.",
               },
+            },
+            {
+              id: "m16-l01-p06-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "حتى تعمل الواجهة يجب أن تكون VLAN 10 موجودة، وأن يكون فيها منفذ واحد على الأقل يعمل. ولإدارة السويتش من شبكة أخرى نكتب أيضًا " }, { text: "ip default-gateway", style: "code" }, { text: " ثم عنوان الراوتر." }],
             },
           ],
         },
@@ -513,6 +530,15 @@ const m16: ContentModule = {
               },
             },
             { id: "m16-l02-p01-lib-t15", type: "library-training", origin: "teacher-enrichment", trainingId: "T15", label: "تدريب 15", requiredModuleId: "791381s-m16" },
+            {
+              id: "m16-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l04-p02" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l03-p01" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l04-p03" },
+                { id: "i4", text: [{ text: "مختبر: ابنِ الشبكة بنفسك" }], pageId: "791381s-m37-l01-p01" },
+                { id: "i5", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p03" },
+              ],
+            },
           ],
         },
       ],
