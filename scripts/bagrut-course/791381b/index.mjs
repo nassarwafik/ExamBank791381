@@ -32,6 +32,8 @@ export const COURSE = {
   sourceNote: "امتحان بجروت نموذج 791381 (الترجمة إلى العربية)",
   // BGB-P1 (§15): every exam's first page ends with «ما في هذا الامتحان» and «خريطة الأسئلة», derived from its pages
   examMap: true,
+  // BNET1 (docs/enterprise-bnet1-verification.md): every page names its source — a page of a Bagrut exam, or a page of the book's own
+  examSources: "pages",
   batches: [
     { id: "b1", label: "المبنى الجديد: قسم إلزامي وسؤال تخصّص (2024–2026)", units: [3, 2, 1] },
     { id: "b2", label: "ثلاثة فصول مع اختيار الأسئلة (2022–2023)", units: [4, 5] },
@@ -41,7 +43,12 @@ export const COURSE = {
   ],
 };
 
-export const UNITS = [e2026, e2025, e2024, e2023, e2022, e2021, e2021b, e2020, e2019, p1, p2];
+// BNET1 — where each page comes from. The nine exams were transcribed from the owner's exam files; the two practice exams were written for this
+// book, so every block of theirs — a drawing borrowed from an exam too — is the book's, and no page of theirs is called a question of an exam. Their pages
+// are revision pages: the assistant points to the exam's own page, not to the question written on its pattern.
+const official = u => ({ ...u, exam: { kind: "official", source: "امتحان " + u.title + "، نموذج 791381 (الترجمة إلى العربية)" } });
+const practice = u => ({ ...u, practice: true, lessons: u.lessons.map(l => ({ ...l, pages: l.pages.map(({ from, ...p }) => ({ ...p, ...(from?.startsWith("بجروت ") ? { from } : {}), own: true, revision: true, blocks: p.blocks.map(b => (b.origin === "book" ? { ...b, origin: "teacher-enrichment" } : b)) })) })) });
+export const UNITS = [...[e2026, e2025, e2024, e2023, e2022, e2021, e2021b, e2020, e2019].map(official), ...[p1, p2].map(practice)];
 
 /** BGB3 — the near-miss networks of the «جرّب في المختبر» exercises (lab*.mjs), judged by the course test with the real judge. */
 export const LAB_PROOFS = [...LAB2026, ...LAB2025, ...LAB2024, ...LAB2023, ...LAB2022, ...LAB2021, ...LAB2021B, ...LAB2020, ...LAB2019, ...LABP1, ...LABP2];

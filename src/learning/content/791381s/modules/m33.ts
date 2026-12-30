@@ -73,6 +73,10 @@ const m33: ContentModule = {
               columnDirs: ["ltr", "rtl"],
             },
             {
+              id: "m33-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "«العناوين الخاصة» هنا تعني عناوين لها " }, { text: "وظيفة خاصة", style: "strong" }, { text: "، وليست العناوين Private. عناوين Private هي: " }, { text: "10.0.0.0/8", style: "code" }, { text: " و" }, { text: "172.16.0.0/12", style: "code" }, { text: " و" }, { text: "192.168.0.0/16", style: "code" }, { text: "." }],
+            },
+            {
               id: "m33-l01-p01-types", type: "table", origin: "book",
               headers: ["النوع", "المعنى"],
               rows: [
@@ -106,6 +110,10 @@ const m33: ContentModule = {
                 ["192.168.1.25", "/24", "192.168.1.0", "192.168.1.1", "192.168.1.254", "192.168.1.255"],
               ],
               columnDirs: ["ltr", "ltr", "ltr", "ltr", "ltr", "ltr"],
+            },
+            {
+              id: "m33-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "إذا لم يقف القناع عند خانة كاملة", style: "strong" }, { text: " نحسب القفزة = 256 ناقص الخانة التي ليست 255 ولا 0 في القناع. مثال " }, { text: "192.168.1.70/26", style: "code" }, { text: ": القناع " }, { text: "255.255.255.192", style: "code" }, { text: " والقفزة 64. الشبكة " }, { text: "192.168.1.64", style: "code" }, { text: "، وأول جهاز " }, { text: "192.168.1.65", style: "code" }, { text: "، وآخر جهاز " }, { text: "192.168.1.126", style: "code" }, { text: "، والبث " }, { text: "192.168.1.127", style: "code" }, { text: "، وعدد الأجهزة 62." }],
             },
             { id: "m33-l01-p02-method-h", type: "heading", origin: "book", level: 3, text: "طريقة الحل للعنوان 192.168.1.25/24:" },
             {
@@ -389,7 +397,7 @@ const m33: ContentModule = {
               question: {
                 kind: "multipleChoice", prompt: "أي عنوان يظهر عند فشل DHCP (APIPA)؟",
                 options: [{ id: "a", text: "127.0.0.1" }, { id: "b", text: "169.254.x.x", correct: true }, { id: "c", text: "0.0.0.0" }, { id: "d", text: "255.255.255.255" }],
-                feedback: { explanation: "جدول العناوين الخاصة: 169.254.x.x = APIPA: عند فشل DHCP. أما 127.0.0.1 فهو الجهاز نفسه (Loopback)." },
+                feedback: { explanation: "جدول العناوين الخاصة: \u2066169.254.x.x\u2069 = APIPA: عند فشل DHCP. أما 127.0.0.1 فهو الجهاز نفسه (Loopback)." },
               },
             },
             {
