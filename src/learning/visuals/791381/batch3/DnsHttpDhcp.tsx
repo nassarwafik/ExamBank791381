@@ -1,45 +1,40 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Frame, Wire, Link, Mid } from "../../kit";
 
 /**
- * «DNS / HTTP / DHCP» (Book 791381, PDF 88) — the book's worked sequence when a student joins the network and opens
+ * «DNS / HTTP / DHCP» (Book 791381, PDF 88) — the worked sequence when a student joins the network and opens
  * google.com: (1) DHCP hands the device an IP automatically, (2) DNS turns the name google.com into an IP address,
- * (3) HTTP fetches the web page. Three ordered steps with a marker that advances along them. Reduced motion ⇒ marker
- * on step 1. Protocol names + the domain render LTR.
+ * (3) HTTP fetches the web page. Three ordered steps, read from the right, with arrows between them and a marker that
+ * advances along the numbers. Reduced motion ⇒ no marker; the numbers and arrows carry the order.
  */
 const STEPS = [
-  { en: "DHCP", ar: "يمنح الجهاز عنوان IP تلقائيًا" },
-  { en: "DNS", ar: "يحوّل google.com إلى عنوان IP" },
-  { en: "HTTP", ar: "يجلب صفحة الويب من الخادم" },
+  { en: "DHCP", ar: ["يمنح الجهاز", "عنوان IP", "تلقائيًا"] },
+  { en: "DNS", ar: ["يحوّل الاسم", "google.com", "إلى عنوان IP"] },
+  { en: "HTTP", ar: ["يجلب صفحة", "الويب", "من الخادم"] },
 ];
-export default function DnsHttpDhcp({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
-  const w = 116, gap = 8, y = 40, h = 66;
+const W = 108, GAP = 22;
+export default function DnsHttpDhcp({ reducedMotion, ...svg }: LearningVisualProps) {
   // RTL reading: step 1 on the right
-  const xOf = (i: number) => 366 - (i + 1) * w - i * gap;
+  const xOf = (i: number) => 374 - (i + 1) * W - i * GAP, cOf = (i: number) => xOf(i) + W / 2;
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 148"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      {STEPS.map((s, i) => {
-        const x = xOf(i);
-        return (
-          <g key={s.en}>
-            <rect className="eb-visual-seg is-v4" x={x} y={y} width={w} height={h} rx="8" />
-            <circle className="eb-visual-dot" cx={x + w - 14} cy={y + 14} r="9" />
-            <text className="eb-visual-token is-inverse" x={x + w - 14} y={y + 14} textAnchor="middle" dominantBaseline="central" direction="ltr">{i + 1}</text>
-            <text className="eb-visual-row-label" x={x + 12} y={y + 18} direction="ltr">{s.en}</text>
-            <text className="eb-visual-part-label" x={x + w / 2} y={y + 44} textAnchor="middle">{s.ar}</text>
-            {i < STEPS.length - 1 && <text className="eb-visual-row-label" x={x - gap / 2} y={y + h / 2} textAnchor="middle" dominantBaseline="central">‹</text>}
-          </g>
-        );
-      })}
-      {!reducedMotion ? (
-        <>
-          <path id="dhd-flow" className="eb-visual-route" d={`M ${xOf(0) + w / 2} ${y - 12} L ${xOf(2) + w / 2} ${y - 12}`} />
-          <g className="eb-visual-packet"><rect x="-6" y="-5" width="12" height="10" rx="2" /><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#dhd-flow" /></animateMotion></g>
-        </>
-      ) : (
-        <rect className="eb-visual-packet-static" x={xOf(0) + w / 2 - 6} y={y - 17} width="12" height="10" rx="2" />
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 172">
+      <Wire c="link" x1={cOf(0)} y1={22} x2={cOf(2)} y2={22} />
+      {/* the marker runs along the line, under the numbers, and rests at each step */}
+      {!reducedMotion && (
+        <circle className="eb-visual-hub-box" r={9}>
+          <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;0.5;0.5;1;1" keyTimes="0;0.2;0.35;0.6;0.75;1" calcMode="linear" path={`M ${cOf(0)} 22 L ${cOf(2)} 22`} />
+        </circle>
       )}
-      <text className="eb-visual-caption-svg" x="190" y="132" textAnchor="middle">من الانضمام للشبكة إلى فتح الموقع: DHCP ثم DNS ثم HTTP</text>
-    </svg>
+      {STEPS.map((s, i) => (
+        <g key={s.en}>
+          <circle className="eb-visual-dot" cx={cOf(i)} cy={22} r={15} />
+          <Mid c="token is-inverse" x={cOf(i)} y={22} s={16}>{i + 1}</Mid>
+          <Box c="seg is-v4" x={xOf(i)} y={46} w={W} h={118} />
+          <Base c="row-label" x={cOf(i)} y={72} s={18}>{s.en}</Base>
+          {s.ar.map((l, k) => <Base key={l} c="caption-svg" x={cOf(i)} y={100 + k * 22} s={14}>{l}</Base>)}
+          {i < 2 && <Link d={`M ${xOf(i) - 3} 105 h ${-(GAP - 6)} m 7 -6 l -7 6 l 7 6`} />}
+        </g>
+      ))}
+    </Frame>
   );
 }

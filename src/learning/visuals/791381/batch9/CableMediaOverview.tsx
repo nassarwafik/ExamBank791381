@@ -1,12 +1,11 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, End, Frame, Mid, Start } from "../../kit";
 
 /**
- * «الكوابل ووسائط الاتصال — نظرة عامة» (Book 791381, PDF 235) — the THREE source groupings the page prints, in full:
- * (A) cable types — UTP copper unshielded (الأشيع), STP copper shielded (ضد التشويش), Fiber (مسافات طويلة وسرعة);
- * (B) the «وسائط الاتصال» table with the book's exact speed + range values — UTP 1 Gbps / 100 م, Fiber 100 Gbps /
- * عدّة كم, Coaxial 10 Mbps / قصير; and (C) wiring uses — Straight (جهاز→سويتش/راوتر), Cross (جهاز→جهاز), Roll-over
- * (كونسول للإعداد). Purely a still overview (no motion). Book scope: exactly these source values — NO Cat5/Cat6, no
- * connector types, no external speed/distance data is added.
+ * «الكوابل ووسائط الاتصال» (Book 791381, PDF 235) — the page's three groups: (A) cable types, with a cross-section
+ * (UTP wires only, STP wires inside a shield, Fiber one glass core); (B) the media table with the book's exact speed
+ * and range; (C) wiring — Straight between two different kinds, Cross between two of the same kind, Roll-over for the
+ * console. Static. No Cat5 / Cat6, connector or outside figure is added.
  */
 const CABLES: [string, string][] = [
   ["UTP", "نحاسي بدون حماية، الأشيع"],
@@ -19,58 +18,53 @@ const MEDIA: [string, string, string][] = [
   ["Coaxial", "10 Mbps", "قصير"],
 ];
 const WIRING: [string, string][] = [
-  ["Straight", "جهاز إلى سويتش/راوتر"],
-  ["Cross", "جهاز إلى جهاز"],
-  ["Roll-over", "كونسول للإعداد"],
+  ["Straight", "بين المجموعتين: حاسوب مع سويتش"],
+  ["Cross", "داخل المجموعة: سويتش مع سويتش"],
+  ["Roll-over", "لمنفذ الكونسول عند الإعداد"],
 ];
-const X = 16, W = 348, RH = 22;
-export default function CableMediaOverview({ ariaLabel, className }: LearningVisualProps) {
-  const header = (y: number, txt: string) => <text className="eb-visual-part-label" x={190} y={y} textAnchor="middle">{txt}</text>;
+const head = (y: number, label: string) => <End x={352} y={y}>{label}</End>;
+const row = (y: number, name: string) => (
+  <>
+    <Box c="seg" x={4} y={y} w={352} h={25} r={5} />
+    <Start x={14} y={y + 13}>{name}</Start>
+  </>
+);
+const section = (kind: string, y: number) => (
+  <g>
+    <circle cx={74} cy={y} r={10} style={{ fill: "var(--eb-surface-2)", stroke: "var(--eb-muted)", strokeWidth: 1.5 }} />
+    {kind === "STP" && <circle cx={74} cy={y} r={7.5} fill="none" style={{ stroke: "var(--eb-warn-tx)", strokeWidth: 2 }} />}
+    {kind === "Fiber" ? <circle className="eb-visual-cloud" cx={74} cy={y} r={4} />
+      : [[-3, -3], [3, -3], [-3, 3], [3, 3]].map(([a, b]) => <circle key={`${a}${b}`} cx={74 + a} cy={y + b} r={2} style={{ fill: "var(--eb-warn-tx)" }} />)}
+  </g>
+);
+export default function CableMediaOverview(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 304"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="18" textAnchor="middle">‏الكوابل · الوسائط · التوصيل</text>
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 330">
+      {head(10, "أ · أنواع الكوابل")}
+      {CABLES.map(([k, d], i) => (
+        <g key={k} data-cable={k}>
+          {row(22 + i * 28, k)}
+          {section(k, 34.5 + i * 28)}
+          <End x={346} y={35 + i * 28} s={12}>{d}</End>
+        </g>
+      ))}
 
-      {/* A. cable types */}
-      {header(36, "أ · أنواع الكوابل")}
-      {CABLES.map(([k, d], i) => {
-        const y = 44 + i * RH;
-        return (
-          <g key={"c" + k} data-cable={k}>
-            <rect className="eb-visual-zone" x={X} y={y} width={W} height="19" rx="4" />
-            <text className="eb-visual-node-label" x={X + 10} y={y + 10} dominantBaseline="central" textAnchor="start" fontSize="10.5" direction="ltr">{k}</text>
-            <text className="eb-visual-meta" x={X + W * 0.62} y={y + 10} dominantBaseline="central" textAnchor="middle">{d}</text>
-          </g>
-        );
-      })}
+      {head(121, "ب · الوسيط وسرعته ومداه")}
+      {MEDIA.map(([k, speed, range], i) => (
+        <g key={k} data-media={k}>
+          {row(133 + i * 28, k)}
+          <Mid c="token" x={180} y={146 + i * 28} s={13}>{speed}</Mid>
+          <End x={346} y={146 + i * 28} s={12}>{range}</End>
+        </g>
+      ))}
 
-      {/* B. media (exact source speed + range) */}
-      {header(122, "ب · وسائط الاتصال — السرعة والمدى")}
-      {MEDIA.map(([k, speed, range], i) => {
-        const y = 130 + i * RH;
-        return (
-          <g key={"m" + k} data-media={k}>
-            <rect className="eb-visual-zone" x={X} y={y} width={W} height="19" rx="4" />
-            <text className="eb-visual-node-label" x={X + 10} y={y + 10} dominantBaseline="central" textAnchor="start" fontSize="10.5" direction="ltr">{k}</text>
-            <text className="eb-visual-token is-octet" x={X + W * 0.5} y={y + 10} dominantBaseline="central" textAnchor="middle" fontSize="11" direction="ltr">{speed}</text>
-            <text className="eb-visual-meta" x={X + W - 44} y={y + 10} dominantBaseline="central" textAnchor="middle">{range}</text>
-          </g>
-        );
-      })}
-
-      {/* C. wiring uses */}
-      {header(208, "ج · طريقة التوصيل")}
-      {WIRING.map(([k, d], i) => {
-        const y = 216 + i * RH;
-        return (
-          <g key={"w" + k} data-wiring={k}>
-            <rect className="eb-visual-zone" x={X} y={y} width={W} height="19" rx="4" />
-            <text className="eb-visual-node-label" x={X + 10} y={y + 10} dominantBaseline="central" textAnchor="start" fontSize="10.5" direction="ltr">{k}</text>
-            <text className="eb-visual-meta" x={X + W * 0.62} y={y + 10} dominantBaseline="central" textAnchor="middle">{d}</text>
-          </g>
-        );
-      })}
-      <text className="eb-visual-caption-svg" x="190" y="296" textAnchor="middle">‏النوع، ثم السرعة والمدى، ثم طريقة التوصيل المناسبة</text>
-    </svg>
+      {head(232, "ج · طريقة التوصيل")}
+      {WIRING.map(([k, d], i) => (
+        <g key={k} data-wiring={k}>
+          {row(244 + i * 28, k)}
+          <End x={346} y={257 + i * 28} s={12}>{d}</End>
+        </g>
+      ))}
+    </Frame>
   );
 }

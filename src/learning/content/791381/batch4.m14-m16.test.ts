@@ -259,12 +259,12 @@ describe("Batch 4 — pedagogy: worksheets, solved examples, practices with «ا
     expect(t3.type === "practice-table" && t3.rows.map(r => sel(r[1]).key)).toEqual(["ipconfig", "ping", "arp", "nslookup", "tracert"]);
     expect(t3.type === "practice-table" && t3.rows.every(r => JSON.stringify(sel(r[1]).options) === JSON.stringify(["ping", "ipconfig", "tracert", "nslookup", "arp"]))).toBe(true);
   });
-  it("six solved examples and nine clarifications, all enrichment; three closing reviews (r1–r3) — one per module, last on the module's last page", () => {
+  it("six solved examples and twelve clarifications, all enrichment; three closing reviews (r1–r3) — one per module, last on the module's last page", () => {
     expect(allBlocks.filter(b => b.type === "example").map(b => [b.id, b.type === "example" && b.mode, b.origin])).toEqual([
       ["m14-l01-p02-ex1", "solved", "teacher-enrichment"], ["m14-l03-p02-ex1", "solved", "teacher-enrichment"], ["m15-l01-p01-ex1", "solved", "teacher-enrichment"],
       ["m15-l02-p03-ex1", "solved", "teacher-enrichment"], ["m16-l01-p01-ex1", "solved", "teacher-enrichment"], ["m16-l04-p02-ex1", "solved", "teacher-enrichment"],
     ]);
-    expect(allBlocks.filter(b => b.type === "callout" && b.kind === "clarification").length).toBe(9);
+    expect(allBlocks.filter(b => b.type === "callout" && b.kind === "clarification").length).toBe(12);
     for (const m of BATCH) {
       const last = pagesOf(m).at(-1)!;
       // ignore a trailing Batch-3 visual enrichment when checking the closing-review tail

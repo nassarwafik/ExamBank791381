@@ -76,7 +76,7 @@ export default function VisualBlockView({ block }: { block: VisualBlock }) {
   return (
     <figure className="eb-visual-figure">
       {block.title && <p className="eb-visual-title">{block.title}</p>}
-      <div className="eb-visual-frame" ref={frameRef}>
+      <div className={"eb-visual-frame" + (block.visualId.startsWith("791381/") ? " is-ltr" : "")} ref={frameRef}>
         {entry
           ? (
             // Phase 8E-6 — the visual is a lazy chunk; the boundary lives INSIDE the frame so the figure, title, caption,

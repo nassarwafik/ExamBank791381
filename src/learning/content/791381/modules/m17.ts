@@ -98,7 +98,7 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m17/attack-targets", motion: true,
               source: src(108),
               title: "مخطط: أهداف الهجوم المحتملة",
@@ -159,7 +159,7 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m17/dos-vs-ddos", motion: true,
               source: src(109),
               title: "مخطط: DoS مقابل DDoS",
@@ -220,12 +220,12 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l01-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l01-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m17/hijacking-vs-mitm", motion: true,
               source: src(110),
               title: "مخطط: Session Hijacking مقابل MitM",
               alt: "مخطط بلوحتين: الاستيلاء على جلسة مفتوحة أصلًا، مقابل مهاجم يقف بين الطرفين فيمرّ كل شيء عبره.",
-              caption: "الاستيلاء يأخذ جلسة قائمة · MitM يمرّ كل شيء عبر المهاجم.",
+              caption: "اختطاف الجلسة: يأخذ جلسة قائمة · الرجل في الوسط: يمرّ كل شيء عبر المهاجم.",
             },
           ],
         },
@@ -290,7 +290,7 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l01-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l01-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m17/phishing-vs-spoofing", motion: true,
               source: src(111),
               title: "مخطط: Phishing مقابل Spoofing",
@@ -361,7 +361,7 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l02-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l02-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m17/secure-two-pillars", motion: true,
               source: src(112),
               title: "مخطط: ركيزتا الاتصال الآمن",
@@ -420,7 +420,7 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m17/vpn-tunnel", motion: true,
               source: src(113),
               title: "مخطط: نفق VPN المشفّر",
@@ -452,7 +452,7 @@ const m17: ContentModule = {
             },
             {
               id: "m17-l02-p03-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("في قسم البروتوكولات تعلّمت أن "), L("HTTPS"), T(" نسخة آمنة من "), L("HTTP"), T(" تستعمل التشفير؛ هنا يسمّي الكتاب طبقة الأمان تلك: "), L("SSL/TLS"), T(". علامة القفل في المتصفح هي الدليل الذي تراه بعينك.")],
+              spans: [T("في قسم البروتوكولات تعلّمت أن "), L("HTTPS"), T(" نسخة آمنة من "), L("HTTP"), T(" تستعمل التشفير؛ هنا يسمّي الكتاب طبقة الأمان تلك: "), L("SSL/TLS"), T(". والاسم "), L("SSL"), T(" تاريخي: إصداراته القديمة لم تعد آمنة ولا تُستعمل، والمستعمل اليوم هو "), L("TLS"), T(". علامة القفل (وفي بعض المتصفحات الحديثة أيقونة أخرى مكانها) تعني أن الاتصال مشفّر فقط، ولا تعني أن الموقع نفسه موثوق: موقع التصيّد قد يستعمل "), L("HTTPS"), T(" أيضًا، فتأكّد دائمًا من اسم الموقع.")],
             },
             {
               id: "m17-l02-p03-q1", type: "practice", origin: "teacher-enrichment",
@@ -460,10 +460,10 @@ const m17: ContentModule = {
                 kind: "multipleChoice", prompt: "ماذا تعني علامة القفل في المتصفح؟",
                 options: [opt("m17-l02-p03-q1-a", "اتصالًا آمنًا (HTTPS)", true), opt("m17-l02-p03-q1-b", "أن الموقع بطيء"), opt("m17-l02-p03-q1-c", "أن الجهاز في Full Duplex")],
                 feedback: {
-                  hints: ["افحص السطر الثالث في قائمة الصفحة.", "القفل = آمن."],
+                  hints: ["افحص السطر الثالث في قائمة الصفحة.", "القفل يخصّ الاتصال بين المتصفح والخادم."],
                   correctFeedback: "أحسنت — القفل يعني اتصالًا آمنًا.",
                   incorrectFeedback: "افحص قائمة الصفحة: «علامة القفل في المتصفح تعني اتصالًا آمنًا».",
-                  explanation: "HTTPS هو HTTP مع طبقة أمان (SSL/TLS).",
+                  explanation: "HTTPS هو HTTP مع طبقة أمان (SSL/TLS). القفل يخصّ الاتصال فقط، ولا يضمن أن الموقع نفسه موثوق.",
                 },
               },
             },
@@ -483,7 +483,7 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l02-p03-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l02-p03-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m17/https-secure-channel", motion: true,
               source: src(114),
               title: "مخطط: SSL/TLS و HTTPS",
@@ -521,7 +521,7 @@ const m17: ContentModule = {
               rows: [
                 ["ينشئ اتصالًا آمنًا عبر الإنترنت ويخفي عنوان IP الحقيقي جزئيًا.", S("VPN")],
                 ["اتصال آمن لإدارة الأجهزة عن بُعد، أكثر أمانًا من Telnet.", S("SSH")],
-                ["يشفّر الاتصال بين المتصفح والخادم.", S("SSL/TLS")],
+                ["طبقة الأمان التي تُضاف إلى HTTP ليصبح HTTPS.", S("SSL/TLS")],
                 ["HTTP مع طبقة أمان؛ علامة القفل في المتصفح.", S("HTTPS")],
               ],
             },
@@ -572,10 +572,10 @@ const m17: ContentModule = {
               id: "m17-l02-p04-r3", type: "practice", origin: "teacher-enrichment",
               question: {
                 kind: "multipleChoice", prompt: "سؤال بأسلوب الامتحان: موقع يظهر فيه القفل في المتصفح، ورسالة أخرى تطلب كلمة المرور من رابط مشبوه. ما التمييز الصحيح؟",
-                options: [opt("m17-l02-p04-r3-a", "القفل يعني HTTPS (اتصال آمن)، والرابط المشبوه قد يكون Phishing فلا نثق به قبل التأكّد من المصدر", true), opt("m17-l02-p04-r3-b", "القفل يعني هجوم MitM، والرابط آمن"), opt("m17-l02-p04-r3-c", "كلاهما آمنان دائمًا")],
+                options: [opt("m17-l02-p04-r3-a", "القفل يعني أن الاتصال مشفّر (HTTPS)، والرابط المشبوه قد يكون Phishing فلا نثق به قبل التأكّد من المصدر، حتى لو ظهر فيه القفل", true), opt("m17-l02-p04-r3-b", "القفل يعني هجوم MitM، والرابط آمن"), opt("m17-l02-p04-r3-c", "كلاهما آمنان دائمًا")],
                 feedback: {
-                  hints: ["افحص صفحة SSL / TLS و HTTPS وصندوق «احذر» في صفحة Phishing.", "القفل = آمن؛ الرابط المشبوه = تأكّد من المصدر."],
-                  correctFeedback: "أحسنت — القفل اتصال آمن، والرابط المشبوه خداع محتمل.",
+                  hints: ["افحص صفحة SSL / TLS و HTTPS وصندوق «احذر» في صفحة Phishing.", "القفل = اتصال مشفّر فقط، وقد يظهر حتى في موقع تصيّد؛ الرابط المشبوه = تأكّد من المصدر."],
+                  correctFeedback: "أحسنت — القفل يعني اتصالًا مشفّرًا، والرابط المشبوه خداع محتمل.",
                   incorrectFeedback: "افحص: «علامة القفل في المتصفح تعني اتصالًا آمنًا» و«لا تثق بأي رابط أو رسالة قبل التأكّد من المصدر».",
                   explanation: "أداة أمان (HTTPS) مقابل هجوم بالخداع (Phishing).",
                 },
@@ -584,7 +584,7 @@ const m17: ContentModule = {
           
             {
               // ENRICHMENT (Batch 4): SVG visual enrichment appended after the book content.
-              id: "m17-l02-p04-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m17-l02-p04-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m14/ssh-vs-telnet", motion: true,
               source: src(115),
               title: "مخطط: SSH الآمن مقابل Telnet",

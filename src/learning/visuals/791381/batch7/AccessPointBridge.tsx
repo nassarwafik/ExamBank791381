@@ -1,47 +1,38 @@
 import type { LearningVisualProps } from "../../types";
+import { Cell, Frame, Wire, Mid, Stroke } from "../../kit";
 
 /**
- * «Access Point — نقطة الوصول» (Book 791381, PDF 165) — the Access Point is a device that connects wireless devices to
- * the network. The page's figure: the AP is cable-connected to a wired Switch, and the devices reach it wirelessly — so
- * the wireless part is ONLY between the devices and the AP, and the rest is an ordinary wired network. Static diagram
- * (no motion): Switch —(wired cable)— AP —(wireless)— devices. Book scope for PDF 165: the AP as a connection point /
- * bridge — it is explicitly NOT the Internet and NOT a router.
+ * «Access Point — نقطة الوصول» (Book 791381, PDF 165) — the page's figure: a wired Switch, one cable to the AP, and
+ * the devices reaching the AP by Wi-Fi. The wireless part is ONLY between the devices and the AP (dashed); the rest
+ * is wired (solid). Static. The AP is a connection point — not the Internet, and the book never calls it a router.
  */
-const DEVS = [{ x: 296, y: 60 }, { x: 316, y: 104 }, { x: 296, y: 148 }];
-export default function AccessPointBridge({ ariaLabel, className }: LearningVisualProps) {
-  const SW = { x: 60, y: 104 }, AP = { x: 190, y: 104 };
+const DEVICES: [string, number][] = [["هاتف", 40], ["حاسوب", 84], ["لوحي", 128]];
+export default function AccessPointBridge(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 200"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="22" textAnchor="middle">‏نقطة الوصول تربط الأجهزة اللاسلكية بالشبكة</text>
-
-      {/* wired Switch */}
-      <rect className="eb-visual-switch-box" x={SW.x - 34} y={SW.y - 18} width="68" height="36" rx="6" />
-      <text className="eb-visual-node-label is-inverse" x={SW.x} y={SW.y} textAnchor="middle" dominantBaseline="central" fontSize="11">Switch</text>
-
-      {/* wired cable Switch — AP */}
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 196">
+      <Mid x={308} y={11}>الأجهزة</Mid>
       <g data-leg="wired">
-        <line className="eb-visual-link is-strong" x1={SW.x + 34} y1={SW.y} x2={AP.x - 30} y2={AP.y} strokeWidth="4" />
-        <text className="eb-visual-meta" x="125" y="96" textAnchor="middle">كابل (سلكي)</text>
+        <Wire x1={86} y1={84} x2={142} y2={84} style={{ strokeWidth: 5 }} />
+        <Mid c="caption-svg" x={114} y={68}>كابل</Mid>
       </g>
+      <Cell c="switch-box" x={6} y={64} w={80} h={40} r={7} t="node-label is-inverse" s={14}>Switch</Cell>
 
-      {/* the Access Point */}
-      <rect className="eb-visual-server" x={AP.x - 30} y={AP.y - 18} width="60" height="36" rx="6" />
-      <text className="eb-visual-node-label is-inverse" x={AP.x} y={AP.y} textAnchor="middle" dominantBaseline="central" fontSize="11">AP</text>
-      <text className="eb-visual-meta" x={AP.x} y={AP.y - 26} textAnchor="middle">يبثّ Wi-Fi</text>
+      <Cell c="server" x={142} y={60} w={64} h={48} r={7} t="node-label is-inverse" s={17}>AP</Cell>
+      <Mid c="caption-svg" x={174} y={122}>نقطة الوصول</Mid>
 
-      {/* wireless AP — devices */}
       <g data-leg="wireless">
-        {DEVS.map((d, i) => (
-          <line key={i} className="eb-visual-link" x1={AP.x + 30} y1={AP.y} x2={d.x - 20} y2={d.y} strokeDasharray="4 4" />
+        {DEVICES.map(([label, y]) => (
+          <g key={label}>
+            <Wire x1={208} y1={84} x2={272} y2={y} strokeDasharray="5 5" />
+            <Cell c="node is-target" x={272} y={y - 15} w={72} h={30} r={6}>{label}</Cell>
+          </g>
         ))}
-        {DEVS.map((d, i) => (
-          <rect key={i} className="eb-visual-node is-target" x={d.x - 20} y={d.y - 12} width="40" height="24" rx="5" />
-        ))}
-        <text className="eb-visual-meta" x="316" y="176" textAnchor="middle">الأجهزة (لاسلكيًا)</text>
       </g>
 
-      <text className="eb-visual-caption-svg" x="150" y="192" textAnchor="middle">‏اللاسلكي بين الأجهزة و AP فقط · الباقي شبكة سلكية — AP نقطة اتصال بالشبكة لا الإنترنت</text>
-    </svg>
+      {/* which part of the way is wired and which is wireless */}
+      <Stroke d="M 8 164 v 6 h 162 v -6 M 178 164 v 6 h 170 v -6" style={{ stroke: "var(--eb-muted)", strokeWidth: 1.5 }} />
+      <Mid x={89} y={184}>شبكة سلكية</Mid>
+      <Mid x={263} y={184}>‏لاسلكي (Wi-Fi)</Mid>
+    </Frame>
   );
 }

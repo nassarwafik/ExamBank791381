@@ -10,6 +10,9 @@ function readCards(block: LearningActivityProps["block"]): Card[] {
   return Array.isArray(cards) ? cards.filter((c): c is Card => typeof c?.front === "string" && c.front !== "" && typeof c?.back === "string" && c.back !== "") : [];
 }
 
+/** A back of several lines (a configuration) keeps them. */
+const lines = (back: string): string => back.includes("\n") ? " learning-cards-lines" : "";
+
 /**
  * SNET4 (docs/enterprise-snet4-active-recall.md) — `guided / flashcards / v1`: the learner says the answer, turns the card and tells the card
  * whether they knew it; the ones they did not know come back at the end, until none is left. A self-check, never a mark: nothing is judged,
@@ -45,7 +48,7 @@ function Deck({ cards, id, emit }: { cards: Card[]; id: string; emit: LearningAc
       <div className="learning-cards-card" ref={card} tabIndex={-1} role="group" aria-label="البطاقة" aria-live="polite">
         {queue.length > 0 ? <>
           <p className="learning-cards-front" dir="auto">{cards[queue[0]].front}</p>
-          {turned && <p className="learning-cards-back" dir="auto">{cards[queue[0]].back}</p>}
+          {turned && <p className={"learning-cards-back" + lines(cards[queue[0]].back)} dir="auto">{cards[queue[0]].back}</p>}
         </> : <p>{again.size === 0 ? "ممتاز! عرفت كل البطاقات من أول مرة." : "أنهيت البطاقات. راجع هذه مرة أخرى غدًا:"}</p>}
       </div>
       {queue.length > 0 && (
@@ -58,7 +61,7 @@ function Deck({ cards, id, emit }: { cards: Card[]; id: string; emit: LearningAc
       )}
       {(all || (queue.length === 0 && again.size > 0)) && (
         <dl className="learning-cards-list">
-          {cards.map((c, i) => (all || again.has(i)) && <div key={i}><dt dir="auto">{c.front}</dt><dd dir="auto">{c.back}</dd></div>)}
+          {cards.map((c, i) => (all || again.has(i)) && <div key={i}><dt dir="auto">{c.front}</dt><dd className={lines(c.back).trim() || undefined} dir="auto">{c.back}</dd></div>)}
         </dl>
       )}
       <button type="button" className="learning-automaton-btn" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "أخفِ القائمة" : "اعرض كل البطاقات كقائمة"}</button>

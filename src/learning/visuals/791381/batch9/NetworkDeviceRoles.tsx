@@ -1,36 +1,33 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, End, Frame, Start } from "../../kit";
 
 /**
- * «أجهزة الشبكة — الوظيفة والطبقة» (Book 791381, PDF 234) — the exact five devices the summary table lists, each with
- * its role and the OSI layer it works at: Hub (Physical), Switch (Data Link), Router (Network), Access Point (Data
- * Link), Modem (Physical). Purely a still card grid (no motion). Book scope: exactly these five devices and their
- * printed roles / layers — NO extra device is added.
+ * «أجهزة الشبكة — الوظيفة والطبقة» (Book 791381, PDF 234) — the exact five devices of the summary table, each with
+ * its role and the OSI layer it works at (name and number). Static. No device is added.
  */
-const DEVICES: { key: string; role: string; layer: string }[] = [
-  { key: "Hub", role: "يرسل للجميع (قديم)", layer: "Physical" },
-  { key: "Switch", role: "للمقصود فقط ويحفظ MAC", layer: "Data Link" },
-  { key: "Router", role: "يربط شبكات مختلفة (IP)", layer: "Network" },
-  { key: "Access Point", role: "وصول WiFi لاسلكي", layer: "Data Link" },
-  { key: "Modem", role: "يحوّل الإشارة (رقمي ↔ تناظري)", layer: "Physical" },
+const DEVICES: { key: string; role: string; layer: string; n: number }[] = [
+  { key: "Hub", role: "يرسل للجميع (قديم)", layer: "Physical", n: 1 },
+  { key: "Switch", role: "‏يرسل للمقصود فقط ويحفظ MAC", layer: "Data Link", n: 2 },
+  { key: "Router", role: "‏يربط شبكات مختلفة ويفهم IP", layer: "Network", n: 3 },
+  { key: "Access Point", role: "‏نقطة وصول Wi-Fi لاسلكية", layer: "Data Link", n: 2 },
+  { key: "Modem", role: "يحوّل الإشارة: رقمي وتناظري", layer: "Physical", n: 1 },
 ];
-export default function NetworkDeviceRoles({ ariaLabel, className }: LearningVisualProps) {
-  const X = 20, W = 340, Y0 = 42, RH = 32;
+export default function NetworkDeviceRoles(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 214"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="22" textAnchor="middle">‏الجهاز · الوظيفة · الطبقة</text>
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 228">
       {DEVICES.map((d, i) => {
-        const y = Y0 + i * RH;
+        const y = 4 + i * 45;
         return (
           <g key={d.key} data-device={d.key} data-layer={d.layer}>
-            <rect className="eb-visual-zone" x={X} y={y} width={W} height={28} rx="6" />
-            <text className="eb-visual-node-label" x={X + 12} y={y + 14} dominantBaseline="central" textAnchor="start" fontSize="11" direction="ltr">{d.key}</text>
-            <text className="eb-visual-meta" x={X + 150} y={y + 14} dominantBaseline="central" textAnchor="middle">{d.role}</text>
-            <text className="eb-visual-part-label" x={X + W - 12} y={y + 14} dominantBaseline="central" textAnchor="end" direction="ltr">{d.layer}</text>
+            <Box c="seg" x={4} y={y} w={352} h={40} r={7} />
+            <Start x={14} y={y + 20} s={14}>{d.key}</Start>
+            <End x={346} y={y + 12}>{d.role}</End>
+            <End c="caption-svg" x={346} y={y + 29}>{`‏الطبقة ${d.n}: ${d.layer}`}</End>
+            {/* the layer as a height: 1, 2 or 3 steps */}
+            {[1, 2, 3].map(k => <Box key={k} c={k <= d.n ? "router" : "bit"} x={116} y={y + 36 - k * 11} w={26} h={8} r={2} />)}
           </g>
         );
       })}
-      <text className="eb-visual-caption-svg" x="190" y="208" textAnchor="middle">‏الطبقة تكشف ما «يفهمه» كل جهاز: إشارة أم MAC أم IP</text>
-    </svg>
+    </Frame>
   );
 }
