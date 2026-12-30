@@ -72,7 +72,7 @@ function explain(s: Subnet, ip: number) {
     { title: "القناع", body: <>البادئة <L>{"/" + s.prefix}</L> تعني أن عدد بِتّات الشبكة {s.prefix} وعدد بِتّات الأجهزة {hostBits}. القناع <L>{s.mask}</L>.</> },
     { title: "القسم المهمّ", body: <>هو القسم {order}، وقيمة القناع فيه <L>{maskOctet}</L>. القفزة بين الشبكات: <L>{`256 - ${maskOctet} = ${s.block}`}</L>.</> },
     { title: "عنوان الشبكة", body: <>في القسم {order} القيمة <L>{value}</L>. أكبر مضاعف للعدد {s.block} لا يزيد عنها هو <L>{start}</L>، والأقسام التي بعده أصفار: <L>{s.network}</L>.
-      <div className="netlab-scroll" role="region" aria-label="الحساب بالثنائي" tabIndex={0}><table className="netlab-table" dir="ltr"><tbody>
+      <div className="netlab-scroll" dir="ltr" role="region" aria-label="الحساب بالثنائي" tabIndex={0}><table className="netlab-table" dir="ltr"><tbody>
         {[["IP", ip], ["Mask", maskOf(s.prefix)], ["AND", parseIpv4(s.network)!]].map(([name, n]) => <tr key={name}><th scope="row">{name}</th><td>{ipv4(n as number).split(".").map(x => binary(Number(x))).join(".")}</td></tr>)}
       </tbody></table></div></> },
     { title: "عنوان البث", body: s.next ? <>الشبكة التالية تبدأ من <L>{s.next}</L>. العنوان الذي قبلها هو عنوان البث: <L>{s.broadcast}</L>.</> : <>هذه آخر شبكة في IPv4. نملأ بِتّات الأجهزة بـ 1 فنحصل على عنوان البث: <L>{s.broadcast}</L>.</> },
@@ -100,7 +100,7 @@ function Try({ prefixes, onCheck }: { prefixes: readonly number[]; onCheck: (ok:
           return (
             <div key={k}>
               <label className="netlab-field">{name}<input dir="ltr" inputMode="decimal" autoComplete="off" spellCheck={false} value={said[k] ?? ""} onChange={e => { setSaid({ ...said, [k]: e.target.value }); setChecked(false); }} /></label>
-              {checked && v && <p className={"learning-trace-said " + (ok ? "is-right" : "is-wrong")}>{ok ? "✓ صحيح" : <>✕ {mistakeOf(s, k, v) ?? (k === "hosts" ? `احسبه من بِتّات الأجهزة: عددها 32 − ${s.prefix} = ${32 - s.prefix}. ارفع 2 إلى هذا العدد ثم اطرح 2، واكتب الناتج بالأرقام فقط.` : "راجع القفزة بين الشبكات: " + s.block + " في القسم " + (s.octet + 1) + ".")}</>}</p>}
+              {checked && v && <p className={"learning-trace-said " + (ok ? "is-right" : "is-wrong")}>{ok ? "✓ صحيح" : <>✕ {mistakeOf(s, k, v) ?? (k === "hosts" ? <>احسبه من بِتّات الأجهزة: عددها <L>{`32 − ${s.prefix} = ${32 - s.prefix}`}</L>. ارفع 2 إلى هذا العدد ثم اطرح 2، واكتب الناتج بالأرقام فقط.</> : "راجع القفزة بين الشبكات: " + s.block + " في القسم " + (s.octet + 1) + ".")}</>}</p>}
             </div>
           );
         })}
