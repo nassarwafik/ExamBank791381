@@ -2,7 +2,7 @@
 // DS2 (docs/enterprise-ds2-visualizers.md) — the course's trace player over REAL recorded traces of the course: run / pause, next /
 // previous / from the start, the slider, the question before a decision, the call tree with its returned values, the walk on a tree, the other
 // inputs of a program; a trace without `flow` is played as before; nothing plays by itself.
-import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, act, within } from "@testing-library/react";
 import DsTracePlayer from "./DsTracePlayer";
 import DsTraceView from "./DsTraceView";
@@ -24,7 +24,7 @@ const LOOP = "static void Main()\n{\n    int s = 0;\n    for (int i = 0; i < 2; 
 const loop = readDsTrace(make({ code: LOOP }))!;
 
 /** Every recorded run of the course, the other inputs too. */
-async function courseTraces(): Promise<DsTrace[]> {
+async function readCourseTraces(): Promise<DsTrace[]> {
   const out: DsTrace[] = [];
   const walk = (x: unknown): void => {
     if (!x || typeof x !== "object") return;
@@ -35,6 +35,11 @@ async function courseTraces(): Promise<DsTrace[]> {
   for (const m of manifest.modules) walk(await loadBundledModuleContent("899271d", m.id));
   return out;
 }
+// The modules are read ONCE, before the cases: loading them inside the first «whole course» case took most of its 5 s when another file
+// loads every course at the same moment on a busy CI machine (main c88b35c5 and 96a76809). Same rule as lab/networkBuild.contract.test.ts.
+let traces: Promise<DsTrace[]> | undefined;
+const courseTraces = (): Promise<DsTrace[]> => (traces ??= readCourseTraces());
+beforeAll(async () => { await courseTraces(); });
 const btn = (name: string | RegExp) => screen.getByRole("button", { name }) as HTMLButtonElement;
 const counter = () => document.querySelector(".learning-trace-controls .learning-trace-counter")!.textContent!.replace(/\s+/g, " ").trim();
 const mount = (cfg: DsTrace) => render(<DsTracePlayer cfg={cfg} epoch={0} />);
