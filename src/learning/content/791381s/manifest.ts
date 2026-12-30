@@ -1679,6 +1679,7 @@ const manifest: LearningCourseManifest = {
             { id: "791381s-m42-l04-p01", title: "أخطاء في العناوين والمفاهيم", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 4, pdfPageEnd: 41, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m42-l04-p02", title: "أخطاء في الأوامر", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m42-l04-p03", title: "كلمات متشابهة", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 9, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l04-p04", title: "كلمات الامتحان", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 9, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
         {
@@ -1700,6 +1701,7 @@ const manifest: LearningCourseManifest = {
             { id: "791381s-m42-l06-p03", title: "السويتش و VLAN (الوحدات 15–19)", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, pdfPageEnd: 58, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m42-l06-p04", title: "الخدمات والحماية (الوحدات 20–25)", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 59, pdfPageEnd: 78, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m42-l06-p05", title: "التوجيه و ACL (الوحدات 26–30)", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 79, pdfPageEnd: 93, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m42-l06-p06", title: "مواضيع إضافية والوحدات 31–36", order: 6, source: { kind: "book", sourceId: "791381s", pdfPageStart: 94, pdfPageEnd: 112, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
         {

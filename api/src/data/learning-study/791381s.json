@@ -8176,6 +8176,20 @@
         }
       }
     },
+    "791381s-m42-l04-p04": {
+      "moduleId": "791381s-m42",
+      "activities": {
+        "m42-l04-p04-q1": {
+          "kind": "matching",
+          "pairs": {
+            "l1": "r2",
+            "l2": "r1",
+            "l3": "r4",
+            "l4": "r3"
+          }
+        }
+      }
+    },
     "791381s-m42-l05-p01": {
       "moduleId": "791381s-m42",
       "activities": {
@@ -8251,6 +8265,17 @@
       "moduleId": "791381s-m42",
       "activities": {
         "m42-l06-p05-q1": {
+          "kind": "multipleChoice",
+          "correct": [
+            "c"
+          ]
+        }
+      }
+    },
+    "791381s-m42-l06-p06": {
+      "moduleId": "791381s-m42",
+      "activities": {
+        "m42-l06-p06-q1": {
           "kind": "multipleChoice",
           "correct": [
             "c"
