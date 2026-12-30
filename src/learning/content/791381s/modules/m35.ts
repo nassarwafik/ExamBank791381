@@ -222,6 +222,9 @@ const m35: ContentModule = {
               ],
             },
             {
+              id: "m35-l01-p03-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "Hybrid و «Distance Vector متطوّر» اسمان لنفس البروتوكول EIGRP. الاسم الأدقّ عند Cisco هو Distance Vector متطوّر. في الامتحان اختر الاسم الموجود في الخيارات." }],
+            },
+            {
               id: "m35-l01-p03-memo2", type: "text", origin: "book",
               spans: [{ text: "في EIGRP يمكن كتابة Wildcard بعد الشبكة أو تركه." }],
             },
@@ -403,7 +406,21 @@ const m35: ContentModule = {
             },
             {
               id: "m35-l01-p06-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
-              spans: [{ text: "الأسطر أعلاه تكفي لـ Telnet. " }, { text: "لتشغيل SSH نكتب بالترتيب:", style: "strong" }, { text: " " }, { text: "hostname R1", style: "code" }, { text: " ثم " }, { text: "ip domain-name school.local", style: "code" }, { text: " ثم " }, { text: "crypto key generate rsa", style: "code" }, { text: " ثم " }, { text: "username admin secret Admin123", style: "code" }, { text: " ثم " }, { text: "line vty 0 4", style: "code" }, { text: " ثم " }, { text: "login local", style: "code" }, { text: " ثم " }, { text: "transport input ssh", style: "code" }, { text: "." }],
+              spans: [{ text: "الأسطر أعلاه تكفي لـ Telnet. " }, { text: "لتشغيل SSH", style: "strong" }, { text: " نحتاج اسمًا للراوتر، واسم Domain، ومفتاح تشفير، ومستخدمًا. الأوامر بالترتيب في الصندوق." }],
+            },
+            {
+              id: "m35-l01-p06-rv1", origin: "teacher-enrichment", revision: true, type: "code", language: "cli", dir: "ltr", code: [
+                "Router(config)# hostname R1",
+                "R1(config)# ip domain-name school.local",
+                "R1(config)# crypto key generate rsa",
+                "R1(config)# username admin secret Admin123",
+                "R1(config)# line vty 0 4",
+                "R1(config-line)# login local",
+                "R1(config-line)# transport input ssh",
+              ].join("\n"),
+            },
+            {
+              id: "m35-l01-p06-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "بعد الأمر " }, { text: "crypto key generate rsa", style: "code" }, { text: " يسأل الجهاز عن حجم المفتاح. نكتب 1024." }],
             },
           ],
         },
@@ -680,6 +697,18 @@ const m35: ContentModule = {
                 options: [{ id: "a", text: "البيانات الخارجة من الواجهة" }, { id: "b", text: "البيانات الداخلة إلى الواجهة", correct: true }, { id: "c", text: "كل بيانات الراوتر على كل الواجهات" }],
                 feedback: { explanation: "السطر ④ في الصندوق: تطبيق القائمة 100 على الواجهة للبيانات الداخلة (in)، أما السطر ② فيطبّق القائمة 10 للبيانات الخارجة (out)." },
               },
+            },
+            {
+              id: "m35-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l08-p07" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l02-p03" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l07-p03" },
+                { id: "i4", text: [{ text: "بطاقة: أمان الشبكات" }], pageId: "791381s-m39-l03-p05" },
+                { id: "i5", text: [{ text: "بطاقة: حماية المنافذ" }], pageId: "791381s-m39-l05-p04" },
+                { id: "i6", text: [{ text: "مقارنة SSH و Telnet" }], pageId: "791381s-m39-l07-p10" },
+                { id: "i7", text: [{ text: "بطاقة: قوائم التحكم ACL" }], pageId: "791381s-m39-l06-p05" },
+                { id: "i8", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p06" },
+              ],
             },
           ],
         },

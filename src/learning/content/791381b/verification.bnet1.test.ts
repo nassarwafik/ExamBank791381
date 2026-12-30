@@ -18,7 +18,7 @@ describe("791381b — BNET1: the source of every page", () => {
     for (const m of await load()) for (const p of pages(m)) {
       if (OWN.includes(m.id)) {
         expect(p.source.exam, p.id).toBeUndefined();
-        expect(p.source.sourceNote, p.id).toMatch(/^(سؤال تدريبي من إعداد الكتاب، على نمط: بجروت |امتحان تدريبي من إعداد الكتاب، وليس امتحان بجروت$)/);
+        expect(p.source.sourceNote, p.id).toMatch(/^(سؤال تدريبي من إعداد الكتاب، (?:على نمط|قريب من): بجروت |امتحان تدريبي من إعداد الكتاب، وليس امتحان بجروت$)/);
         expect(p.blocks.every(b => b.origin === "teacher-enrichment"), p.id).toBe(true);
         expect(p.revision, p.id).toBe(true);
       } else {
@@ -31,6 +31,7 @@ describe("791381b — BNET1: the source of every page", () => {
   it("a given printed again on a later page is the exam's own, unchanged, and marked as an added revision block", async () => {
     let n = 0;
     for (const m of await load()) {
+      if (OWN.includes(m.id)) continue;   // a drawing of the book's own questions (training.bnet5.test.ts)
       const bare = (b: object) => { const { id: _i, origin: _o, revision: _r, ...rest } = b as Record<string, unknown>; return JSON.stringify(rest); };
       const all = pages(m).flatMap(p => p.blocks), printed = new Set(all.filter(b => b.origin === "book").map(bare));
       for (const b of all.filter(x => /-g\d\d$/.test(x.id))) {

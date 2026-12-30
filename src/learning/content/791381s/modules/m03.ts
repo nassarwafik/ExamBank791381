@@ -347,8 +347,8 @@ const m03: ContentModule = {
               id: "m03-l02-p01-q01", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
                 kind: "multipleChoice", prompt: "ما هو عنوان IP؟",
-                options: [{ id: "a", text: "برنامج نتصفّح به المواقع." }, { id: "b", text: "رقم خاص لكل جهاز على الشبكة.", correct: true }, { id: "c", text: "كابل يربط الحاسوب بالشبكة." }, { id: "d", text: "كلمة مرور الشبكة." }],
-                feedback: { explanation: "عنوان IP = رقم خاص لكل جهاز على الشبكة. يشبه عنوان البيت: بدون عنوان لا تصل الرسالة إلى المكان الصحيح." },
+                options: [{ id: "a", text: "برنامج نتصفّح به المواقع." }, { id: "b", text: "رقم يميّز كل جهاز على الشبكة.", correct: true }, { id: "c", text: "كابل يربط الحاسوب بالشبكة." }, { id: "d", text: "كلمة مرور الشبكة." }],
+                feedback: { explanation: "عنوان IP = رقم يميّز كل جهاز على الشبكة. يشبه عنوان البيت: بدون عنوان لا تصل الرسالة إلى المكان الصحيح." },
               },
             },
             {
@@ -452,6 +452,14 @@ const m03: ContentModule = {
             { id: "m03-l02-p01-x-adv-ip", type: "exam-item", origin: "teacher-enrichment", itemId: "m03-adv-ip", label: "تدريب متقدّم: صلاحية العناوين والعناوين الخاصة" },
             { id: "m03-l02-p01-lib-t03", type: "library-training", origin: "teacher-enrichment", trainingId: "T03", label: "تدريب 3", requiredModuleId: "791381s-m03" },
             { id: "m03-l02-p01-lib-t04", type: "library-training", origin: "teacher-enrichment", trainingId: "T04", label: "تدريب 4", requiredModuleId: "791381s-m03" },
+            {
+              id: "m03-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l01-p03" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l07-p01" },
+                { id: "i3", text: [{ text: "أسئلة قصيرة: عناوين وأوامر وأمان" }], pageId: "791381s-m41-l08-p04" },
+                { id: "i4", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p01" },
+              ],
+            },
           ],
         },
       ],

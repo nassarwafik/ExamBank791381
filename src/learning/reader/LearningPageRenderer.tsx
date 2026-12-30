@@ -10,7 +10,6 @@ import CalloutToneIcon from "../themes/CalloutToneIcon";
 import { calloutTone, type PageTheme } from "../themes/courseTheme";
 import LearningActivityHost from "../activities/LearningActivityHost";
 import type { DiagramAfterVerdictProps } from "./DiagramFigure";
-import PracticeTableView from "./PracticeTableView";
 import PracticeBlockView from "./PracticeBlockView";
 import CodeBlockView from "./CodeBlockView";
 import VisualBlockView from "../visuals/VisualBlockView";
@@ -85,6 +84,10 @@ const plainFigure = (block: DiagramBlock) => (
 );
 const DiagramFigure = lazy(() => import("./DiagramFigure").catch(() => ({ default: ({ block }: { block: DiagramBlock }) => plainFigure(block) })));
 const DiagramAfterVerdict = lazy(() => import("./DiagramFigure").then(m => ({ default: m.DiagramAfterVerdict }), () => ({ default: ({ children, onVerdict }: DiagramAfterVerdictProps) => <>{children(onVerdict)}</> })));
+
+// NET6b — the worksheet of a `practice-table` block, loaded only for a page that has one, so the Reader's first load does not carry it. A failed load
+// (offline, or a tab older than the last deployment) says so in the exercise's place; the page and the answers on it stay, and nothing reloads by itself.
+const PracticeTableView = lazy(() => import("./PracticeTableView").catch(() => ({ default: () => <p className="learning-reader-status" role="alert">تعذّر تحميل التمرين. أعد تحميل الصفحة.</p> })));
 
 /** BNET4 — the drawings the learner may enlarge (`zoom`), offered again under each answer of the page. */
 const drawingsOf = (page: ContentPage) => page.blocks.filter((b): b is DiagramBlock => b.type === "diagram" && b.zoom === true && Boolean(b.src));
@@ -361,7 +364,7 @@ const CALLOUT_LABELS: Record<CalloutKind, string> = {
 
 /** Generic labelled/feature list. `cards` → a responsive grid (collapses on mobile); `checklist` → checked rows;
  *  `plain` → a simple list. Semantic <ul>/<li>; term is a real <strong>; text is safe spans, never raw HTML. */
-function ListView({ block }: { block: ListBlock }) {
+function ListView({ block, bookPages }: { block: ListBlock; bookPages?: ActivityRenderContext["bookPages"] }) {
   const variant = block.variant ?? "cards";
   // An "ordered" list is a real <ol> (numbered procedure); every other variant is a semantic <ul>.
   const ListTag = variant === "ordered" ? "ol" : "ul";
@@ -376,6 +379,7 @@ function ListView({ block }: { block: ListBlock }) {
               {it.term && <span className="learning-reader-list-term">{it.term}</span>}
               <span className="learning-reader-list-text" dir={block.dir}><RichTextRenderer spans={it.text} /></span>
               {it.note && <span className="learning-reader-list-note">{it.note}</span>}
+              {it.pageId && bookPages?.title(it.pageId) && <button type="button" className="learning-reader-practice-reviewlink" aria-label={"افتح الصفحة: " + bookPages.title(it.pageId)} onClick={() => bookPages.open(it.pageId!)}>افتح الصفحة</button>}
             </div>
           </li>
         ))}
@@ -468,7 +472,7 @@ function renderBlock(block: ContentBlock, ctx: ActivityRenderContext): ReactNode
           </div>
         );
     case "list":
-      return <ListView block={block} />;
+      return <ListView block={block} bookPages={ctx.bookPages} />;
     case "unit-opener":
       return <UnitOpenerView block={block} />;
     case "practice": {
@@ -482,7 +486,7 @@ function renderBlock(block: ContentBlock, ctx: ActivityRenderContext): ReactNode
       return block.reviewAfter ? <AfterVerdict onVerdict={ctx.onVerdict} after={link}>{view}</AfterVerdict> : <>{view(ctx.onVerdict)}{link}</>;
     }
     case "practice-table":
-      return <PracticeTableView block={block} pageId={ctx.pageId} study={ctx.study} />;
+      return <Suspense fallback={<p className="learning-reader-status" role="status">جارٍ تحميل التمرين…</p>}><PracticeTableView block={block} pageId={ctx.pageId} study={ctx.study} /></Suspense>;
     case "visual":
       return <VisualBlockView block={block} />;
     case "library-training":

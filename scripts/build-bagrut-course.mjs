@@ -199,7 +199,7 @@ function examSource(u, p, blocks) {
   const printed = blocks.find(b => b.origin === "book");
   if (printed) throw new Error("a page of the book's own prints a block as the exam's: " + p.title + " " + printed.id);
   // BNET1 — a question of a practice exam (`from`): written for the book, on the pattern of one Bagrut question; never called a question of the exam
-  if (p.from !== undefined) return { sourceNote: "سؤال تدريبي من إعداد الكتاب، على نمط: " + plain(p.from) };
+  if (p.from !== undefined) return { sourceNote: "سؤال تدريبي من إعداد الكتاب، " + (p.near ? "قريب من: " : "على نمط: ") + plain(p.from) };
   return { sourceNote: "صفحة من إعداد الكتاب، على سؤال من: " + plain(u.exam.source) };
 }
 const ASKED = {
