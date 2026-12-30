@@ -1478,6 +1478,72 @@ const manifest: LearningCourseManifest = {
         },
       ],
     },
+    {
+      // «مرجع أوامر Cisco»: ADDED revision material (SNET3, docs/enterprise-snet3-cisco-reference.md) — not a section of the printed booklet.
+      id: "791381s-m40",
+      title: "مرجع أوامر Cisco",
+      order: 40,
+      lessons: [
+        {
+          id: "791381s-m40-l01",
+          title: "كيف نستعمل المرجع؟",
+          order: 1,
+          pages: [
+            { id: "791381s-m40-l01-p01", title: "قبل أن تبدأ", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 41, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m40-l02",
+          title: "الإعداد الأساسي والحماية",
+          order: 2,
+          pages: [
+            { id: "791381s-m40-l02-p01", title: "الإعداد الأساسي Basic Configuration", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 76, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l02-p02", title: "حماية الجهاز Device Security", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 73, pdfPageEnd: 75, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l02-p03", title: "الدخول الآمن SSH", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 108, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l02-p04", title: "حماية المنافذ Port Security", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 70, pdfPageEnd: 72, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m40-l03",
+          title: "السويتش و VLAN",
+          order: 3,
+          pages: [
+            { id: "791381s-m40-l03-p01", title: "الشبكات الافتراضية VLAN", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 44, pdfPageEnd: 47, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l03-p02", title: "الـ Trunk", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 54, pdfPageEnd: 55, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l03-p03", title: "بروتوكول VTP", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 51, pdfPageEnd: 53, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l03-p04", title: "الراوتر بين شبكات VLAN: Router on a Stick", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 56, pdfPageEnd: 58, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m40-l04",
+          title: "الخدمات: DHCP و NAT",
+          order: 4,
+          pages: [
+            { id: "791381s-m40-l04-p01", title: "خدمة DHCP على الراوتر", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 67, pdfPageEnd: 69, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l04-p02", title: "التحويل NAT و PAT", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 109, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m40-l05",
+          title: "التوجيه وقوائم التحكم",
+          order: 5,
+          pages: [
+            { id: "791381s-m40-l05-p01", title: "التوجيه الثابت Static Routing", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 82, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l05-p02", title: "بروتوكول OSPF", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 85, pdfPageEnd: 86, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l05-p03", title: "بروتوكول EIGRP", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 88, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l05-p04", title: "قوائم التحكم ACL", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 91, pdfPageEnd: 92, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+        {
+          id: "791381s-m40-l06",
+          title: "أوامر الفحص",
+          order: 6,
+          pages: [
+            { id: "791381s-m40-l06-p01", title: "أوامر الفحص Verification", order: 1, source: { kind: "book", sourceId: "791381s", pdfPageStart: 78, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+          ],
+        },
+      ],
+    },
   ],
   // The booklet's own groups (its cover and table of contents): the introduction, the six «دفعات» and «الملخص الشامل».
   batches: [
@@ -1490,7 +1556,7 @@ const manifest: LearningCourseManifest = {
     { id: "b6", label: "WAN والتوجيه و ACL", moduleIds: ["791381s-m26", "791381s-m27", "791381s-m28", "791381s-m29", "791381s-m30"] },
     { id: "summary", label: "الملخص الشامل", moduleIds: ["791381s-m31", "791381s-m32", "791381s-m33", "791381s-m34", "791381s-m35", "791381s-m36"] },
     { id: "build", label: "ابنِ الشبكة", moduleIds: ["791381s-m37", "791381s-m38"] },
-    { id: "quick", label: "المراجعة السريعة", moduleIds: ["791381s-m39"] },   // added revision material
+    { id: "quick", label: "المراجعة السريعة", moduleIds: ["791381s-m39", "791381s-m40"] },   // added revision material
   ],
 };
 
