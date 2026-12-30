@@ -22,13 +22,14 @@ const page: ContentPage = {
   }],
 };
 const header: ReaderPageHeader = { courseId: "791381", pageTitle: page.title, moduleTitle: "م", lessonTitle: "د", position: { index: 1, total: 1 } };
-const draw = () => render(<LearningPageRenderer header={header} body={{ kind: "ready", page }} />);
+// The worksheet is a lazy file (NET6b): every test starts when it is on the page.
+const draw = async () => { const r = render(<LearningPageRenderer header={header} body={{ kind: "ready", page }} />); await screen.findAllByRole("combobox"); return r; };
 const selects = (root: HTMLElement) => [...root.querySelectorAll("tbody select")] as HTMLSelectElement[];
 const statusIn = (s: HTMLSelectElement) => within(s.closest("td") as HTMLElement).queryByRole("status");
 
 describe("PracticeTableView", () => {
-  it("renders the shared table skeleton with per-column direction, a caption, and a neutral choice per answerable cell", () => {
-    const { container } = draw();
+  it("renders the shared table skeleton with per-column direction, a caption, and a neutral choice per answerable cell", async () => {
+    const { container } = await draw();
     const table = container.querySelector(".learning-reader-tablewrap > table.learning-reader-table") as HTMLTableElement;
     expect(table).toBeTruthy();
     expect(table.querySelector("caption")?.textContent).toBe("صنّف");
@@ -49,8 +50,8 @@ describe("PracticeTableView", () => {
     expect(screen.getByText(/تمرين ذاتي:/)).toBeTruthy();
   });
 
-  it("verdicts are immediate, icon + word, announced, described from the select, and retryable in place", () => {
-    const { container } = draw();
+  it("verdicts are immediate, icon + word, announced, described from the select, and retryable in place", async () => {
+    const { container } = await draw();
     const [s0] = selects(container);
     fireEvent.change(s0, { target: { value: "أحمر" } });
     const wrong = statusIn(s0)!;
@@ -70,8 +71,8 @@ describe("PracticeTableView", () => {
     expect(s0.hasAttribute("aria-describedby")).toBe(false);
   });
 
-  it("each cell is independent; reset clears every choice and verdict", () => {
-    const { container } = draw();
+  it("each cell is independent; reset clears every choice and verdict", async () => {
+    const { container } = await draw();
     const [s0, s1] = selects(container);
     fireEvent.change(s0, { target: { value: "أزرق" } });
     fireEvent.change(s1, { target: { value: "أزرق" } });
@@ -82,10 +83,10 @@ describe("PracticeTableView", () => {
     expect(container.querySelector("[role=status]")).toBeNull();
   });
 
-  it("the expected choice never reaches the DOM as an attribute; nothing is stored or sent", () => {
+  it("the expected choice never reaches the DOM as an attribute; nothing is stored or sent", async () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     const setItem = vi.spyOn(Storage.prototype, "setItem");
-    const { container } = draw();
+    const { container } = await draw();
     expect(container.innerHTML).not.toMatch(/key=|data-key|data-answer|data-expected|correct/);
     fireEvent.change(selects(container)[0], { target: { value: "أزرق" } });
     expect(container.innerHTML).not.toMatch(/key=|data-key|data-answer|data-expected|correct/);
