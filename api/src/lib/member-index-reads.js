@@ -1,0 +1,409 @@
+"use strict";
+// Phase H1-4 (docs/enterprise-h1-4-index-reads.md; PF-06, owner decision ق8) — the SEVEN TEACHER READS on the member index of H1-3
+// (api/src/lib/member-index.js): shadow first, then authoritative, always with the full read as the fallback.
+//
+// THE SETTING. MEMBER_INDEX_READS is exactly "shadow" or "on"; any other value, or none, is "off". Switching it is the OWNER's action.
+//   off     every read calls its own full read, exactly as before this phase: the call sites test `isOff(deps)` FIRST and then run their
+//           original expression unchanged, so not one storage call differs (and this module is not entered at all).
+//   shadow  the full read is SERVED, exactly as before. Then the index answer is computed too and compared with it, with the H1-2
+//           comparator under the read's own population (member-index READ_POPULATIONS) and by the read's own predicate on the documents
+//           themselves. A difference or ANY throw is counted as a violation. The shadow work is wrapped so that nothing it does — a
+//           storage error, a malformed entry, a comparator throw — can change the answer, its status or the request's success.
+//   on      the documents are read through the index ONLY when every fallback condition is clear; otherwise the full read is served
+//           and the reason counted. The index only NARROWS which documents are read: each read keeps its own per-document checks
+//           (tenancy, archived flags, membership) on the documents it is given, exactly as on the full read.
+//
+// FALLBACK CONDITIONS (any one → the full read): maintenance is off now; the state document cannot be read or has the wrong shape;
+// `lastRepair` is not SETTLED (complete is not enough) or predates this phase (no `scanStartedAt`); an UNMAINTAINED write was recorded
+// after the settled repair's scan began (minus UNMAINTAINED_MARGIN_MS) — maintenance was off, or a key the index never holds was
+// written, while the reads were shadow/on; a key that is not canonical; an entry that is quarantined, missing or malformed; a storage
+// error anywhere on the index path; no tenant (single mode: every class is visible) or a tenant id the index cannot name.
+// Never «fewer members»: when in doubt, the full read.
+//
+// THE SIGNAL. Counters per read (served, fallbacks by reason, shadow comparisons trusted/untrusted, equal/different/raced, throws) are kept
+// in memory per storage location and flushed (best effort, at most once a minute per process, at once after a violation) to
+// platform/member-index/reads-signal.json, with at most RECENT_MAX recent violations. Counts and opaque, hashed keys only: never a
+// name, an identity number, a user id, a teacher id or an error message (only an error code). The owner route's GET shows it.
+const crypto = require("node:crypto");
+const storage = require("./platform-storage");
+const MI = require("./member-index");
+const { legacyDataOwner, CONSOLE_ACCOUNT_RE, filterAccessible } = require("./teacher-tenancy");
+const comparator = require("./index-safety/membership-index-comparator");
+
+const SIGNAL_NAME = "platform/member-index/reads-signal.json";
+const SIGNAL_SCHEMA_VERSION = 1;
+const FLUSH_INTERVAL_MS = 60 * 1000;
+const RECENT_MAX = 20;
+const FLUSH_ATTEMPTS = 3;
+
+/** The seven reads (and the sub-lookups of the two that also read the teacher's classes). */
+const READS = Object.freeze({
+  GRADEBOOK: "assignment-results.gradebook",
+  REMIND: "assignment-results.remind",
+  PROGRESS_CLASSES: "assignment-progress.classes",
+  PROGRESS_MEMBERS: "assignment-progress.members",
+  ROSTER_CLASSES: "manage-students.roster.classes",
+  ROSTER_MEMBERS: "manage-students.roster.members",
+  ITEM_ANALYSIS: "assignment-item-analysis",
+  ARCHIVE_CHECK: "manage-classrooms.archive-check",
+  RECONCILE: "manage-classrooms.reconcile-roster"
+});
+const READ_NAMES = Object.freeze(Object.values(READS));
+const FALLBACK_REASONS = Object.freeze([
+  "maintenanceOff", "stateUnavailable", "stateMalformed", "notSettled", "repairPredatesReads", "maintenanceWasOff",
+  "nonCanonicalKey", "quarantined", "entryMissing", "entryMalformed", "storageError", "singleTenant", "nonCanonicalTenant"
+]);
+
+class Fallback extends Error { constructor(reason) { super(reason); this.name = "MemberIndexReadFallback"; this.reason = reason; } }
+const isPlainObject = v => !!v && typeof v === "object" && !Array.isArray(v);
+const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+const nowOf = deps => (deps && isPlainObject(deps.memberIndex) && typeof deps.memberIndex.now === "function" ? deps.memberIndex.now() : Date.now());
+const keyHash = key => crypto.createHash("sha256").update(String(key), "utf8").digest("hex").slice(0, 12);
+const errorCode = e => String((e && (e.reason || e.code || e.name)) || "Error").slice(0, 64);
+
+const readsMode = deps => MI.readsModeOf(deps);
+/** True when the reads are off: the call site then runs its ORIGINAL full read, unchanged. */
+const isOff = deps => MI.readsModeOf(deps) === "off";
+
+// ---------------------------------------------------------------------------------------------------------------------------- trust
+/**
+ * The reason the index cannot be trusted now, or null. `state` is the parsed state document; `maintenance` whether maintenance is on
+ * in this request. A settled repair is trusted only when its scan began UNMAINTAINED_MARGIN_MS or more after the last recorded
+ * unmaintained write (member-index recordUnmaintained).
+ */
+function trustReason(state, maintenance) {
+  if (!maintenance) return "maintenanceOff";
+  if (!isPlainObject(state)) return "stateMalformed";
+  const last = state.lastRepair;
+  if (!isPlainObject(last) || last.settled !== true || last.complete !== true) return "notSettled";
+  if (!Number.isFinite(last.scanStartedAt)) return "repairPredatesReads";
+  const mark = state.unmaintained;
+  if (mark !== undefined && mark !== null) {
+    if (!isPlainObject(mark) || !Number.isFinite(mark.lastAt)) return "stateMalformed";
+    if (last.scanStartedAt < mark.lastAt + MI.UNMAINTAINED_MARGIN_MS) return "maintenanceWasOff";
+  }
+  return null;
+}
+
+async function loadState(container) {
+  let value;
+  try { ({ value } = await storage.downloadJsonWithEtagOrNull(container, MI.STATE_NAME)); }
+  catch (e) { throw new Fallback(e instanceof SyntaxError ? "stateMalformed" : "stateUnavailable"); }
+  try { return MI.parseState(value); } catch { throw new Fallback("stateMalformed"); }
+}
+
+/**
+ * The index view of the entries `keys` of `spec`: the gate's first reason (or null), each entry's view in the comparator's candidate
+ * shape, and — when `wantDocs` says so — the source documents the entries name, in blob-name order. `stopEarly` (mode on): stop at
+ * the first reason (nothing more is read). Never throws.
+ */
+async function loadView(container, spec, keys, deps, { stopEarly, wantDocs }) {
+  const out = { reason: null, views: [], docs: null, docsError: null };
+  const fail = reason => { if (!out.reason) out.reason = reason; };
+  let state = null;
+  try { state = await loadState(container); } catch (e) { fail(e instanceof Fallback ? e.reason : "stateUnavailable"); }
+  if (state) { const r = trustReason(state, MI.isMaintenanceEnabled(deps)); if (r) fail(r); }
+  else if (!MI.isMaintenanceEnabled(deps)) fail("maintenanceOff");
+  if (out.reason === "maintenanceOff") { try { await MI.recordUnmaintained(container, deps); } catch { /* the reader falls back anyway */ } }
+  if (out.reason && stopEarly) return out;
+  const isKey = spec === MI.SPECS.user ? MI.isCanonicalId : (k => k === MI.UNOWNED_KEY || MI.isTeacherAccountKey(k));
+  const valid = [];
+  for (const key of keys) {
+    if (!isKey(key)) { fail("nonCanonicalKey"); out.views.push({ key: String(key), name: "", state: "unreadable", reason: "the key is not canonical" }); if (stopEarly) return out; continue; }
+    valid.push(key);
+  }
+  const entryName = key => spec.entryPrefix + key + ".json";
+  const loaded = await storage.mapConcurrent(valid, storage.getReadConcurrency(), async key => {
+    try { return { key, value: (await storage.downloadJsonWithEtagOrNull(container, entryName(key))).value }; }
+    catch (e) { return { key, error: e instanceof SyntaxError ? "entryMalformed" : "storageError" }; }
+  });
+  const ids = new Set();
+  for (const { key, value, error } of loaded) {
+    const name = entryName(key);
+    if (state && isPlainObject(state.quarantine) && state.quarantine[name]) fail("quarantined");
+    if (error) { fail(error); out.views.push({ key, name, state: "unreadable", reason: error }); continue; }
+    if (value === null || value === undefined) { fail("entryMissing"); continue; }
+    let parsed;
+    try { parsed = MI.parseEntry(spec, key, value); } catch { fail("entryMalformed"); out.views.push({ key, name, state: "ok", doc: value }); continue; }
+    out.views.push({ key, name, state: "ok", doc: value });
+    for (const id of parsed.ids) ids.add(id);
+  }
+  if (out.reason && stopEarly) return out;
+  if (!wantDocs) return out;
+  try {
+    const list = [...ids].map(id => ({ id, name: spec.sourcePrefix + id + ".json" })).sort((a, b) => cmp(a.name, b.name));
+    const docs = await storage.mapConcurrent(list, storage.getReadConcurrency(), item => storage.downloadJsonOrNull(container, item.name));
+    out.docs = docs.filter(d => d !== null && d !== undefined);
+  } catch (e) { fail("storageError"); out.docsError = errorCode(e); }
+  return out;
+}
+
+// ------------------------------------------------------------------------------------------------------------------------- signal
+const SIGNALS_BY_URL = new Map();
+const SIGNALS_BY_CLIENT = new WeakMap();
+const emptyRead = () => ({ served: 0, fallback: {}, shadow: { trusted: { equal: 0, different: 0, raced: 0 }, untrusted: { equal: 0, different: 0, reasons: {} }, throws: 0 } });
+function signalOf(container) {
+  const url = container && typeof container.url === "string" && container.url ? container.url : null;
+  let s = url ? SIGNALS_BY_URL.get(url) : (container && typeof container === "object" ? SIGNALS_BY_CLIENT.get(container) : undefined);
+  if (!s) {
+    s = { since: Date.now(), totals: {}, pending: {}, recent: [], lastFlushAt: null };
+    if (url) SIGNALS_BY_URL.set(url, s); else if (container && typeof container === "object") SIGNALS_BY_CLIENT.set(container, s);
+  }
+  return s;
+}
+function bump(s, read, path, by = 1) {
+  for (const target of [s.totals, s.pending]) {
+    if (!target[read]) target[read] = emptyRead();
+    let node = target[read];
+    for (let i = 0; i < path.length - 1; i++) { if (!isPlainObject(node[path[i]])) node[path[i]] = {}; node = node[path[i]]; }
+    const last = path[path.length - 1];
+    node[last] = (Number(node[last]) || 0) + by;
+  }
+}
+function mergeInto(target, delta) {
+  for (const [k, v] of Object.entries(delta)) {
+    if (isPlainObject(v)) { if (!isPlainObject(target[k])) target[k] = {}; mergeInto(target[k], v); }
+    else if (Number.isFinite(v)) target[k] = (Number.isFinite(target[k]) ? target[k] : 0) + v;
+  }
+  return target;
+}
+const emptySignal = at => ({ schemaVersion: SIGNAL_SCHEMA_VERSION, kind: "member-index-reads-signal", since: new Date(at).toISOString(), updatedAt: new Date(at).toISOString(), reads: {}, recent: [] });
+const validSignal = v => isPlainObject(v) && v.schemaVersion === SIGNAL_SCHEMA_VERSION && v.kind === "member-index-reads-signal" && isPlainObject(v.reads) && Array.isArray(v.recent);
+
+/** Best effort: the pending counters and recent violations into the signal document (ETag CAS). Never throws. */
+async function flush(container, deps, s) {
+  const at = nowOf(deps);
+  if (!Object.keys(s.pending).length && !s.recent.length) { s.lastFlushAt = at; return; }
+  try {
+    for (let attempt = 0; attempt < FLUSH_ATTEMPTS; attempt++) {
+      let value = null, etag = null;
+      try { ({ value, etag } = await storage.downloadJsonWithEtagOrNull(container, SIGNAL_NAME)); } catch (e) { if (!(e instanceof SyntaxError)) throw e; value = null; etag = await storage.blobEtagOrNull(container, SIGNAL_NAME); }
+      const next = validSignal(value) ? value : emptySignal(at);
+      mergeInto(next.reads, s.pending);
+      next.recent = [...next.recent, ...s.recent].slice(-RECENT_MAX);
+      next.updatedAt = new Date(at).toISOString();
+      try {
+        await storage.uploadJsonConditional(container, SIGNAL_NAME, next, etag);
+        s.pending = {}; s.recent = []; s.lastFlushAt = at;
+        return;
+      } catch (e) { if (!storage.isConcurrencyConflict(e)) throw e; }
+    }
+  } catch { /* kept for the next flush */ }
+  s.lastFlushAt = at;
+}
+async function maybeFlush(container, deps, s, force) {
+  const at = nowOf(deps);
+  if (force || s.lastFlushAt === null || at - s.lastFlushAt >= FLUSH_INTERVAL_MS || at < s.lastFlushAt) await flush(container, deps, s);
+}
+function recordViolation(s, entry) {
+  s.recent.push(entry);
+  if (s.recent.length > RECENT_MAX) s.recent.splice(0, s.recent.length - RECENT_MAX);
+}
+
+// --------------------------------------------------------------------------------------------------------------------- comparisons
+const restrict = (population, wanted) => ({
+  memberPredicate: (user, classId) => wanted.has(classId) && population.memberPredicate(user, classId),
+  candidateClassIds: user => population.candidateClassIds(user).filter(classId => wanted.has(classId))
+});
+const userRecords = docs => docs.filter(d => isPlainObject(d) && d.role === "student").map(d => ({ name: MI.USER_PREFIX + String(d.userId) + ".json", id: typeof d.userId === "string" ? d.userId : "", doc: d }));
+const idsWhere = (docs, keep) => new Set(docs.filter(d => isPlainObject(d) && keep(d)).map(d => String(d.userId)));
+const candidateOf = (view, field) => ({ classMembers: [], teacherClasses: [], [field]: view.views.map(v => (v.state === "ok" ? { key: v.key, name: v.name, state: "ok", doc: v.doc } : { key: v.key, name: v.name, state: "unreadable", reason: v.reason })) });
+const byField = (docs, field) => { const m = new Map(); for (const d of docs) if (isPlainObject(d) && typeof d[field] === "string" && !m.has(d[field])) m.set(d[field], d); return m; };
+
+/**
+ * The shadow comparison of a class-member read: for each population the read uses, the H1-2 comparator verdict of the class entries
+ * against the full read (restricted to the read's classes), and the read's own predicate on the documents of both sides.
+ * → { equal, structural, falseNegatives, missing, extra, suspects: [id], keyHash }. Throws on anything odd (a shadow throw).
+ */
+function compareMembers(fullDocs, view, classIds, populations) {
+  const wanted = new Set(classIds);
+  const candidate = candidateOf(view, "classMembers");
+  const indexDocs = Array.isArray(view.docs) ? view.docs : [];
+  const suspects = new Set();
+  let falseNegatives = 0, structural = 0, missing = 0, extra = 0, worst = null;
+  for (const name of populations) {
+    const population = MI.READ_POPULATIONS[name];
+    if (!population) throw new Error("unknown read population");
+    const verdict = comparator.compareMembershipIndex(comparator.computeMembershipTruth({ users: userRecords(fullDocs), classes: [] }, restrict(population, wanted)), candidate);
+    structural += verdict.counts.violations + verdict.counts.truthIssues;
+    for (const fn of verdict.indexes.classMembers.falseNegatives) { falseNegatives += fn.ids.length; fn.ids.forEach(id => suspects.add(id)); if (!worst) worst = fn.key; }
+    for (const classId of classIds) {
+      const full = idsWhere(fullDocs, u => population.memberPredicate(u, classId)), idx = idsWhere(indexDocs, u => population.memberPredicate(u, classId));
+      for (const id of full) if (!idx.has(id)) { missing++; suspects.add(id); if (!worst) worst = classId; }
+      for (const id of idx) if (!full.has(id)) { extra++; suspects.add(id); if (!worst) worst = classId; }
+    }
+  }
+  const equal = !structural && !suspects.size && view.docsError === null;
+  return { equal, structural, falseNegatives, missing, extra, suspects: [...suspects].sort(cmp), keyHash: worst ? keyHash(worst) : null };
+}
+
+/** The shadow comparison of a teacher-classes read: the comparator on the teacher entries, and canAccessDocument on both sides. */
+function compareClasses(fullDocs, view, tenant, keys, env) {
+  const keySet = new Set(keys);
+  const records = fullDocs.filter(d => isPlainObject(d) && keySet.has(MI.ownerKeyOf(d))).map(d => ({ name: MI.CLASS_PREFIX + String(d.classId) + ".json", id: typeof d.classId === "string" ? d.classId : "", doc: d }));
+  const verdict = comparator.compareMembershipIndex(comparator.computeMembershipTruth({ users: [], classes: records }, {}), candidateOf(view, "teacherClasses"));
+  const indexDocs = Array.isArray(view.docs) ? view.docs : [];
+  const accessible = docs => new Set(filterAccessible(docs.filter(isPlainObject), tenant, env).map(c => String(c.classId)));
+  const full = accessible(fullDocs), idx = accessible(indexDocs);
+  const suspects = new Set();
+  let falseNegatives = 0, missing = 0, extra = 0;
+  for (const fn of verdict.indexes.teacherClasses.falseNegatives) { falseNegatives += fn.ids.length; fn.ids.forEach(id => suspects.add(id)); }
+  for (const id of full) if (!idx.has(id)) { missing++; suspects.add(id); }
+  for (const id of idx) if (!full.has(id)) { extra++; suspects.add(id); }
+  const structural = verdict.counts.violations + verdict.counts.truthIssues;
+  const equal = !structural && !suspects.size && view.docsError === null;
+  return { equal, structural, falseNegatives, missing, extra, suspects: [...suspects].sort(cmp), keyHash: null };
+}
+
+/** At most this many differing documents are read again to tell a race from a difference (more: a difference). */
+const RACE_RECHECK_MAX = 50;
+/**
+ * A difference the shadow sees may be a RACE, not an index fault: a writer changed a document between the full read and the index read.
+ * Each differing document is read once more; when EVERY one of them now differs from the copy the full read or the index read saw, the
+ * comparison is counted as raced (not a violation). Any document unchanged on both sides keeps it a difference. A persistent fault
+ * shows again on the next read of that class, when nothing is being written.
+ */
+async function isRace(container, spec, field, result, fullDocs, indexDocs) {
+  if (result.structural || !result.suspects.length || result.suspects.length > RACE_RECHECK_MAX) return false;
+  const full = byField(fullDocs, field), idx = byField(indexDocs, field);
+  const same = (a, b) => JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b);
+  const now = await storage.mapConcurrent(result.suspects, storage.getReadConcurrency(), id => storage.downloadJsonOrNull(container, spec.sourcePrefix + id + ".json"));
+  return result.suspects.every((id, i) => !same(now[i], full.get(id)) || (idx.has(id) && !same(now[i], idx.get(id))));
+}
+
+// ------------------------------------------------------------------------------------------------------------------------- shadow
+async function shadow(container, read, deps, obs, compute) {
+  const s = signalOf(container);
+  let force = false;
+  try {
+    const { view, result, race } = await compute();
+    const trusted = view.reason === null;
+    let verdict = result.equal ? "equal" : "different";
+    if (verdict === "different" && trusted && (await race())) verdict = "raced";
+    bump(s, read, ["shadow", trusted ? "trusted" : "untrusted", verdict]);
+    if (!trusted) bump(s, read, ["shadow", "untrusted", "reasons", view.reason]);
+    if (trusted && verdict === "different") {
+      force = true;
+      const facts = { falseNegatives: result.falseNegatives, structural: result.structural, missing: result.missing, extra: result.extra };
+      recordViolation(s, { at: new Date(nowOf(deps)).toISOString(), read, kind: "difference", keyHash: result.keyHash, ...facts });
+      obs?.logWarn?.("memberIndex.reads.shadowDifference", { read, keyHash: result.keyHash, ...facts });
+    }
+  } catch (e) {
+    force = true;
+    try {
+      bump(s, read, ["shadow", "throws"]);
+      recordViolation(s, { at: new Date(nowOf(deps)).toISOString(), read, kind: "throw", code: errorCode(e) });
+      obs?.logWarn?.("memberIndex.reads.shadowThrow", { read, code: errorCode(e) });
+    } catch { /* the shadow never fails the request */ }
+  }
+  try { await maybeFlush(container, deps, s, force); } catch { /* the shadow never fails the request */ }
+}
+
+async function servedOrFallback(container, read, deps, view) {
+  const s = signalOf(container);
+  const served = view.reason === null && Array.isArray(view.docs);
+  if (served) bump(s, read, ["served"]);
+  else bump(s, read, ["fallback", view.reason || "storageError"]);
+  try { await maybeFlush(container, deps, s, false); } catch { /* the signal never fails the request */ }
+  return served ? view.docs : null;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------- the reads
+/**
+ * The USER documents a class read needs. `fullScan()` is the read's own full read (it is what off returns, what shadow serves, and
+ * what on falls back to). `classIds`: the classes the read is about; `populations`: the READ_POPULATIONS names the read's predicate
+ * uses (shadow proves each). On: the documents every entry names, in blob-name order — the read applies its own predicate to them.
+ */
+async function classUserDocs(container, { read, classIds, populations, fullScan, deps = {}, obs = null }) {
+  const mode = MI.readsModeOf(deps);
+  if (mode === "off") return fullScan();
+  const keys = [...new Set((Array.isArray(classIds) ? classIds : []).map(String))].sort(cmp);
+  if (mode === "shadow") {
+    const docs = await fullScan();
+    await shadow(container, read, deps, obs, async () => {
+      const view = await loadView(container, MI.SPECS.user, keys, deps, { stopEarly: false, wantDocs: true });
+      const full = Array.isArray(docs) ? docs : [];
+      const result = compareMembers(full, view, keys, populations);
+      return { view, result, race: () => isRace(container, MI.SPECS.user, "userId", result, full, view.docs || []) };
+    });
+    return docs;
+  }
+  let view;
+  try { view = await loadView(container, MI.SPECS.user, keys, deps, { stopEarly: true, wantDocs: true }); } catch { view = { reason: "storageError", docs: null }; }
+  const docs = await servedOrFallback(container, read, deps, view);
+  return docs !== null ? docs : fullScan();
+}
+
+/** The teacher keys of `tenant`: its own account, plus «@unowned» when unowned classes are visible to it (teacher-tenancy rules). */
+function tenantKeys(tenant, env = process.env) {
+  if (!tenant) return { reason: "singleTenant" };
+  if (!MI.isTeacherAccountKey(tenant)) return { reason: "nonCanonicalTenant" };
+  const legacy = legacyDataOwner(env);
+  const keys = [tenant];
+  if (legacy === tenant || (legacy === null && !CONSOLE_ACCOUNT_RE.test(tenant))) keys.push(MI.UNOWNED_KEY);
+  return { keys };
+}
+
+/**
+ * The CLASS documents of a teacher read (`fullScan()` = the read's own listing of every class). On: the classes of the tenant's entry
+ * (and of «@unowned» when the tenant may see unowned classes), in blob-name order — the read keeps its own canAccessDocument filter.
+ */
+async function tenantClassDocs(container, { read, tenant, fullScan, deps = {}, obs = null, env = process.env }) {
+  const mode = MI.readsModeOf(deps);
+  if (mode === "off") return fullScan();
+  const t = tenantKeys(tenant, env);
+  if (mode === "shadow") {
+    const docs = await fullScan();
+    await shadow(container, read, deps, obs, async () => {
+      if (t.reason) return { view: { reason: t.reason, views: [], docs: null, docsError: null }, result: { equal: true }, race: async () => false };
+      const view = await loadView(container, MI.SPECS.class, t.keys, deps, { stopEarly: false, wantDocs: true });
+      const full = Array.isArray(docs) ? docs : [];
+      const result = compareClasses(full, view, tenant, t.keys, env);
+      return { view, result, race: () => isRace(container, MI.SPECS.class, "classId", result, full, view.docs || []) };
+    });
+    return docs;
+  }
+  let view;
+  if (t.reason) view = { reason: t.reason, docs: null };
+  else { try { view = await loadView(container, MI.SPECS.class, t.keys, deps, { stopEarly: true, wantDocs: true }); } catch { view = { reason: "storageError", docs: null }; } }
+  const docs = await servedOrFallback(container, read, deps, view);
+  return docs !== null ? docs : fullScan();
+}
+
+// -------------------------------------------------------------------------------------------------------------------- owner status
+const clone = v => JSON.parse(JSON.stringify(v));
+/** This process's counters for the storage location (since its start). */
+function instanceCounters(container) {
+  const s = signalOf(container);
+  return { since: new Date(s.since).toISOString(), reads: clone(s.totals) };
+}
+/**
+ * The read-only status for the owner route's GET: the setting, whether the index can be trusted now and why not, the last recorded
+ * unmaintained write, this instance's counters and the stored signal (counts and hashed keys only). Reads; writes nothing.
+ */
+async function readsStatus(container, deps = {}, state = undefined) {
+  const mode = MI.readsModeOf(deps);
+  const maintenance = MI.isMaintenanceEnabled(deps);
+  let st = state, reason;
+  if (st === undefined) { try { st = await loadState(container); } catch (e) { reason = e instanceof Fallback ? e.reason : "stateUnavailable"; st = null; } }
+  if (reason === undefined) reason = trustReason(st, maintenance);
+  const mark = st && isPlainObject(st.unmaintained) && Number.isFinite(st.unmaintained.lastAt) ? st.unmaintained.lastAt : null;
+  let signal = null;
+  try {
+    const value = await storage.downloadJsonOrNull(container, SIGNAL_NAME);
+    signal = value === null ? null : validSignal(value) ? { since: String(value.since || ""), updatedAt: String(value.updatedAt || ""), reads: value.reads, recent: value.recent.slice(-RECENT_MAX) } : { malformed: true };
+  } catch { signal = { unavailable: true }; }
+  return {
+    setting: MI.READS_SETTING, mode,
+    trusted: reason === null, reason,
+    unmaintainedLastAt: mark === null ? null : new Date(mark).toISOString(),
+    trustedRepairNotBefore: mark === null ? null : new Date(mark + MI.UNMAINTAINED_MARGIN_MS).toISOString(),
+    instance: instanceCounters(container),
+    signal
+  };
+}
+
+module.exports = {
+  READS, READ_NAMES, FALLBACK_REASONS, SIGNAL_NAME, RECENT_MAX, FLUSH_INTERVAL_MS,
+  readsMode, isOff, trustReason, tenantKeys, classUserDocs, tenantClassDocs, readsStatus, instanceCounters
+};
