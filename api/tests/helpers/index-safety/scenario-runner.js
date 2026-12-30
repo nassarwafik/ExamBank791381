@@ -24,6 +24,7 @@
 // An adapter is { apply(container, op) → Promise, rebuild(container) → Promise, loadCandidate(memory) → candidate }. The runner knows
 // nothing about the index layout. Everything is deterministic: the same world, operations, schedule and faults give the same report.
 const { AsyncLocalStorage } = require("node:async_hooks");
+const { isDeepStrictEqual } = require("node:util");
 const { computeMembershipTruth, compareMembershipIndex } = require("../../../src/lib/index-safety/membership-index-comparator.js");
 const { USER_PREFIX, CLASS_PREFIX, createRng } = require("./world.js");
 
@@ -93,13 +94,20 @@ async function performWithFault(type, desc, perform, memory, onCrash, clock) {
   throw new Error("unknown fault type " + type);
 }
 
+// Hotfix H1-3 test cost — ONE AsyncLocalStorage for every gate. Each scenario used to create its own, and Node propagates EVERY enabled
+// instance into every new promise for the rest of the process (instances are never disabled), so a file that runs hundreds of
+// scenarios slowed down with each one. The context now names its gate: an operation is gated only by the gate that started it, as
+// before (another gate's operation, or code outside any operation, passes straight through).
+const operationContext = new AsyncLocalStorage();
+
 /** The gate and the gated container: the same surface as the in-memory container, every call one scheduled step. */
 function createGatedStorage(memory, faults, { onCrash = () => {}, clock = null } = {}) {
-  const als = new AsyncLocalStorage();
+  const gate = {};                                                // this gate's identity in the shared context
   const pending = [];
   const base = memory.container;
   async function step(desc, perform) {
-    const ctx = als.getStore();
+    const store = operationContext.getStore();
+    const ctx = store && store.gate === gate ? store : null;
     if (!ctx) return perform();                                   // outside an operation (a rebuild between scenarios): not gated
     const item = { opId: ctx.opId, desc, fault: null, release: null };
     await new Promise(resolve => { item.release = resolve; pending.push(item); });
@@ -143,32 +151,85 @@ function createGatedStorage(memory, faults, { onCrash = () => {}, clock = null }
       };
     }
   };
-  return { container, pending, runOp: (opId, fn) => als.run({ opId }, fn) };
+  return { container, pending, runOp: (opId, fn) => operationContext.run({ gate, opId }, fn) };
 }
+
+// The parsed records of each store, shared by every checker of that store (a WeakMap keyed by the memory container): a record is parsed
+// once per (ETag, stored bytes), never once per checker.
+const recordCaches = new WeakMap();
 
 /**
  * The oracle: the full scan of the stored documents (parsed once per ETag) and the adapter's candidate, compared. `truthOptions` are the
  * comparator's options (H1-3 passes the population its index stores).
+ *
+ * Hotfix H1-3 test cost — the oracle remembers its last answer and gives it again only when it would compute exactly the same thing:
+ *   - the truth is a pure function of the scanned records and the options (computeMembershipTruth reads nothing else and changes
+ *     nothing); a record is the same object while its blob keeps its ETag and its stored bytes, so the SAME records in the SAME
+ *     order with the SAME options give the same truth, and it is reused;
+ *   - the verdict is a pure function of the truth and the candidate (compareMembershipIndex changes neither); an adapter whose
+ *     loadCandidate parses once per ETag (candidate-loader.js; reference-index.js) hands the SAME entry objects for unchanged blobs, so the same truth and
+ *     the same entries in the same order give the same verdict, and it is reused. An adapter that builds new objects never matches.
+ *   - when NOTHING was stored since the last check (the in-memory store's change counter, `memory.store.version`, which every set,
+ *     delete and clear advances), the last verdict is given again without scanning: the truth and the candidate are functions of the
+ *     store alone (the adapter contract: loadCandidate(memory)), and no stored entry is ever changed in place (the container, the
+ *     runner's external events and the tests always store a new value).
+ * Otherwise every call scans the store, loads the candidate and decides afresh whether anything changed. `{ memo: false }` computes
+ * every call from scratch; `{ memo: "verify" }` computes every call from scratch AND checks that what the memo would have answered
+ * (each of the three reuses) is deep-equal to it (the proof test).
  */
-function createChecker(memory, adapter, truthOptions) {
-  const cache = new Map();
+function createChecker(memory, adapter, truthOptions, { memo = true } = {}) {
+  let cache = recordCaches.get(memory);
+  if (!cache) { cache = new Map(); recordCaches.set(memory, cache); }
   function records(prefix) {
     const out = [];
     for (const [name, entry] of memory.store) {
       if (!name.startsWith(prefix) || !name.endsWith(".json")) continue;
       let kept = cache.get(name);
-      if (!kept || kept.etag !== entry.etag) {
+      if (!kept || kept.etag !== entry.etag || kept.content !== entry.content) {   // the bytes replaced under the same ETag: read again
         const id = name.slice(prefix.length, -".json".length);
         let rec;
         try { rec = { name, id, doc: JSON.parse(entry.content.toString("utf8")) }; } catch { rec = { name, id, unreadable: "unparseable JSON" }; }
-        kept = { etag: entry.etag, rec };
+        kept = { etag: entry.etag, content: entry.content, rec };
         cache.set(name, kept);
       }
       out.push(kept.rec);
     }
     return out;
   }
-  return (options = truthOptions) => compareMembershipIndex(computeMembershipTruth({ users: records(USER_PREFIX), classes: records(CLASS_PREFIX) }, options), adapter.loadCandidate(memory));
+  const sameItems = (a, b) => !!a && !!b && a.length === b.length && a.every((x, i) => x === b[i]);
+  let last = null;                                                // { version, users, classes, options, truth, candidate, report }
+  const fresh = (scan, options, candidate) => {
+    const truth = computeMembershipTruth(scan, options);
+    return { truth, report: compareMembershipIndex(truth, candidate) };
+  };
+  const versionOf = () => (typeof memory.store.version === "number" ? memory.store.version : null);
+  const stats = { calls: 0, unchangedStore: 0, sameTruth: 0, sameVerdict: 0 };
+  const checker = (options = truthOptions) => {
+    stats.calls++;
+    const version = versionOf();
+    // nothing stored since the last check (the store's change counter, memory-container.js): the same store gives the same answer
+    const unchangedStore = !!last && version !== null && last.version === version && last.options === options;
+    if (unchangedStore) stats.unchangedStore++;
+    if (memo === true && unchangedStore) return last.report;
+    const scan = { users: records(USER_PREFIX), classes: records(CLASS_PREFIX) };
+    const candidate = adapter.loadCandidate(memory);
+    if (memo === false) return fresh(scan, options, candidate).report;
+    const sameTruth = !!last && last.options === options && sameItems(last.users, scan.users) && sameItems(last.classes, scan.classes);
+    if (sameTruth) stats.sameTruth++;
+    const truth = sameTruth ? last.truth : computeMembershipTruth(scan, options);
+    const sameCandidate = sameTruth && sameItems(last.candidate.classMembers, candidate.classMembers) && sameItems(last.candidate.teacherClasses, candidate.teacherClasses);
+    if (sameCandidate) stats.sameVerdict++;
+    const report = sameCandidate ? last.report : compareMembershipIndex(truth, candidate);
+    if (memo === "verify") {
+      const check = fresh(scan, options, candidate);
+      if (!isDeepStrictEqual(check.truth, truth) || !isDeepStrictEqual(check.report, report) || (unchangedStore && !isDeepStrictEqual(check.report, last.report)))
+        throw new Error("scenario checker: a remembered answer differs from the computed one");
+    }
+    last = { version, users: scan.users, classes: scan.classes, options, truth, candidate, report };
+    return report;
+  };
+  checker.stats = stats;                                          // how often each reuse applied (counted in every mode)
+  return checker;
 }
 
 /** The order in which pending calls are released. */
@@ -208,13 +269,14 @@ function createPicker(schedule, ops) {
  * Runs one scenario → a JSON-ready report. `ops` are the adapter's operations ({ id, type, … }); { type: "corrupt", name } is an
  * external event the runner applies itself (a stored entry overwritten with bytes that are not JSON). `schedule`: { kind:
  * "sequential" } (default), { kind: "roundRobin" }, { kind: "seeded", seed, concurrency }, { kind: "phases", phases }.
+ * `checkerMemo`: the oracle's memo (createChecker): true (default), false (every check from scratch) or "verify" (both, compared).
  * `expect`: "ok" (default) asserts nothing itself — the caller reads `everyStepOk`, `firstViolation`, `final`.
  */
-async function runScenario({ name, memory, adapter, ops, schedule = { kind: "sequential" }, faults = [], faultSeed = 1, maxSteps = 200000, truthOptions, clock = null }) {
+async function runScenario({ name, memory, adapter, ops, schedule = { kind: "sequential" }, faults = [], faultSeed = 1, maxSteps = 200000, truthOptions, clock = null, checkerMemo = true }) {
   const plan = createFaultPlan(faults, faultSeed);
   const crashed = new Set();
   const gated = createGatedStorage(memory, plan, { onCrash: opId => crashed.add(opId), clock });
-  const check = createChecker(memory, adapter, truthOptions);
+  const check = createChecker(memory, adapter, truthOptions, { memo: checkerMemo });
   const picker = createPicker(schedule, ops);
   const capacity = schedule.kind === "sequential" ? 1 : schedule.kind === "seeded" ? (schedule.concurrency || 3) : Infinity;
   const queue = [...ops], live = new Set(), finished = new Set(), outcomes = {};
@@ -302,7 +364,8 @@ async function runScenario({ name, memory, adapter, ops, schedule = { kind: "seq
     final,
     steps: stepLog,
     outcomes,
-    injected: plan.injected
+    injected: plan.injected,
+    checks: { ...check.stats }
   };
 }
 
