@@ -88,6 +88,10 @@ const m21: ContentModule = {
                 { text: " بت. وكل قسم في IPv6 فيه 4 رموز Hex (مثل 0db8)." },
               ],
             },
+            {
+              id: "m21-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "هل العنوان قانوني؟", style: "strong" }, { text: " الرموز من 0 إلى 9 ومن A إلى F فقط، وحتى 4 رموز في كل قسم، والعلامة " }, { text: "::", style: "code" }, { text: " مرة واحدة على الأكثر، و8 أقسام إذا لم توجد " }, { text: "::", style: "code" }, { text: "." }],
+            },
           ],
         },
         {
@@ -115,6 +119,10 @@ const m21: ContentModule = {
                   ],
                 },
               ],
+            },
+            {
+              id: "m21-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "نحذف الأصفار " }, { text: "من بداية القسم فقط", style: "strong" }, { text: ": " }, { text: "0200", style: "code" }, { text: " تصبح " }, { text: "200", style: "code" }, { text: " وليس 2، و" }, { text: "400F", style: "code" }, { text: " تبقى كما هي. والقسم " }, { text: "0000", style: "code" }, { text: " يصبح " }, { text: "0", style: "code" }, { text: "." }],
             },
             { id: "m21-l01-p02-h-solved", type: "heading", origin: "book", level: 4, text: "مثال محلول خطوة خطوة" },
             {
@@ -150,7 +158,7 @@ const m21: ContentModule = {
               id: "m21-l01-p02-sim-compress", type: "simulation", origin: "teacher-enrichment",
               simulationType: "ipv6-compress", version: 1,
               title: "تدرّب: اختصر العنوان الكامل",
-              description: "يظهر لك العنوان الكامل؛ اكتب شكله المختصر كما في الصفحة ثم اضغط «تحقّق». التحقق يتم محليًا وبدون تصحيح أو حفظ، ويُتجاهل اختلاف حجم الأحرف والمسافات المحيطة. الأمثلة الثلاثة هي نفسها أمثلة الصفحة. تلميحان يذكّرانك بالقاعدتين دون كشف الإجابة.",
+              description: "يظهر لك العنوان الكامل؛ اكتب شكله المختصر كما في الصفحة ثم اضغط «تحقّق». التحقق يتم محليًا وبدون تصحيح أو حفظ، ويُتجاهل اختلاف حجم الأحرف والمسافات المحيطة. أول ثلاثة أمثلة هي أمثلة الصفحة، وبعدها عنوانان جديدان. تلميحان يذكّرانك بالقاعدتين دون كشف الإجابة.",
               source: src(64),
               capabilities: { fullscreen: true, reset: true, interactive: true },
               fallback: { text: "تدريب اختصار IPv6: نحذف الأصفار في بداية كل قسم، ثم نستبدل الأقسام المتتالية التي كلها أصفار بـ :: مرة واحدة فقط." },
@@ -159,6 +167,8 @@ const m21: ContentModule = {
                   { long: "2001:0db8:0000:0000:0000:ff00:0042:8329", short: "2001:db8::ff00:42:8329" },
                   { long: "fe80:0000:0000:0000:0202:b3ff:fe1e:8329", short: "fe80::202:b3ff:fe1e:8329" },
                   { long: "2a00:8640:0000:0000:0200:23ff:fe10:8329", short: "2a00:8640::200:23ff:fe10:8329" },
+                  { long: "fd15:0db8:0000:0000:0700:0004:400f:572b", short: "fd15:db8::700:4:400f:572b" },
+                  { long: "2001:0db8:0000:0000:0000:0000:0000:0001", short: "2001:db8::1" },
                 ],
               },
             },
@@ -193,6 +203,10 @@ const m21: ContentModule = {
                 ["53", "DNS", "تحويل اسم الموقع إلى IP"],
               ],
               columnDirs: ["ltr", "rtl", "rtl"],
+            },
+            {
+              id: "m21-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "أضف إلى الجدول DHCP: المنفذ 67 للخادم و68 للجهاز. وفي FTP المنفذ 21 للأوامر و20 لنقل الملف. و" }, { text: "POP3", style: "strong" }, { text: " ينزّل الرسائل إلى الجهاز، أما " }, { text: "IMAP", style: "strong" }, { text: " فيُبقيها على الخادم فنراها من كل الأجهزة." }],
             },
             {
               // ENRICHMENT: SVG of the table — the same nine services and port numbers as cards.

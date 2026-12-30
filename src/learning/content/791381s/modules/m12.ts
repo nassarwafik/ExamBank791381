@@ -68,6 +68,10 @@ const m12: ContentModule = {
               ],
             },
             {
+              id: "m12-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "عندما يعمل منفذ السويتش بنظام Full Duplex لا يحدث فيه تصادم، لأن الإرسال والاستقبال في مسارين منفصلين. والراوتر أيضًا يفصل مجالات التصادم." }],
+            },
+            {
               id: "m12-l01-p01-drawing", type: "diagram", origin: "book",
               src: "/learning-assets/791381s/5e3ffd15405adef3.png",
               alt: "رسمان: Hub متصل بثلاثة حواسيب يحيط بها خط متقطّع واحد مع عبارة «مجال تصادم واحد»؛ Switch متصل بثلاثة حواسيب يحيط بكل حاسوب خط متقطّع خاص به مع عبارة «كل منفذ = مجال مستقل»؛ وتحتهما عبارة «الخط المتقطّع = مجال تصادم».",
@@ -172,6 +176,10 @@ const m12: ContentModule = {
               ],
             },
             {
+              id: "m12-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "يعمل STP " }, { text: "بين السويتشات فقط", style: "strong" }, { text: ": يُبقي طريقًا واحدًا فعّالًا ويوقف الطرق الزائدة حتى لا تحدث حلقة. وإذا انقطع الطريق يشغّل الاحتياطي. أما اختيار الطريق بين الشبكات فهو عمل الراوتر." }],
+            },
+            {
               id: "m12-l01-p03-drawing", type: "diagram", origin: "book",
               src: "/learning-assets/791381s/7db59e6d3cc13c7d.png",
               alt: "مثلث من ثلاثة سويتشات: SW1 في الأعلى متصل بـ SW2 و SW3، والرابط بين SW2 و SW3 خط متقطّع عليه علامة ⊗ مع عبارة «رابط معطّل مؤقتًا ← لا حلقة».",
@@ -252,6 +260,10 @@ const m12: ContentModule = {
                   ],
                 },
               ],
+            },
+            {
+              id: "m12-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "للعنوان " }, { text: "127.0.0.1", style: "code" }, { text: " اسم آخر هو " }, { text: "Loopback", style: "strong" }, { text: "، والأمر " }, { text: "ping 127.0.0.1", style: "code" }, { text: " يفحص الجهاز نفسه. وشبكة APIPA هي " }, { text: "169.254.0.0", style: "code" }, { text: " بالقناع " }, { text: "255.255.0.0", style: "code" }, { text: "، ويأخذها الجهاز عندما لا يجيب خادم DHCP." }],
             },
             {
               id: "m12-l01-p05-warning", type: "callout", origin: "book", kind: "summary", title: "إشارة تحذير",
@@ -382,14 +394,14 @@ const m12: ContentModule = {
                 groups: [{ id: "local", text: "Localhost" }, { id: "apipa", text: "APIPA" }],
                 items: [
                   { id: "i1", text: "عنوانه 127.0.0.1" },
-                  { id: "i2", text: "يبدأ دائمًا بـ 169.254.x.x" },
+                  { id: "i2", text: "يبدأ دائمًا بـ 169.254" },
                   { id: "i3", text: "يشير إلى نفس الجهاز الذي تعمل عليه" },
                   { id: "i4", text: "يظهر عندما لا يجد الجهاز خادم DHCP" },
                   { id: "i5", text: "يُستخدم لاختبار المواقع والبرامج محليًا" },
                   { id: "i6", text: "اتصال مؤقت داخل الشبكة المحلية فقط" },
                 ],
                 assign: { i1: "local", i2: "apipa", i3: "local", i4: "apipa", i5: "local", i6: "apipa" },
-                feedback: { explanation: "Localhost: يشير إلى نفس الجهاز، عنوانه 127.0.0.1، ويُستخدم لاختبار المواقع والبرامج محليًا. APIPA: عنوان يختاره الجهاز لنفسه عندما لا يجد خادم DHCP، يبدأ دائمًا بـ 169.254.x.x، واتصال مؤقت داخل الشبكة المحلية فقط." },
+                feedback: { explanation: "Localhost: يشير إلى نفس الجهاز، عنوانه 127.0.0.1، ويُستخدم لاختبار المواقع والبرامج محليًا. APIPA: عنوان يختاره الجهاز لنفسه عندما لا يجد خادم DHCP، يبدأ دائمًا بـ \u2066169.254.x.x\u2069، واتصال مؤقت داخل الشبكة المحلية فقط." },
               },
             },
             {

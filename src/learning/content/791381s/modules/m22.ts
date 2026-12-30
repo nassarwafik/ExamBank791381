@@ -132,6 +132,10 @@ const m22: ContentModule = {
               ],
             },
             {
+              id: "m22-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "لماذا بثّ؟", style: "strong" }, { text: " لأن الجهاز الجديد بلا عنوان ولا يعرف عنوان الخادم. ويعمل DHCP فوق UDP: المنفذ 67 للخادم و68 للجهاز." }],
+            },
+            {
               id: "m22-l01-p02-memo", type: "text", origin: "book",
               spans: [{ text: "احفظها بالترتيب: Discover \u200F←\u200F Offer \u200F←\u200F Request \u200F←\u200F ACK (اختصارها: DORA)", style: "strong" }],
             },
@@ -197,7 +201,7 @@ const m22: ContentModule = {
               id: "m22-l01-p03-sim-part1", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "مثال موجّه: نفّذ الجزء الأول في محاكي سطر الأوامر",
-              description: "أنت في وضع الإعدادات العامة Router(config)#. اكتب أوامر صندوق الجزء الأول بالترتيب ثم اضغط Enter بعد كل أمر. المحاكي يتحقّق من الوضع الذي أنت فيه ومن الأمر، ويعطيك تلميحين عند الحاجة. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
+              description: "أنت في وضع الإعدادات العامة \u2066Router(config)#\u2069. اكتب أوامر صندوق الجزء الأول بالترتيب ثم اضغط Enter بعد كل أمر. المحاكي يتحقّق من الوضع الذي أنت فيه ومن الأمر، ويعطيك تلميحين عند الحاجة. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
               source: src(67, 68),
               capabilities: { fullscreen: true, reset: true, interactive: true },
               fallback: { text: "الجزء الأول: interface g0/0 ثم ip address 192.168.1.254 255.255.255.0 ثم no shutdown ثم exit ثم ip dhcp pool LAN ثم network 192.168.1.0 255.255.255.0." },
@@ -210,7 +214,7 @@ const m22: ContentModule = {
                   { id: "s1", instruction: "اختر منفذ الراوتر g0/0 المتصل بالشبكة", expect: { command: "interface", args: { interfaces: ["g0/0"] } }, success: "✓ أحسنت، أنت الآن داخل المنفذ g0/0", hints: ["السطر ① في صندوق الكتاب.", "interface ثم اسم المنفذ g0/0."] },
                   { id: "s2", instruction: "أعطِ المنفذ العنوان 192.168.1.254 بالقناع 255.255.255.0 — سيكون Gateway للأجهزة", expect: { command: "ip-address", args: { address: "192.168.1.254", mask: "255.255.255.0" } }, success: "✓ أحسنت، هذا العنوان هو Gateway للأجهزة", hints: ["السطر ② في صندوق الكتاب.", "ip address ثم العنوان ثم القناع."] },
                   { id: "s3", instruction: "شغّل المنفذ", expect: { command: "no-shutdown" }, success: "✓ أحسنت، المنفذ يعمل", hints: ["السطر ③ في صندوق الكتاب.", "كلمتان: no ثم shutdown."] },
-                  { id: "s4", instruction: "ارجع إلى وضع الإعدادات العامة", expect: { mode: "global" }, success: "✓ أحسنت، رجعت إلى Router(config)#", hints: ["السطر ④ في صندوق الكتاب.", "كلمة واحدة: exit."] },
+                  { id: "s4", instruction: "ارجع إلى وضع الإعدادات العامة", expect: { mode: "global" }, success: "✓ أحسنت، رجعت إلى \u2066Router(config)#\u2069", hints: ["السطر ④ في صندوق الكتاب.", "كلمة واحدة: exit."] },
                   { id: "s5", instruction: "أنشئ «مجموعة توزيع» اسمها LAN", expect: { command: "ip-dhcp-pool", args: { name: "LAN" } }, success: "✓ أحسنت، أنت الآن داخل مجموعة التوزيع LAN", hints: ["السطر ⑤ في صندوق الكتاب.", "ip dhcp pool ثم الاسم LAN."] },
                   { id: "s6", instruction: "حدّد الشبكة التي سنوزّع منها العناوين: 192.168.1.0 بالقناع 255.255.255.0", expect: { command: "network", args: { address: "192.168.1.0", mask: "255.255.255.0" } }, success: "✓ أحسنت، حدّدت الشبكة", hints: ["السطر ⑥ في صندوق الكتاب.", "network ثم عنوان الشبكة ثم القناع."] },
                 ],
@@ -251,12 +255,16 @@ const m22: ContentModule = {
               ],
             },
             {
+              id: "m22-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "لاستثناء عنوان واحد نكتبه مرة واحدة: " }, { text: "ip dhcp excluded-address 192.168.1.254", style: "code" }, { text: "، مثل عنوان الراوتر هنا. وللفحص: " }, { text: "show ip dhcp binding", style: "code" }, { text: " يعرض العنوان الذي أخذه كل جهاز." }],
+            },
+            {
               // ENRICHMENT: CLI — the four lines of the «الجزء الثاني» box, starting inside the pool LAN that part 1 created
               // (default-router 192.168.1.254, dns-server 8.8.8.8, exit, ip dhcp excluded-address 192.168.1.1 192.168.1.9).
               id: "m22-l01-p03-sim-part2", type: "simulation", origin: "teacher-enrichment",
               simulationType: "cli-terminal", version: 1,
               title: "تحدّي الأمر: أكمل الجزء الثاني بنفسك",
-              description: "أنت داخل مجموعة التوزيع LAN بعد الجزء الأول (Router(dhcp-config)#). اكتب الأمر المطلوب في كل سؤال؛ المحاكي يخبرك إن كان صحيحًا أو إن كنت في الوضع غير المناسب، دون كشف الإجابة. محاكاة تعليمية مبسّطة.",
+              description: "أنت داخل مجموعة التوزيع LAN بعد الجزء الأول (\u2066Router(dhcp-config)#\u2069). اكتب الأمر المطلوب في كل سؤال؛ المحاكي يخبرك إن كان صحيحًا أو إن كنت في الوضع غير المناسب، دون كشف الإجابة. محاكاة تعليمية مبسّطة.",
               source: src(67, 68),
               capabilities: { fullscreen: true, reset: true, interactive: true },
               fallback: { text: "الجزء الثاني: default-router 192.168.1.254 ثم dns-server 8.8.8.8 ثم exit ثم — في وضع الإعدادات العامة — ip dhcp excluded-address 192.168.1.1 192.168.1.9." },
@@ -331,6 +339,10 @@ const m22: ContentModule = {
               ],
             },
             {
+              id: "m22-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الجهاز يطلب التجديد " }, { text: "قبل", style: "strong" }, { text: " أن تنتهي المدة، عادةً في نصفها. وإذا انتهت بلا تجديد يترك العنوان ويبدأ الخطوات الأربع من جديد." }],
+            },
+            {
               id: "m22-l01-p04-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [
                 { text: "إذا رأيت عنوانًا يبدأ بـ 169.254 فهذه " },
@@ -374,6 +386,10 @@ const m22: ContentModule = {
                 ["4. الحفظ", "نضغط Add أو Save حسب الواجهة."],
                 ["5. التجربة", "في الحاسوب: نختار DHCP بدل Static — فيحصل على العنوان تلقائيًا."],
               ],
+            },
+            {
+              id: "m22-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "قبل البداية نعطي السيرفر نفسه عنوانًا ثابتًا من الشبكة نفسها، ونتأكّد من خانة Subnet Mask في نافذة DHCP." }],
             },
             {
               id: "m22-l01-p05-example", type: "callout", origin: "book", kind: "tip", title: "مثال",
@@ -477,7 +493,7 @@ const m22: ContentModule = {
               question: {
                 kind: "multipleChoice", prompt: "نريد أن يوزّع DHCP فقط العناوين من 10. حتى 50. (والعناوين من 1 إلى 9 مستثناة). أي أمر نضيف؟",
                 options: [{ id: "a", text: "network 192.168.1.50 255.255.255.0" }, { id: "b", text: "ip dhcp excluded-address 192.168.1.10 192.168.1.50" }, { id: "c", text: "default-router 192.168.1.50" }, { id: "d", text: "ip dhcp excluded-address 192.168.1.51 192.168.1.254", correct: true }],
-                feedback: { explanation: "المثال الإضافي: إذا أردنا أن يوزّع DHCP فقط العناوين من 10. حتى 50.، نستثني أيضًا الباقي: Router(config)# ip dhcp excluded-address 192.168.1.51 192.168.1.254." },
+                feedback: { explanation: "المثال الإضافي: إذا أردنا أن يوزّع DHCP فقط العناوين من 10. حتى 50.، نستثني أيضًا الباقي: \u2066Router(config)#\u2069 ip dhcp excluded-address 192.168.1.51 192.168.1.254." },
               },
             },
             {
@@ -488,10 +504,10 @@ const m22: ContentModule = {
               id: "m22-l02-p01-q09", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
                 kind: "wordBank", prompt: "أكمل ملاحظات DHCP من مخزن الكلمات:",
-                segments: ["لكل عنوان ", { blank: "b1" }, ". إذا انتهت المدة، الجهاز ", { blank: "b2" }, " العنوان. وإذا فشل DHCP، يأخذ الجهاز عنوان ", { blank: "b3" }, " الذي يبدأ بـ 169.254.x.x."],
+                segments: ["لكل عنوان ", { blank: "b1" }, ". قبل أن تنتهي المدة، الجهاز ", { blank: "b2" }, " العنوان. وإذا فشل DHCP، يأخذ الجهاز عنوان ", { blank: "b3" }, " الذي يبدأ بـ 169.254."],
                 bank: ["يحذف", "مدة", "Gateway", "APIPA", "يجدّد"],
                 answers: { b1: "مدة", b2: "يجدّد", b3: "APIPA" },
-                feedback: { explanation: "لكل عنوان مدة. إذا انتهت المدة، الجهاز يجدّد العنوان. إذا فشل DHCP، يأخذ الجهاز عنوان APIPA الذي يبدأ بـ 169.254.x.x." },
+                feedback: { explanation: "لكل عنوان مدة. الجهاز يجدّد العنوان قبل أن تنتهي المدة. إذا فشل DHCP، يأخذ الجهاز عنوان APIPA الذي يبدأ بـ 169.254." },
               },
             },
             {

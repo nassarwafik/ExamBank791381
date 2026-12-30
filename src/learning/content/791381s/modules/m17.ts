@@ -145,6 +145,10 @@ const m17: ContentModule = {
               code: "① Switch(config)# interface f0/24\n② Switch(config-if)# switchport mode trunk\n③ Switch(config-if)# switchport trunk native vlan 99",
             },
             {
+              id: "m17-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "نكتب الأوامر نفسها على السويتش الثاني.", style: "strong" }, { text: " رقم الـ Native VLAN يجب أن يكون واحدًا في الطرفين، وإلا تظهر الرسالة " }, { text: "Native VLAN mismatch", style: "code" }, { text: "." }],
+            },
+            {
               id: "m17-l01-p03-steps", type: "list", origin: "book", variant: "ordered",
               items: [
                 { id: "m17-l01-p03-s1", text: [{ text: "نختار المنفذ الذي يربط بين السويتشات (F0/24)." }] },
@@ -161,6 +165,10 @@ const m17: ContentModule = {
               ],
             },
             {
+              id: "m17-l01-p03-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "السبب الأدق: كل منافذ السويتش تكون في VLAN 1 من البداية. لذلك نختار للـ Native رقمًا لا يستعمله أي جهاز، مثل 99." }],
+            },
+            {
               // ENRICHMENT: CLI simulation — the booklet's own box ① interface f0/24 ② switchport mode trunk
               // ③ switchport trunk native vlan 99.
               id: "m17-l01-p03-sim", type: "simulation", origin: "teacher-enrichment",
@@ -169,14 +177,14 @@ const m17: ContentModule = {
               title: "مثال موجّه: Native VLAN 99 على المنفذ F0/24",
               description: "أنت في وضع الإعدادات العامة. نفّذ أسطر صندوق Switch CLI الثلاثة بالترتيب. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "المثال الموجّه: Switch(config)# interface f0/24 ثم switchport mode trunk ثم switchport trunk native vlan 99." },
+              fallback: { text: "المثال الموجّه: \u2066Switch(config)#\u2069 interface f0/24 ثم switchport mode trunk ثم switchport trunk native vlan 99." },
               config: {
                 kind: "guided",
                 device: "switch",
                 startMode: "global",
-                intro: "أنت في وضع الإعدادات العامة Switch(config)#. اجعل VLAN 99 هي الـ Native على المنفذ الذي يربط بين السويتشات، بدل VLAN 1.",
+                intro: "أنت في وضع الإعدادات العامة \u2066Switch(config)#\u2069. اجعل VLAN 99 هي الـ Native على المنفذ الذي يربط بين السويتشات، بدل VLAN 1.",
                 steps: [
-                  { id: "s1", instruction: "اختر المنفذ الذي يربط بين السويتشات (F0/24)", expect: { command: "interface", args: { interfaces: ["f0/24"] } }, success: "✓ أحسنت — الموجّه الآن Switch(config-if)#", hints: ["السطر ① في صندوق Switch CLI.", "interface ثم f0/24."] },
+                  { id: "s1", instruction: "اختر المنفذ الذي يربط بين السويتشات (F0/24)", expect: { command: "interface", args: { interfaces: ["f0/24"] } }, success: "✓ أحسنت — الموجّه الآن \u2066Switch(config-if)#\u2069", hints: ["السطر ① في صندوق Switch CLI.", "interface ثم f0/24."] },
                   { id: "s2", instruction: "اجعله Trunk حتى يمرّر عدة VLAN", expect: { command: "switchport-mode", args: { mode: "trunk" } }, hints: ["السطر ② في الصندوق.", "switchport mode ثم trunk."] },
                   { id: "s3", instruction: "اجعل VLAN 99 هي الـ Native بدل VLAN 1", expect: { command: "switchport-trunk-native-vlan", args: { vlanId: 99 } }, hints: ["السطر ③ في الصندوق: الكلمة native.", "switchport trunk native vlan 99"] },
                 ],
@@ -209,8 +217,16 @@ const m17: ContentModule = {
               ],
             },
             {
+              id: "m17-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "هذا الأمر " }, { text: "يستبدل القائمة كلها", style: "strong" }, { text: ". لإضافة VLAN 30 دون حذف 10 و20 نكتب: " }, { text: "switchport trunk allowed vlan add 30", style: "code" }, { text: ". وللفحص: " }, { text: "show interfaces trunk", style: "code" }, { text: "." }],
+            },
+            {
               id: "m17-l01-p04-benefit", type: "callout", origin: "book", kind: "summary", title: "الفائدة",
               spans: [{ text: "كل حزمة تحمل Tag برقم VLAN، فيعرف السويتش في الطرف الآخر مصدر كل حزمة ويرسلها للقسم الصحيح." }],
+            },
+            {
+              id: "m17-l01-p04-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "كل الإطارات على Trunk تحمل Tag " }, { text: "ما عدا إطارات الـ Native VLAN", style: "strong" }, { text: ". والسويتش هو الذي يضيف الـ Tag ويزيله، والحاسوب لا يراه." }],
             },
             {
               // ENRICHMENT: CLI simulation — the booklet's own box ① interface f0/24 ② switchport mode trunk
@@ -221,19 +237,19 @@ const m17: ContentModule = {
               title: "تحدّي الأمر: السماح لـ VLAN 10 و 20 فقط على Trunk",
               description: "أنت في وضع الإعدادات العامة. اكتب الأمر المطلوب في كل سؤال كما في صندوق Switch CLI؛ المحاكي لا يكشف الإجابة. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "التحدّي: Switch(config)# interface f0/24 ثم switchport mode trunk ثم switchport trunk allowed vlan 10,20." },
+              fallback: { text: "التحدّي: \u2066Switch(config)#\u2069 interface f0/24 ثم switchport mode trunk ثم switchport trunk allowed vlan 10,20." },
               config: {
                 kind: "challenge",
                 device: "switch",
                 startMode: "global",
-                intro: "أنت في وضع الإعدادات العامة Switch(config)#. حدّد أي VLAN مسموح لها أن تمرّ في كابل Trunk.",
+                intro: "أنت في وضع الإعدادات العامة \u2066Switch(config)#\u2069. حدّد أي VLAN مسموح لها أن تمرّ في كابل Trunk.",
                 steps: [
                   { id: "c1", instruction: "اختر منفذ الوصلة F0/24", expect: { command: "interface", args: { interfaces: ["f0/24"] } }, hints: ["السطر ① في صندوق Switch CLI.", "interface ثم اسم المنفذ."] },
                   { id: "c2", instruction: "اجعله Trunk ليسمح بمرور عدة VLAN", expect: { command: "switchport-mode", args: { mode: "trunk" } }, hints: ["السطر ② في الصندوق.", "switchport mode ثم نوع المنفذ."] },
                   { id: "c3", instruction: "اسمح فقط لـ VLAN 10 و 20 بالمرور", expect: { command: "switchport-trunk-allowed-vlan", args: { vlans: [10, 20] } }, hints: ["السطر ③ في الصندوق: الكلمة allowed (لا native).", "switchport trunk allowed vlan ثم الرقمان مفصولان بفاصلة."] },
                 ],
                 allowed: ["switchport-mode", "switchport-trunk-allowed-vlan"],
-                completion: "✓ صحيح — لا يمرّ في كابل Trunk إلا VLAN 10 و 20، وكل حزمة تحمل Tag برقم VLAN فيعرف السويتش في الطرف الآخر مصدرها.",
+                completion: "✓ صحيح — لا يمرّ في كابل Trunk إلا VLAN 10 و 20، والـ Tag يحمل رقم VLAN فيعرف السويتش في الطرف الآخر مصدرها.",
               },
             },
           ],
@@ -303,7 +319,7 @@ const m17: ContentModule = {
             },
             {
               id: "m17-l02-p01-q02", type: "practice", origin: "teacher-enrichment", reveal: true,
-              question: { kind: "trueFalse", prompt: "في كابل Trunk نلصق Tag على كل رسالة حتى لا تختلط رسائل VLAN المختلفة.", answer: true, feedback: { explanation: "في كابل Trunk تمرّ رسائل من عدة VLAN معًا. حتى لا تختلط، نلصق على كل رسالة «ملصقًا» عليه رقم VLAN." } },
+              question: { kind: "trueFalse", prompt: "في كابل Trunk نلصق Tag على رسائل كل VLAN، ما عدا الـ Native VLAN، حتى لا تختلط الرسائل.", answer: true, feedback: { explanation: "في كابل Trunk تمرّ رسائل من عدة VLAN معًا. حتى لا تختلط، يضع السويتش على كل رسالة «ملصقًا» عليه رقم VLAN. ورسائل الـ Native VLAN وحدها تمرّ بدون Tag." } },
             },
             {
               id: "m17-l02-p01-q03", type: "practice", origin: "teacher-enrichment", reveal: true,
@@ -381,8 +397,8 @@ const m17: ContentModule = {
               id: "m17-l02-p01-q12", type: "practice", origin: "teacher-enrichment", reveal: true,
               question: {
                 kind: "multipleChoice", prompt: "لماذا يُفضّل عدم ترك Native VLAN على VLAN 1؟",
-                options: [{ id: "a", text: "لأن الـ Native VLAN لا تحمل Tag على وصلة Trunk، فنغيّرها لأسباب أمنية.", correct: true }, { id: "b", text: "لأن الـ Native VLAN تحمل Tag مثل باقي VLAN." }, { id: "c", text: "لأن الرقم 1 خارج مجال أرقام VLAN." }],
-                feedback: { explanation: "الـ Native VLAN لا تحمل Tag على وصلة Trunk، لذلك يُفضّل عدم تركها على VLAN 1 لأسباب أمنية، ونغيّرها إلى رقم آخر لا نستعمله للأجهزة، مثل 99." },
+                options: [{ id: "a", text: "لأن كل المنافذ تكون في VLAN 1 من البداية، فالأفضل رقم لا يستعمله أي جهاز.", correct: true }, { id: "b", text: "لأن الـ Native VLAN تحمل Tag مثل باقي VLAN." }, { id: "c", text: "لأن الرقم 1 خارج مجال أرقام VLAN." }],
+                feedback: { explanation: "كل منافذ السويتش تكون في VLAN 1 من البداية، والـ Native VLAN تمرّ على Trunk بدون Tag. لذلك نغيّرها، لأسباب أمنية، إلى رقم لا نستعمله للأجهزة، مثل 99." },
               },
             },
             {
@@ -405,7 +421,7 @@ const m17: ContentModule = {
                   correctFeedback: "أحسنت! تحققت كل أهداف المختبر.",
                   incorrectFeedback: "لم تتحقق كل الأهداف بعد.",
                   hints: ["على كل سويتش: interface f0/24 ثم switchport mode trunk.","switchport trunk native vlan 99 — بدل VLAN 1.","switchport trunk allowed vlan 10,20 — يجب أن تتطابق الإعدادات على طرفي الوصلة."],
-                  explanation: "الـ Trunk يمرّر عدة VLAN، وكل حزمة عليه تحمل Tag برقم VLAN. بشكل تلقائي تكون Native VLAN هي VLAN 1؛ لأسباب أمنية نغيّرها إلى رقم لا نستعمله للأجهزة، مثل 99.",
+                  explanation: "الـ Trunk يمرّر عدة VLAN، والـ Tag على الحزمة يحمل رقم VLAN (ما عدا الـ Native). بشكل تلقائي تكون Native VLAN هي VLAN 1؛ لأسباب أمنية نغيّرها إلى رقم لا نستعمله للأجهزة، مثل 99.",
                 },
                 solution: [{"type":"switch.command","deviceId":"sw1","command":"enable"},{"type":"switch.command","deviceId":"sw1","command":"configure terminal"},{"type":"switch.command","deviceId":"sw1","command":"interface f0/24"},{"type":"switch.command","deviceId":"sw1","command":"switchport mode trunk"},{"type":"switch.command","deviceId":"sw1","command":"switchport trunk native vlan 99"},{"type":"switch.command","deviceId":"sw1","command":"switchport trunk allowed vlan 10,20"},{"type":"switch.command","deviceId":"sw1","command":"end"},{"type":"switch.command","deviceId":"sw2","command":"enable"},{"type":"switch.command","deviceId":"sw2","command":"configure terminal"},{"type":"switch.command","deviceId":"sw2","command":"interface f0/24"},{"type":"switch.command","deviceId":"sw2","command":"switchport mode trunk"},{"type":"switch.command","deviceId":"sw2","command":"switchport trunk native vlan 99"},{"type":"switch.command","deviceId":"sw2","command":"switchport trunk allowed vlan 10,20"},{"type":"switch.command","deviceId":"sw2","command":"end"}],
               },

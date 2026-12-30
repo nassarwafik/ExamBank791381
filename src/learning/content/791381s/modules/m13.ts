@@ -78,6 +78,10 @@ const m13: ContentModule = {
               ],
             },
             {
+              id: "m13-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الفرق بين الاسمين المتشابهين: " }, { text: "Spoofing", style: "strong" }, { text: " هو تزييف الهوية، مثل عنوان المرسل. و" }, { text: "Phishing", style: "strong" }, { text: " هو خداع الإنسان ليعطي معلوماته، وكثيرًا ما يستعمل بريدًا مزيّفًا." }],
+            },
+            {
               // ENRICHMENT: SVG of two table rows students often mix up — Session Hijacking seizes an already-open
               // session; MitM stands between the two parties.
               id: "m13-l01-p01-v-hijack-mitm", type: "visual", origin: "teacher-enrichment",
@@ -162,6 +166,10 @@ const m13: ContentModule = {
                   text: [{ text: "اتصال آمن لإدارة الأجهزة عن بُعد. يشفّر البيانات أثناء النقل. أكثر أمانًا من Telnet. يستخدم كلمة مرور أو مفاتيح تشفير." }],
                 },
               ],
+            },
+            {
+              id: "m13-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "القفل يعني أن الاتصال مشفّر فقط، ولا يعني أن الموقع صادق.", style: "strong" }, { text: " الموقع المزيّف يمكن أن يعرض قفلًا أيضًا، لذلك افحص اسم الموقع قبل كتابة كلمة المرور." }],
             },
             {
               // ENRICHMENT: SVG of the «SSL/TLS و HTTPS» card — browser ↔ server over an SSL/TLS-protected channel, and
@@ -255,7 +263,7 @@ const m13: ContentModule = {
                 left: [{ id: "vpn", text: "VPN" }, { id: "https", text: "SSL/TLS و HTTPS" }, { id: "ssh", text: "SSH" }],
                 right: [{ id: "r1", text: "اتصال آمن لإدارة الأجهزة عن بُعد، أكثر أمانًا من Telnet." }, { id: "r2", text: "يشفّر الاتصال بين المتصفح والخادم، وعلامته القفل 🔒 في المتصفح." }, { id: "r3", text: "اتصال آمن عبر الإنترنت، مفيد للعمل عن بُعد وشبكات Wi-Fi العامة." }],
                 pairs: { vpn: "r3", https: "r2", ssh: "r1" },
-                feedback: { explanation: "VPN: اتصال آمن عبر الإنترنت، مفيد للعمل عن بُعد وشبكات Wi-Fi العامة. SSL/TLS: يشفّر الاتصال بين المتصفح والخادم، وعلامة القفل 🔒 تعني اتصالًا آمنًا. SSH: اتصال آمن لإدارة الأجهزة عن بُعد، أكثر أمانًا من Telnet." },
+                feedback: { explanation: "VPN: اتصال آمن عبر الإنترنت، مفيد للعمل عن بُعد وشبكات Wi-Fi العامة. SSL/TLS: يشفّر الاتصال بين المتصفح والخادم، وعلامة القفل 🔒 تعني أن الاتصال مشفّر، لا أن الموقع نفسه صادق. SSH: اتصال آمن لإدارة الأجهزة عن بُعد، أكثر أمانًا من Telnet." },
               },
             },
             {

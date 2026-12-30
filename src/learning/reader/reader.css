@@ -161,6 +161,15 @@
 .learning-reader-code{ margin:0; padding:var(--eb-space-3); }
 .learning-reader-code code{ font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size:var(--eb-read-fs-code); line-height:var(--eb-lh-body); color:var(--eb-code-fg); white-space:pre; }
 
+/* NET6 — «نسخ الأوامر» under a command listing. */
+.learning-reader-cli-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); margin-block-start:var(--eb-space-2); }
+.learning-reader-cli-copy{ min-height:36px; padding-inline:12px; font:inherit; font-size:13px; color:var(--eb-primary-strong); background:transparent; border:1px solid var(--eb-line-2); border-radius:8px; cursor:pointer; }
+.learning-reader-cli-copy:hover{ background:var(--eb-primary-050, var(--eb-surface)); }
+.learning-reader-cli-copy:focus-visible{ outline:var(--eb-focus-ring); outline-offset:var(--eb-focus-offset); }
+.learning-reader-cli-status{ font-size:13px; color:var(--eb-text-secondary); }
+@media (pointer: coarse){ .learning-reader-cli-copy{ min-height:44px; } }
+@media print{ .learning-reader-cli-bar{ display:none; } }
+
 /* 899371 P1 — a C# program panel (CodeBlockView.tsx): a bar (language · status · «نسخ الكود»), then the program with its line
    numbers in a gutter that stays in view while a long line scrolls. Only the program scrolls, never the bar. */
 /* BGB-A11Y: a cli / config / text listing's scrolling wrapper takes keyboard focus; its ring is drawn inside the rounded box. */

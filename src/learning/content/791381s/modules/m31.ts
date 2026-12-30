@@ -79,6 +79,10 @@ const m31: ContentModule = {
               ],
             },
             {
+              id: "m31-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "172.16.0.0/12", style: "code" }, { text: " تعني من " }, { text: "172.16.0.0", style: "code" }, { text: " حتى " }, { text: "172.31.255.255", style: "code" }, { text: ". والبوابة هي عنوان منفذ الراوتر الموصول بشبكتنا، ونستعملها للوصول إلى " }, { text: "أي", style: "strong" }, { text: " شبكة أخرى، لا إلى الإنترنت فقط." }],
+            },
+            {
               id: "m31-l01-p01-assign", type: "callout", origin: "book", kind: "summary", title: "التعيين",
               spans: [
                 { text: "Static", style: "strong" },
@@ -115,6 +119,10 @@ const m31: ContentModule = {
               ],
               columnDirs: ["rtl", "ltr", "ltr", "ltr"],
             },
+            {
+              id: "m31-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "ما بعد 223: من 224 إلى 239 هي Class D للبث المجموعي، ومن 240 إلى 255 هي Class E للتجارب. لا نعطي منهما عناوين لأجهزة." }],
+            },
             { id: "m31-l01-p02-notes-h", type: "heading", origin: "book", level: 4, text: "ملاحظتان" },
             {
               id: "m31-l01-p02-note1", type: "text", origin: "book",
@@ -140,7 +148,7 @@ const m31: ContentModule = {
               source: src(94),
               title: "رسم توضيحي: الخانة الأولى تحدّد الفئة",
               alt: "خط أعداد للخانة الأولى من العنوان مقسوم إلى ثلاثة أشرطة: A من 1 إلى 126، وB من 128 إلى 191، وC من 192 إلى 223، وفوقه عبارة «الرقم الأول من اليسار يحدّد الفئة».",
-              caption: "Class A من 1 إلى 126، وClass B من 128 إلى 191، وClass C من 192 إلى 223؛ والعناوين 127.x محجوزة لـ Loopback.",
+              caption: "Class A من 1 إلى 126، وClass B من 128 إلى 191، وClass C من 192 إلى 223؛ والعناوين \u2066127.x\u2069 محجوزة لـ Loopback.",
             },
           ],
         },
@@ -178,6 +186,10 @@ const m31: ContentModule = {
                 { text: "مثال: ", style: "strong" },
                 { text: "192 = 64 + 128 = 11000000", style: "code", dir: "rtl" },
               ],
+            },
+            {
+              id: "m31-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "مثال ثانٍ: " }, { text: "172 = 128 + 32 + 8 + 4 = 10101100", style: "code" }, { text: ". وإلى Hex نقسم إلى أربعة وأربعة: " }, { text: "1010", style: "code" }, { text: " هي A، و" }, { text: "1100", style: "code" }, { text: " هي C، فالنتيجة " }, { text: "AC", style: "code" }, { text: "." }],
             },
           ],
         },
@@ -245,6 +257,10 @@ const m31: ContentModule = {
                 ["Cross · متقاطع", "جهازين من نفس النوع، مثل: حاسوب ← حاسوب."],
                 ["Roll-over · كونسول", "الحاسوب بمنفذ Console في الراوتر أو السويتش لبرمجته."],
               ],
+            },
+            {
+              id: "m31-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "القاعدة الدقيقة بمجموعتين:", style: "strong" }, { text: " الأولى حاسوب وخادم وراوتر، والثانية سويتش وHub. من مجموعتين مختلفتين: Straight. من المجموعة نفسها: Cross. لذلك " }, { text: "حاسوب مع راوتر مباشرة = Cross", style: "strong" }, { text: "." }],
             },
             {
               id: "m31-l01-p05-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
@@ -450,7 +466,7 @@ const m31: ContentModule = {
               question: {
                 kind: "multipleChoice", prompt: "لماذا تنتهي الفئة A عند 126؟",
                 options: [{ id: "a", text: "لأن العناوين 127.x محجوزة لـ Loopback.", correct: true }, { id: "b", text: "لأن 127 هو أول رقم في الفئة B." }, { id: "c", text: "لأن العناوين 127.x عناوين خاصة Private." }, { id: "d", text: "لأن الفئة A لا تحتاج إلى أكثر من 126 جهازًا." }],
-                feedback: { explanation: "العناوين 127.x محجوزة لـ Loopback (لذلك تنتهي الفئة A عند 126)، والفئة B تبدأ عند 128." },
+                feedback: { explanation: "العناوين \u2066127.x\u2069 محجوزة لـ Loopback (لذلك تنتهي الفئة A عند 126)، والفئة B تبدأ عند 128." },
               },
             },
             {
@@ -507,7 +523,7 @@ const m31: ContentModule = {
             },
             {
               id: "m31-l02-p01-q10", type: "practice", origin: "teacher-enrichment", reveal: true,
-              question: { kind: "trueFalse", prompt: "نستعمل التوصيل Cross · متقاطع لربط حاسوب بسويتش.", answer: false, feedback: { explanation: "Straight · مستقيم يربط جهازين مختلفين، مثل: حاسوب ← سويتش. أما Cross · متقاطع فيربط جهازين من نفس النوع، مثل: حاسوب ← حاسوب." } },
+              question: { kind: "trueFalse", prompt: "نستعمل التوصيل Cross · متقاطع لربط حاسوب بسويتش.", answer: false, feedback: { explanation: "حاسوب مع سويتش: Straight (مستقيم)، لأنهما من مجموعتين مختلفتين. أما Cross (متقاطع) فيربط جهازين من المجموعة نفسها: حاسوب مع حاسوب، أو سويتش مع سويتش، أو حاسوب مع راوتر مباشرة." } },
             },
             {
               id: "m31-l02-p01-q11", type: "practice", origin: "teacher-enrichment", reveal: true,

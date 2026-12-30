@@ -22,11 +22,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l01-p01",
           "title": "مبنى الامتحان وطريقة العمل",
           "order": 1,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 1,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — مخزن أسئلة البجروت في هذا الكتاب (2019–2026) — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "امتحان تدريبي من إعداد الكتاب، وليس امتحان بجروت"
           },
           "blocks": [
             {
@@ -36,21 +37,14 @@ const m10: ContentModule = {
               "title": "ما هذا الامتحان؟",
               "spans": [
                 {
-                  "text": "امتحان تدريبي "
+                  "text": "امتحان تدريبي أعدّه المعلم على نمط أسئلة البجروت في هذا الكتاب (امتحانات 2019–2026). "
                 },
                 {
-                  "text": "من مخزن أسئلة البجروت",
+                  "text": "هذه ليست أسئلة رسميّة:",
                   "style": "strong"
                 },
                 {
-                  "text": " في هذا الكتاب (امتحانات 2019–2026): أسئلة الامتحانات نفسها، بعضها كما هي وبعضها "
-                },
-                {
-                  "text": "بصيغة أخرى",
-                  "style": "strong"
-                },
-                {
-                  "text": "، لتتدرّب على كل موضوع بأكثر من طريقة. من أيّ امتحان أُخذ كل سؤال؟ افتح «مصدر الصفحة» تحت عنوانه. المبنى كمبنى البجروت الجديد: "
+                  "text": " كل سؤال مبنيّ على سؤال من امتحان بجروت، لكن بكلمات أو أرقام أو خيارات أخرى، لتتدرّب على كل موضوع بأكثر من طريقة. على أيّ سؤال بُني كل سؤال هنا؟ افتح «مصدر الصفحة» تحت عنوانه. المبنى كمبنى البجروت الجديد: "
                 },
                 {
                   "text": "القسم الأول",
@@ -320,11 +314,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l02-p01",
           "title": "السؤال 1 — البوّابة الافتراضيّة",
           "order": 1,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 5,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026، السؤال 4 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 4"
           },
           "blocks": [
             {
@@ -365,11 +360,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l02-p02",
           "title": "السؤال 2 — من عشري إلى ثنائي",
           "order": 2,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 2,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 1 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 1"
           },
           "blocks": [
             {
@@ -395,11 +391,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l02-p03",
           "title": "السؤال 3 — عنوان خاصّ أو عامّ",
           "order": 3,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 4,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023، السؤال 1 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 1"
           },
           "blocks": [
             {
@@ -465,11 +462,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l02-p04",
           "title": "السؤال 4 — البروتوكول ووظيفته",
           "order": 4,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 3,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 2 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 2"
           },
           "blocks": [
             {
@@ -546,11 +544,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l02-p05",
           "title": "السؤال 5 — العنوان 130.22.0.0/16",
           "order": 5,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 3,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 3 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 3"
           },
           "blocks": [
             {
@@ -632,11 +631,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l02-p06",
           "title": "السؤال 6 — متى يُستعمل APIPA",
           "order": 6,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 3,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022، السؤال 4 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 4"
           },
           "blocks": [
             {
@@ -677,11 +677,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l02-p07",
           "title": "السؤال 7 — مراحل DHCP",
           "order": 7,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 7,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 20 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 20"
           },
           "blocks": [
             {
@@ -985,11 +986,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l02-p08",
           "title": "السؤال 8 — المفتاح والراوتر في نموذج OSI",
           "order": 8,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 11,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026، السؤال 23 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 23"
           },
           "blocks": [
             {
@@ -1051,11 +1053,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l02-p09",
           "title": "السؤال 9 — من ست عشري إلى عشري",
           "order": 9,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 1,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025، السؤال 1 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 1"
           },
           "blocks": [
             {
@@ -1078,11 +1081,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l02-p10",
           "title": "السؤال 10 — العنوان FF:FF:FF:FF:FF:FF",
           "order": 10,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 8,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 24 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 24"
           },
           "blocks": [
             {
@@ -1112,7 +1116,7 @@ const m10: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "FF:FF:FF:FF:FF:FF هو عنوان البثّ (Broadcast) في الطبقة 2: كل البتّات 1.\nكل جهاز في الشبكة المحلّيّة (في مجال البثّ نفسه) يستقبل الإطار، والمفتاح يرسله إلى كل منافذه.\nمثال: طلب ARP يُرسَل إلى هذا العنوان."
+                  "explanation": "FF:FF:FF:FF:FF:FF هو عنوان البثّ (Broadcast) في الطبقة 2: كل البتّات 1.\nكل جهاز في الشبكة المحلّيّة (في مجال البثّ نفسه) يستقبل الإطار، والمفتاح يرسله إلى كل منافذ الـ VLAN نفسها ما عدا المنفذ الذي وصل منه.\nمثال: طلب ARP يُرسَل إلى هذا العنوان."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1123,11 +1127,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l02-p11",
           "title": "السؤال 11 — البروتوكول وطبقته في OSI",
           "order": 11,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 9,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023، السؤال 16 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 16"
           },
           "blocks": [
             {
@@ -1204,11 +1209,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l02-p12",
           "title": "السؤال 12 — TCP أو UDP",
           "order": 12,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 8,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف موعد خاص 2022، السؤال 18 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف موعد خاص 2022، السؤال 18"
           },
           "blocks": [
             {
@@ -1274,11 +1280,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l02-p13",
           "title": "السؤال 13 — عدد الحواسيب في شبكة قناعها ⁦/28⁩",
           "order": 13,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 10,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025، السؤال 23 هـ — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 هـ"
           },
           "blocks": [
             {
@@ -1301,11 +1308,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l02-p14",
           "title": "السؤال 14 — أين تُحفظ التعريفات الحاليّة",
           "order": 14,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 10,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026، السؤال 18 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 18"
           },
           "blocks": [
             {
@@ -1353,11 +1361,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l03-p01",
           "title": "السؤال 15 — من يستقبل البثّ في الـ VLAN",
           "order": 1,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 13,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2026، السؤال 25 د — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2026، السؤال 25 د"
           },
           "blocks": [
             {
@@ -1374,7 +1383,7 @@ const m10: ContentModule = {
               "id": "m10-l03-p01-b02",
               "type": "diagram",
               "alt": "مفتاحان موصولان ببعضهما: Switch-1 وSwitch-2. إلى Switch-1 موصولة ثلاثة حواسيب: الطالب–1 في VLAN 10، والمعلّم–1 في VLAN 10، والطالب–2 في VLAN 20. إلى Switch-2 موصول حاسوبان: المعلّم–2 في VLAN 10، والطالب–3 في VLAN 20.",
-              "origin": "book",
+              "origin": "teacher-enrichment",
               "src": "/learning-assets/791381b/190f9b2ffee2ef50.png"
             },
             {
@@ -1430,11 +1439,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l03-p02",
           "title": "السؤال 16 — تعريف VLAN في المفتاح",
           "order": 2,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 17,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023، السؤال 32 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 32"
           },
           "blocks": [
             {
@@ -1453,35 +1463,29 @@ const m10: ContentModule = {
                 "kind": "wordBank",
                 "prompt": "أكمل أوامر المفتاح من المخزن: الحاسوب على المنفذ ⁦f0/5⁩ ينتقل إلى VLAN 30، والمنفذ ⁦g0/1⁩ نحو المفتاح الآخر يحمل كل الـ VLANs.",
                 "segments": [
-                  "⁦interface f0/5⁩ ثم ",
+                  "⁦interface f0/5⁩ ثم ⁦switchport mode access⁩ ثم ",
                   {
                     "blank": "b1"
                   },
-                  " ثم ",
-                  {
-                    "blank": "b2"
-                  },
                   "؛ وبعد ذلك ⁦interface g0/1⁩ ثم ",
                   {
-                    "blank": "b3"
+                    "blank": "b2"
                   },
                   "."
                 ],
                 "bank": [
-                  "⁦ip address 30⁩",
                   "⁦vlan database⁩",
-                  "⁦switchport trunk vlan 30⁩",
-                  "⁦switchport access vlan 30⁩",
+                  "⁦ip address 30⁩",
                   "⁦switchport mode trunk⁩",
-                  "⁦switchport mode access⁩"
+                  "⁦switchport trunk vlan 30⁩",
+                  "⁦switchport access vlan 30⁩"
                 ],
                 "answers": {
-                  "b1": "⁦switchport mode access⁩",
-                  "b2": "⁦switchport access vlan 30⁩",
-                  "b3": "⁦switchport mode trunk⁩"
+                  "b1": "⁦switchport access vlan 30⁩",
+                  "b2": "⁦switchport mode trunk⁩"
                 },
                 "feedback": {
-                  "explanation": "منفذ حاسوب: الوضع access، ثم رقم الـ VLAN: switchport mode access ثم switchport access vlan 30.\n(إذا لم تكن VLAN 30 موجودة، المفتاح ينشئها بهذا الأمر؛ ويمكن إنشاؤها قبل ذلك بالأمر vlan 30.)\nالمنفذ بين مفتاحين يحمل إطارات كل الـ VLANs: switchport mode trunk.\n«switchport trunk vlan» ليس أمرًا، و«ip address» يعطي عنوانًا لا VLAN، و«vlan database» طريقة قديمة لإنشاء VLANs لا لضمّ منفذ."
+                  "explanation": "منفذ حاسوب: الوضع access (الأمر المعطى switchport mode access)، ثم رقم الـ VLAN: switchport access vlan 30.\n(إذا لم تكن VLAN 30 موجودة، المفتاح ينشئها بهذا الأمر؛ ويمكن إنشاؤها قبل ذلك بالأمر vlan 30.)\nالمنفذ بين مفتاحين يحمل إطارات كل الـ VLANs: switchport mode trunk.\n«switchport trunk vlan» ليس أمرًا، و«ip address» يعطي عنوانًا لا VLAN، و«vlan database» طريقة قديمة لإنشاء VLANs لا لضمّ منفذ.\nللتحقّق: ⁦show vlan brief⁩ — ترى f0/5 في سطر VLAN 30؛ و⁦show interfaces trunk⁩ — ترى g0/1."
                 }
               },
               "origin": "teacher-enrichment"
@@ -1600,7 +1604,7 @@ const m10: ContentModule = {
                     "المنفذ بين المفتاحين يجب أن يحمل إطارات الـ VLANين معًا، في المفتاحين كليهما — لا في واحد منهما فقط.",
                     "إذا وصلت VLAN واحدة فقط: انظر إلى المنفذ ⁦g0/1⁩ في المفتاحين. جرّب ⁦show vlan brief⁩ في كل مفتاح."
                   ],
-                  "explanation": "منفذ في الوضع access ينقل VLAN واحدة فقط. على المنفذ ⁦g0/1⁩ بين المفتاحين الوضع trunk: كل إطار يخرج منه يحمل علامة برقم الـ VLAN حسب المعيار ⁦802.1Q⁩، فيعرف المفتاح الآخر إلى أيّ VLAN يسلّمه. هكذا يمرّ الـ VLANان على كابل واحد، وPC1 يصل إلى PC3 وPC2 إلى PC4. الـ trunk يلزم في الطرفين."
+                  "explanation": "منفذ في الوضع access ينقل VLAN واحدة فقط. على المنفذ ⁦g0/1⁩ بين المفتاحين الوضع trunk: إطارات VLAN 10 وVLAN 20 تخرج منه بعلامة تحمل رقم الـ VLAN حسب المعيار ⁦802.1Q⁩، فيعرف المفتاح الآخر إلى أيّ VLAN يسلّم كل إطار (إطارات الـ native VLAN وحدها، وهي VLAN 1 ما لم يغيّرها المدير، تمرّ بلا علامة). هكذا يمرّ الـ VLANان على كابل واحد، وPC1 يصل إلى PC3 وPC2 إلى PC4. الـ trunk يلزم في الطرفين."
                 },
                 "solution": {
                   "config": {
@@ -1934,11 +1938,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l03-p03",
           "title": "السؤال 17 — تعريف منفذ الراوتر خطوة بخطوة",
           "order": 3,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 6,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025، السؤال 17 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 17"
           },
           "blocks": [
             {
@@ -1981,7 +1986,7 @@ const m10: ContentModule = {
                   "s2"
                 ],
                 "feedback": {
-                  "explanation": "enable: من ⁦Router>⁩ إلى الوضع المميّز ⁦Router#⁩.\nconfigure terminal: إلى وضع التعريف العامّ ⁦Router(config)#⁩.\ninterface gig0/1: إلى وضع المنفذ ⁦Router(config-if)#⁩.\nip address 192.168.8.254 255.255.255.0: العنوان والقناع، و⁦/24⁩ = 255.255.255.0.\nوبعده (أو قبله) no shutdown لتشغيل المنفذ."
+                  "explanation": "enable: من ⁦Router>⁩ إلى الوضع المميّز ⁦Router#⁩.\nconfigure terminal: إلى وضع التعريف العامّ ⁦Router(config)#⁩.\ninterface gig0/1: إلى وضع المنفذ ⁦Router(config-if)#⁩.\nip address 192.168.8.254 255.255.255.0: العنوان والقناع، و⁦/24⁩ = 255.255.255.0.\nوبعده (أو قبله) no shutdown لتشغيل المنفذ.\nللتحقّق: ⁦show ip interface brief⁩ — ترى Gig0/1 وعنوانه، وحالته up."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2198,11 +2203,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l03-p04",
           "title": "السؤال 18 — أوامر show ومخرجاتها",
           "order": 4,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 11,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2023، السؤال 23 — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2023، السؤال 23"
           },
           "blocks": [
             {
@@ -2279,11 +2285,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l03-p05",
           "title": "السؤال 19 — VLAN وTrunk",
           "order": 5,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 8,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2025، السؤال 23 أ — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2025، السؤال 23 أ"
           },
           "blocks": [
             {
@@ -2305,7 +2312,7 @@ const m10: ContentModule = {
                 "prompt": "أ. منفذ في الوضع trunk ينقل إطارات عدّة VLANs على كابل واحد.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "هذه وظيفة الـ trunk: كل إطار يحمل علامة برقم الـ VLAN حسب المعيار 802.1Q، فتمرّ كل الـ VLANs على كابل واحد بين مفتاحين."
+                  "explanation": "هذه وظيفة الـ trunk: الإطار يحمل علامة برقم الـ VLAN حسب المعيار 802.1Q، فتمرّ كل الـ VLANs على كابل واحد بين مفتاحين.\nالاستثناء: إطارات الـ native VLAN (وهي VLAN 1 ما لم يغيّرها المدير) تمرّ بلا علامة."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2344,11 +2351,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l03-p06",
           "title": "السؤال 20 — متى يرسل المفتاح إلى كل المنافذ",
           "order": 6,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 10,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2024، السؤال 26 د — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2024، السؤال 26 د"
           },
           "blocks": [
             {
@@ -2357,7 +2365,7 @@ const m10: ContentModule = {
               "reveal": true,
               "question": {
                 "kind": "multipleChoice",
-                "prompt": "مفتاح استقبل إطارًا. متى يرسله إلى كل منافذه (ما عدا المنفذ الذي وصل منه)؟",
+                "prompt": "مفتاح استقبل إطارًا. متى يرسله إلى كل منافذه في الـ VLAN نفسها (ما عدا المنفذ الذي وصل منه)؟",
                 "options": [
                   {
                     "id": "o1",
@@ -2378,7 +2386,7 @@ const m10: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "المفتاح يتعلّم من كل إطار: عنوان MAC للمصدر موجود على المنفذ الذي وصل منه الإطار.\nإذا كان عنوان الهدف في الجدول، يرسل الإطار إلى منفذه فقط.\nإذا لم يكن في الجدول (Unknown Unicast)، أو كان الإطار بثًّا، يرسله إلى كل المنافذ (Flooding) ما عدا المنفذ الذي وصل منه.\nالمفتاح لا ينظر إلى عناوين IP — هذا عمل الراوتر."
+                  "explanation": "المفتاح يتعلّم من كل إطار: عنوان MAC للمصدر موجود على المنفذ الذي وصل منه الإطار.\nإذا كان عنوان الهدف في الجدول، يرسل الإطار إلى منفذه فقط.\nإذا لم يكن في الجدول (Unknown Unicast)، أو كان الإطار بثًّا، يرسله إلى كل منافذ الـ VLAN نفسها (Flooding)، ومعها منافذ trunk التي تحمل هذه الـ VLAN، ما عدا المنفذ الذي وصل منه.\nالمفتاح لا ينظر إلى عناوين IP — هذا عمل الراوتر."
                 }
               },
               "origin": "teacher-enrichment"
@@ -2389,11 +2397,12 @@ const m10: ContentModule = {
           "id": "791381b-m10-l03-p07",
           "title": "السؤال 21 — VLAN في مفتاح واحد",
           "order": 7,
+          "revision": true,
           "source": {
             "kind": "book",
             "sourceId": "791381b",
             "pdfPageStart": 10,
-            "sourceNote": "امتحان بجروت نموذج 791381 (الترجمة إلى العربية) — بجروت صيف 2020، السؤال 5 أ — امتحان تدريبي 1 — من مخزن الأسئلة"
+            "sourceNote": "سؤال تدريبي من إعداد الكتاب، على نمط: بجروت صيف 2020، السؤال 5 أ"
           },
           "blocks": [
             {
