@@ -16,7 +16,7 @@ export default function LocalhostLoopback({ reducedMotion, ...svg }: LearningVis
     </>
   );
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 184">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 184">
       {/* the single device — everything happens inside it */}
       <Box data-machine="1" c="zone" x={6} y={4} w={368} h={150} r={16} style={{ strokeWidth: 2.5, strokeDasharray: "none" }} />
       <Txt c="zone-label" x={360} y={25} textAnchor="end" s={15}>جهازك localhost</Txt>

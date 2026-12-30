@@ -21,7 +21,7 @@ export default function TcpVsUdp({ reducedMotion, ...svg }: LearningVisualProps)
   );
   const box = <Msg w={16} h={12} r={2} />;
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 250">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 250">
       {head(18, "TCP", "موثوق: يتأكّد من الوصول", "مناسب: الويب، البريد، الملفات")}
       <Base c="caption-svg" x={190} y={43} s={13}>بيانات</Base>
       <Link d="M 81 54 H 297 m -9 -5 l 9 5 l -9 5" />

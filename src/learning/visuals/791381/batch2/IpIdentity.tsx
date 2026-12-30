@@ -15,7 +15,7 @@ const HUB = { x: 170, y: 112 }, DX = 254;   // DX = left edge of the devices
 
 export default function IpIdentity({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 224">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 224">
       <Wire x1={100} y1={HUB.y} x2={HUB.x} y2={HUB.y} />
       {DEVICES.map((d, i) => (
         <Wire key={i} c={"link" + (d.target ? " is-strong" : "")} x1={HUB.x} y1={HUB.y} x2={DX} y2={d.y} strokeDasharray={d.target ? undefined : "4 5"} style={d.target ? undefined : { stroke: "var(--eb-muted)" }} />

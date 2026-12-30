@@ -29,7 +29,7 @@ const path = (key: string, y: number, idea: string, from: string, via: string, t
 );
 export default function NatPatApipa(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 262">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 262">
       <g data-family="translation">
         <End x={352} y={10}>تحويل العنوان للخروج إلى الإنترنت</End>
         {path("NAT", 22, "العنوان الخاص يصبح عامًّا", "عنوان خاص", "الراوتر", "عنوان عام")}

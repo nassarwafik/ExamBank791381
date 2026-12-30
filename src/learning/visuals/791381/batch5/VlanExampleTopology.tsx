@@ -19,7 +19,7 @@ const ZONES = [
 ];
 export default function VlanExampleTopology({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 246">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 246">
       <Title>‏أي جهاز في أي VLAN؟</Title>
       {ZONES.map(z => (
         <g key={z.vlan} data-vlan={z.vlan}>

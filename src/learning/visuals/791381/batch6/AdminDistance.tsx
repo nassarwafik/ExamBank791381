@@ -10,7 +10,7 @@ const METRIC = [["EIGRP Metric", "Bandwidth + Delay"], ["OSPF Metric", "Bandwidt
 const AD: [string, number, string?][] = [["Connected", 0, "يفوز أولًا"], ["Static", 1], ["EIGRP", 90], ["OSPF", 110], ["RIP", 120, "الأخير"]];
 export default function AdminDistance(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 302">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 302">
       <Title>‏سؤالان مختلفان، وفي الحالتين الأصغر أفضل</Title>
       <g data-concept="metric">
         <Txt x={368} y={46} textAnchor="end">‏METRIC: أي طريق أفضل داخل البروتوكول؟</Txt>

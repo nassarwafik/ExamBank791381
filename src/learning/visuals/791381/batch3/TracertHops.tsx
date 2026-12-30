@@ -18,7 +18,7 @@ const Y = 74;
 export default function TracertHops({ reducedMotion, ...svg }: LearningVisualProps) {
   const at = NODES.map(n => ((n.x - 40) / 300).toFixed(3));   // position along the path, twice per stop: arrive, wait
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 156">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 156">
       <Base c="row-label" x={190} y={22} s={17}>tracert</Base>
       <Wire x1={40} y1={Y} x2={340} y2={Y} />
       {/* packet advances hop by hop along the cable; while it waits in a router it is under it */}

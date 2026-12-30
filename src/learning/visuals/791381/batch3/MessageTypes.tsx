@@ -16,7 +16,7 @@ const ROWS = [
 const DX = 230, SX = 40, SW = 140;   // devices' left edge · source centre · Switch centre
 export default function MessageTypes({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 450">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 450">
       {ROWS.map((r, i) => {
         const top = i * 152, y = top + 88, ty = (t: number) => top + 43 + t * 30;
         return (

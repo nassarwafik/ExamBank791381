@@ -15,7 +15,7 @@ const FRAMES = [
 ];
 export default function TaggedUntaggedNative({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 214">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 214">
       <Title>‏ثلاث حالات: Tagged و Native و Untagged</Title>
       <Base x={190} y={44}>‏Trunk بين السويتشين</Base>
       <Wire data-trunk="1" x1={X1 - 14} y1={Y} x2={X2 + 14} y2={Y} style={{ strokeWidth: 4 }} />

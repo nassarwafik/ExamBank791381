@@ -14,7 +14,7 @@ const STAGES: [string, string, string][] = [
 ];
 export default function WebOpeningJourney({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 240">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 240">
       {STAGES.map(([title, note, ask], i) => {
         const y = 4 + i * 62;
         return (

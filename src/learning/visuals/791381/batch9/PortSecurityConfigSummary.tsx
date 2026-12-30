@@ -21,7 +21,7 @@ const VIOLATIONS: [string, string, string][] = [
 ];
 export default function PortSecurityConfigSummary(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 250">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 250">
       {STEPS.map(([k, d], i) => {
         const y = 4 + i * 30;
         return (

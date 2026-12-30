@@ -15,7 +15,7 @@ const FIELDS = [
 const CODES: [string, string][] = [["C", "directly connected"], ["R", "RIP"], ["O", "OSPF"], ["D", "EIGRP"]];
 export default function ShowIpRoute(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 250">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 250">
       <Title>‏قراءة سطر من جدول التوجيه</Title>
       {FIELDS.map(f => (
         <g key={f.id} data-field={f.id}>

@@ -28,7 +28,7 @@ const link = (y: number, units: string[], cls: string) => (
 );
 export default function FrameRelayVsAtm(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 212">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 212">
       <g data-tech="frame-relay">
         <Box c="seg" x={4} y={4} w={352} h={98} />
         <Mid x={180} y={20} s={14}>Frame Relay</Mid>

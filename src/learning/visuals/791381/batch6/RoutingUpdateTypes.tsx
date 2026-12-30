@@ -11,7 +11,7 @@ import { Base, Box, Fade, Frame, Wire, Title } from "../../kit";
 const DV = "var(--eb-primary-strong)", LS = "var(--eb-info-tx)";
 export default function RoutingUpdateTypes({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 232">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 232">
       <Title>‏متى يرسل الراوتر تحديثًا؟</Title>
       <g data-update="periodic">
         <Box c="seg is-v4" x={8} y={34} w={178} h={188} />

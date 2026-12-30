@@ -10,7 +10,7 @@ import { Base, Box, Cell, Frame, Group, Wire, Mid, Show, Title } from "../../kit
 const OK = "var(--eb-success-tx)", NO = "var(--eb-danger-tx)";
 export default function AclGate({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 262">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 262">
       <Title>‏ACL: بوابة على واجهة الراوتر</Title>
 
       <g data-decision="permit">

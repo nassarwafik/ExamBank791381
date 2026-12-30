@@ -16,7 +16,7 @@ const SPECIAL: [string, string][] = [["::1", "Loopback"], ["::", "لا عنوا�
 const head = (y: number, label: string) => <End x={352} y={y}>{label}</End>;
 export default function Ipv6Summary(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 336">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 336">
       {head(10, "أ · البنية: \u200E128 bit = 8 مجموعات (Hextet)")}
       <g data-struct="groups">
         {Array.from({ length: 8 }, (_, i) => (

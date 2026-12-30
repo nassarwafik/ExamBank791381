@@ -14,7 +14,7 @@ const box = (x: number, y: number, w: number, label: string, cls = "eb-visual-ro
 );
 export default function HdlcVsMetro(svg: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 258">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 258">
       <g data-tech="hdlc">
         <Box c="seg" x={4} y={4} w={352} h={96} />
         <Mid x={180} y={20} s={14}>HDLC</Mid>

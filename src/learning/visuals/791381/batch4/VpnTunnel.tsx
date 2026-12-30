@@ -17,7 +17,7 @@ export default function VpnTunnel({ reducedMotion, ...svg }: LearningVisualProps
     </g>
   );
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 186">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 186">
       {/* public / untrusted zone the traffic must cross */}
       <Box data-untrusted="1" c="zone" x={92} y={6} w={196} h={134} r={12} style={{ stroke: "var(--eb-danger)" }} />
       <Base c="zone-label" x={190} y={28} s={14} f="danger-tx">شبكة عامة غير موثوقة</Base>

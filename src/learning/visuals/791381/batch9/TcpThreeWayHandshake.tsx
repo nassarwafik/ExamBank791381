@@ -15,7 +15,7 @@ const STEPS: [string, number, boolean, string][] = [
 ];
 export default function TcpThreeWayHandshake({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 232">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 232">
       <Wire c="divider" x1={CLIENT} y1={34} x2={CLIENT} y2={198} style={{ stroke: "var(--eb-muted)" }} />
       <Wire c="divider" x1={SERVER} y1={34} x2={SERVER} y2={198} style={{ stroke: "var(--eb-muted)" }} />
       <Box c="node is-target" x={4} y={4} w={76} h={32} r={7} />

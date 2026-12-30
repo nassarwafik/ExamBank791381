@@ -15,7 +15,7 @@ const RESULTS: [string, string, string][] = [
 ];
 export default function SubnettingWalkthrough({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <Frame {...svg} role="img" preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 214">
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 214">
       <Mid c="token" x={180} y={11} s={15}>192.168.1.25/24</Mid>
       <g data-part="ip">
         {OCTETS.map((v, i) => {
