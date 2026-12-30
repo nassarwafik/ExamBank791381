@@ -40,7 +40,7 @@ let failures = 0, checks = 0;
 const DATA = path.join(ROOT, "api/src/data/learning-content/791381b"), PAGES = [], plain = t => t.replace(/[\u2066-\u2069]/g, "").replace(/\s+/g, " ");
 for (const f of fs.readdirSync(DATA).sort()) for (const l of JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8")).lessons) for (const p of l.pages) {
   const help = p.blocks.find(b => b.guidedType === "staged-help"), first = p.blocks.find(b => b.type === "practice");
-  if (help) PAGES.push({ id: p.id, help: [...help.config.stages, help.config.why].map(x => plain(x.text)), drawing: p.blocks.find(b => b.type === "diagram" && b.zoom), kind: first.question.kind, review: p.blocks.some(b => b.reviewPageId) });
+  if (help) PAGES.push({ id: p.id, help: [...help.config.stages, help.config.why].map(x => plain(x.text)), drawing: p.blocks.find(b => b.type === "diagram" && b.zoom), kind: first.question.kind, waits: p.blocks.some(b => b.reviewAfter), sole: p.blocks.filter(b => b.type === "practice").length === 1 });
 }
 const [part, parts] = (process.env.PART ?? "1/1").split("/").map(Number);
 const mine = PAGES.filter((_, i) => i % parts === part - 1);
@@ -91,11 +91,13 @@ async function run(width, theme) {
     }
     check(!/خطأ شائع: |كيف تتحقّق؟ |"explanation"/.test(sent), "a solution was sent before an answer");
     if (SHOTS && SHOW.has(id)) await page.screenshot({ path: path.join(SHOTS, `${id}-page-${width}.png`), fullPage: true });
+    if (p.waits) check(await page.locator(".learning-reader-practice-reviewlink").count() === 0, "the link to a similar question is shown before the answer");
     if (!["multipleChoice", "trueFalse"].includes(p.kind)) continue;
     const q = page.locator(".learning-reader-practice").first();
     await q.getByRole("radio").first().click();
     if (await q.getByRole("button", { name: /تحقّق|أرني/ }).count()) await q.getByRole("button", { name: /تحقّق|أرني/ }).first().click();
     await q.locator(".learning-reader-practice-feedback, [class*=feedback]").first().waitFor({ timeout: 15000 });
+    if (p.waits && p.sole) check(await page.locator(".learning-reader-practice-reviewlink").waitFor({ timeout: 5000 }).then(() => true, () => false), "the link to a similar question after the answer");
     if (p.drawing) {
       const again = page.getByText("اعرض رسم السؤال هنا").first();
       await again.waitFor({ timeout: 5000 });

@@ -279,7 +279,8 @@ const COURSES = [
       { moduleId: "791381b-m08", title: "بجروت صيف 2020", order: 8 },
       { moduleId: "791381b-m09", title: "بجروت صيف 2019", order: 9 },
       { moduleId: "791381b-m10", title: "امتحان تدريبي 1 — من مخزن الأسئلة", order: 10 },
-      { moduleId: "791381b-m11", title: "امتحان تدريبي 2 — من مخزن الأسئلة", order: 11 }
+      { moduleId: "791381b-m11", title: "امتحان تدريبي 2 — من مخزن الأسئلة", order: 11 },
+      { moduleId: "791381b-m12", title: "تدريب حسب النمط — من إعداد الكتاب", order: 12 }
     ]
   },
   // END 791381b
