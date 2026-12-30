@@ -69,7 +69,7 @@ order sees the same order.
 - **Within the head:** `member-index-reads-off-h14.test.js` traces every storage call (download, properties, upload, delete, listing,
   with its blob name, in order) of each read, on success and error paths (own class, another teacher's class, an unknown assignment, a
   failing user listing, a failing class listing), with maintenance on and off, for 15 values of the setting other than `shadow` / `on`:
-  every trace and answer equals the trace and answer with no setting (1,050 comparisons). The reads module is never entered.
+  every trace and answer equals the trace and answer with no setting (1,200 comparisons). The reads module is never entered.
 - **Against main:** the same kind of trace, collected on the baseline `6fd2f4f6` and on the head for 10 reads × 8 cases (own class,
   another teacher's class, unknown, an unowned class seen by a non-console teacher, single mode, three failing listings) × 6 setting
   values × maintenance on and off: 960 runs and 86,772 storage calls, identical, answers included.
@@ -270,6 +270,8 @@ students (`read-cost-member-index-h14.test.js`). Downloads of one cold open (an 
 6. **The signal is best effort.** A flush that fails keeps its counts for the next one; the instance counters are lost on restart.
    Counters are per process; the stored signal sums the processes that flushed.
 7. **The remaining growth** of progress, the roster and the archive (§11) is the assignment scans', not the members'.
+8. **Shadow costs more than off.** A shadow read makes its full read and then the index lookups of on (and, on a difference, one more
+   read of each differing document), inside the same request. Shadow is for a bounded observation period, not a resting state.
 
 ## 13. Decisions taken by default (for the owner to confirm or change)
 
