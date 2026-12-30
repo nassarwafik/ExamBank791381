@@ -556,4 +556,22 @@ export const productionActivityRegistry: LearningActivityRegistry = createActivi
     load: () => import("../webLab/RegexTesterActivity"),
     capabilities: { fullscreen: true, reset: true, interactive: true },
   },
+  {
+    // NET4 (docs/enterprise-net4-simulators.md) — «تتبّع الرزمة»: one message followed through a drawn network, step by step, with the
+    // reason of each step, a prediction before it and the repair of a fault. The flow is data written by the author; nothing is run,
+    // sent, stored or marked. Its own lazy chunk.
+    kind: "simulation",
+    key: "net-flow",
+    versions: [1],
+    load: () => import("./NetFlowActivity"),
+    capabilities: { fullscreen: true, reset: true, animated: true, pause: true, speed: true, interactive: true },
+  },
+  {
+    // NET4 — «مختبر الشبكات الفرعية»: an address and its mask solved one reasoned step at a time, then new numbers to solve alone. Local.
+    kind: "simulation",
+    key: "subnet-lab",
+    versions: [1],
+    load: () => import("./SubnetLabActivity"),
+    capabilities: { fullscreen: true, reset: true, interactive: true },
+  },
 ]);

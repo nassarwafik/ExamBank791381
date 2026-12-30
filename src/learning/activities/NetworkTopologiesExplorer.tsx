@@ -4,7 +4,7 @@ import type { LearningActivityProps } from "./engine";
 /**
  * Units 4–6 phase — `interactive-diagram / network-topologies / v1` (Book 791381 PDF 58–60).
  *
- * Six forms — P2P · Bus · Ring · Star · Tree · Hybrid — as keyboard-usable radio buttons; selecting one REDRAWS
+ * Six forms — P2P · Bus · Ring · Star · Tree · Hybrid, and Mesh for a book that teaches it — as keyboard-usable radio buttons; selecting one REDRAWS
  * the native SVG: Bus shows the shared line, Ring the closed circular path with direction arrows, Star an obvious
  * central device, Tree its levels (labelled), Hybrid a Star joined to a Bus segment. «أرسل» highlights the path the
  * data takes from one device to another hop by hop, mirrored as text (aria-live); for Bus an extra «أرسل جهازين
@@ -13,8 +13,8 @@ import type { LearningActivityProps } from "./engine";
  * descriptions and the collision wording come from the block's `config`.
  */
 type Topo = { id: TopoId; name: string; title: string; description: string };
-type TopoId = "p2p" | "bus" | "ring" | "star" | "tree" | "hybrid";
-const IDS: TopoId[] = ["p2p", "bus", "ring", "star", "tree", "hybrid"];
+type TopoId = "p2p" | "bus" | "ring" | "star" | "tree" | "hybrid" | "mesh";
+const IDS: TopoId[] = ["p2p", "bus", "ring", "star", "tree", "hybrid", "mesh"];
 type Config = { topologies: Topo[]; centerLabel: string; collisionLabel: string; collisionNote: string };
 
 function readConfig(config: unknown): Config | null {
@@ -40,6 +40,7 @@ function shapeOf(id: TopoId, center: string): Shape {
     case "bus": return { nodes: [pc("A", 60, 60), pc("B", 130, 60), pc("C", 200, 60), pc("D", 270, 60)], edges: [], path: ["A", "bus", "C"], bus: { y: 120, x1: 30, x2: 300 } };
     case "ring": return { nodes: [pc("A", 160, 30), pc("B", 260, 90), pc("C", 160, 150), pc("D", 60, 90)], edges: [["A", "B"], ["B", "C"], ["C", "D"], ["D", "A"]], path: ["A", "B", "C"], ring: true };
     case "star": return { nodes: [dev("S", 160, 90, center), pc("A", 60, 40), pc("B", 260, 40), pc("C", 60, 150), pc("D", 260, 150)], edges: [["S", "A"], ["S", "B"], ["S", "C"], ["S", "D"]], path: ["A", "S", "D"] };
+    case "mesh": return { nodes: [pc("A", 160, 30), pc("B", 260, 90), pc("C", 160, 150), pc("D", 60, 90)], edges: [["A", "B"], ["B", "C"], ["C", "D"], ["D", "A"], ["A", "C"], ["B", "D"]], path: ["A", "C"] };
     case "tree": return {
       nodes: [dev("R", 160, 30, center), dev("S1", 80, 90, center), dev("S2", 240, 90, center), pc("A", 40, 150), pc("B", 120, 150), pc("C", 200, 150), pc("D", 280, 150)],
       edges: [["R", "S1"], ["R", "S2"], ["S1", "A"], ["S1", "B"], ["S2", "C"], ["S2", "D"]], path: ["A", "S1", "R", "S2", "D"],

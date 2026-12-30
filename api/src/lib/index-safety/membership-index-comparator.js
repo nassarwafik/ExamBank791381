@@ -17,6 +17,14 @@
 //                                                             that only resembles a truth key (case / whitespace) — fails closed
 //   formatComparatorReport(report)          the report as deterministic JSON (sorted keys, sorted lists, no clock).
 //
+// LISTING COMPLETENESS (H1-3, coordinator recommendation 3): a listing that fails, or is not a list, is a truth issue; but a listing that
+// ends EARLY and is still a well-formed list (a page lost by the service with no continuation token) cannot be detected here — it looks
+// exactly like a smaller school. The CALLER must prove the listing complete: it follows every continuation token until the service
+// says the listing ended (api/src/lib/member-index.js listAllNames) and passes `scan.complete === true` with the option
+// `requireCompleteListing: true`; without that proof the verdict fails closed (scanMalformed).
+// OPTIONS are checked, never ignored (H1-3, recommendation 2): an unknown option, a memberPredicate or candidateClassIds that is not a
+// function, or a requireCompleteListing that is not a boolean is a truth issue (optionMalformed).
+//
 // THE INVARIANT («لا نتائج سلبية خاطئة»): `ok` is true only when there is no false negative, no violation and no truth issue. `exact`
 // is true when, in addition, there is no false positive (the index equals the truth). A missing entry for a key whose truth is EMPTY
 // omits nothing and is only counted (emptyNotIndexed). An entry that cannot be trusted never satisfies its key: its members are
@@ -59,11 +67,20 @@ function addTo(map, key, id) {
  * students listed in their home class, students who moved out of a class (transferHistory / sharedHistory) — is proven against its
  * own population, never against canonical membership (design record §2, §13).
  */
+const OPTION_NAMES = Object.freeze(["memberPredicate", "candidateClassIds", "requireCompleteListing"]);
 function computeMembershipTruth(scan, options = {}) {
-  const memberPredicate = typeof options.memberPredicate === "function" ? options.memberPredicate : isStudentInClass;
-  const candidateClassIds = typeof options.candidateClassIds === "function" ? options.candidateClassIds : studentClassIds;
   const classMembers = new Map(), teacherClasses = new Map(), issues = [];
   const issue = (kind, name, detail) => issues.push({ kind, name: String(name ?? ""), detail: String(detail ?? "") });
+  // Options are checked, never ignored: a caller that misspells one, or passes a list where a function belongs, would otherwise be
+  // proven against canonical membership instead of its own population.
+  const opts = isPlainObject(options) ? options : {};
+  if (!isPlainObject(options)) issue("optionMalformed", "", "the options are not an object");
+  for (const key of Object.keys(opts)) if (!OPTION_NAMES.includes(key)) issue("optionMalformed", key, "unknown option " + JSON.stringify(key));
+  for (const key of ["memberPredicate", "candidateClassIds"]) if (opts[key] !== undefined && typeof opts[key] !== "function") issue("optionMalformed", key, key + " is not a function");
+  if (opts.requireCompleteListing !== undefined && typeof opts.requireCompleteListing !== "boolean") issue("optionMalformed", "requireCompleteListing", "requireCompleteListing is not a boolean");
+  const memberPredicate = typeof opts.memberPredicate === "function" ? opts.memberPredicate : isStudentInClass;
+  const candidateClassIds = typeof opts.candidateClassIds === "function" ? opts.candidateClassIds : studentClassIds;
+  if (opts.requireCompleteListing === true && !(isPlainObject(scan) && scan.complete === true)) issue("scanMalformed", "complete", "the listing is not proven complete");
   // A scan that is not a list of users and a list of classes (a failed or truncated listing) is never read as an empty school.
   if (!isPlainObject(scan)) issue("scanMalformed", "", "the scan is not an object");
   else for (const field of ["users", "classes"]) if (!Array.isArray(scan[field])) issue("scanMalformed", field, field + " is not a list");
@@ -84,7 +101,9 @@ function computeMembershipTruth(scan, options = {}) {
     if (doc.role !== "student") continue;                       // only a student is a member of a class
     const candidates = candidateClassIds(doc);
     if (!Array.isArray(candidates)) { issue("nonCanonicalClassId", name, "the candidate classes are not a list"); continue; }
-    const memberOf = [...new Set(candidates.map(String))].filter(classId => memberPredicate(doc, classId));
+    // a candidate that is not a string (null, a number) is never coerced into a key such as "null" (H1-2 re-review rec 3)
+    if (candidates.some(c => typeof c !== "string")) { issue("nonCanonicalClassId", name, "a candidate class is not a string"); continue; }
+    const memberOf = [...new Set(candidates)].filter(classId => memberPredicate(doc, classId));
     if (!memberOf.length) continue;
     if (!(typeof userId === "string" && SAFE_ID.test(userId))) { issue("nonCanonicalUserId", name, "userId " + JSON.stringify(userId)); continue; }
     for (const classId of memberOf) {
@@ -162,8 +181,10 @@ function compareOne(indexName, truthMap, entries) {
       if (set.has(id)) { violation("duplicateId", key, name, "id " + JSON.stringify(id) + " appears more than once"); continue; }
       set.add(id);
     }
-    if (!untrusted.has(key)) usable.set(key, set);
+    usable.set(key, set);
   }
+  // The ONE place an untrusted key leaves the usable entries (a duplicated key's entries each pass their own checks above): an entry
+  // that cannot be trusted never satisfies its key and is never counted as an orphan.
   for (const key of untrusted) usable.delete(key);
 
   // A key of the index that is not a truth key but folds onto one (case, surrounding whitespace) is a near miss: the writer and the
@@ -226,10 +247,15 @@ function compareMembershipIndex(truth, candidate) {
   if (!isPlainObject(truth)) malformed.push({ kind: "scanMalformed", name: "", detail: "the truth is not an object" });
   else {
     for (const indexName of INDEX_NAMES) if (!(truth[indexName] instanceof Map)) malformed.push({ kind: "scanMalformed", name: indexName, detail: indexName + " is not a map" });
+    // a map whose values are not sets (a list, a string, an object) is never read: its sizes and members would mean nothing (rec 1)
+    for (const indexName of INDEX_NAMES) {
+      if (!(truth[indexName] instanceof Map)) continue;
+      for (const [key, value] of truth[indexName]) if (!(value instanceof Set)) malformed.push({ kind: "scanMalformed", name: indexName, detail: "the value of " + JSON.stringify(String(key)) + " is not a set" });
+    }
     if (!Array.isArray(truth.issues)) malformed.push({ kind: "scanMalformed", name: "issues", detail: "issues is not a list" });
   }
   for (const indexName of INDEX_NAMES) {
-    const truthMap = isPlainObject(truth) && truth[indexName] instanceof Map ? truth[indexName] : new Map();
+    const truthMap = isPlainObject(truth) && truth[indexName] instanceof Map && [...truth[indexName].values()].every(v => v instanceof Set) ? truth[indexName] : new Map();
     indexes[indexName] = compareOne(indexName, truthMap, isPlainObject(candidate) ? candidate[indexName] : undefined);
   }
   const truthIssues = [...malformed, ...(isPlainObject(truth) && Array.isArray(truth.issues) ? truth.issues : [])]
