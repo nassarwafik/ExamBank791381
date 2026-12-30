@@ -343,7 +343,7 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       expect(/الإجابة المعتمدة/.test(served), m.id).toBe(false);
     }
     notes = (check.match(/ملاحظة للمعلم: /g) ?? []).length;
-    expect(notes).toBe(25);
+    expect(notes).toBe(26);
   });
   it("each teacher note joins the answer it is about (review RF5 — a note on the last blank, about the first, gave the first away)", () => {
     const check = JSON.parse(readFileSync(root(`api/src/data/learning-check/${CID}.json`), "utf8")) as { pages: Record<string, { activities: Record<string, { feedback?: { explanation?: string } }> }> };
@@ -352,7 +352,7 @@ describe("791381b — BGB3: «جرّب في المختبر»", () => {
       "m01-l02-p04-b01", "m02-l03-p08-b04", "m02-l03-p11-b04", "m03-l02-p18-b03", "m03-l03-p11-b07", "m03-l03-p11-b11", "m03-l03-p13-b03",
       "m04-l02-p05-b02", "m04-l03-p07-b03", "m04-l03-p07-b04", "m04-l03-p08-b05", "m04-l04-p01-b05", "m04-l04-p02-b01", "m05-l03-p08-b01",
       "m05-l04-p03-b06", "m05-l04-p03-b07", "m05-l04-p04-b12", "m05-l04-p07-b01", "m06-l03-p11-b04", "m06-l03-p16-b01", "m07-l03-p01-b04",
-      "m07-l03-p16-b01", "m08-l02-p07-b03", "m08-l04-p03-b04", "m09-l03-p01-b02",
+      "m07-l03-p16-b01", "m08-l02-p07-b03", "m08-l03-p01-b04", "m08-l04-p03-b04", "m09-l03-p01-b02",
     ]);
   });
   it("the block ids stay where they were: a dropped note keeps its number, so no recorded answer moves (review RF5)", async () => {

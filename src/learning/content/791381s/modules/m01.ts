@@ -160,14 +160,15 @@ const m01: ContentModule = {
               title: "استكشف أنواع الشبكات حسب الحجم", description: "اختر نوع الشبكة لترى كيف يكبر الحجم والمسافة.",
               source: src(5),
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "PAN · شبكة شخصية: أمتار قليلة، مثل هاتف + سماعة بلوتوث. LAN · شبكة محلية: بيت أو مدرسة، مثل غرفة الحاسوب. WAN · شبكة واسعة: بين مدن أو دول، وأكبر مثال الإنترنت." },
+              fallback: { text: "PAN · شبكة شخصية: أمتار قليلة، مثل هاتف + سماعة بلوتوث. LAN · شبكة محلية: بيت أو مدرسة، مثل غرفة الحاسوب. MAN · شبكة المدينة: مدينة واحدة. WAN · شبكة واسعة: بين مدن أو دول، وأكبر مثال الإنترنت." },
               config: {
                 scopes: [
                   { id: "pan", name: "PAN", title: "شبكة شخصية", distance: "أمتار قليلة", example: "أجهزة قريبة جدًا. مثال: هاتف + سماعة بلوتوث." },
                   { id: "lan", name: "LAN", title: "شبكة محلية", distance: "بيت أو مدرسة", example: "داخل بيت أو مدرسة أو بناية. مثال: غرفة الحاسوب." },
+                  { id: "man", name: "MAN", title: "شبكة المدينة", distance: "مدينة واحدة", example: "داخل مدينة. مثال: شبكة تربط مدارس المدينة." },
                   { id: "wan", name: "WAN", title: "شبكة واسعة", distance: "بين مدن أو دول", example: "بين مدن أو دول. أكبر مثال: الإنترنت." },
                 ],
-                note: "الفرق بين الأنواع هو الحجم والمسافة: PAN الأصغر ثم LAN ثم WAN الأكبر (العالم كله).",
+                note: "الفرق بين الأنواع هو الحجم والمسافة: PAN الأصغر ثم LAN ثم MAN ثم WAN الأكبر (العالم كله).",
               },
             },
             {
@@ -390,6 +391,13 @@ const m01: ContentModule = {
               },
             },
             { id: "m01-l02-p01-lib-t01", type: "library-training", origin: "teacher-enrichment", trainingId: "T01", label: "تدريب 1", requiredModuleId: "791381s-m01" },
+            {
+              id: "m01-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l01-p01" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l08-p01" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p01" },
+              ],
+            },
           ],
         },
       ],

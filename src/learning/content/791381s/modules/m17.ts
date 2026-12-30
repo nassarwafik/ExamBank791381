@@ -56,6 +56,9 @@ const m17: ContentModule = {
               spans: [{ text: "الـ Tag = علامة داخل الحزمة تخبر السويتش: هذه الحزمة تابعة لـ VLAN رقم كذا.", style: "strong" }],
             },
             {
+              id: "m17-l01-p01-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "بشكل أدق: السويتش يضيف الـ Tag إلى الإطار (Frame) في الطبقة 2، وليس إلى Packet. اسم المعيار 802.1Q، ويُكتب في الأوامر " }, { text: "dot1q", style: "code" }, { text: "." }],
+            },
+            {
               id: "m17-l01-p01-intro", type: "text", origin: "book",
               spans: [{ text: "في كابل Trunk تمرّ رسائل من عدة VLAN معًا. حتى لا تختلط، نلصق على كل رسالة «ملصقًا» عليه رقم VLAN — مثل ملصق اسم الصف على دفتر الطالب." }],
             },
@@ -149,6 +152,9 @@ const m17: ContentModule = {
               spans: [{ text: "نكتب الأوامر نفسها على السويتش الثاني.", style: "strong" }, { text: " رقم الـ Native VLAN يجب أن يكون واحدًا في الطرفين، وإلا تظهر الرسالة " }, { text: "Native VLAN mismatch", style: "code" }, { text: "." }],
             },
             {
+              id: "m17-l01-p03-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "قبل هذه الأوامر ننشئ الشبكة على كل سويتش: " }, { text: "vlan 99", style: "code" }, { text: " ثم " }, { text: "exit", style: "code" }, { text: ". تغيير رقم الـ Native لا ينشئ الـ VLAN وحده." }],
+            },
+            {
               id: "m17-l01-p03-steps", type: "list", origin: "book", variant: "ordered",
               items: [
                 { id: "m17-l01-p03-s1", text: [{ text: "نختار المنفذ الذي يربط بين السويتشات (F0/24)." }] },
@@ -219,6 +225,9 @@ const m17: ContentModule = {
             {
               id: "m17-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "هذا الأمر " }, { text: "يستبدل القائمة كلها", style: "strong" }, { text: ". لإضافة VLAN 30 دون حذف 10 و20 نكتب: " }, { text: "switchport trunk allowed vlan add 30", style: "code" }, { text: ". وللفحص: " }, { text: "show interfaces trunk", style: "code" }, { text: "." }],
+            },
+            {
+              id: "m17-l01-p04-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "إذا كانت الـ Native هي 99 وأردنا أن تمرّ بيانات VLAN 99 أيضًا، نضيفها إلى القائمة: " }, { text: "switchport trunk allowed vlan 10,20,99", style: "code" }, { text: ". بدونها تمرّ 10 و 20 بشكل طبيعي، ولا تمرّ بيانات 99." }],
             },
             {
               id: "m17-l01-p04-benefit", type: "callout", origin: "book", kind: "summary", title: "الفائدة",
@@ -425,6 +434,15 @@ const m17: ContentModule = {
                 },
                 solution: [{"type":"switch.command","deviceId":"sw1","command":"enable"},{"type":"switch.command","deviceId":"sw1","command":"configure terminal"},{"type":"switch.command","deviceId":"sw1","command":"interface f0/24"},{"type":"switch.command","deviceId":"sw1","command":"switchport mode trunk"},{"type":"switch.command","deviceId":"sw1","command":"switchport trunk native vlan 99"},{"type":"switch.command","deviceId":"sw1","command":"switchport trunk allowed vlan 10,20"},{"type":"switch.command","deviceId":"sw1","command":"end"},{"type":"switch.command","deviceId":"sw2","command":"enable"},{"type":"switch.command","deviceId":"sw2","command":"configure terminal"},{"type":"switch.command","deviceId":"sw2","command":"interface f0/24"},{"type":"switch.command","deviceId":"sw2","command":"switchport mode trunk"},{"type":"switch.command","deviceId":"sw2","command":"switchport trunk native vlan 99"},{"type":"switch.command","deviceId":"sw2","command":"switchport trunk allowed vlan 10,20"},{"type":"switch.command","deviceId":"sw2","command":"end"}],
               },
+            },
+            {
+              id: "m17-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l04-p03" },
+                { id: "i2", text: [{ text: "الأوامر الجاهزة" }], pageId: "791381s-m40-l03-p02" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l01-p03" },
+                { id: "i4", text: [{ text: "مختبر: ابنِ الشبكة بنفسك" }], pageId: "791381s-m37-l01-p02" },
+                { id: "i5", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p03" },
+              ],
             },
           ],
         },

@@ -1,7 +1,7 @@
 // BNET5 — «تدريب حسب النمط»: three questions of the book's own on the pattern of the exam question that `from` names; index.mjs says what each field is.
 import { STEM, TABLE, MC, TF, INPUT, BANK, DROPDOWNS } from "../../../dsl.mjs";
 export default [
-  { from: "بجروت صيف 2021 — موعد العاجزين، السؤال 5 د", title: "أيّ شبكة لأيّ مسافة", level: 1,
+  { from: "بجروت صيف 2021 — موعد العاجزين، السؤال 5 د", near: true, title: "أيّ شبكة لأيّ مسافة", level: 1,
     blocks: [
       BANK("أكمل الفقرة من المخزن: اضغط فراغًا، ثم الكلمة التي تلائمه.",
         "حواسيب في مبنى واحد، تملكه المؤسّسة نفسها، تكوّن شبكة من نوع [[LAN]]. شبكة تربط فروعًا في مدن أو دول بعيدة هي شبكة من نوع [[WAN]]. "

@@ -301,6 +301,13 @@ const m06: ContentModule = {
               },
             },
             { id: "m06-l02-p01-lib-t07", type: "library-training", origin: "teacher-enrichment", trainingId: "T07", label: "تدريب 7", requiredModuleId: "791381s-m06" },
+            {
+              id: "m06-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l02-p02" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l08-p01" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p01" },
+              ],
+            },
           ],
         },
       ],

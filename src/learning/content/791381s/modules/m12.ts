@@ -180,6 +180,9 @@ const m12: ContentModule = {
               spans: [{ text: "يعمل STP " }, { text: "بين السويتشات فقط", style: "strong" }, { text: ": يُبقي طريقًا واحدًا فعّالًا ويوقف الطرق الزائدة حتى لا تحدث حلقة. وإذا انقطع الطريق يشغّل الاحتياطي. أما اختيار الطريق بين الشبكات فهو عمل الراوتر." }],
             },
             {
+              id: "m12-l01-p03-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "السويتشات تختار سويتشًا رئيسيًا اسمه Root Bridge. الفائز هو صاحب أصغر أولوية، وإذا تساوت الأولويات فصاحب أصغر عنوان MAC. الباقي في الوحدة 34." }],
+            },
+            {
               id: "m12-l01-p03-drawing", type: "diagram", origin: "book",
               src: "/learning-assets/791381s/7db59e6d3cc13c7d.png",
               alt: "مثلث من ثلاثة سويتشات: SW1 في الأعلى متصل بـ SW2 و SW3، والرابط بين SW2 و SW3 خط متقطّع عليه علامة ⊗ مع عبارة «رابط معطّل مؤقتًا ← لا حلقة».",
@@ -360,7 +363,7 @@ const m12: ContentModule = {
                 segments: ["STP يمنع حدوث ", { blank: "b1" }, " في الشبكة: يختار ", { blank: "b2" }, " طريق لنقل البيانات، ويعطّل الروابط الزائدة ", { blank: "b3" }, "، ويحافظ على ", { blank: "b4" }, " الشبكة."],
                 bank: ["الحلقات", "أفضل", "نهائيًا", "مؤقتًا", "استقرار", "التصادم"],
                 answers: { b1: "الحلقات", b2: "أفضل", b3: "مؤقتًا", b4: "استقرار" },
-                feedback: { explanation: "STP يمنع حدوث الحلقات (Loops) في الشبكة: يختار أفضل طريق لنقل البيانات، يعطّل الروابط الزائدة مؤقتًا، ويحافظ على استقرار الشبكة." },
+                feedback: { explanation: "STP يمنع حدوث الحلقات (Loops) في الشبكة: يختار أفضل طريق لنقل البيانات، يعطّل الروابط الزائدة مؤقتًا، ويحافظ على استقرار الشبكة. «أفضل طريق» هنا بين السويتشات فقط. الطريق بين الشبكات يختاره الراوتر." },
               },
             },
             {
@@ -409,6 +412,13 @@ const m12: ContentModule = {
               question: { kind: "trueFalse", prompt: "اختبار موقع على Localhost يحتاج اتصالًا بالإنترنت.", answer: false, feedback: { explanation: "Localhost يُستخدم لاختبار المواقع والبرامج محليًا، ولا يحتاج اتصالًا بالإنترنت." } },
             },
             { id: "m12-l02-p01-lib-t13", type: "library-training", origin: "teacher-enrichment", trainingId: "T13", label: "تدريب 13", requiredModuleId: "791381s-m12" },
+            {
+              id: "m12-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l03-p04" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l01-p01" },
+                { id: "i3", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p02" },
+              ],
+            },
           ],
         },
       ],

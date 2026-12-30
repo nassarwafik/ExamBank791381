@@ -1512,6 +1512,7 @@ const manifest: LearningCourseManifest = {
             { id: "791381s-m40-l03-p02", title: "الـ Trunk", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 54, pdfPageEnd: 55, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m40-l03-p03", title: "بروتوكول VTP", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 51, pdfPageEnd: 53, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m40-l03-p04", title: "الراوتر بين شبكات VLAN: Router on a Stick", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 56, pdfPageEnd: 58, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l03-p05", title: "عنوان الإدارة للسويتش (SVI)", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 48, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
         {
@@ -1532,6 +1533,7 @@ const manifest: LearningCourseManifest = {
             { id: "791381s-m40-l05-p02", title: "بروتوكول OSPF", order: 2, source: { kind: "book", sourceId: "791381s", pdfPageStart: 85, pdfPageEnd: 86, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m40-l05-p03", title: "بروتوكول EIGRP", order: 3, source: { kind: "book", sourceId: "791381s", pdfPageStart: 88, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
             { id: "791381s-m40-l05-p04", title: "قوائم التحكم ACL", order: 4, source: { kind: "book", sourceId: "791381s", pdfPageStart: 91, pdfPageEnd: 92, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
+            { id: "791381s-m40-l05-p05", title: "واجهة Serial وعناوين IPv6", order: 5, source: { kind: "book", sourceId: "791381s", pdfPageStart: 63, sourceNote: "مادة مراجعة مضافة عن موضوع هذه الصفحات من الأوراق (ليست صفحة من الأوراق المطبوعة)." } },
           ],
         },
         {

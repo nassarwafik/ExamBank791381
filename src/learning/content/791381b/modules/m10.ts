@@ -393,12 +393,12 @@ const m10: ContentModule = {
                   "text": "سؤال واحد عن وظيفة كل جهاز يفصل بين الإمكانيات."
                 },
                 "lesson": {
-                  "text": "كتاب 791381: «أجهزة الشبكة»، في وحدة «الملخّص الشامل»"
+                  "text": "كتاب 791381: «البوابة الافتراضية Default Gateway»، في وحدة «Class و Subnet و CIDR»"
                 },
                 "path": [
                   {
                     "label": "افهم الفكرة",
-                    "text": "كتاب 791381: «أجهزة الشبكة»، في وحدة «الملخّص الشامل»"
+                    "text": "كتاب 791381: «البوابة الافتراضية Default Gateway»، في وحدة «Class و Subnet و CIDR»"
                   },
                   {
                     "label": "التفاصيل أو مثال",
@@ -454,7 +454,7 @@ const m10: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l04-p01",
+              "reviewPageId": "791381b-m12-l25-p01",
               "reviewAfter": true
             }
           ]
@@ -672,12 +672,12 @@ const m10: ContentModule = {
                   "text": "المقارنة بحدود المجال أدقّ من التذكّر حسب الشكل."
                 },
                 "lesson": {
-                  "text": "كتاب 791381: «مبنى عنوان IPv4»، في وحدة «عناوين IP»"
+                  "text": "كتاب 791381: «مجالات العناوين الخاصة»، في وحدة «عناوين IP»"
                 },
                 "path": [
                   {
                     "label": "افهم الفكرة",
-                    "text": "كتاب 791381: «مبنى عنوان IPv4»، في وحدة «عناوين IP»"
+                    "text": "كتاب 791381: «مجالات العناوين الخاصة»، في وحدة «عناوين IP»"
                   },
                   {
                     "label": "التفاصيل أو مثال",
@@ -754,7 +754,7 @@ const m10: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l12-p01",
+              "reviewPageId": "791381b-m12-l12-p02",
               "reviewAfter": true
             }
           ]
@@ -1209,12 +1209,12 @@ const m10: ContentModule = {
                   "text": "من يعرف كيف يأخذ الحاسوب عنوانه يستطيع أن يفسّر كل عنوان يراه."
                 },
                 "lesson": {
-                  "text": "كتاب 791381: «مبنى عنوان IPv4»، في وحدة «عناوين IP»"
+                  "text": "كتاب 791381: «APIPA»، في وحدة «المجالات والمفاهيم»"
                 },
                 "path": [
                   {
                     "label": "افهم الفكرة",
-                    "text": "كتاب 791381: «مبنى عنوان IPv4»، في وحدة «عناوين IP»"
+                    "text": "كتاب 791381: «APIPA»، في وحدة «المجالات والمفاهيم»"
                   },
                   {
                     "label": "التفاصيل أو مثال",
@@ -1266,7 +1266,7 @@ const m10: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l12-p01",
+              "reviewPageId": "791381b-m12-l12-p03",
               "reviewAfter": true
             }
           ]
@@ -1932,12 +1932,12 @@ const m10: ContentModule = {
                   "text": "الأوزان هنا 16 و1، تمامًا كما أنّ الأوزان في العدد العشري 10 و1."
                 },
                 "lesson": {
-                  "text": "كتاب 791381: «تحويل من الثنائي للعشري»، في وحدة «الأعداد والموازين»"
+                  "text": "كتاب 791381: «النظام السادس عشري (Hex)»، في وحدة «الأعداد والموازين»"
                 },
                 "path": [
                   {
                     "label": "افهم الفكرة",
-                    "text": "كتاب 791381: «تحويل من الثنائي للعشري»، في وحدة «الأعداد والموازين»"
+                    "text": "كتاب 791381: «النظام السادس عشري (Hex)»، في وحدة «الأعداد والموازين»"
                   },
                   {
                     "label": "التفاصيل أو مثال",
@@ -1971,7 +1971,7 @@ const m10: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l11-p01",
+              "reviewPageId": "791381b-m12-l11-p02",
               "reviewAfter": true
             }
           ]
@@ -2059,12 +2059,12 @@ const m10: ContentModule = {
                   "text": "كتابة العنوان بالبتّات تُظهر شكله، والشكل يساعد على المقارنة."
                 },
                 "lesson": {
-                  "text": "كتاب 791381: «عنوان MAC Address»، في وحدة «الكوابل وعنوان MAC»"
+                  "text": "كتاب 791381: «Unicast / Multicast / Broadcast»، في وحدة «أنواع الرسائل»"
                 },
                 "path": [
                   {
                     "label": "افهم الفكرة",
-                    "text": "كتاب 791381: «عنوان MAC Address»، في وحدة «الكوابل وعنوان MAC»"
+                    "text": "كتاب 791381: «Unicast / Multicast / Broadcast»، في وحدة «أنواع الرسائل»"
                   },
                   {
                     "label": "التفاصيل أو مثال",
@@ -2120,7 +2120,7 @@ const m10: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l05-p01",
+              "reviewPageId": "791381b-m12-l04-p03",
               "reviewAfter": true
             }
           ]
@@ -2471,7 +2471,7 @@ const m10: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l09-p01",
+              "reviewPageId": "791381b-m12-l09-p02",
               "reviewAfter": true
             }
           ]
@@ -2602,7 +2602,7 @@ const m10: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l13-p01",
+              "reviewPageId": "791381b-m12-l13-p02",
               "reviewAfter": true
             }
           ]
@@ -2751,7 +2751,7 @@ const m10: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l18-p01",
+              "reviewPageId": "791381b-m12-l18-p03",
               "reviewAfter": true
             }
           ]
@@ -2940,7 +2940,7 @@ const m10: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l20-p01",
+              "reviewPageId": "791381b-m12-l20-p02",
               "reviewAfter": true
             }
           ]
@@ -2993,8 +2993,8 @@ const m10: ContentModule = {
               "id": "m10-l03-p02-d01",
               "type": "visual",
               "visualId": "791381b/m10/vlan-access-trunk",
-              "alt": "حاسوب موصول بالمنفذ ⁦f0/5⁩ للمفتاح Switch-1، وهو في VLAN 30. المنفذ ⁦g0/1⁩ للمفتاح Switch-1 موصول بالمفتاح Switch-2 برابط Trunk يحمل كل الـ VLANs.",
-              "caption": "الشبكة في السؤال: المنفذ ⁦f0/5⁩ لحاسوب في VLAN 30، والمنفذ ⁦g0/1⁩ رابط Trunk نحو المفتاح الآخر.",
+              "alt": "حاسوب موصول بالمنفذ ⁦f0/5⁩ للمفتاح Switch-1، وهو في VLAN 30. المنفذ ⁦g0/1⁩ للمفتاح Switch-1 موصول بالمفتاح Switch-2 بكابل واحد يحمل كل الـ VLANs.",
+              "caption": "الشبكة في السؤال: المنفذ ⁦f0/5⁩ لحاسوب في VLAN 30، والمنفذ ⁦g0/1⁩ نحو المفتاح الآخر يحمل كل الـ VLANs.",
               "origin": "teacher-enrichment"
             },
             {
@@ -3700,7 +3700,7 @@ const m10: ContentModule = {
                   "s2"
                 ],
                 "feedback": {
-                  "explanation": "الفكرة: كل أمر ينقلنا إلى الوضع التالي، ولا يمكن أن نقفز فوق وضع. ننظر إلى بداية السطر (prompt) لنعرف أين نحن.\n1. ⁦enable⁩: من ⁦Router>⁩ إلى الوضع المميّز ⁦Router#⁩.\n2. ⁦configure terminal⁩: إلى وضع التعريف العامّ ⁦Router(config)#⁩.\n3. ⁦interface gig0/1⁩: إلى وضع المنفذ ⁦Router(config-if)#⁩.\n4. ⁦ip address 192.168.8.254 255.255.255.0⁩: العنوان والقناع (⁦/24⁩ = 255.255.255.0). هذا الأمر يخصّ المنفذ، فيُكتب في وضعه فقط.\nالمنفذ في الراوتر مطفأ في البداية، فيلزم أيضًا ⁦no shutdown⁩ لتشغيله.\n\nخطأ شائع: محاولة كتابة ⁦ip address⁩ قبل اختيار المنفذ. الراوتر لا يعرف عندها لأيّ منفذ العنوان.\n\nكيف تتحقّق؟ اكتب ⁦no shutdown⁩ ثم ⁦show ip interface brief⁩: يجب أن ترى ⁦Gig0/1⁩ والعنوان 192.168.8.254 والحالة up."
+                  "explanation": "الفكرة: كل أمر ينقلنا إلى الوضع التالي، ولا يمكن أن نقفز فوق وضع. ننظر إلى بداية السطر (prompt) لنعرف أين نحن.\n1. ⁦enable⁩: من ⁦Router>⁩ إلى الوضع المميّز ⁦Router#⁩.\n2. ⁦configure terminal⁩: إلى وضع التعريف العامّ ⁦Router(config)#⁩.\n3. ⁦interface gig0/1⁩: إلى وضع المنفذ ⁦Router(config-if)#⁩.\n4. ⁦ip address 192.168.8.254 255.255.255.0⁩: العنوان والقناع (⁦/24⁩ = 255.255.255.0). هذا الأمر يخصّ المنفذ، فيُكتب في وضعه فقط.\nالمنفذ في الراوتر مطفأ في البداية، فيلزم أيضًا ⁦no shutdown⁩ لتشغيله.\n\nخطأ شائع: محاولة كتابة ⁦ip address⁩ قبل اختيار المنفذ. الراوتر لا يعرف عندها لأيّ منفذ العنوان.\n\nكيف تتحقّق؟ اكتب ⁦no shutdown⁩، ثم ⁦end⁩ لكي ترجع إلى ⁦Router#⁩، ثم ⁦show ip interface brief⁩: يجب أن ترى ⁦Gig0/1⁩ والعنوان 192.168.8.254 والحالة up."
                 }
               },
               "origin": "teacher-enrichment",
@@ -4095,7 +4095,7 @@ const m10: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l18-p01",
+              "reviewPageId": "791381b-m12-l18-p02",
               "reviewAfter": true
             }
           ]
@@ -4246,7 +4246,7 @@ const m10: ContentModule = {
                 "prompt": "ب. حاسوبان في VLANين مختلفين على المفتاح نفسه يتواصلان بدون راوتر.",
                 "answer": false,
                 "feedback": {
-                  "explanation": "كل VLAN شبكة منطقيّة منفصلة: المفتاح لا يمرّر الإطارات بين VLANين.\nيلزم راوتر (أو مفتاح من الطبقة 3) يوجّه بينهما.\n\nخطأ شائع: الظنّ أنّ مفتاحًا واحدًا يعني شبكة واحدة.\n\nكيف تتحقّق؟ في التمرين تحت السؤال 21 ضع حاسوبين في VLANين مختلفين، وجرّب ⁦ping⁩ بينهما."
+                  "explanation": "الجواب: غير صحيح. القول الصحيح: حاسوبان في VLANين مختلفين يحتاجان إلى راوتر لكي يتواصلا.\nكل VLAN شبكة منطقيّة منفصلة: المفتاح لا يمرّر الإطارات بين VLANين.\nيلزم راوتر (أو مفتاح من الطبقة 3) يوجّه بينهما.\n\nخطأ شائع: الظنّ أنّ مفتاحًا واحدًا يعني شبكة واحدة.\n\nكيف تتحقّق؟ في التمرين تحت السؤال 21 ضع حاسوبين في VLANين مختلفين، وجرّب ⁦ping⁩ بينهما."
                 }
               },
               "origin": "teacher-enrichment"
@@ -4260,11 +4260,11 @@ const m10: ContentModule = {
                 "prompt": "ج. كل VLAN هي مجال بثّ (Broadcast Domain) منفصل.",
                 "answer": true,
                 "feedback": {
-                  "explanation": "بثّ يُرسَل في VLAN 10 يصل إلى أجهزة VLAN 10 فقط. لذلك تقلّل الـ VLANs حركة البثّ في الشبكة."
+                  "explanation": "الجواب: صحيح.\nبثّ يُرسَل في VLAN 10 يصل إلى أجهزة VLAN 10 فقط. لذلك تقلّل الـ VLANs حركة البثّ في الشبكة."
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l20-p01",
+              "reviewPageId": "791381b-m12-l21-p01",
               "reviewAfter": true
             }
           ]
@@ -4413,7 +4413,7 @@ const m10: ContentModule = {
                 }
               },
               "origin": "teacher-enrichment",
-              "reviewPageId": "791381b-m12-l05-p01",
+              "reviewPageId": "791381b-m12-l04-p02",
               "reviewAfter": true
             }
           ]
@@ -4566,7 +4566,7 @@ const m10: ContentModule = {
                   }
                 ],
                 "feedback": {
-                  "explanation": "كل VLAN شبكة منفصلة. المفتاح لا يمرّر إطارات من VLAN إلى أخرى، حتى لو كان الحاسوبان على المفتاح نفسه.\nللانتقال من شبكة إلى شبكة يلزم جهاز من الطبقة 3 يوجّه الرزم: راوتر (مثلًا Router-on-a-Stick)، أو مفتاح من الطبقة 3.\nالجواب: راوتر يوجّه الرزم بين الشبكتين (ب).\nالإمكانية أ خطأ: مكان المنفذ لا يهمّ، المهمّ في أيّ VLAN هو. الإمكانية ج خطأ: لكل جهاز عنوان MAC مختلف، ولا علاقة له بالـ VLAN. الإمكانية د خطأ: المفتاح يفصل بين الـ VLANs، ولا يوصل بينها.\nجرّب ذلك بنفسك في التمرين تحت هذا السؤال.\n\nخطأ شائع: اختيار «لا شيء» لأنّ الحاسوبين على المفتاح نفسه.\n\nكيف تتحقّق؟ بعد البناء اكتب ⁦ping⁩ من PC-A إلى PC-B: بلا توجيه بين الشبكتين لا يصل الردّ."
+                  "explanation": "كل VLAN شبكة منفصلة. المفتاح لا يمرّر إطارات من VLAN إلى أخرى، حتى لو كان الحاسوبان على المفتاح نفسه.\nللانتقال من شبكة إلى شبكة يلزم جهاز من الطبقة 3 يوجّه الرزم: راوتر (مثلًا Router-on-a-Stick)، أو مفتاح من الطبقة 3.\nالجواب: راوتر يوجّه الرزم بين الشبكتين (ب).\nالإمكانية أ خطأ: مكان المنفذ لا يهمّ، المهمّ في أيّ VLAN هو. الإمكانية ج خطأ: لكل جهاز عنوان MAC مختلف، ولا علاقة له بالـ VLAN. الإمكانية د خطأ: المفتاح يفصل بين الـ VLANs، ولا يوصل بينها.\nجرّب ذلك بنفسك في التمرين تحت هذا السؤال.\n\nخطأ شائع: اختيار «لا شيء» لأنّ الحاسوبين على المفتاح نفسه.\n\nكيف تتحقّق؟ بعد البناء في التمرين اكتب ⁦ping⁩ من PC1 (في VLAN 10) إلى PC3 (في VLAN 20): لا يصل الردّ، لأنّ كل واحد منهما في VLAN أخرى، والمفتاح يفصل بينهما."
                 }
               },
               "origin": "teacher-enrichment",

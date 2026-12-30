@@ -84,6 +84,9 @@ const m10: ContentModule = {
               id: "m10-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "العلامة — تعني: لا يستعمل TCP ولا UDP. و" }, { text: "SMTP يرسل البريد", style: "strong" }, { text: " من جهازك إلى الخادم أيضًا، وليس بين الخوادم فقط. والاستلام يكون بـ POP أو IMAP." }],
             },
+            {
+              id: "m10-l01-p01-clar4", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "كيف يعمل ARP؟", style: "strong" }, { text: " الجهاز يسأل الجميع برسالة بث: من عنده هذا العنوان IP؟ صاحب العنوان وحده يجيب، ويرسل عنوان MAC الخاص به." }],
+            },
             { id: "m10-l01-p01-rule-h", type: "heading", origin: "book", level: 4, text: "القاعدة" },
             {
               id: "m10-l01-p01-rule-1", type: "text", origin: "book",
@@ -137,6 +140,12 @@ const m10: ContentModule = {
               title: "مخطط: ثلاث خطوات لفتح google.com",
               alt: "ثلاث خطوات مرقّمة من اليمين: 1 DHCP يمنح الجهاز عنوان IP تلقائيًا، 2 DNS يحوّل google.com إلى عنوان IP، 3 HTTP يجلب صفحة الويب من الخادم، وعلامة تتقدّم من خطوة إلى التي بعدها.",
               caption: "DHCP يمنح الجهاز عنوانه، ثم DNS يجد عنوان الموقع، ثم HTTP يجلب الصفحة.",
+            },
+            {
+              id: "m10-l01-p01-clar3", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "يستعمل DNS بروتوكول UDP للسؤال العادي، و TCP عندما يكون الجواب كبيرًا. والموقع اليوم يُفتح عادة بـ HTTPS، وهو HTTP مع تشفير." }],
+            },
+            {
+              id: "m10-l01-p01-clar5", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "الفرق بين POP و IMAP:", style: "strong" }, { text: " POP ينزّل الرسائل إلى جهازك، وعادة يحذفها من الخادم. IMAP يُبقي الرسائل على الخادم، فتراها من كل أجهزتك." }],
             },
           ],
         },
@@ -225,7 +234,7 @@ const m10: ContentModule = {
                   { id: "icmp", text: "ICMP" },
                 ],
                 right: [
-                  { id: "r1", text: "إرسال البريد الإلكتروني بين الخوادم" },
+                  { id: "r1", text: "إرسال البريد الإلكتروني (من جهازك إلى الخادم، ومن خادم إلى خادم)" },
                   { id: "r2", text: "يربط عنوان IP بعنوان MAC داخل الشبكة" },
                   { id: "r3", text: "يحوّل اسم الموقع إلى عنوان IP" },
                   { id: "r4", text: "يوزّع عناوين IP على الأجهزة تلقائيًا" },
@@ -233,7 +242,7 @@ const m10: ContentModule = {
                   { id: "r6", text: "يحوّل عناوين الشبكة الداخلية إلى عنوان عام للإنترنت" },
                 ],
                 pairs: { dns: "r3", dhcp: "r4", arp: "r2", smtp: "r1", nat: "r6", icmp: "r5" },
-                feedback: { explanation: "من الجدول: DNS يحوّل اسم الموقع إلى عنوان IP؛ DHCP يوزّع عناوين IP تلقائيًا؛ ARP يربط IP بـ MAC داخل الشبكة؛ SMTP إرسال البريد بين الخوادم؛ NAT يحوّل العناوين الداخلية إلى عنوان عام؛ ICMP رسائل فحص وأخطاء (ping)." },
+                feedback: { explanation: "من الجدول: DNS يحوّل اسم الموقع إلى عنوان IP؛ DHCP يوزّع عناوين IP تلقائيًا؛ ARP يربط IP بـ MAC داخل الشبكة؛ SMTP إرسال البريد من جهازك إلى الخادم ومن خادم إلى خادم؛ NAT يحوّل العناوين الداخلية إلى عنوان عام؛ ICMP رسائل فحص وأخطاء (ping)." },
               },
             },
             {
@@ -281,6 +290,14 @@ const m10: ContentModule = {
             // Phase 8C-3 — an advanced exam item (private store api/src/data/learning-exam-items/791381s.json; the official grader judges it).
             { id: "m10-l02-p01-x-adv-protocols", type: "exam-item", origin: "teacher-enrichment", itemId: "m10-adv-protocols", label: "تدريب متقدّم: البروتوكولات وطريقة النقل" },
             { id: "m10-l02-p01-lib-t11", type: "library-training", origin: "teacher-enrichment", trainingId: "T11", label: "تدريب 11", requiredModuleId: "791381s-m10" },
+            {
+              id: "m10-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l03-p02" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l01-p02" },
+                { id: "i3", text: [{ text: "بطاقة أرقام المنافذ" }], pageId: "791381s-m39-l08-p02" },
+                { id: "i4", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p02" },
+              ],
+            },
           ],
         },
       ],
