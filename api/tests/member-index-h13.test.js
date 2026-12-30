@@ -662,7 +662,11 @@ describe("H1-3 E — the oracle's memo changes no answer (hotfix H1-3 test cost)
     expect(answers(on)).toEqual(answers(off));
     expect(answers(verify)).toEqual(answers(off));
     expect(on.checks.calls).toBe(off.summary.steps + 1);
+    // each reuse really happened: in "verify" mode each was checked against the computed answer; in the default mode the unchanged-store
+    // reuse (the counter AND every entry by identity, FU1) really answered without a scan
     for (const kind of ["unchangedStore", "sameTruth", "sameVerdict"]) expect({ kind, used: verify.checks[kind] > 0 }).toEqual({ kind, used: true });
+    expect(on.checks.unchangedStore).toBe(verify.checks.unchangedStore);
+    expect(on.checks.unchangedStore).toBeGreaterThan(0);
   });
 
   // Follow-up FU1 (independent review of the test-cost hotfix, F1): the H1-3 candidate loader parses an entry again when its stored

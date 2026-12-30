@@ -44,8 +44,8 @@ function conflict(statusCode, code) {
 
 // Hotfix H1-3 test cost — the store is a Map whose `version` grows on EVERY change (set, delete, clear), so a test can tell in O(1) that
 // nothing was stored since it last looked. It behaves exactly as a Map otherwise. An entry changed IN PLACE (`store.get(n).content = …`)
-// does not move the counter; the index-safety oracle (scenario-runner.js createChecker) therefore never answers from the counter alone
-// (follow-up FU1).
+// does not move the counter; the index-safety oracle (scenario-runner.js createChecker) therefore never answers from the counter alone:
+// it also checks every entry by identity (follow-up FU1).
 class VersionedStore extends Map {
   constructor() { super(); this.version = 0; }
   set(key, value) { this.version = (this.version || 0) + 1; return super.set(key, value); }

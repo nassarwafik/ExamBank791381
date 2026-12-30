@@ -14,6 +14,7 @@
 //      sites;
 //   6. (follow-up FU1) inside a MAINTAINED writer, its write calls of ANY kind, or its reference assignments outside a maintained call,
 //      are not exactly the pinned lists (a write whose name is a parameter, or a reference change added to a kept raw write).
+//      The H1-3 design record (§4) numbers the same rules 1-7 (it lists this file's rule 3 as two rules), so this rule 6 is its rule 7.
 // A new writer is classified HERE, deliberately; the guard is heuristic (it reads source text: a name that only arrives as a parameter
 // is not seen), so the behavioural tests of member-index-h13.test.js and member-index-handlers-h13.test.js are the proof, and this guard
 // is the tripwire for a new site.
@@ -41,6 +42,12 @@ const MAINTAINED = {
  * argument, so a write whose name arrives as a parameter is pinned too) and every line that sets a reference field outside a
  * memberIndex.<writer>(…) call, exactly (writer-census.js everyWrite). A new write call of any kind, a call moved out of a maintained call,
  * or a reference change added to an existing raw write's mutator changes a list and fails the guard until it is classified here.
+ *
+ * BEFORE PINNING A NEW OR CHANGED ENTRY, REVIEW IT (FU1 Review Fix 1): a new `[raw]` call must be read for every reference field it can
+ * set (a student's classId, sharedClasses, sharedHistory, transferHistory; a class's ownerId). A write that changes one belongs inside a
+ * memberIndex.<writer>(…) call, never in this list. Never paste the new list from the failure's diff without that review. This census is
+ * a tripwire beside the behavioural proof (member-index-h13.test.js, member-index-handlers-h13.test.js), not a proof: it reads text, so a
+ * name computed from pieces or a method reached by a computed name is not seen.
  */
 const PINNED_WRITES = {
   "functions/manage-students.js": {
@@ -259,7 +266,7 @@ describe("H1-3 — the writer inventory and its static guard", () => {
     expect(Object.keys(files).filter(f => f !== SELF && files[f].namesLocation && files[f].writes).length).toBe(Object.keys(MAINTAINED).length + Object.keys(RAW_SITES).length - Object.keys(RAW_SITES).filter(f => MAINTAINED[f]).length + Object.keys(OTHER_WRITES).length);
   });
 
-  it("6. inside each maintained writer, every write call and every reference assignment outside a maintained call is exactly the pinned list (FU1)", () => {
+  it("6. (the H1-3 record's rule 7) inside each maintained writer, every write call and every reference assignment outside a maintained call is exactly the pinned list (FU1)", () => {
     expect(Object.keys(PINNED_WRITES).sort()).toEqual(Object.keys(MAINTAINED).sort());
     const files = census(source);
     for (const file of Object.keys(PINNED_WRITES)) {

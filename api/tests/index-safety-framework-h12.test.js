@@ -759,7 +759,11 @@ describe("H1-2 D — the oracle's memo changes no answer (hotfix H1-3 test cost)
     expect(answers(on)).toEqual(answers(off));
     expect(answers(verify)).toEqual(answers(off));
     expect(on.checks.calls).toBe(off.summary.steps + 1);              // one check after every step, and the final one
+    // each reuse really happened: in "verify" mode each was checked against the computed answer; in the default mode the unchanged-store
+    // reuse (the counter AND every entry by identity, FU1) really answered without a scan
     for (const kind of ["unchangedStore", "sameTruth", "sameVerdict"]) expect({ kind, used: verify.checks[kind] > 0 }).toEqual({ kind, used: true });
+    expect(on.checks.unchangedStore).toBe(verify.checks.unchangedStore);
+    expect(on.checks.unchangedStore).toBeGreaterThan(0);
   });
 
   it("two scenarios run at the same time keep their gates apart (one shared operation context)", async () => {
