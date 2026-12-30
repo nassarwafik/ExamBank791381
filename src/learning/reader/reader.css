@@ -182,6 +182,8 @@
 .learning-reader-code-copy:hover{ background:var(--eb-code-hover); }
 .learning-reader-code-copy:focus-visible, .is-csharp .learning-reader-code:focus-visible{ outline:2px solid var(--eb-code-type); outline-offset:-2px; }
 @media (pointer: coarse){ .learning-reader-code-copy{ min-height:44px; min-width:44px; } }
+/* on a phone a long command of a revision page (791381s) wraps under itself instead of scrolling sideways */
+@media (max-width:600px){ .is-revision .is-enrichment.kind-code code.lang-cli{ white-space:pre-wrap; overflow-wrap:anywhere; } }
 .is-csharp .learning-reader-code{ display:flex; overflow-x:auto; padding-block:var(--eb-space-3); padding-inline:0; }
 .is-csharp .learning-reader-code code{ padding-block:0; padding-inline:var(--eb-space-3); }
 .learning-reader-code-gutter{ position:sticky; inset-inline-start:0; flex:none; padding-block:0; padding-inline:12px 10px; text-align:end; white-space:pre; user-select:none; color:var(--eb-code-gutter); background:var(--eb-code-bg); border-inline-end:1px solid var(--eb-code-line); font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size:var(--eb-read-fs-code); line-height:var(--eb-lh-body); }

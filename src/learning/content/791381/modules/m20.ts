@@ -225,7 +225,7 @@ const m20: ContentModule = {
               source: src(161),
               title: "مخطط: أنواع الشبكات اللاسلكية حسب المدى",
               alt: "مخطط يقارن أنواع الشبكات اللاسلكية بحسب المدى كما في جدول الكتاب: PAN و WPAN (قريبة جدًا)، WLAN (بيت أو مدرسة)، WWAN (4G / 5G).",
-              caption: "‏PAN و WPAN قريبة · WLAN محلية · WWAN واسعة — كلّها لاسلكية.",
+              caption: "‏PAN و WPAN قريبة جدًا، ثم WLAN محلية، ثم WWAN واسعة.",
             },
             {
               id: "m20-l01-p03-note", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح المعلّم",

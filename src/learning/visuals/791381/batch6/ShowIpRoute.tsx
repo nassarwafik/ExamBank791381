@@ -1,37 +1,42 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Cell, Frame, Wire, Start, Title, Txt } from "../../kit";
 
 /**
- * «show ip route» (Book 791381, PDF 222) — how to READ a routing-table line. The page's own sample line
- * `R 192.168.2.0/24 [120/1] via 192.168.1.1` is annotated field by field: the leading code (R = learned via RIP;
- * C = directly connected, O = OSPF, D = EIGRP), the bracket [Administrative Distance / Metric] = [120/1], and
- * `via 192.168.1.1` = the next-hop. Static diagram (no motion): the line with callouts, complete as a still frame.
- * Book scope: reading the fields of the book's sample output only — no new routes or commands.
+ * «show ip route» (Book 791381, PDF 222) — how to READ the page's own line `R 192.168.2.0/24 [120/1] via 192.168.1.1`, field by
+ * field: the code (source), the destination network, [AD/Metric], and the next hop. Then the four codes of the page and its two
+ * other lines. Static diagram; nothing beyond the book's sample output.
  */
-export default function ShowIpRoute({ ariaLabel, className }: LearningVisualProps) {
+const FIELDS = [
+  { id: "code", x: 8, w: 32, t: "R", a: "الرمز", b: "RIP" },
+  { id: "network", x: 44, w: 120, t: "192.168.2.0/24", a: "الشبكة الهدف", b: "" },
+  { id: "admetric", x: 168, w: 74, t: "[120/1]", a: "AD = 120", b: "Metric = 1" },
+  { id: "nexthop", x: 246, w: 126, t: "via 192.168.1.1", a: "القفزة التالية:", b: "الراوتر المجاور" },
+];
+const CODES: [string, string][] = [["C", "directly connected"], ["R", "RIP"], ["O", "OSPF"], ["D", "EIGRP"]];
+export default function ShowIpRoute(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 210"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="20" textAnchor="middle">‏قراءة سطر من جدول التوجيه</text>
-
-      {/* the sample line, split into labelled fields */}
-      <rect className="eb-visual-seg" x="16" y="40" width="348" height="34" rx="6" />
-      <text className="eb-visual-token" data-field="code" x="34" y="62" fontSize="13" fill="var(--eb-primary-strong)">R</text>
-      <text className="eb-visual-token" x="70" y="62" fontSize="12">192.168.2.0/24</text>
-      <text className="eb-visual-token" data-field="admetric" x="196" y="62" fontSize="12">[120/1]</text>
-      <text className="eb-visual-token" data-field="nexthop" x="250" y="62" fontSize="11">via 192.168.1.1</text>
-
-      {/* callouts */}
-      <text className="eb-visual-part-label" x="36" y="96" textAnchor="middle">الكود</text>
-      <text className="eb-visual-meta" x="36" y="110" textAnchor="middle">R = RIP</text>
-      <text className="eb-visual-part-label" x="212" y="96" textAnchor="middle">[AD / Metric]</text>
-      <text className="eb-visual-meta" x="212" y="110" textAnchor="middle">120 = المسافة الإدارية · 1 = Metric</text>
-      <text className="eb-visual-part-label" x="300" y="128" textAnchor="middle">via = القفزة التالية</text>
-
-      {/* the codes legend + a couple of sample lines */}
-      <text className="eb-visual-part-label" x="20" y="150">الرموز:</text>
-      <text className="eb-visual-meta" x="70" y="150">C = directly connected · O = OSPF · D = EIGRP · R = RIP</text>
-      <text className="eb-visual-token" x="20" y="172" fontSize="10">C 192.168.1.0/24 · O 10.0.0.0/24 [110/2]</text>
-      <text className="eb-visual-caption-svg" x="190" y="198" textAnchor="middle">‏الكود يدلّ على مصدر المسار، والقوسان [AD/Metric]، و via عنوان القفزة التالية</text>
-    </svg>
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 250">
+      <Title>‏قراءة سطر من جدول التوجيه</Title>
+      {FIELDS.map(f => (
+        <g key={f.id} data-field={f.id}>
+          <Cell c="node is-target" x={f.x} y={34} w={f.w} h={32} r={5} t="token" s={13}>{f.t}</Cell>
+          <Wire x1={f.x + f.w / 2} y1={66} x2={f.x + f.w / 2} y2={78} />
+          <Base x={f.x + f.w / 2} y={92} s={12.5}>{f.a}</Base>
+          <Base x={f.x + f.w / 2} y={109} s={12.5}>{f.b}</Base>
+        </g>
+      ))}
+      <Txt x={370} y={136} textAnchor="end">الرمز يدلّ على مصدر المسار:</Txt>
+      {CODES.map(([c, src], i) => {
+        const x = [8, 172, 232, 302][i], w = [160, 56, 66, 70][i];
+        return (
+          <g key={c}>
+            <Cell c="seg is-v6" x={x} y={146} w={w} h={26} r={5} s={12}>{c} = {src}</Cell>
+          </g>
+        );
+      })}
+      <Box c="node" x={8} y={184} w={364} h={56} r={6} />
+      <Start c="token" x={18} y={203} s={12.3}>C 192.168.1.0/24 is directly connected, G0/0</Start>
+      <Start c="token" x={18} y={223} s={12.3}>O 10.0.0.0/24 [110/2] via 192.168.1.1</Start>
+    </Frame>
   );
 }

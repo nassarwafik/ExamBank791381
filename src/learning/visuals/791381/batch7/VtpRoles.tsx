@@ -1,43 +1,36 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Frame, Wire, Mid, Tip, Txt } from "../../kit";
 
 /**
- * «ما هو VTP؟» (Book 791381, PDF 140) — VTP is a Cisco protocol to manage VLANs across several switches. This page
- * teaches the ROLES: one switch acts as the Server (defines and sends the VLAN updates), the rest are Clients (receive
- * them), and the updates travel over the Trunk links between the switches. Static diagram (no motion): the three roles
- * labelled around one topology — distinct from the m19 vtp-propagation animation (which shows the update travelling).
- * Book scope for PDF 140 ONLY: the Server / Client roles and the Trunk link — NOT the vtp mode / domain / password
- * commands (those arrive on PDF 142), and no Domain / Password fields.
+ * «ما هو VTP؟» (Book 791381, PDF 140) — the ROLES: one switch is the Server (defines the VLANs and sends the
+ * updates), the others are Clients (receive them), and the updates run over the Trunk links, from the Server down.
+ * Static. Scope of PDF 140 only: no vtp mode / domain / password commands (PDF 142); the travelling update itself is
+ * the m19 vtp-propagation drawing.
  */
-const CLIENTS = [{ x: 78 }, { x: 302 }];
-export default function VtpRoles({ ariaLabel, className }: LearningVisualProps) {
-  const SRV = { x: 190, y: 54 };
+const CLIENTS = [{ x: 80, from: 140, deg: 137 }, { x: 280, from: 220, deg: 43 }];
+export default function VtpRoles(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 210"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="20" textAnchor="middle">‏VTP = VLAN Trunking Protocol (من Cisco)</text>
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 204">
+      <Base c="token" x={180} y={16} s={13}>VTP = VLAN Trunking Protocol</Base>
+      <Base c="caption-svg" x={180} y={36}>‏بروتوكول من Cisco لإدارة VLAN على عدة سويتشات</Base>
 
-      {/* the Server switch — defines and controls the VLAN updates */}
       <g data-role="server">
-        <rect className="eb-visual-server" x={SRV.x - 60} y={SRV.y - 17} width="120" height="34" rx="7" />
-        <text className="eb-visual-node-label is-inverse" x={SRV.x} y={SRV.y} textAnchor="middle" dominantBaseline="central">Server</text>
-        <text className="eb-visual-meta" x={SRV.x} y={SRV.y + 30} textAnchor="middle">يعرّف VLAN ويرسل التحديثات</text>
+        <Box c="server" x={100} y={48} w={160} h={46} r={7} />
+        <Mid c="node-label is-inverse" x={180} y={63} s={14}>Server</Mid>
+        <Mid c="node-label is-inverse" x={180} y={82} s={12}>‏يعرّف VLAN ويرسل التحديثات</Mid>
       </g>
 
-      {/* trunk links to the clients */}
-      {CLIENTS.map((c, i) => (
-        <line key={i} className="eb-visual-link is-strong" x1={SRV.x} y1={SRV.y + 17} x2={c.x + 40} y2="140" />
-      ))}
-      <text className="eb-visual-zone-label" x="190" y="104" textAnchor="middle">Trunk</text>
-
-      {/* the Client switches — receive the updates */}
       {CLIENTS.map((c, i) => (
         <g key={i} data-role="client">
-          <rect className="eb-visual-switch-box" x={c.x} y="140" width="80" height="30" rx="6" />
-          <text className="eb-visual-node-label is-inverse" x={c.x + 40} y="155" textAnchor="middle" dominantBaseline="central">Client</text>
-          <text className="eb-visual-meta" x={c.x + 40} y="184" textAnchor="middle">يستقبل التحديثات</text>
+          <Wire x1={c.from} y1={94} x2={c.x + (i ? -6 : 6)} y2={144} />
+          <Tip x={c.x} y={150} deg={c.deg} />
+          <Txt c="token" x={i ? 270 : 90} y={120} textAnchor={i ? "start" : "end"}>Trunk</Txt>
+          <Box c="switch-box" x={c.x - 68} y={150} w={136} h={46} r={7} />
+          <Mid c="node-label is-inverse" x={c.x} y={165} s={14}>Client</Mid>
+          <Mid c="node-label is-inverse" x={c.x} y={184} s={12}>يستقبل التحديثات</Mid>
         </g>
       ))}
-      <text className="eb-visual-caption-svg" x="190" y="204" textAnchor="middle">‏Server يرسل التحديثات إلى Clients عبر وصلات Trunk — إدارة VLAN على عدة سويتشات</text>
-    </svg>
+      <Base c="caption-svg" x={180} y={132}>‏تحديثات VLAN</Base>
+    </Frame>
   );
 }

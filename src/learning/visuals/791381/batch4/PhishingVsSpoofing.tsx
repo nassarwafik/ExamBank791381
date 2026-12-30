@@ -1,36 +1,52 @@
+import type { ReactNode } from "react";
 import type { LearningVisualProps } from "../../types";
+import { Box, Cell, Frame, Group, Wire, Link, Mid, Msg, Stroke, Txt } from "../../kit";
 
 /**
  * «Phishing / Spoofing» (Book 791381, PDF 111) — book-level concepts only. Phishing: a fake-looking message or site
  * deceives the USER into acting. Spoofing: an address/identity is FORGED so it appears to come from a trusted party.
- * Two panels keep it conceptual — no real brands, no realistic malicious links, no credential-harvesting mechanics.
- * Motion: on the Phishing side a fake message reaches the user; on the Spoofing side a message arrives wearing a
- * forged "trusted" identity. Reduced motion ⇒ still packets.
+ * Two rows keep it conceptual — no real brands, no realistic malicious links, no credential-harvesting mechanics.
+ * Motion: in the Phishing row a fake message reaches the user; in the Spoofing row a message leaves a sender that wears a
+ * forged identity. Reduced motion ⇒ still packets.
  */
-export default function PhishingVsSpoofing({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
+const RED = { stroke: "var(--eb-danger)", strokeWidth: 2.5 };
+export default function PhishingVsSpoofing({ reducedMotion, ...svg }: LearningVisualProps) {
+  const row = (top: number, name: string, ar: string, to: string, from: ReactNode) => {
+    const y = top + 66;
+    return (
+      <g>
+        <Txt c="row-label" x={8} y={top + 18} textAnchor="start" s={17}>{name}</Txt>
+        <Txt c="caption-svg" x={372} y={top + 18} textAnchor="end" s={14}>{ar}</Txt>
+        <Link d={`M 132 ${y} H 270 m -10 -6 l 10 6 l -10 6`} />
+        {!reducedMotion ? <Group c="packet"><Msg /><animateMotion dur="2.8s" repeatCount="indefinite" path={`M 120 ${y} L 286 ${y}`} /></Group>
+          : <Box c="packet-static" x={190} y={y - 7} w={18} h={14} r={3} />}
+        {from}
+        <Cell c="node is-target" x={274} y={y - 28} w={98} h={56} s={16}>{to}</Cell>
+      </g>
+    );
+  };
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 190"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      {/* ── Phishing — fake message deceives the user ── */}
-      <text className="eb-visual-row-label" x="95" y="22" textAnchor="middle" direction="ltr">Phishing</text>
-      <g><rect className="eb-visual-node is-dim" x="18" y="52" width="60" height="40" rx="6" stroke="var(--eb-danger)" /><path className="eb-visual-link" d="M18 56 L48 78 L78 56" fill="none" /><text className="eb-visual-part-label" x="48" y="106" textAnchor="middle">رسالة مزيّفة</text></g>
-      <rect className="eb-visual-node is-target" x="122" y="54" width="52" height="36" rx="6" /><text className="eb-visual-node-label" x="148" y="72" textAnchor="middle" dominantBaseline="central">المستخدم</text>
-      <line className="eb-visual-link" x1="78" y1="72" x2="122" y2="72" />
-      {!reducedMotion ? <g data-phish="1" className="eb-visual-packet"><rect x="-5" y="-4" width="10" height="8" rx="2" /><animateMotion dur="1.8s" repeatCount="indefinite" path="M 78 72 L 122 72" /></g>
-        : <rect data-phish="1" className="eb-visual-packet-static" x="95" y="68" width="10" height="8" rx="2" />}
-      <text className="eb-visual-part-label" x="95" y="128" textAnchor="middle">تخدع المستخدم ليثق بها</text>
-
-      {/* ── Spoofing — forged trusted identity ── */}
-      <text className="eb-visual-row-label" x="285" y="22" textAnchor="middle" direction="ltr">Spoofing</text>
-      <rect className="eb-visual-node" x="204" y="54" width="52" height="36" rx="6" /><text className="eb-visual-node-label" x="230" y="72" textAnchor="middle" dominantBaseline="central">مصدر</text>
-      {/* forged identity badge over the sender */}
-      <g data-forged="1"><rect className="eb-visual-octet is-network" x="196" y="96" width="68" height="22" rx="5" /><text className="eb-visual-part-label" x="230" y="107" textAnchor="middle" dominantBaseline="central">هوية موثوقة (مزيّفة)</text></g>
-      <rect className="eb-visual-node is-target" x="322" y="54" width="52" height="36" rx="6" /><text className="eb-visual-node-label" x="348" y="72" textAnchor="middle" dominantBaseline="central">المستقبِل</text>
-      <line className="eb-visual-link" x1="256" y1="72" x2="322" y2="72" />
-      {!reducedMotion ? <g className="eb-visual-packet"><rect x="-6" y="-5" width="12" height="10" rx="2" /><animateMotion dur="1.8s" repeatCount="indefinite" path="M 256 72 L 322 72" /></g>
-        : <rect className="eb-visual-packet-static" x="283" y="67" width="12" height="10" rx="2" />}
-      <text className="eb-visual-part-label" x="285" y="140" textAnchor="middle">تزييف الهوية لتبدو من جهة موثوقة</text>
-      <text className="eb-visual-caption-svg" x="190" y="182" textAnchor="middle">Phishing يخدع المستخدم · Spoofing يزيّف هوية المصدر</text>
-    </svg>
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 216">
+      {/* ── Phishing — a fake message (an envelope) deceives the user ── */}
+      {row(0, "Phishing", "تخدع المستخدم ليثق بها", "المستخدم", (
+        <g data-phish="1">
+          <Box c="node" x={8} y={38} w={124} h={56} style={RED} />
+          <Stroke c="link" d="M 12 42 L 70 62 L 128 42" style={{ stroke: "var(--eb-danger)" }} />
+          <Mid x={70} y={80} s={15}>رسالة مزيّفة</Mid>
+        </g>
+      ))}
+      <Wire c="divider" x1={4} y1={106} x2={376} y2={106} />
+      {/* ── Spoofing — the sender wears a forged identity ── */}
+      {row(112, "Spoofing", "تزييف الهوية لتبدو من جهة موثوقة", "المستقبِل", (
+        <g>
+          <Box c="node" x={8} y={150} w={124} h={56} />
+          <Mid x={70} y={163} s={15}>المرسِل</Mid>
+          <g data-forged="1">
+            <Box c="node" x={14} y={176} w={112} h={25} r={5} strokeDasharray="5 3" style={RED} />
+            <Mid x={70} y={188.5} s={14} f="danger-tx">هوية مزيّفة</Mid>
+          </g>
+        </g>
+      ))}
+    </Frame>
   );
 }

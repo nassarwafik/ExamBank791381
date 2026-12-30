@@ -1,60 +1,49 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, Cell, End, Frame, Wire, Mid, Start } from "../../kit";
 
 /**
- * «Router on a Stick — VLAN 10 / 20» (Book 791381, PDF 154) — a NETWORK TOPOLOGY view of THIS page's exact config:
- * the Router connects to the Switch through the one physical interface g0/0 as a single TRUNK; g0/0 is split into
- * sub-interfaces — g0/0.10 is fully mapped to VLAN 10 (encapsulation dot1Q 10, gateway 192.168.10.254) and g0/0.20 is
- * only OPENED for VLAN 20 (the page ends before its dot1Q/IP are given) — and the Switch fans the two VLANs out to
- * their device groups. Static diagram (no motion). SPLIT from PDF 155 (VLAN 30/40): this component never shows
- * g0/0.30/.40, dot1Q 30/40, VLAN 30/40 or the 192.168.20/30/40 addresses.
+ * «Router on a Stick — VLAN 10 / 20» (Book 791381, PDF 154) — THIS page's config as a topology: the router's one
+ * physical port g0/0 is split into g0/0.10 (complete: encapsulation dot1Q 10, gateway 192.168.10.254) and g0/0.20
+ * (only OPENED — the page ends there, so its frame is dashed); one Trunk cable carries both VLANs to the switch,
+ * which serves the two groups. Static. Never shows the values of PDF 155 (VLAN 30 / 40) nor a dot1Q or an address for
+ * VLAN 20.
  */
-export default function SubinterfacesVlan1020({ ariaLabel, className }: LearningVisualProps) {
+const sub = (x: number, name: string, lines: string[], ip?: string) => (
+  <g data-subif={name}>
+    <Box c={"seg " + (x < 100 ? "is-v4" : "is-v6")} x={x} y={34} w={162} h={80} r={7} strokeDasharray={ip ? undefined : "5 4"} />
+    <Mid c="token" x={x + 81} y={48} s={13}>{name}</Mid>
+    <Mid x={x + 81} y={66} s={12}>{lines[0]}</Mid>
+    <Mid x={x + 81} y={84} s={12} style={{ fontWeight: 400 }}>{lines[1]}</Mid>
+    {ip && <Mid c="token" x={x + 81} y={102}>{ip}</Mid>}
+  </g>
+);
+const group = (x: number, vlan: number) => (
+  <g data-vlangroup={vlan}>
+    <Wire x1={x < 180 ? 154 : 206} y1={222} x2={x} y2={248} />
+    <Cell c={"seg " + (x < 180 ? "is-v4" : "is-v6")} x={x - 66} y={248} w={132} h={32} r={6}>{`‏أجهزة VLAN ${vlan}`}</Cell>
+  </g>
+);
+export default function SubinterfacesVlan1020(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 300"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="20" textAnchor="middle">‏Router on a Stick — g0/0 واحد (Trunk) → VLAN 10 / 20</text>
-
-      {/* the router on top */}
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 284">
+      {/* the router and, inside it, the sub-interfaces of its one physical port g0/0 */}
       <g data-node="router">
-        <rect className="eb-visual-router" x="150" y="30" width="80" height="30" rx="7" />
-        <text className="eb-visual-node-label is-inverse" x="190" y="45" textAnchor="middle" dominantBaseline="central" fontSize="11">الراوتر</text>
+        <Box c="node is-target" x={4} y={4} w={352} h={126} r={9} />
+        <Mid x={180} y={19} s={14}>الراوتر</Mid>
       </g>
+      {sub(12, "g0/0.10", ["encapsulation dot1Q 10", "‏بوابة أجهزة VLAN 10"], "192.168.10.254")}
+      {sub(186, "g0/0.20", ["‏واجهة لـ VLAN 20", "فُتحت، وإعدادها يأتي لاحقًا"])}
+      <Cell c="router" x={146} y={119} w={68} h={26} r={6} t="token is-inverse" s={13}>g0/0</Cell>
 
-      {/* the single physical g0/0 TRUNK link down to the switch */}
-      <line className="eb-visual-link is-strong" x1="190" y1="60" x2="190" y2="196" stroke="var(--eb-primary)" strokeWidth="3" />
-      <text className="eb-visual-part-label" x="196" y="76" textAnchor="start" fill="var(--eb-primary)">g0/0 · TRUNK</text>
+      <Wire x1={180} y1={145} x2={180} y2={190} style={{ strokeWidth: 5 }} />
+      <Start c="token" x={192} y={168} s={13}>Trunk</Start>
+      <End c="caption-svg" x={168} y={168}>كابل واحد لكل الشبكات</End>
 
-      {/* g0/0 split into two sub-interfaces (the logical division carried on the one trunk) */}
-      <g data-subif="g0/0.10">
-        <rect className="eb-visual-seg is-v4" x="12" y="86" width="150" height="60" rx="8" />
-        <text className="eb-visual-token" x="87" y="102" textAnchor="middle" fontSize="11">g0/0.10 → VLAN 10</text>
-        <text className="eb-visual-meta" x="87" y="118" textAnchor="middle">encapsulation dot1Q 10</text>
-        <text className="eb-visual-meta" x="87" y="132" textAnchor="middle">بوابة <tspan style={{ direction: "ltr", unicodeBidi: "embed" }}>192.168.10.254</tspan></text>
-        <line className="eb-visual-link is-faint" x1="162" y1="116" x2="190" y2="128" />
-      </g>
-      <g data-subif="g0/0.20">
-        <rect className="eb-visual-seg" x="218" y="86" width="150" height="60" rx="8" strokeDasharray="4 4" />
-        <text className="eb-visual-token" x="293" y="104" textAnchor="middle" fontSize="11">g0/0.20 → VLAN 20</text>
-        <text className="eb-visual-meta" x="293" y="122" textAnchor="middle">فُتحت الواجهة الفرعية</text>
-        <text className="eb-visual-meta" x="293" y="136" textAnchor="middle">(تُكمَّل لاحقًا)</text>
-        <line className="eb-visual-link is-faint" x1="218" y1="116" x2="190" y2="128" strokeDasharray="4 4" />
-      </g>
-
-      {/* the switch and the two VLAN device groups it serves */}
       <g data-node="switch">
-        <rect className="eb-visual-switch-box" x="150" y="196" width="80" height="28" rx="6" />
-        <text className="eb-visual-node-label" x="190" y="210" textAnchor="middle" dominantBaseline="central" fontSize="11">السويتش</text>
+        <Cell c="switch-box" x={124} y={190} w={112} h={32} r={7} t="node-label is-inverse" s={14}>السويتش</Cell>
       </g>
-      <line className="eb-visual-link" x1="176" y1="224" x2="96" y2="258" />
-      <line className="eb-visual-link" x1="204" y1="224" x2="284" y2="258" />
-      <g data-vlangroup="10">
-        <rect className="eb-visual-zone" x="24" y="258" width="144" height="30" rx="6" stroke="var(--eb-primary)" />
-        <text className="eb-visual-node-label" x="96" y="273" textAnchor="middle" dominantBaseline="central" fontSize="10">أجهزة VLAN 10</text>
-      </g>
-      <g data-vlangroup="20">
-        <rect className="eb-visual-zone" x="212" y="258" width="144" height="30" rx="6" stroke="var(--eb-line-2)" strokeDasharray="4 4" />
-        <text className="eb-visual-node-label" x="284" y="273" textAnchor="middle" dominantBaseline="central" fontSize="10">أجهزة VLAN 20</text>
-      </g>
-    </svg>
+      {group(80, 10)}
+      {group(280, 20)}
+    </Frame>
   );
 }

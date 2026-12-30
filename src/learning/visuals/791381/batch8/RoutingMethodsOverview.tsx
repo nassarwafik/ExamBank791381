@@ -1,38 +1,31 @@
 import type { LearningVisualProps } from "../../types";
+import { Box, Cell, End, Frame, Mid, Start } from "../../kit";
 
 /**
- * «بروتوكولات التوجيه» (Book 791381, PDF 210) — the overview page: routing means choosing the path data takes to reach
- * the needed network, and the page introduces three method categories — Static Route (a manual path the admin writes),
- * OSPF (a smart Link-State protocol that picks the path by speed / Bandwidth) and EIGRP (a Cisco protocol using
- * Bandwidth + Delay). Static diagram (no motion): the definition and the three labelled method cards, complete as a
- * still frame. It stays at PDF 210's level — the short badge each card carries is the page's own — and does NOT leak
- * the per-protocol CONFIG commands from the later pages (PDF 214+). Book scope: routing = path choice · the three
- * method categories with their page badges.
+ * «بروتوكولات التوجيه» (Book 791381, PDF 210) — routing = choosing the way to the needed network, and the page's
+ * three methods with their own badges: Static Route, OSPF, EIGRP. Static cards. Scope of PDF 210: no per-protocol
+ * CONFIG command (PDF 214+).
  */
 const METHODS: [string, string, string, string][] = [
-  ["static", "Static Route", "مسار يدوي يكتبه المدير", "يدوي · بسيط"],
-  ["ospf", "OSPF", "يختار الطريق حسب السرعة / Bandwidth", "Link-State"],
-  ["eigrp", "EIGRP", "من Cisco — يعتمد على Bandwidth + Delay", "Cisco · متطور"],
+  ["static", "Static Route", "مسار يدوي يكتبه مدير الشبكة بنفسه", "يدوي · بسيط"],
+  ["ospf", "OSPF", "‏ذكي: يختار الطريق حسب السرعة (Bandwidth)", "Link-State"],
+  ["eigrp", "EIGRP", "‏بروتوكول Cisco يعتمد على Bandwidth + Delay", "Cisco · متطور"],
 ];
-export default function RoutingMethodsOverview({ ariaLabel, className }: LearningVisualProps) {
-  const rowY = (i: number) => 74 + i * 44;
+export default function RoutingMethodsOverview(svg: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 224"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="22" textAnchor="middle">‏التوجيه: اختيار الطريق إلى الشبكة المطلوبة</text>
-      <text className="eb-visual-part-label" x="190" y="44" textAnchor="middle">ثلاث طرق للراوتر ليعرف الشبكات البعيدة</text>
-
-      {METHODS.map(([key, name, desc, badge], i) => (
-        <g key={key} data-method={key}>
-          <rect className="eb-visual-seg is-v6" x="20" y={rowY(i) - 17} width="340" height="36" rx="7" />
-          <text className="eb-visual-node-label" x="34" y={rowY(i)} dominantBaseline="central" fontSize="12">{name}</text>
-          <text className="eb-visual-meta" x="150" y={rowY(i)} dominantBaseline="central">{desc}</text>
-          <rect className="eb-visual-token is-octet" x="286" y={rowY(i) - 10} width="66" height="20" rx="4" />
-          <text className="eb-visual-token" x="319" y={rowY(i)} textAnchor="middle" dominantBaseline="central" fontSize="8.5">{badge}</text>
-        </g>
-      ))}
-
-      <text className="eb-visual-caption-svg" x="190" y="214" textAnchor="middle">‏Static مسار يدوي · OSPF ذكي حسب Bandwidth · EIGRP من Cisco بـ Bandwidth + Delay</text>
-    </svg>
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 360 214">
+      <Mid x={180} y={12}>التوجيه: اختيار الطريق إلى الشبكة المطلوبة</Mid>
+      {METHODS.map(([key, name, desc, badge], i) => {
+        const y = 28 + i * 62;
+        return (
+          <g key={key} data-method={key}>
+            <Box c="seg is-v6" x={4} y={y} w={352} h={56} />
+            <Start x={16} y={y + 18} s={15}>{name}</Start>
+            <Cell c="router" x={238} y={y + 7} w={108} h={22} r={11} t="node-label is-inverse" s={12}>{badge}</Cell>
+            <End c="caption-svg" x={344} y={y + 43}>{desc}</End>
+          </g>
+        );
+      })}
+    </Frame>
   );
 }

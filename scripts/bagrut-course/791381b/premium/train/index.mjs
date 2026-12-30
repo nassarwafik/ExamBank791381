@@ -24,10 +24,6 @@ export function examPage(units, from) {
   for (const [li, l] of (unit?.lessons ?? []).entries()) for (const [pi, p] of l.pages.entries()) if (p.title === item || p.title.startsWith(item + " — ")) return { id: "m" + pad(unit.n) + "-l" + pad(li + 1) + "-p" + pad(pi + 1), pdf: p.pdf, page: p };
   throw new Error("a training question follows no exam question: " + from);
 }
-/** Exam pages whose own title says what a training page asks («السؤال 9 — الأمر ipconfig /all»): the button «راجع في الكتاب» prints the title before
- *  the answer, so these pages only name the exam question (its number) in their source line. help.bnet3.test.ts finds the printed
- *  answer in a title; a title that only describes it was found by reading. */
-export const TITLE_TELLS = new Set(["m12-l02-p02", "m12-l09-p01", "m12-l12-p03", "m12-l17-p02", "m12-l18-p03", "m12-l22-p02", "m12-l24-p01", "m12-l29-p03", "m12-l30-p02", "m12-l33-p03"]);
 const levelOf = (exams, help, from) => { const { id } = examPage(exams, from); return help[id.slice(0, 3)]?.[id.slice(4)]?.level ?? 2; };
 export const TRAIN_UNIT = 12;
 export const trainPageId = (topic, i = 0) => "m" + TRAIN_UNIT + "-l" + pad(ORDER_OF_TOPICS.filter(t => TRAIN[t]).indexOf(topic) + 2) + "-p" + pad(i + 1);
@@ -42,7 +38,7 @@ export function trainUnit(exams, help) {
     const last = q.blocks.findLastIndex(b => b.type === "practice");
     if (last < 0) throw new Error("a training page without an answer: " + q.title);
     return { title: "تدريب " + (i + 1) + " — " + q.title, pdf: src.pdf, from: q.from, own: true, revision: true, keywords: keywordsOf(t),
-      blocks: q.blocks.map((b, k) => ({ ...b, origin: "teacher-enrichment", ...(b.type === "practice" ? { studyEligible: false } : {}), ...(k === last && !TITLE_TELLS.has(trainPageId(t, i)) ? { reviewPageId: "791381b-" + src.id } : {}) })) };
+      blocks: q.blocks.map((b, k) => ({ ...b, origin: "teacher-enrichment", ...(b.type === "practice" ? { studyEligible: false } : {}), ...(k === last ? { reviewPageId: "791381b-" + src.id, reviewAfter: true } : {}) })) };
   }) }));
   // the guide: which exam questions ask each topic, by year, and where its training is
   const byTopic = {};
@@ -51,8 +47,9 @@ export function trainUnit(exams, help) {
     ((byTopic[e.topic] ??= new Map()).get(u.title) ?? byTopic[e.topic].set(u.title, []).get(u.title)).push({ no: title.split(" — ")[0].replace(/^السؤال /, ""), level: e.level });
   }
   const year = t => t.replace(/^بجروت /, "");
-  // EIGRP and RIP: no exam question is about one of them alone, so the guide names the questions they are part of
+  // EIGRP and RIP: no exam page has one of them as its topic, so the guide names the questions they are part of
   for (const t of topics) if (!byTopic[t]) for (const q of TRAIN[t]) {
+    if (GUIDE_SKIPS.has(examPage(exams, q.from).id)) continue;
     const cut = q.from.lastIndexOf("، "), u = q.from.slice(0, cut), m = byTopic[t] ??= new Map();
     m.set(u, [...(m.get(u) ?? []), { no: q.from.slice(cut + 2).replace(/^السؤال /, ""), level: levelOf(exams, help, q.from) }]);
   }
@@ -86,13 +83,15 @@ export const trainingFor = (exams, help) => {
     const { id } = examPage(exams, q.from), topic = help[id.slice(0, 3)]?.[id.slice(4)]?.topic;
     if (!own.has(id) || (own.get(id).t !== topic && t === topic)) own.set(id, { t, i });
   }
-  return (id, topic) => { const at = own.get(id); return at ? trainPageId(at.t, TRAINING_TITLE_TELLS.has(id) ? 0 : at.i) : trainPageId(topic); };
+  return (id, topic) => { const at = own.get(id); if (SENT_TO[id]) return trainPageId(SENT_TO[id]); return at ? trainPageId(at.t, at.i) : trainPageId(topic); };
 };
-/** Exam questions that the title of their own training page would help to answer: they lead to the first page of that training's topic. */
-export const TRAINING_TITLE_TELLS = new Set(["m04-l03-p06", "m04-l04-p04", "m07-l03-p24", "m08-l03-p08", "m08-l03-p12", "m09-l03-p15", "m09-l03-p18"]);
+/** Exam questions without a training on their own pattern for which another topic is closer than the one on their card: its first training. */
+export const SENT_TO = { "m02-l03-p02": "trunk", "m05-l02-p11": "ping-troubleshoot", "m07-l03-p23": "vlan", "m11-l02-p08": "stp" };
+/** Exam questions that the guide does not name under EIGRP: the first asks for that name, the second is about OSPF. */
+const GUIDE_SKIPS = new Set(["m09-l03-p17", "m06-l03-p19"]);
 export const withTrainingLinks = (exams, help, to = trainingFor(exams, help)) => exams.map(u => ({ ...u, lessons: u.lessons.map((l, li) => ({ ...l, pages: l.pages.map((p, pi) => {
   const e = help["m" + pad(u.n)]?.["l" + pad(li + 1) + "-p" + pad(pi + 1)];
   if (!e) return p;
   const last = p.blocks.findLastIndex(b => b.type === "practice");
-  return { ...p, keywords: keywordsOf(e.topic, u.title.match(/20\d\d/)?.[0]), blocks: TRAIN[e.topic] ? p.blocks.map((b, k) => (k === last && !b.reviewPageId ? { ...b, reviewPageId: "791381b-" + to("m" + pad(u.n) + "-l" + pad(li + 1) + "-p" + pad(pi + 1), e.topic) } : b)) : p.blocks };
+  return { ...p, keywords: keywordsOf(e.topic, u.title.match(/20\d\d/)?.[0]), blocks: TRAIN[e.topic] ? p.blocks.map((b, k) => (k === last && !b.reviewPageId ? { ...b, reviewPageId: "791381b-" + to("m" + pad(u.n) + "-l" + pad(li + 1) + "-p" + pad(pi + 1), e.topic), reviewAfter: true } : b)) : p.blocks };
 }) })) }));
