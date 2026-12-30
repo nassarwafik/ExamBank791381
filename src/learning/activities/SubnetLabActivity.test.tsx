@@ -89,4 +89,16 @@ describe("the screen", () => {
     press("أرِني الحل");
     expect(screen.getByText("192.168.0.63")).toBeTruthy();
   });
+  it("a wrong host count is explained by the host bits, and an open solution can be hidden after an edit", () => {
+    vi.spyOn(Math, "random").mockReturnValue(0);   // 192.168.0.1/26
+    show();
+    press("جرّب وحدك");
+    fireEvent.change(screen.getByLabelText("عدد الأجهزة الممكن"), { target: { value: "50" } });
+    press("تحقّق");
+    expect(screen.getByText(/32 − 26 = 6/)).toBeTruthy();
+    press("أرِني الحل");
+    fireEvent.change(screen.getByLabelText("عدد الأجهزة الممكن"), { target: { value: "62" } });
+    press("أخفِ الحل");
+    expect(screen.queryByText("192.168.0.63")).toBeNull();
+  });
 });
