@@ -2649,17 +2649,17 @@
     {
       "page": "learning-search",
       "viewport": "all",
+      "reason": "«مرجع أوامر Cisco» in the summary booklet (docs/enterprise-snet3-cisco-reference.md) — the search for «الشبكة» also lists the pages of the booklet's added revision module 791381s-m40, and the total of pages grows; the result list is taller, nothing else on the page moves."
+    },
+    {
+      "page": "learning-search",
+      "viewport": "all",
       "reason": "«المراجعة السريعة» in the summary booklet (docs/enterprise-snet2-quick-revision.md) — the search for «الشبكة» also lists the pages of the booklet's added revision module 791381s-m39 (one more module group of results); the result list is taller, nothing else on the page moves."
     },
     {
       "page": "learning",
       "viewport": "all",
       "reason": "«المراجعة السريعة» in the summary booklet (docs/enterprise-snet2-quick-revision.md) — the booklet 791381s has one more section, so its library card reads «10 أقسام» instead of «9 أقسام»; nothing else on the page moves."
-    },
-    {
-      "page": "learning-search",
-      "viewport": "all",
-      "reason": "«مرجع أوامر Cisco» in the summary booklet (docs/enterprise-snet3-cisco-reference.md) — the search for «الشبكة» also lists the pages of the booklet's added revision module 791381s-m40, and the total of pages grows; the result list is taller, nothing else on the page moves."
     }
   ]
 }
