@@ -136,6 +136,10 @@ const m32: ContentModule = {
               columnDirs: ["rtl", "ltr", "rtl"],
             },
             {
+              id: "m32-l01-p02-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "DHCP: المنفذ 67 للخادم و68 للجهاز. وFTP: المنفذ 21 للأوامر و20 للبيانات." }],
+            },
+            {
               id: "m32-l01-p02-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [
                 { text: "ARP", style: "strong" },
@@ -143,6 +147,10 @@ const m32: ContentModule = {
                 { text: "ICMP", style: "strong" },
                 { text: " للفحص (ping)، وكلاهما في الطبقات الدنيا." },
               ],
+            },
+            {
+              id: "m32-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "ICMP في الطبقة 3 مع IP. وARP يعمل داخل الشبكة المحلية ويوضع عادة في الطبقة 2. كلاهما بلا رقم منفذ." }],
             },
           ],
         },
@@ -167,6 +175,10 @@ const m32: ContentModule = {
               id: "m32-l01-p03-transport", type: "table", origin: "book",
               headers: ["تعمل عبر TCP", "تعمل عبر UDP", "تعمل عبر الاثنين"],
               rows: [["HTTP / HTTPS · FTP · SMTP · SSH", "TFTP · DHCP · RIP · SNMP", "DNS"]],
+            },
+            {
+              id: "m32-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "أضف إلى عمود TCP: POP3 وIMAP وTelnet. وDNS يستعمل UDP للأسئلة العادية، وTCP للإجابات الكبيرة." }],
             },
           ],
         },

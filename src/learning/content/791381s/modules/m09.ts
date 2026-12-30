@@ -81,6 +81,10 @@ const m09: ContentModule = {
                 ["1", "الفيزيائية Physical", "الكوابل والإشارات والواي فاي.", "كابل · إشارة"],
               ],
             },
+            {
+              id: "m09-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "وحدة البيانات في الطبقة الفيزيائية (1) هي " }, { text: "البتّات (Bits)", style: "strong" }, { text: ": 0 و1 تتحوّل إلى كهرباء أو ضوء أو موجات. والجهاز Hub يعمل في هذه الطبقة." }],
+            },
             { id: "m09-l01-p01-memo-h", type: "heading", origin: "book", level: 4, text: "للحفظ" },
             {
               id: "m09-l01-p01-memo-1", type: "text", origin: "book",
