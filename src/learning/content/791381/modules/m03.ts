@@ -594,7 +594,7 @@ const m03: ContentModule = {
               steps: [
                 { text: "الفرع: المحاسبة — إذن هو من أجهزة المحاسبة." },
                 { text: "VLAN: 20 — أجهزة المحاسبة في هذا المثال كلها في VLAN 20." },
-                { text: "العنوان 192.168.20.2 والقناع /24 — شبكته 192.168.20.x، وهي غير شبكة الإدارة 192.168.10.x." },
+                { text: "العنوان 192.168.20.2 والقناع ‎/24 — شبكته ‎192.168.20.x، وهي غير شبكة الإدارة ‎192.168.10.x." },
               ],
               // A technical record that holds one Arabic word: the isolate (U+2066 … U+2069) keeps its left-to-right order inside the
               // right-to-left «النتيجة» line (on a phone the two «·» separators would otherwise end up side by side).
@@ -619,9 +619,9 @@ const m03: ContentModule = {
                 kind: "multipleChoice", prompt: "ما عنوان Pc1-GAZ في الجدول؟",
                 options: [opt("m03-l02-p04-q1-a", "192.168.20.1", true), opt("m03-l02-p04-q1-b", "192.168.10.1"), opt("m03-l02-p04-q1-c", "192.168.20.2")],
                 feedback: {
-                  hints: ["افحص صف Pc1-GAZ.", "المحاسبة في شبكة 192.168.20.x."],
+                  hints: ["افحص صف Pc1-GAZ.", "المحاسبة في شبكة ‎192.168.20.x."],
                   correctFeedback: "أحسنت — 192.168.20.1.",
-                  incorrectFeedback: "افحص الجدول: صف Pc1-GAZ — المحاسبة، VLAN 20، 192.168.20.1، /24.",
+                  incorrectFeedback: "افحص الجدول: صف Pc1-GAZ — المحاسبة، VLAN 20، 192.168.20.1، ‎/24.",
                   explanation: "192.168.10.1 هو Pc1-ADMIN، و 192.168.20.2 هو Pc2-GAZ.",
                 },
               },
@@ -633,7 +633,7 @@ const m03: ContentModule = {
               visualId: "791381/m03/vlan-example-topology", motion: true,
               source: src(128),
               title: "مخطط: جدول مثال VLAN — أي جهاز في أي VLAN",
-              alt: "سويتش واحد: Pc1-ADMIN على F0/1 و Pc2-ADMIN على F0/2 في VLAN 10 بعناوين 192.168.10.x، و Pc1-GAZ على F0/11 و Pc2-GAZ على F0/12 في VLAN 20 بعناوين 192.168.20.x. أرقام المنافذ مثال.",
+              alt: "سويتش واحد: Pc1-ADMIN على F0/1 و Pc2-ADMIN على F0/2 في VLAN 10 بعناوين ‎192.168.10.x، و Pc1-GAZ على F0/11 و Pc2-GAZ على F0/12 في VLAN 20 بعناوين ‎192.168.20.x. أرقام المنافذ مثال.",
               caption: "‏كل VLAN لها شبكة IP مختلفة في هذا المثال.",
             },
           ],

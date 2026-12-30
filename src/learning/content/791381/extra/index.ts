@@ -12,9 +12,10 @@ import { NET5_A } from "./net5a";
 import { NET5_B } from "./net5b";
 import { NET5_C } from "./net5c";
 import { NET5_D } from "./net5d";
+import { NET6 } from "./net6";
 import { withPlacedOptions } from "./optionOrder";
 
-export const EXTRAS: readonly Extra[] = [...NET4_A, ...NET4_B, ...NET2_A, ...NET2_B, ...NET2_C, ...NET2_D, ...NET5_A, ...NET5_B, ...NET5_C, ...NET5_D];
+export const EXTRAS: readonly Extra[] = [...NET4_A, ...NET4_B, ...NET2_A, ...NET2_B, ...NET2_C, ...NET2_D, ...NET5_A, ...NET5_B, ...NET5_C, ...NET5_D, ...NET6];
 
 const done = new WeakMap<ContentModule, ContentModule>();
 /** The loader of a module of this book: the same object at every call, like a plain import. */

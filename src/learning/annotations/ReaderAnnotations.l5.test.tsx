@@ -222,6 +222,9 @@ describe("L.5 — locating and painting a quote (pure DOM)", () => {
     expect(r2).not.toBeNull();
     expect(findQuoteRange(root, "عنوان منفذ")).not.toBeNull();                              // heading → paragraph boundary is a space
     expect(findQuoteRange(root, "غير موجود")).toBeNull();
+    const marked = document.createElement("div"); marked.innerHTML = "<p>القناع \u200e/24 لا /16</p>";     // NET6: a direction mark added later
+    expect(findQuoteRange(marked, "القناع /24")!.toString()).toBe("القناع \u200e/24");
+    expect(findQuoteRange(marked, "\u200e/24 لا")).not.toBeNull();
     const onlyButton = build("<p>نص</p><button>زر خاص</button>");
     expect(findQuoteRange(onlyButton, "زر خاص")).toBeNull();
     root.remove(); onlyButton.remove();

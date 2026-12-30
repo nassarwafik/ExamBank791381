@@ -608,8 +608,8 @@ const m16: ContentModule = {
                 feedback: {
                   hints: ["افحص «يبدأ دائمًا بـ …».", "127.0.0.1 هو Localhost."],
                   correctFeedback: "أحسنت — يبدأ بـ 169.254 فهو APIPA.",
-                  incorrectFeedback: "افحص قائمة الصفحة: APIPA «يبدأ دائمًا بـ 169.254.x.x»؛ 127.0.0.1 هو Localhost.",
-                  explanation: "169.254.x.x = APIPA = مشكلة في DHCP غالبًا.",
+                  incorrectFeedback: "افحص قائمة الصفحة: APIPA «يبدأ دائمًا بـ ‎169.254.x.x»؛ 127.0.0.1 هو Localhost.",
+                  explanation: "‎169.254.x.x = APIPA = مشكلة في DHCP غالبًا.",
                 },
               },
             },
@@ -708,8 +708,8 @@ const m16: ContentModule = {
                 options: [opt("m16-l05-p01-r3-a", "العنوان هو Localhost"), opt("m16-l05-p01-r3-b", "عنوان APIPA: الجهاز لم يجد خادم DHCP فاختار عنوانًا لنفسه", true), opt("m16-l05-p01-r3-c", "الجهاز في Full Duplex")],
                 feedback: {
                   hints: ["افحص «يبدأ دائمًا بـ …» في صفحة APIPA.", "Localhost هو 127.0.0.1."],
-                  correctFeedback: "أحسنت — 169.254.x.x = APIPA = مشكلة في DHCP غالبًا.",
-                  incorrectFeedback: "افحص صفحة APIPA: «يبدأ دائمًا بـ 169.254.x.x» و«إشارة تحذير: … مشكلة في DHCP».",
+                  correctFeedback: "أحسنت — ‎169.254.x.x = APIPA = مشكلة في DHCP غالبًا.",
+                  incorrectFeedback: "افحص صفحة APIPA: «يبدأ دائمًا بـ ‎169.254.x.x» و«إشارة تحذير: … مشكلة في DHCP».",
                   explanation: "APIPA حل مؤقت داخل الشبكة المحلية فقط.",
                 },
               },
