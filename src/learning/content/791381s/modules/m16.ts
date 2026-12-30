@@ -112,6 +112,10 @@ const m16: ContentModule = {
               ],
             },
             {
+              id: "m16-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "الرقم 1 والأرقام من 1002 إلى 1005 موجودة في السويتش من المصنع ولا يمكن حذفها. لذلك نستعمل عادة الأرقام من 2 إلى 1001." }],
+            },
+            {
               // ENRICHMENT: SVG — the table's Access (one VLAN, one device) vs Trunk (one cable, several VLAN) rows.
               id: "m16-l01-p02-v-access-trunk", type: "visual", origin: "teacher-enrichment",
               visualId: "791381/m03/vlan-access-trunk-terms", motion: true,
@@ -150,11 +154,15 @@ const m16: ContentModule = {
               source: src(45),
               title: "رسم توضيحي: جدول المثال كشبكة",
               alt: "سويتش في الوسط تتصل به الأجهزة الأربعة من الجدول: Pc1-ADMIN (192.168.10.1) و Pc2-ADMIN (192.168.10.2) داخل مجموعة «VLAN 10 · الإدارة»، و Pc1-GAZ (192.168.20.1) و Pc2-GAZ (192.168.20.2) داخل مجموعة «VLAN 20 · المحاسبة».",
-              caption: "لكل قسم رقم VLAN، ولكل VLAN شبكة IP مختلفة: 192.168.10.x للإدارة و 192.168.20.x للمحاسبة.",
+              caption: "لكل قسم رقم VLAN، ولكل VLAN شبكة IP مختلفة: 192.168.10.0 للإدارة و 192.168.20.0 للمحاسبة.",
             },
             {
               id: "m16-l01-p03-note", type: "callout", origin: "book", kind: "summary", title: "لاحظ",
               spans: [{ text: "الإدارة في الشبكة 192.168.10.x والمحاسبة في 192.168.20.x. ورقم الشبكة يشبه رقم VLAN — هذا يسهّل التذكّر." }],
+            },
+            {
+              id: "m16-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "للقراءة الصحيحة: شبكة الإدارة هي " }, { text: "192.168.10.0/24", style: "code" }, { text: " وشبكة المحاسبة هي " }, { text: "192.168.20.0/24", style: "code" }, { text: "." }],
             },
             {
               id: "m16-l01-p03-how", type: "callout", origin: "book", kind: "summary", title: "كيف يعرف السويتش القسم؟",
@@ -201,16 +209,16 @@ const m16: ContentModule = {
               title: "مثال موجّه: إنشاء VLAN 10 و VLAN 20",
               description: "أنت في وضع الإعدادات العامة. نفّذ أسطر صندوق Switch CLI الخمسة بالترتيب. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "المثال الموجّه: Switch(config)# vlan 10 ثم name MNG ثم exit، ثم vlan 20 ثم name GAZ." },
+              fallback: { text: "المثال الموجّه: \u2066Switch(config)#\u2069 vlan 10 ثم name MNG ثم exit، ثم vlan 20 ثم name GAZ." },
               config: {
                 kind: "guided",
                 device: "switch",
                 startMode: "global",
-                intro: "أنت في وضع الإعدادات العامة Switch(config)#. أنشئ VLAN الإدارة ثم VLAN المحاسبة كما في الصندوق.",
+                intro: "أنت في وضع الإعدادات العامة \u2066Switch(config)#\u2069. أنشئ VLAN الإدارة ثم VLAN المحاسبة كما في الصندوق.",
                 steps: [
-                  { id: "s1", instruction: "أنشئ VLAN رقم 10", expect: { command: "vlan", args: { vlanId: 10 } }, success: "✓ أحسنت — أنشأت VLAN 10، والموجّه الآن Switch(config-vlan)#", hints: ["السطر ① في صندوق Switch CLI.", "الكلمة vlan ثم الرقم 10."] },
+                  { id: "s1", instruction: "أنشئ VLAN رقم 10", expect: { command: "vlan", args: { vlanId: 10 } }, success: "✓ أحسنت — أنشأت VLAN 10، والموجّه الآن \u2066Switch(config-vlan)#\u2069", hints: ["السطر ① في صندوق Switch CLI.", "الكلمة vlan ثم الرقم 10."] },
                   { id: "s2", instruction: "أعطها اسمًا واضحًا: MNG (الإدارة)", expect: { command: "name", args: { name: "MNG" } }, hints: ["السطر ② في الصندوق.", "الكلمة name ثم الاسم MNG."] },
-                  { id: "s3", instruction: "ارجع إلى وضع الإعدادات العامة", expect: { mode: "global" }, success: "✓ أحسنت — رجعت إلى Switch(config)#", hints: ["السطر ③ في الصندوق: الرجوع خطوة إلى الوراء.", "اكتب exit."] },
+                  { id: "s3", instruction: "ارجع إلى وضع الإعدادات العامة", expect: { mode: "global" }, success: "✓ أحسنت — رجعت إلى \u2066Switch(config)#\u2069", hints: ["السطر ③ في الصندوق: الرجوع خطوة إلى الوراء.", "اكتب exit."] },
                   { id: "s4", instruction: "أنشئ VLAN رقم 20", expect: { command: "vlan", args: { vlanId: 20 } }, hints: ["السطر ④: نكرّر الأمر لكل VLAN نحتاجها.", "الكلمة vlan ثم الرقم 20."] },
                   { id: "s5", instruction: "أعطها اسم VLAN المحاسبة: GAZ", expect: { command: "name", args: { name: "GAZ" } }, hints: ["السطر ⑤ في الصندوق.", "الكلمة name ثم الاسم GAZ."] },
                 ],
@@ -270,6 +278,10 @@ const m16: ContentModule = {
               spans: [{ text: "يعرض قائمة كل VLAN والمنافذ التابعة لكل واحدة." }],
             },
             {
+              id: "m16-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "إذا نسينا ربط منفذ فإنه يبقى في VLAN 1. ومنفذ Trunk العامل لا يظهر في هذه القائمة، ونراه بالأمر " }, { text: "show interfaces trunk", style: "code" }, { text: "." }],
+            },
+            {
               // ENRICHMENT: CLI simulation — the page's «مثال: منفذ واحد فقط» box (interface f0/1 → mode access → access vlan 10)
               // + the «للتأكد» command show vlan brief. VLAN 10 / 20 are preset with the names created on the previous page.
               // (The range box is not simulated: the simulator prints Switch(config-if)# after interface range, while the
@@ -280,18 +292,18 @@ const m16: ContentModule = {
               title: "مثال موجّه: ربط المنفذ F0/1 بـ VLAN 10 ثم التأكد",
               description: "أنت في وضع الإعدادات العامة، و VLAN 10 (MNG) و VLAN 20 (GAZ) موجودتان. برمج منفذًا واحدًا كما في المثال ثم تأكّد بالأمر الإضافي. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "المثال الموجّه: Switch(config)# interface f0/1 ثم switchport mode access ثم switchport access vlan 10، ثم الرجوع إلى Switch# والأمر show vlan brief." },
+              fallback: { text: "المثال الموجّه: \u2066Switch(config)#\u2069 interface f0/1 ثم switchport mode access ثم switchport access vlan 10، ثم الرجوع إلى \u2066Switch#\u2069 والأمر show vlan brief." },
               config: {
                 kind: "guided",
                 device: "switch",
                 startMode: "global",
                 preset: { vlans: { "10": { name: "MNG" }, "20": { name: "GAZ" } } },
-                intro: "أنت في وضع الإعدادات العامة Switch(config)#. لمنفذ واحد نكتب interface بدون كلمة range.",
+                intro: "أنت في وضع الإعدادات العامة \u2066Switch(config)#\u2069. لمنفذ واحد نكتب interface بدون كلمة range.",
                 steps: [
-                  { id: "s1", instruction: "اختر المنفذ الواحد f0/1", expect: { command: "interface", args: { interfaces: ["f0/1"] } }, success: "✓ أحسنت — الموجّه الآن Switch(config-if)#: داخل منفذ واحد", hints: ["السطر ① في «مثال: منفذ واحد فقط» — بدون كلمة range.", "interface ثم اسم المنفذ f0/1."] },
+                  { id: "s1", instruction: "اختر المنفذ الواحد f0/1", expect: { command: "interface", args: { interfaces: ["f0/1"] } }, success: "✓ أحسنت — الموجّه الآن \u2066Switch(config-if)#\u2069: داخل منفذ واحد", hints: ["السطر ① في «مثال: منفذ واحد فقط» — بدون كلمة range.", "interface ثم اسم المنفذ f0/1."] },
                   { id: "s2", instruction: "اجعل هذا المنفذ لجهاز عادي (Access)", expect: { command: "switchport-mode", args: { mode: "access" } }, hints: ["السطر ② في المثال.", "switchport mode ثم access."] },
                   { id: "s3", instruction: "اربط المنفذ بـ VLAN 10", expect: { command: "switchport-access-vlan", args: { vlanId: 10 } }, hints: ["السطر ③ في المثال.", "switchport access vlan ثم الرقم 10."] },
-                  { id: "s4", instruction: "ارجع إلى الوضع المتقدّم Switch#", expect: { mode: "privileged" }, success: "✓ أحسنت — أنت الآن في Switch#", hints: ["أمر التأكد يُكتب بعد Switch# في الأوراق.", "اكتب exit مرّتين: من (config-if)# إلى (config)# ثم إلى Switch#."] },
+                  { id: "s4", instruction: "ارجع إلى الوضع المتقدّم \u2066Switch#\u2069", expect: { mode: "privileged" }, success: "✓ أحسنت — أنت الآن في \u2066Switch#\u2069", hints: ["أمر التأكد يُكتب بعد \u2066Switch#\u2069 في الأوراق.", "اكتب exit مرّتين: من (config-if)# إلى (config)# ثم إلى \u2066Switch#\u2069."] },
                   { id: "s5", instruction: "اعرض قائمة كل VLAN والمنافذ التابعة لكل واحدة", expect: { command: "show", args: { what: "vlan-brief" } }, hints: ["الأمر الإضافي في «للتأكد».", "show vlan brief."] },
                 ],
                 completion: "✓ أحسنت — المنفذ F0/1 يظهر تحت VLAN 10: كل جهاز نوصله به يصبح تلقائيًا في VLAN 10، والجهاز لا يحتاج أن يعرف رقم VLAN.",
@@ -335,6 +347,10 @@ const m16: ContentModule = {
               ],
             },
             {
+              id: "m16-l01-p06-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "في السويتش العادي (الطبقة 2) هذه الواجهة هي عنوان " }, { text: "لإدارة السويتش من بعيد", style: "strong" }, { text: "، والبوابة تكون الراوتر. وفقط في سويتش من الطبقة 3 تصبح بوابة تنقل بين الشبكات، بعد كتابة " }, { text: "ip routing", style: "code" }, { text: "." }],
+            },
+            {
               id: "m16-l01-p06-remember", type: "callout", origin: "book", kind: "remember", title: "تذكّر",
               spans: [
                 { text: "بدون Gateway تعمل VLAN داخليًا، لكن أجهزتها " },
@@ -351,15 +367,15 @@ const m16: ContentModule = {
               title: "مثال موجّه: الواجهة SVI لـ VLAN 10",
               description: "أنت في وضع الإعدادات العامة. نفّذ أسطر صندوق Switch CLI الثلاثة بالترتيب. محاكاة تعليمية مبسّطة، ليست جهازًا حقيقيًا.",
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "المثال الموجّه: Switch(config)# interface vlan 10 ثم ip address 192.168.10.254 255.255.255.0 ثم no shutdown." },
+              fallback: { text: "المثال الموجّه: \u2066Switch(config)#\u2069 interface vlan 10 ثم ip address 192.168.10.254 255.255.255.0 ثم no shutdown." },
               config: {
                 kind: "guided",
                 device: "switch",
                 startMode: "global",
                 preset: { interfaces: { vlan10: { shutdown: true } } },
-                intro: "أنت في وضع الإعدادات العامة Switch(config)#. أعطِ VLAN 10 عنوانًا من خلال واجهة افتراضية، ثم شغّلها.",
+                intro: "أنت في وضع الإعدادات العامة \u2066Switch(config)#\u2069. أعطِ VLAN 10 عنوانًا من خلال واجهة افتراضية، ثم شغّلها.",
                 steps: [
-                  { id: "s1", instruction: "أنشئ واجهة افتراضية لـ VLAN 10", expect: { command: "interface", args: { interfaces: ["vlan10"] } }, success: "✓ أحسنت — الموجّه الآن Switch(config-if)#", hints: ["السطر ① في صندوق Switch CLI.", "interface ثم vlan 10."] },
+                  { id: "s1", instruction: "أنشئ واجهة افتراضية لـ VLAN 10", expect: { command: "interface", args: { interfaces: ["vlan10"] } }, success: "✓ أحسنت — الموجّه الآن \u2066Switch(config-if)#\u2069", hints: ["السطر ① في صندوق Switch CLI.", "interface ثم vlan 10."] },
                   { id: "s2", instruction: "أعطها العنوان 192.168.10.254 وقناع الشبكة 255.255.255.0", expect: { command: "ip-address", args: { address: "192.168.10.254", mask: "255.255.255.0" } }, hints: ["السطر ② في الصندوق: العنوان ثم القناع.", "ip address 192.168.10.254 255.255.255.0"] },
                   { id: "s3", instruction: "شغّل الواجهة (بدون هذا الأمر تبقى مطفأة)", expect: { command: "no-shutdown" }, hints: ["السطر ③ في الصندوق.", "كلمتان: no shutdown."] },
                 ],
@@ -483,7 +499,7 @@ const m16: ContentModule = {
               config: {
                 topology: {"v":2,"devices":[{"id":"sw1","kind":"switch","label":"SW1","x":0.5,"y":0.2},{"id":"pc1","kind":"pc","label":"PC1","x":0.25,"y":0.8,"initial":{"v":2,"device":"host","adapters":{"eth0":{"mode":"static","address":"192.168.10.11","mask":"255.255.255.0","gateway":"192.168.10.254"}}}},{"id":"pc2","kind":"pc","label":"PC2","x":0.75,"y":0.8,"initial":{"v":2,"device":"host","adapters":{"eth0":{"mode":"static","address":"192.168.20.11","mask":"255.255.255.0","gateway":"192.168.20.254"}}}}],"links":[{"id":"a","a":{"deviceId":"sw1","port":"f0/1"},"b":{"deviceId":"pc1","port":"eth0"}},{"id":"b","a":{"deviceId":"sw1","port":"f0/11"},"b":{"deviceId":"pc2","port":"eth0"}}]},
                 task: {
-                  intro: "على السويتش SW1: أنشئ VLAN 10 باسم MNG و VLAN 20 باسم GAZ. ضع المنفذ f0/1 (PC1، الشبكة 192.168.10.x) في VLAN 10 والمنفذ f0/11 (PC2، الشبكة 192.168.20.x) في VLAN 20. ثم أنشئ الواجهة interface vlan 10 بالعنوان 192.168.10.254 ‏255.255.255.0 وشغّلها.",
+                  intro: "على السويتش SW1: أنشئ VLAN 10 باسم MNG و VLAN 20 باسم GAZ. ضع المنفذ f0/1 (PC1، الشبكة 192.168.10.0) في VLAN 10 والمنفذ f0/11 (PC2، الشبكة 192.168.20.0) في VLAN 20. ثم أنشئ الواجهة interface vlan 10 بالعنوان 192.168.10.254 ‏255.255.255.0 وشغّلها.",
                   goals: [{"id":"v10","label":"VLAN 10 موجودة باسم MNG"},{"id":"v20","label":"VLAN 20 موجودة باسم GAZ"},{"id":"f1","label":"المنفذ f0/1 (PC1) في VLAN 10"},{"id":"f11","label":"المنفذ f0/11 (PC2) في VLAN 20"},{"id":"svi","label":"عنوان إدارة VLAN 10 على السويتش: ‏192.168.10.254"},{"id":"mgmt","label":"PC1 (VLAN 10) يصل إلى عنوان إدارة السويتش 192.168.10.254"}],
                 },
                 checks: [{"id":"v10","label":"VLAN 10 موجودة باسم MNG","weight":1,"kind":"switch.vlanName","deviceId":"sw1","vlan":10,"value":"MNG"},{"id":"v20","label":"VLAN 20 موجودة باسم GAZ","weight":1,"kind":"switch.vlanName","deviceId":"sw1","vlan":20,"value":"GAZ"},{"id":"f1","label":"المنفذ f0/1 (PC1) في VLAN 10","weight":1,"kind":"switch.accessVlan","deviceId":"sw1","interface":"f0/1","value":10},{"id":"f11","label":"المنفذ f0/11 (PC2) في VLAN 20","weight":1,"kind":"switch.accessVlan","deviceId":"sw1","interface":"f0/11","value":20},{"id":"svi","label":"عنوان إدارة VLAN 10 على السويتش: ‏192.168.10.254","weight":1,"kind":"switch.sviAddress","deviceId":"sw1","interface":"vlan10","value":"192.168.10.254"},{"id":"mgmt","label":"PC1 (VLAN 10) يصل إلى عنوان إدارة السويتش 192.168.10.254","weight":1,"kind":"reachability","source":"pc1","destination":"sw1","value":true}],
@@ -491,7 +507,7 @@ const m16: ContentModule = {
                   correctFeedback: "أحسنت! تحققت كل أهداف المختبر.",
                   incorrectFeedback: "لم تتحقق كل الأهداف بعد.",
                   hints: ["vlan 10 ثم name MNG ثم exit — وكذلك vlan 20 ثم name GAZ.","interface f0/1 ثم switchport mode access ثم switchport access vlan 10 — وكذلك f0/11 مع VLAN 20.","interface vlan 10 ثم ip address 192.168.10.254 255.255.255.0 ثم no shutdown (بدونه تبقى الواجهة مطفأة)."],
-                  explanation: "VLAN تقسم الشبكة الكبيرة إلى شبكات أصغر بدون تغيير الكوابل، ولكل VLAN شبكة IP مختلفة: الإدارة MNG في 192.168.10.x والمحاسبة GAZ في 192.168.20.x. interface vlan 10 يُنشئ واجهة افتراضية لـ VLAN 10، و no shutdown يشغّلها.",
+                  explanation: "VLAN تقسم الشبكة الكبيرة إلى شبكات أصغر بدون تغيير الكوابل، ولكل VLAN شبكة IP مختلفة: الإدارة MNG في 192.168.10.0 والمحاسبة GAZ في 192.168.20.0. interface vlan 10 يُنشئ واجهة افتراضية لـ VLAN 10، و no shutdown يشغّلها.",
                 },
                 solution: [{"type":"switch.command","deviceId":"sw1","command":"enable"},{"type":"switch.command","deviceId":"sw1","command":"configure terminal"},{"type":"switch.command","deviceId":"sw1","command":"vlan 10"},{"type":"switch.command","deviceId":"sw1","command":"name MNG"},{"type":"switch.command","deviceId":"sw1","command":"exit"},{"type":"switch.command","deviceId":"sw1","command":"vlan 20"},{"type":"switch.command","deviceId":"sw1","command":"name GAZ"},{"type":"switch.command","deviceId":"sw1","command":"exit"},{"type":"switch.command","deviceId":"sw1","command":"interface f0/1"},{"type":"switch.command","deviceId":"sw1","command":"switchport mode access"},{"type":"switch.command","deviceId":"sw1","command":"switchport access vlan 10"},{"type":"switch.command","deviceId":"sw1","command":"exit"},{"type":"switch.command","deviceId":"sw1","command":"interface f0/11"},{"type":"switch.command","deviceId":"sw1","command":"switchport mode access"},{"type":"switch.command","deviceId":"sw1","command":"switchport access vlan 20"},{"type":"switch.command","deviceId":"sw1","command":"exit"},{"type":"switch.command","deviceId":"sw1","command":"interface vlan 10"},{"type":"switch.command","deviceId":"sw1","command":"ip address 192.168.10.254 255.255.255.0"},{"type":"switch.command","deviceId":"sw1","command":"no shutdown"},{"type":"switch.command","deviceId":"sw1","command":"end"}],
               },

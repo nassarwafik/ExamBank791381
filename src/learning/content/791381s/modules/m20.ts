@@ -107,6 +107,10 @@ const m20: ContentModule = {
               spans: [{ text: "Wi-Fi تقنية اتصال بدون كوابل، تعتمد على موجات الراديو.", style: "strong" }],
             },
             {
+              id: "m20-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "اسم معيار Wi-Fi هو " }, { text: "802.11", style: "strong" }, { text: "، وله أجيال مختلفة. الوضع Mixed في الراوتر يعني أنه يقبل أجهزة من أجيال مختلفة. ولا تخلط: 802.11 للشبكة اللاسلكية، و802.1Q للـ Tag على Trunk." }],
+            },
+            {
               id: "m20-l01-p02-intro", type: "text", origin: "book",
               spans: [{ text: "بدل أن نوصل كابلًا لكل جهاز، ترسل الأجهزة البيانات في الهواء بموجات الراديو. لذلك نستطيع أن نتحرّك بالهاتف أو الحاسوب داخل البيت ونبقى متصلين." }],
             },
@@ -158,13 +162,17 @@ const m20: ContentModule = {
               ],
             },
             {
+              id: "m20-l01-p03-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "PAN اسم عام للشبكة الشخصية، وقد تكون بكابل USB. إذا كانت بلا كابل نسمّيها WPAN. لذلك إذا ظهر WPAN بين الخيارات فهو الجواب الأدقّ للبلوتوث، وإذا لم يظهر نختار PAN." }],
+            },
+            {
               // ENRICHMENT: SVG of the table — the four types placed from the nearest to the widest, with the table's examples.
               id: "m20-l01-p03-v-types", type: "visual", origin: "teacher-enrichment",
               visualId: "791381/m20/wireless-network-types", motion: false,
               source: src(61),
               title: "مخطط: أنواع الشبكات اللاسلكية من الأقرب إلى الأوسع",
               alt: "أربع بطاقات على محور من «أقرب» إلى «أوسع»: PAN (أجهزة قريبة جدًا · هاتف وسماعة)، WPAN (اتصال شخصي · Bluetooth / IR)، WLAN (شبكة محلية · بيت أو مدرسة)، WWAN (شبكة واسعة · 4G / 5G).",
-              caption: "البيت = WLAN · الخلوي = WWAN · البلوتوث = WPAN — والحرف W معناه Wireless أي لاسلكي.",
+              caption: "البيت = WLAN · الخلوي = WWAN · البلوتوث = WPAN — والحرف W معناه Wireless أي لاسلكي. أما PAN فاسم عام، وقد تكون بكابل.",
             },
             {
               id: "m20-l01-p03-memo", type: "text", origin: "book",
@@ -196,6 +204,10 @@ const m20: ContentModule = {
                   ],
                 },
               ],
+            },
+            {
+              id: "m20-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "إخفاء الاسم لا يمنع الدخول، بل يجعل الشبكة أقل ظهورًا فقط. " }, { text: "الحماية الحقيقية:", style: "strong" }, { text: " WPA2 أو WPA3 مع كلمة مرور قوية. وفي الإعدادات " }, { text: "SSID Broadcast: Enabled", style: "code" }, { text: " تعني أن الاسم ظاهر للجميع." }],
             },
             {
               // ENRICHMENT: SVG of «يبثّه الراوتر أو نقطة الوصول حتى تكون الشبكة مرئية» — the name travels to the device.
@@ -452,7 +464,7 @@ const m20: ContentModule = {
             },
             {
               id: "m20-l02-p01-q12", type: "practice", origin: "teacher-enrichment", reveal: true,
-              question: { kind: "trueFalse", prompt: "يمكن ترك شبكة Wi-Fi مفتوحة بدون كلمة مرور إذا كان SSID مخفيًا.", answer: false, feedback: { explanation: "القاعدة: لا تترك شبكة Wi-Fi مفتوحة بدون كلمة مرور أبدًا. وإخفاء SSID يزيد الحماية، لكن كلمة المرور تبقى الأهم." } },
+              question: { kind: "trueFalse", prompt: "يمكن ترك شبكة Wi-Fi مفتوحة بدون كلمة مرور إذا كان SSID مخفيًا.", answer: false, feedback: { explanation: "القاعدة: لا تترك شبكة Wi-Fi مفتوحة بدون كلمة مرور أبدًا. وإخفاء SSID يخفي الاسم من القائمة فقط، ولا يمنع الدخول." } },
             },
           ],
         },

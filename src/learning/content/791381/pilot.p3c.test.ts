@@ -156,10 +156,10 @@ describe("Phase 3C — provenance + answer-key safety", () => {
       else expect(b.origin, b.id).toBe("book");
     }
     // the original QR clarification plus the three Batch-2 visual-enrichment blocks (m02 selections) plus the
-    // thirteen Study-Practice exercises (Strength phase) — never on the trainings page (p08) itself
+    // thirteen Study-Practice exercises (Strength phase) plus the two NET1 corrections (-n01) — never on the trainings page (p08) itself
     expect([...enrich].sort()).toEqual([
-      "m02-l01-p01-q1", "m02-l01-p01-q2", "m02-l01-p01-visual", "m02-l01-p02-q1", "m02-l01-p02-q2", "m02-l01-p03-q1", "m02-l01-p03-visual",
-      "m02-l01-p04-q1", "m02-l01-p04-q2", "m02-l01-p05-q1", "m02-l01-p06-q1", "m02-l01-p06-q2", "m02-l01-p07-q1", "m02-l01-p07-q2",
+      "m02-l01-p01-q1", "m02-l01-p01-q2", "m02-l01-p01-visual", "m02-l01-p02-n01", "m02-l01-p02-q1", "m02-l01-p02-q2", "m02-l01-p03-q1", "m02-l01-p03-visual",
+      "m02-l01-p04-q1", "m02-l01-p04-q2", "m02-l01-p05-q1", "m02-l01-p06-n01", "m02-l01-p06-q1", "m02-l01-p06-q2", "m02-l01-p07-q1", "m02-l01-p07-q2",
       "m02-l01-p08-qrnote", "m02-l01-p09-q1", "m02-l01-p09-visual",
     ]);
   });
