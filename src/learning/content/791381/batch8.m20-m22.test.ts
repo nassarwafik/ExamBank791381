@@ -222,7 +222,7 @@ describe("Batch 8 — source fidelity (key facts, tables, the DHCP CLI boxes)", 
 describe("Batch 8 — the REAL book CLI exercises (simulation / cli-terminal / v1) on PDF 172–174", () => {
   const exercises = sims(m22);
   const GUIDED = ["enable", "configure terminal", "interface g0/0", "ip address 192.168.1.254 255.255.255.0", "no shutdown", "exit", "ip dhcp pool LAN", "network 192.168.1.0 255.255.255.0"];
-  const CHALLENGE = ["default-router 192.168.1.254", "dns-server 8.8.8.8", "exit", "ip dhcp excluded-address 192.168.1.1 192.168.1.9"];
+  const CHALLENGE = ["default-router 192.168.1.254", "dns-server 8.8.8.8", "exit", "ip dhcp excluded-address 192.168.1.1 192.168.1.9", "ip dhcp excluded-address 192.168.1.51 192.168.1.254"];   // the last line completes the 10–50 range of PDF 171 (NET1)
   it("exactly THREE exercises, one per router page, in the book's order: guided (PDF 172), challenge (PDF 173), task (PDF 174); all teacher-enrichment, all resolvable by the production registry, none anywhere else in the batch", () => {
     expect(exercises.map(e => [e.page.source.pdfPageStart, e.block.id, e.block.simulationType, e.block.version, e.block.origin])).toEqual([
       [172, "m22-l02-p01-sim", "cli-terminal", 1, "teacher-enrichment"], [173, "m22-l02-p02-sim", "cli-terminal", 1, "teacher-enrichment"], [174, "m22-l02-p03-sim", "cli-terminal", 1, "teacher-enrichment"],
@@ -265,24 +265,26 @@ describe("Batch 8 — the REAL book CLI exercises (simulation / cli-terminal / v
     s = submitCommand(ex, s, "ip dhcp excluded-address 192.168.1.1 192.168.1.9");
     expect(s.history.at(-1)!.status).toBe("wrong-mode");
     for (const line of CHALLENGE) s = submitCommand(ex, s, line);
-    expect([s.completed, s.stepIndex]).toEqual([true, 3]);
+    expect([s.completed, s.stepIndex]).toEqual([true, 4]);
     expect(s.state.dhcpPools.LAN).toEqual({ dnsServers: ["8.8.8.8"], network: "192.168.1.0", mask: "255.255.255.0", defaultRouter: "192.168.1.254" });
-    expect(s.state.dhcpExcluded).toEqual([{ from: "192.168.1.1", to: "192.168.1.9" }]);
+    expect(s.state.dhcpExcluded).toEqual([{ from: "192.168.1.1", to: "192.168.1.9" }, { from: "192.168.1.51", to: "192.168.1.254" }]);
     for (const step of ex.steps!) { expect(step.hints).toHaveLength(2); expect(step.hints![0]).not.toMatch(/default-router 192|dns-server 8|excluded-address 192/); expect(step.instruction).not.toMatch(/^(default-router|dns-server|ip dhcp)/); }
   });
-  it("the task (PDF 174) completes ONLY when all seven goals hold — a wrong DNS or a shut interface keeps it open; the full book sequence in either part order completes it; reset restores the empty router", () => {
+  it("the task (PDF 174) completes ONLY when all eight goals hold — a wrong DNS or a shut interface keeps it open; the full book sequence in either part order completes it; reset restores the empty router", () => {
     const ex = readCliExerciseConfig(exercises[2].block.config)!;
-    expect(ex.goals!.map(g => g.id)).toEqual(["g1", "g2", "g3", "g4", "g5", "g6", "g7"]);
+    expect(ex.goals!.map(g => g.id)).toEqual(["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8"]);
     expect(ex.hints).toHaveLength(2);
     const drive = (...lines: string[]) => lines.reduce((acc, l) => submitCommand(ex, acc, l), createSession(ex));
-    const wrongDns = drive(...GUIDED, "default-router 192.168.1.254", "dns-server 1.1.1.1", "exit", "ip dhcp excluded-address 192.168.1.1 192.168.1.9");
-    expect(goalStatus(ex, wrongDns.state).map(g => g.met)).toEqual([true, true, true, true, true, false, true]);
+    const wrongDns = drive(...GUIDED, "default-router 192.168.1.254", "dns-server 1.1.1.1", "exit", "ip dhcp excluded-address 192.168.1.1 192.168.1.9", "ip dhcp excluded-address 192.168.1.51 192.168.1.254");
+    expect(goalStatus(ex, wrongDns.state).map(g => g.met)).toEqual([true, true, true, true, true, false, true, true]);
+    const bookOnly = drive(...GUIDED, "default-router 192.168.1.254", "dns-server 8.8.8.8", "exit", "ip dhcp excluded-address 192.168.1.1 192.168.1.9");
+    expect([bookOnly.completed, goalStatus(ex, bookOnly.state).at(-1)!.met]).toEqual([false, false]);   // .51–.253 would still be leased
     expect(wrongDns.completed).toBe(false);
     const fixed = submitCommand(ex, submitCommand(ex, wrongDns, "ip dhcp pool LAN"), "dns-server 8.8.8.8");
     expect([fixed.completed, fixed.history.at(-1)!.feedback]).toEqual([true, ex.completion]);
-    const noShut = drive("enable", "conf t", "interface g0/0", "ip address 192.168.1.254 255.255.255.0", "exit", "ip dhcp pool LAN", "network 192.168.1.0 255.255.255.0", "default-router 192.168.1.254", "dns-server 8.8.8.8", "exit", "ip dhcp excluded-address 192.168.1.1 192.168.1.9");
+    const noShut = drive("enable", "conf t", "interface g0/0", "ip address 192.168.1.254 255.255.255.0", "exit", "ip dhcp pool LAN", "network 192.168.1.0 255.255.255.0", "default-router 192.168.1.254", "dns-server 8.8.8.8", "exit", "ip dhcp excluded-address 192.168.1.1 192.168.1.9", "ip dhcp excluded-address 192.168.1.51 192.168.1.254");
     expect([noShut.completed, goalStatus(ex, noShut.state)[2].met]).toEqual([false, false]);
-    const partTwoFirst = drive("enable", "conf t", "ip dhcp excluded-address 192.168.1.1 192.168.1.9", "ip dhcp pool LAN", "network 192.168.1.0 255.255.255.0", "default-router 192.168.1.254", "dns-server 8.8.8.8", "exit", "interface g0/0", "ip address 192.168.1.254 255.255.255.0", "no shutdown");
+    const partTwoFirst = drive("enable", "conf t", "ip dhcp excluded-address 192.168.1.1 192.168.1.9", "ip dhcp excluded-address 192.168.1.51 192.168.1.254", "ip dhcp pool LAN", "network 192.168.1.0 255.255.255.0", "default-router 192.168.1.254", "dns-server 8.8.8.8", "exit", "interface g0/0", "ip address 192.168.1.254 255.255.255.0", "no shutdown");
     expect(partTwoFirst.completed).toBe(true);
     expect(createSession(ex).state).toEqual({ device: "router", hostname: "Router", mode: "user", selectedInterfaces: [], interfaces: {}, vlans: {}, dhcpPools: {}, dhcpExcluded: [], vtp: {}, lines: { console: { login: false }, vty: { login: false } }, passwordEncryption: false, routing: {}, acls: {}, staticRoutes: [] });   // routing / acls since Batch 10; staticRoutes since the final summary (m28)
   });

@@ -96,7 +96,7 @@ const m14: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m14-l01-p01-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m14-l01-p01-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m14/protocol-agreement", motion: true,
               source: src(87),
               title: "مخطط: البروتوكول قواعد متّفق عليها",
@@ -122,6 +122,10 @@ const m14: ContentModule = {
               ],
             },
             {
+              id: "m14-l01-p02-n01", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
+              spans: [L("HTTP"), T(" ينقل الصفحة من الخادم إلى المتصفح، والمتصفح هو الذي يعرضها.")],
+            },
+            {
               id: "m14-l01-p02-together", type: "callout", origin: "book", kind: "summary", title: "معًا",
               spans: [L("DNS"), T(" يجد العنوان، "), L("HTTP"), T(" يجلب الصفحة، و "), L("DHCP"), T(" يمنح الجهاز عنوانه — أساس تصفّح الإنترنت.")],
             },
@@ -132,7 +136,7 @@ const m14: ContentModule = {
               steps: [
                 { text: "عند الانضمام إلى الشبكة حصل الجهاز على عنوان IP وإعداداته تلقائيًا: هذا عمل DHCP «يوزّع عناوين IP تلقائيًا على الأجهزة»." },
                 { text: "الاسم google.com ليس عنوانًا؛ DNS «يحوّل اسم الموقع إلى عنوان IP»." },
-                { text: "بعد معرفة العنوان، HTTP «يجلب صفحات الويب من الخادم ويعرضها في المتصفح»." },
+                { text: "بعد معرفة العنوان، HTTP «يجلب صفحات الويب من الخادم»، ثم يعرضها المتصفح." },
               ],
               result: "DHCP منح الجهاز عنوانه عند الانضمام إلى الشبكة · DNS يجد عنوان الموقع · HTTP يجلب الصفحة",
               explanation: "هذا مثال يربط وظائف البروتوكولات الثلاثة في موقف واحد. DHCP لا يلزم أن يعمل من جديد عند كل فتح صفحة إذا كان الجهاز قد حصل على عنوانه مسبقًا.",
@@ -166,7 +170,7 @@ const m14: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m14-l01-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m14-l01-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m14/dns-http-dhcp", motion: true,
               source: src(88),
               title: "مخطط: تسلسل DHCP ثم DNS ثم HTTP",
@@ -253,7 +257,7 @@ const m14: ContentModule = {
             },
             {
               id: "m14-l02-p02-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("«عناوين الشبكة الداخلية» هي العناوين الخاصة التي تعرفها من وحدة عناوين IP، و«العنوان العام» هو العنوان الذي يظهر على الإنترنت. "), L("NAT"), T(" يجعل أجهزة كثيرة في البيت أو المدرسة تخرج إلى الإنترنت بعنوان عام واحد.")],
+              spans: [T("«عناوين الشبكة الداخلية» هي العناوين الخاصة التي تعرفها من وحدة عناوين IP، و«العنوان العام» هو العنوان الذي يظهر على الإنترنت. "), L("NAT"), T(" يجعل أجهزة كثيرة في البيت أو المدرسة تخرج إلى الإنترنت بعنوان عام واحد. هذه المشاركة نوع من NAT اسمه PAT، وستتعلّمه لاحقًا.")],
             },
             {
               id: "m14-l02-p02-q1", type: "practice", origin: "teacher-enrichment",
@@ -284,7 +288,7 @@ const m14: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m14-l02-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m14-l02-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m14/ssh-vs-telnet", motion: true,
               source: src(90),
               title: "مخطط: SSH مقابل Telnet",
@@ -324,7 +328,7 @@ const m14: ContentModule = {
             },
             {
               id: "m14-l03-p01-clar", type: "callout", origin: "teacher-enrichment", kind: "clarification", title: "توضيح",
-              spans: [T("لاحظ أن البريد له بروتوكولان في اتجاهين: "), L("SMTP"), T(" لإرساله (الصفحة السابقة) و "), L("POP/IMAP"), T(" لاستلامه من الخادم. و "), L("ARP"), T(" يربط العنوانين اللذين تعرفهما: عنوان "), L("IP"), T(" وعنوان "), L("MAC"), T(".")],
+              spans: [T("لاحظ أن البريد له اتجاهان: "), L("SMTP"), T(" لإرساله (صفحة "), L("SMTP / FTP / TFTP"), T(") و "), L("POP/IMAP"), T(" لاستلامه من الخادم. و "), L("ARP"), T(" يربط العنوانين اللذين تعرفهما: عنوان "), L("IP"), T(" وعنوان "), L("MAC"), T(".")],
             },
             {
               id: "m14-l03-p01-match", type: "practice-table", origin: "teacher-enrichment",
@@ -402,10 +406,10 @@ const m14: ContentModule = {
               steps: [
                 { text: "من قسم نماذج الاتصال: TCP موثوق ويتأكّد أن البيانات وصلت كاملة، و UDP سريع." },
                 { text: "نقل ملف يجب أن يصل كاملًا — لذلك FTP في صف TCP." },
-                { text: "توزيع عنوان IP رسالة قصيرة والسرعة أهم — لذلك DHCP في صف UDP، كما تقول «القاعدة»." },
+                { text: "جهاز يطلب عنوانًا ليس له عنوان IP بعد ولا يعرف الخادم، فيرسل Broadcast. TCP يحتاج اتصالًا بين جهازين معروفين — لذلك DHCP في صف UDP، ورسائله قصيرة وسريعة أيضًا." },
               ],
-              result: "FTP على TCP (موثوقية) · DHCP على UDP (سرعة)",
-              explanation: "الجدول يطبّق قاعدة TCP/UDP التي تعلّمتها على البروتوكولات نفسها.",
+              result: "FTP على TCP (موثوقية) · DHCP على UDP (بث ورسائل قصيرة)",
+              explanation: "الجدول يطبّق قاعدة TCP/UDP التي تعلّمتها. أما TFTP فينقل ملفات فوق UDP، لأنه يؤكّد وصول كل جزء بنفسه.",
             },
             {
               id: "m14-l03-p02-match", type: "practice-table", origin: "teacher-enrichment",
@@ -480,12 +484,12 @@ const m14: ContentModule = {
           
             {
               // ENRICHMENT (Batch 3): SVG visual enrichment appended after the book content.
-              id: "m14-l03-p02-visual", type: "visual", origin: "teacher-enrichment",
+              id: "m14-l03-p02-visual", type: "visual", revision: true, origin: "teacher-enrichment",
               visualId: "791381/m14/protocols-by-transport", motion: true,
               source: src(92),
               title: "مخطط: البروتوكولات حسب نوع النقل",
               alt: "عمودان يصنّفان البروتوكولات: TCP الموثوق مثل FTP وHTTP، وUDP السريع مثل DHCP وDNS.",
-              caption: "مثال: FTP على TCP (ملف كامل) · DHCP على UDP (رسالة قصيرة سريعة).",
+              caption: "مثال: FTP على TCP · DHCP على UDP · DNS على UDP غالبًا.",
             },
           ],
         },
