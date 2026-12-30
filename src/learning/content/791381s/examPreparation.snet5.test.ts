@@ -77,7 +77,7 @@ describe("791381s m42 — exam preparation", () => {
         expect(lessons.has(id), t.id + " " + id).toBe(true);
         expect([...wordsOf(named[i])].some(w => wordsOf(lessons.get(id)!).has(w)), t.id + ": " + named[i] + " / " + lessons.get(id)).toBe(true);
       });
-      for (const id of ids.questions) { expect(questions.has(id), t.id + " " + id).toBe(true); expect(shown, id).toContain(questions.get(id)!); }
+      for (const id of ids.questions) { expect(questions.has(id), t.id + " " + id).toBe(true); const q = questions.get(id)!, at = shown.indexOf(q); expect(at, id).toBeGreaterThanOrEqual(0); expect(shown.slice(at + q.length), id).toMatch(/^[.،]/); }
       if (ids.questions.length === 0) expect(shown).toContain("لا يوجد سؤال مباشر");
     }
     expect(Object.values(topicIds).flatMap(t => t.questions).length).toBeGreaterThanOrEqual(50);

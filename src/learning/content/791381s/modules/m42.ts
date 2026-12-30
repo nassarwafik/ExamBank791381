@@ -38,7 +38,10 @@ const content: ContentModule = {
               ],
             },
             {
-              id: "m42-l01-p01-t2", origin: "teacher-enrichment", type: "text", spans: [{ text: "المدد تقديرية. حُسبت من عدد الكلمات والأسئلة في كل صفحة، ولكل مختبر وقت أطول. إذا احتجت وقتًا أطول فهذا طبيعي." }],
+              id: "m42-l01-p01-t2", origin: "teacher-enrichment", type: "text", spans: [{ text: "المدد تقديرية. حُسبت من عدد الكلمات والأسئلة في كل صفحة، ولكل مختبر وقت أطول. تدريبات المكتبة الكاملة غير محسوبة. إذا احتجت وقتًا أطول فهذا طبيعي." }],
+            },
+            {
+              id: "m42-l01-p01-n1", origin: "teacher-enrichment", type: "callout", kind: "clarification", spans: [{ text: "إذا لم يظهر زرّ «افتح الصفحة»، فالصفحة غير منشورة لصفّك بعد. اسأل معلّمك." }],
             },
             {
               id: "m42-l01-p01-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
@@ -382,10 +385,10 @@ const content: ContentModule = {
           id: "791381s-m42-l03-p03", title: "مسار الأخطاء الشائعة", order: 3, revision: true, source: src(1, 93),
           blocks: [
             {
-              id: "m42-l03-p03-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اقرأ (7 دقائق)", items: [
+              id: "m42-l03-p03-l1", origin: "teacher-enrichment", type: "list", variant: "ordered", title: "اقرأ (8 دقائق)", items: [
                 { id: "i1", text: [{ text: "أخطاء في العناوين والمفاهيم" }], note: "دقيقتان", pageId: "791381s-m42-l04-p01" },
                 { id: "i2", text: [{ text: "أخطاء في الأوامر" }], note: "3 دقائق", pageId: "791381s-m42-l04-p02" },
-                { id: "i3", text: [{ text: "كلمات متشابهة" }], note: "دقيقتان", pageId: "791381s-m42-l04-p03" },
+                { id: "i3", text: [{ text: "كلمات متشابهة" }], note: "3 دقائق", pageId: "791381s-m42-l04-p03" },
               ],
             },
             {
@@ -486,9 +489,9 @@ const content: ContentModule = {
             },
             {
               id: "m42-l04-p03-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "matching", prompt: "صِل كل كلمة بمعناها:",
-                left: [{"id":"l1","text":"running-config"},{"id":"l2","text":"startup-config"},{"id":"l3","text":"AD"},{"id":"l4","text":"Metric"}],
-                right: [{"id":"r1","text":"الإعدادات المحفوظة"},{"id":"r2","text":"الإعدادات التي تعمل الآن"},{"id":"r3","text":"كلفة الطريق"},{"id":"r4","text":"مدى الثقة بمصدر الطريق"}],
+              question: { kind: "matching", prompt: "صِل كل حالة بجوابها:",
+                left: [{"id":"l1","text":"غيّرنا اسم الراوتر ولم نحفظ. أين الاسم الجديد؟"},{"id":"l2","text":"أطفأنا الراوتر وشغّلناه. من أين يقرأ إعداداته؟"},{"id":"l3","text":"OSPF ومسار ثابت يعرفان نفس الشبكة. ماذا يقارن الراوتر؟"},{"id":"l4","text":"طريقان من OSPF إلى نفس الشبكة. ماذا يقارن الراوتر؟"}],
+                right: [{"id":"r1","text":"من startup-config"},{"id":"r2","text":"في running-config فقط"},{"id":"r3","text":"Metric"},{"id":"r4","text":"AD"}],
                 pairs: {"l1":"r2","l2":"r1","l3":"r4","l4":"r3"},
                 feedback: { explanation: "إذا عرف الراوتر أكثر من طريق لنفس الشبكة، يقارن AD أولًا، ثم Metric داخل نفس البروتوكول." } },
               reviewPageId: "791381s-m27-l01-p06",
@@ -508,7 +511,7 @@ const content: ContentModule = {
                 ["المفتاح","السويتش (Switch)"],
                 ["صنف","فئة (Class)"],
                 ["معرّف الشبكة","عنوان الشبكة (Network ID)"],
-                ["الجزء host","جزء الجهاز"],
+                ["المضيف (host)","الجهاز"],
                 ["المنفذ أو الواجهة","Interface مثل f0/1"],
                 ["رزمة","Packet"],
                 ["إطار","Frame"],
@@ -516,14 +519,14 @@ const content: ContentModule = {
                 ["العنوان المنطقي","عنوان IP"],
                 ["واجهة افتراضية في المفتاح","SVI، مثل interface vlan 1"],
                 ["خادم–زبون","Client-Server"],
-                ["نظير إلى نظير","Peer-to-Peer"],
+                ["زميل إلى زميل","نظير إلى نظير (Peer-to-Peer)"],
               ],
             },
             {
               id: "m42-l04-p04-q1", origin: "teacher-enrichment", type: "practice", reveal: true,
-              question: { kind: "matching", prompt: "صِل كل كلمة من الامتحان بمعناها:",
-                left: [{"id":"l1","text":"المفتاح"},{"id":"l2","text":"معرّف الشبكة"},{"id":"l3","text":"العنوان الفيزيائي"},{"id":"l4","text":"رزمة"}],
-                right: [{"id":"r1","text":"عنوان الشبكة"},{"id":"r2","text":"السويتش"},{"id":"r3","text":"Packet"},{"id":"r4","text":"عنوان MAC"}],
+              question: { kind: "matching", prompt: "كل سطر من سؤال امتحان. صِله بجواب مناسب:",
+                left: [{"id":"l1","text":"«ما معرّف الشبكة للمضيف 192.168.5.9/24؟»"},{"id":"l2","text":"«اكتب صنف العنوان 172.20.1.1.»"},{"id":"l3","text":"«ما العنوان الفيزيائي للحاسوب؟»"},{"id":"l4","text":"«ما العنوان المنطقي للحاسوب؟»"}],
+                right: [{"id":"r1","text":"B"},{"id":"r2","text":"192.168.5.0"},{"id":"r3","text":"192.168.5.9"},{"id":"r4","text":"00-1A-2B-3C-4D-5E"}],
                 pairs: {"l1":"r2","l2":"r1","l3":"r4","l4":"r3"},
                 feedback: { explanation: "إذا لم تفهم كلمة في السؤال، ابحث عن الرقم أو الأمر الذي بجانبها." } },
               reviewPageId: "791381s-m04-l01-p05",
@@ -708,7 +711,7 @@ const content: ContentModule = {
               id: "m42-l06-p03-l1", origin: "teacher-enrichment", type: "list", variant: "plain", title: "الموضوع، ودرسه، وأسئلته", items: [
                 { id: "u15", term: "15. برمجة السويتش من CLI", text: [{ text: "الدرس:", style: "strong" }, { text: " «الدخول إلى وضع البرمجة» و «منافذ السويتش». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2026: السؤال 16، ثم بجروت صيف موعد خاص 2022: السؤال 1." }], pageId: "791381s-m39-l04-p01" },
                 { id: "u16", term: "16. الشبكات الافتراضية VLAN", text: [{ text: "الدرس:", style: "strong" }, { text: " «مصطلحات مهمة في VLAN» و «ربط المنافذ مع VLAN». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2021 — موعد العاجزين: السؤال 6 هـ، ثم بجروت صيف موعد خاص 2022: السؤال 16." }], pageId: "791381s-m39-l04-p02" },
-                { id: "u17", term: "17. الأنواع Native و Tagged و Untagged", text: [{ text: "الدرس:", style: "strong" }, { text: " «Native / Tagged / Untagged VLAN» و «إعداد Native VLAN». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2026: السؤال 3، ثم بجروت صيف 2025: السؤال 23 أ. لا يوجد سؤال مباشر عن Native VLAN؛ السؤالان عن Trunk الذي ينقل عدة شبكات VLAN." }], pageId: "791381s-m39-l04-p03" },
+                { id: "u17", term: "17. الأنواع Native و Tagged و Untagged", text: [{ text: "الدرس:", style: "strong" }, { text: " «Native / Tagged / Untagged VLAN» و «إعداد Native VLAN». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2026: السؤال 3، ثم بجروت صيف 2025: السؤال 23 أ. لا يوجد سؤال مباشر عن Native VLAN؛ السؤالان عن المنافذ بين السويتشات." }], pageId: "791381s-m39-l04-p03" },
                 { id: "u18", term: "18. بروتوكول VTP", text: [{ text: "الدرس:", style: "strong" }, { text: " «ما هو VTP؟» و «إعداد VTP: Server و Client». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2019: السؤال 7 أ، ثم بجروت صيف 2019: السؤال 2 هـ." }], pageId: "791381s-m39-l04-p04" },
                 { id: "u19", term: "19. الـ Trunk و Router on a Stick", text: [{ text: "الدرس:", style: "strong" }, { text: " «ما هو Trunk؟» و «Router on a Stick». " }, { text: "أسئلة:", style: "strong" }, { text: " بجروت صيف 2024: السؤال 26 ط ز، ثم بجروت صيف 2019: السؤال 7 ج." }], pageId: "791381s-m39-l04-p05" },
               ],
@@ -778,7 +781,7 @@ const content: ContentModule = {
                 { id: "i2", text: [{ text: "النماذج والمصافحة (32 و 36): المواضيع 9 و 10 و 14" }], pageId: "791381s-m42-l06-p02" },
                 { id: "i3", text: [{ text: "العنونة (33): المواضيع 2 و 3 و 4 و 8" }], pageId: "791381s-m42-l06-p01" },
                 { id: "i4", text: [{ text: "الهجمات وأوامر CMD (35 و 36): المواضيع 11 و 13" }], pageId: "791381s-m42-l06-p02" },
-                { id: "i5", text: [{ text: "التبديل (34): المواضيع 16–19" }], pageId: "791381s-m42-l06-p03" },
+                { id: "i5", text: [{ text: "التبديل (34): المواضيع 12 و 16–19 و 26" }], pageId: "791381s-m42-l06-p03" },
                 { id: "i6", text: [{ text: "العنوان IPv6 والخدمات والحماية (33 و 35 و 36): المواضيع 21–24" }], pageId: "791381s-m42-l06-p04" },
                 { id: "i7", text: [{ text: "التوجيه (35): المواضيع 27–30" }], pageId: "791381s-m42-l06-p05" },
               ],
