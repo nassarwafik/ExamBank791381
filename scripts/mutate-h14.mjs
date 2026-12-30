@@ -8,10 +8,13 @@
 //   H14-T*  the teacher-classes lookup: «@unowned» not resolved;
 //   H14-D*  a read's own per-document check skipped on the index path;
 //   H14-P*  a read's own population dropped from its shadow proof (moved-out, archived);
-//   H14-S*  the shadow: a failure leaking into the response, a difference not recorded, every difference taken for a race;
+//   H14-S*  the shadow: a failure leaking into the response, a difference not recorded, every difference taken for a race, a race when
+//           only SOME differing documents changed, a race decided on the whole document (an unrelated field), the time budget ignored,
+//           a persistent fault's signal writes not throttled;
 //   H14-W*  the teacher-wide student listing (no classId) wired to the index;
 //   H14-M*  the setting: the mode parse inverted;
-//   H14-U*  the unmaintained-write record: not recorded, its failure swallowed, its deadline ignored.
+//   H14-U*  the unmaintained-write record: not recorded, its failure swallowed, its deadline ignored, the mark moved back.
+// Review Fix 1 added H14-F16 (the margin measured from the repair's end), H14-S4..S7 and H14-U4 (the reviewer's RV14-5, RV14-3, RV14-8).
 //
 // Each mutant plants ONE defect (a `find` that must match its file exactly once, else INVALID), runs the H1-4 suites, and is KILLED only
 // if a test FAILED (Vitest's JSON report through scripts/lib/bagrut-mutation-runner.mjs `vitest`); a timeout is TIMEOUT and a run whose
@@ -45,6 +48,7 @@ export const MUTANTS = [
   m("H14-F3", "complete accepted instead of settled", READS, '  if (!isPlainObject(last) || last.settled !== true || last.complete !== true) return "notSettled";', '  if (!isPlainObject(last) || last.complete !== true) return "notSettled";'),
   m("H14-F4", "a fallback condition removed: a repair from before this phase (no scanStartedAt)", READS, '  if (!Number.isFinite(last.scanStartedAt)) return "repairPredatesReads";\n', ""),
   m("H14-F5", "a fallback condition removed: maintenance was once off (an unmaintained write after the repair)", READS, '    if (last.scanStartedAt < mark.lastAt + MI.UNMAINTAINED_MARGIN_MS) return "maintenanceWasOff";\n', ""),
+  m("H14-F16", "the margin measured from the repair's END instead of its scan start", READS, "    if (last.scanStartedAt < mark.lastAt", "    if (last.at < mark.lastAt"),
   m("H14-F6", "the unmaintained-write margin dropped (a repair that began just after the record is trusted)", READS, "    if (last.scanStartedAt < mark.lastAt + MI.UNMAINTAINED_MARGIN_MS) return", "    if (last.scanStartedAt < mark.lastAt) return"),
   m("H14-F7", "a fallback condition removed: a quarantined entry", READS, '    if (state && isPlainObject(state.quarantine) && state.quarantine[name]) fail("quarantined");\n', ""),
   m("H14-F8", "a fallback condition removed: a missing entry is read as empty", READS, '    if (value === null || value === undefined) { fail("entryMissing"); continue; }', "    if (value === null || value === undefined) continue;"),
@@ -64,9 +68,13 @@ export const MUTANTS = [
   m("H14-P1", "the moved-out population dropped from the gradebook's proof", RESULTS, 'populations:["membership","movedOut"]', 'populations:["membership"]'),
   m("H14-P2", "the archived population dropped from the roster-with-archived proof", STUDENTS, 'populations: [includeArchived ? "rosterWithArchived" : "membership"]', 'populations: ["membership"]'),
   // ---- the shadow
-  m("H14-S1", "a shadow failure leaks into the response", READS, "  } catch (e) {\n    force = true;\n", "  } catch (e) {\n    throw e;\n"),
+  m("H14-S1", "a shadow failure leaks into the response", READS, "  } catch (e) {\n    try {\n      force = forceFor(s, read + \":throw\", nowOf(deps));", "  } catch (e) {\n    throw e;\n    try {\n      force = forceFor(s, read + \":throw\", nowOf(deps));"),
   m("H14-S2", "a shadow difference is not recorded as a violation", READS, '    if (trusted && verdict === "different") {', "    if (false) {"),
-  m("H14-S3", "every shadow difference is taken for a race", READS, "  return result.suspects.every((id, i) => !same(now[i], full.get(id)) || (idx.has(id) && !same(now[i], idx.get(id))));", "  return true;"),
+  m("H14-S3", "every shadow difference is taken for a race", READS, "  return result.suspects.every((id, i) => changed(now[i], full.get(id)) || (idx.has(id) && changed(now[i], idx.get(id))));", "  return true;"),
+  m("H14-S4", "a race when SOME (not every) differing document changed", READS, "  return result.suspects.every((id, i) =>", "  return result.suspects.some((id, i) =>"),
+  m("H14-S5", "a race decided on the whole document (a change to an unrelated field makes a race)", READS, "  const changed = (a, b) => JSON.stringify(project(a, fields)) !== JSON.stringify(project(b, fields));", "  const changed = (a, b) => JSON.stringify(a === undefined ? null : a) !== JSON.stringify(b === undefined ? null : b);"),
+  m("H14-S6", "the shadow's time budget ignored (the response waits for the shadow)", READS, "  return Promise.race([run, timeout]).finally(() => clearTimeout(timer));", "  return run.finally(() => clearTimeout(timer));"),
+  m("H14-S7", "a persistent fault's signal writes not throttled (every violation writes the signal)", READS, "  if (Number.isFinite(last) && at >= last && at - last < FLUSH_INTERVAL_MS) return false;\n", ""),
   // ---- the teacher-wide listing
   m("H14-W1", "listStudents wired to the index with no classId", STUDENTS, "  const viaIndex = !!classId && !memberIndexReads.isOff(opts.readDeps || {});", "  const viaIndex = !memberIndexReads.isOff(opts.readDeps || {});"),
   // ---- the setting
@@ -74,7 +82,8 @@ export const MUTANTS = [
   // ---- the unmaintained-write record
   m("H14-U1", "an unmaintained write is not recorded", LIB, "  if (readsModeOf(deps) === \"off\") return null;\n  const { coveredAt } = await recordUnmaintained(container, deps);", "  if (readsModeOf(deps) !== \"never\") return null;\n  const { coveredAt } = await recordUnmaintained(container, deps);"),
   m("H14-U2", "a failed unmaintained-write record is swallowed (the write goes on)", LIB, "  const { coveredAt } = await recordUnmaintained(container, deps);", "  const { coveredAt } = await recordUnmaintained(container, deps).catch(() => ({ coveredAt: nowOf(deps) }));"),
-  m("H14-U3", "the unmaintained write's deadline is ignored", LIB, "  return () => { if (nowOf(deps) - coveredAt >= WRITER_DEADLINE_MS) throw", "  return () => { if (false) throw")
+  m("H14-U3", "the unmaintained write's deadline is ignored", LIB, "  return () => { if (nowOf(deps) - coveredAt >= WRITER_DEADLINE_MS) throw", "  return () => { if (false) throw"),
+  m("H14-U4", "the unmaintained mark moved back (a later record with an earlier time overwrites it)", LIB, "    s.unmaintained = { lastAt: Math.max(prev, at) };", "    s.unmaintained = { lastAt: at };")
 ];
 
 const originals = new Map();

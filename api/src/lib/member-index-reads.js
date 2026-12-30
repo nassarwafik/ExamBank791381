@@ -21,10 +21,15 @@
 // error anywhere on the index path; no tenant (single mode: every class is visible) or a tenant id the index cannot name.
 // Never «fewer members»: when in doubt, the full read.
 //
-// THE SIGNAL. Counters per read (served, fallbacks by reason, shadow comparisons trusted/untrusted, equal/different/raced, throws) are kept
-// in memory per storage location and flushed (best effort, at most once a minute per process, at once after a violation) to
-// platform/member-index/reads-signal.json, with at most RECENT_MAX recent violations. Counts and opaque, hashed keys only: never a
-// name, an identity number, a user id, a teacher id or an error message (only an error code). The owner route's GET shows it.
+// THE SIGNAL. Counters per read (served, fallbacks by reason, shadow comparisons trusted/untrusted, equal/different/raced, throws,
+// timeouts) are kept in memory per storage location and flushed (best effort, at most once a minute per process; at once after a
+// violation, but at most once a minute per process for the same class) to platform/member-index/reads-signal.json, with at most
+// RECENT_MAX recent violations and the last report of at most INSTANCES_MAX processes (a random id per process, its mode, when it last
+// flushed: how the owner sees that no process still reads "shadow"/"on" before turning maintenance off). Counts and opaque, hashed keys
+// only: never a name, an identity number, a user id, a teacher id or an error message (only an error code). The owner route's GET shows it.
+//
+// THE SHADOW'S BUDGET. The shadow's work (the index view, the comparison, the race re-check) is bounded by SHADOW_BUDGET_MS: past it the
+// response goes out with the full read already computed, a "timeouts" count is kept, and whatever the abandoned work does later is ignored.
 const crypto = require("node:crypto");
 const storage = require("./platform-storage");
 const MI = require("./member-index");
@@ -36,6 +41,10 @@ const SIGNAL_SCHEMA_VERSION = 1;
 const FLUSH_INTERVAL_MS = 60 * 1000;
 const RECENT_MAX = 20;
 const FLUSH_ATTEMPTS = 3;
+const INSTANCES_MAX = 20;
+const SHADOW_BUDGET_MS = 5000;
+/** A random id for this process (never derived from the host, a user or a key): its line in the signal's `instances`. */
+const INSTANCE_ID = crypto.randomUUID();
 
 /** The seven reads (and the sub-lookups of the two that also read the teacher's classes). */
 const READS = Object.freeze({
@@ -142,12 +151,12 @@ async function loadView(container, spec, keys, deps, { stopEarly, wantDocs }) {
 // ------------------------------------------------------------------------------------------------------------------------- signal
 const SIGNALS_BY_URL = new Map();
 const SIGNALS_BY_CLIENT = new WeakMap();
-const emptyRead = () => ({ served: 0, fallback: {}, shadow: { trusted: { equal: 0, different: 0, raced: 0 }, untrusted: { equal: 0, different: 0, reasons: {} }, throws: 0 } });
+const emptyRead = () => ({ served: 0, fallback: {}, shadow: { trusted: { equal: 0, different: 0, raced: 0 }, untrusted: { equal: 0, different: 0, reasons: {} }, throws: 0, timeouts: 0 } });
 function signalOf(container) {
   const url = container && typeof container.url === "string" && container.url ? container.url : null;
   let s = url ? SIGNALS_BY_URL.get(url) : (container && typeof container === "object" ? SIGNALS_BY_CLIENT.get(container) : undefined);
   if (!s) {
-    s = { since: Date.now(), totals: {}, pending: {}, recent: [], lastFlushAt: null };
+    s = { since: Date.now(), totals: {}, pending: {}, recent: [], lastFlushAt: null, forcedAt: new Map(), mode: "off" };
     if (url) SIGNALS_BY_URL.set(url, s); else if (container && typeof container === "object") SIGNALS_BY_CLIENT.set(container, s);
   }
   return s;
@@ -171,6 +180,14 @@ function mergeInto(target, delta) {
 const emptySignal = at => ({ schemaVersion: SIGNAL_SCHEMA_VERSION, kind: "member-index-reads-signal", since: new Date(at).toISOString(), updatedAt: new Date(at).toISOString(), reads: {}, recent: [] });
 const validSignal = v => isPlainObject(v) && v.schemaVersion === SIGNAL_SCHEMA_VERSION && v.kind === "member-index-reads-signal" && isPlainObject(v.reads) && Array.isArray(v.recent);
 
+/** The signal's `instances` with this process's line (its mode, now), keeping the INSTANCES_MAX most recent; a malformed one restarts. */
+function withInstance(instances, mode, at) {
+  const lines = Object.entries(isPlainObject(instances) ? instances : {})
+    .filter(([id, v]) => typeof id === "string" && id !== INSTANCE_ID && isPlainObject(v) && typeof v.mode === "string" && typeof v.lastSeenAt === "string");
+  lines.push([INSTANCE_ID, { mode, lastSeenAt: new Date(at).toISOString() }]);
+  lines.sort((a, b) => cmp(b[1].lastSeenAt, a[1].lastSeenAt) || cmp(a[0], b[0]));
+  return Object.fromEntries(lines.slice(0, INSTANCES_MAX));
+}
 /**
  * Best effort: the pending counters and recent violations into the signal document (ETag CAS). Never throws. The batch is TAKEN first:
  * a count or a violation recorded while this flush is in flight goes to the next flush (never lost, never counted twice); a batch that
@@ -189,6 +206,7 @@ async function flush(container, deps, s) {
       const next = validSignal(value) ? value : emptySignal(at);
       mergeInto(next.reads, batch);
       next.recent = [...next.recent, ...recent].slice(-RECENT_MAX);
+      next.instances = withInstance(next.instances, s.mode, at);
       next.updatedAt = new Date(at).toISOString();
       try { await storage.uploadJsonConditional(container, SIGNAL_NAME, next, etag); return; }
       catch (e) { if (!storage.isConcurrencyConflict(e)) throw e; }
@@ -205,6 +223,28 @@ function recordViolation(s, entry) {
   s.recent.push(entry);
   if (s.recent.length > RECENT_MAX) s.recent.splice(0, s.recent.length - RECENT_MAX);
 }
+/**
+ * Whether a violation of `key` (a read and its first differing class) writes the signal at once: at most once per FLUSH_INTERVAL_MS per
+ * process for the same key (a persistent fault on a busy class must not make every shadow read pay a signal write). A violation that does
+ * not force a write stays counted and recorded, and goes out with the next flush.
+ */
+function forceFor(s, key, at) {
+  const last = s.forcedAt.get(key);
+  if (Number.isFinite(last) && at >= last && at - last < FLUSH_INTERVAL_MS) return false;
+  if (s.forcedAt.size >= 256) for (const [k, t] of s.forcedAt) if (!(at >= t && at - t < FLUSH_INTERVAL_MS)) s.forcedAt.delete(k);
+  s.forcedAt.set(key, at);
+  return true;
+}
+const TIMED_OUT = Symbol("shadowTimedOut");
+/** `work()` or TIMED_OUT once `ms` passed (the timer never keeps the process alive; a late failure of the abandoned work is ignored). */
+function withinBudget(work, ms) {
+  let timer = null;
+  const run = Promise.resolve().then(work);
+  run.catch(() => {});
+  const timeout = new Promise(resolve => { timer = setTimeout(() => resolve(TIMED_OUT), ms); if (timer && typeof timer.unref === "function") timer.unref(); });
+  return Promise.race([run, timeout]).finally(() => clearTimeout(timer));
+}
+const budgetOf = deps => (deps && isPlainObject(deps.memberIndexReads) && Number.isFinite(deps.memberIndexReads.shadowBudgetMs) ? deps.memberIndexReads.shadowBudgetMs : SHADOW_BUDGET_MS);
 
 // --------------------------------------------------------------------------------------------------------------------- comparisons
 const restrict = (population, wanted) => ({
@@ -264,39 +304,61 @@ function compareClasses(fullDocs, view, tenant, keys, env) {
 /** At most this many differing documents are read again to tell a race from a difference (more: a difference). */
 const RACE_RECHECK_MAX = 50;
 /**
+ * The fields a read's membership depends on — every field the read populations (member-index READ_POPULATIONS, classReferences), the
+ * teacher key (ownerKeyOf) and the tenancy check (canAccessDocument) look at. A change to any OTHER field (a sign-in stamp, a name) can
+ * never explain a membership difference, so it never makes one a race.
+ */
+const RACE_FIELDS = Object.freeze({
+  userId: Object.freeze(["userId", "role", "archived", "classId", "sharedClasses", "transferHistory", "sharedHistory"]),
+  classId: Object.freeze(["classId", "ownerId"])
+});
+const project = (doc, fields) => (isPlainObject(doc) ? Object.fromEntries(fields.map(f => [f, doc[f] === undefined ? null : doc[f]])) : null);
+/**
  * A difference the shadow sees may be a RACE, not an index fault: a writer changed a document between the full read and the index read.
- * Each differing document is read once more; when EVERY one of them now differs from the copy the full read or the index read saw, the
- * comparison is counted as raced (not a violation). Any document unchanged on both sides keeps it a difference. A persistent fault
- * shows again on the next read of that class, when nothing is being written.
+ * Each differing document is read once more; when EVERY one of them now differs, IN A FIELD ITS MEMBERSHIP DEPENDS ON (RACE_FIELDS), from
+ * the copy the full read or the index read saw, the comparison is counted as raced (not a violation). Any document unchanged in those
+ * fields on both sides keeps it a difference. A persistent fault shows again on the next read of that class, when nothing is being written.
  */
 async function isRace(container, spec, field, result, fullDocs, indexDocs) {
   if (result.structural || !result.suspects.length || result.suspects.length > RACE_RECHECK_MAX) return false;
   const full = byField(fullDocs, field), idx = byField(indexDocs, field);
-  const same = (a, b) => JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b);
+  const fields = RACE_FIELDS[field];
+  const changed = (a, b) => JSON.stringify(project(a, fields)) !== JSON.stringify(project(b, fields));
   const now = await storage.mapConcurrent(result.suspects, storage.getReadConcurrency(), id => storage.downloadJsonOrNull(container, spec.sourcePrefix + id + ".json"));
-  return result.suspects.every((id, i) => !same(now[i], full.get(id)) || (idx.has(id) && !same(now[i], idx.get(id))));
+  return result.suspects.every((id, i) => changed(now[i], full.get(id)) || (idx.has(id) && changed(now[i], idx.get(id))));
 }
 
 // ------------------------------------------------------------------------------------------------------------------------- shadow
 async function shadow(container, read, deps, obs, compute) {
   const s = signalOf(container);
+  s.mode = "shadow";
   let force = false;
   try {
-    const { view, result, race } = await compute();
-    const trusted = view.reason === null;
-    let verdict = result.equal ? "equal" : "different";
-    if (verdict === "different" && trusted && (await race())) verdict = "raced";
+    const outcome = await withinBudget(async () => {
+      const { view, result, race } = await compute();
+      const trusted = view.reason === null;
+      let verdict = result.equal ? "equal" : "different";
+      if (verdict === "different" && trusted && (await race())) verdict = "raced";
+      return { view, result, trusted, verdict };
+    }, budgetOf(deps));
+    if (outcome === TIMED_OUT) {
+      bump(s, read, ["shadow", "timeouts"]);
+      obs?.logWarn?.("memberIndex.reads.shadowTimeout", { read });
+      try { await maybeFlush(container, deps, s, false); } catch { /* the shadow never fails the request */ }
+      return;
+    }
+    const { view, result, trusted, verdict } = outcome;
     bump(s, read, ["shadow", trusted ? "trusted" : "untrusted", verdict]);
     if (!trusted) bump(s, read, ["shadow", "untrusted", "reasons", view.reason]);
     if (trusted && verdict === "different") {
-      force = true;
+      force = forceFor(s, read + ":" + (result.keyHash || ""), nowOf(deps));
       const facts = { falseNegatives: result.falseNegatives, structural: result.structural, missing: result.missing, extra: result.extra };
       recordViolation(s, { at: new Date(nowOf(deps)).toISOString(), read, kind: "difference", keyHash: result.keyHash, ...facts });
       obs?.logWarn?.("memberIndex.reads.shadowDifference", { read, keyHash: result.keyHash, ...facts });
     }
   } catch (e) {
-    force = true;
     try {
+      force = forceFor(s, read + ":throw", nowOf(deps));
       bump(s, read, ["shadow", "throws"]);
       recordViolation(s, { at: new Date(nowOf(deps)).toISOString(), read, kind: "throw", code: errorCode(e) });
       obs?.logWarn?.("memberIndex.reads.shadowThrow", { read, code: errorCode(e) });
@@ -307,6 +369,7 @@ async function shadow(container, read, deps, obs, compute) {
 
 async function servedOrFallback(container, read, deps, view) {
   const s = signalOf(container);
+  s.mode = "on";
   const served = view.reason === null && Array.isArray(view.docs);
   if (served) bump(s, read, ["served"]);
   else bump(s, read, ["fallback", view.reason || "storageError"]);
@@ -378,10 +441,15 @@ async function tenantClassDocs(container, { read, tenant, fullScan, deps = {}, o
 
 // -------------------------------------------------------------------------------------------------------------------- owner status
 const clone = v => JSON.parse(JSON.stringify(v));
+/** The well-formed lines of a stored `instances` (mode and time only), at most INSTANCES_MAX. */
+const withInstanceLines = instances => Object.fromEntries(Object.entries(isPlainObject(instances) ? instances : {})
+  .filter(([, v]) => isPlainObject(v) && typeof v.mode === "string" && typeof v.lastSeenAt === "string")
+  .map(([id, v]) => [String(id).slice(0, 64), { mode: v.mode.slice(0, 16), lastSeenAt: v.lastSeenAt.slice(0, 32) }])
+  .slice(0, INSTANCES_MAX));
 /** This process's counters for the storage location (since its start). */
 function instanceCounters(container) {
   const s = signalOf(container);
-  return { since: new Date(s.since).toISOString(), reads: clone(s.totals) };
+  return { id: INSTANCE_ID, since: new Date(s.since).toISOString(), reads: clone(s.totals) };
 }
 /**
  * The read-only status for the owner route's GET: the setting, whether the index can be trusted now and why not, the last recorded
@@ -397,7 +465,13 @@ async function readsStatus(container, deps = {}, state = undefined) {
   let signal = null;
   try {
     const value = await storage.downloadJsonOrNull(container, SIGNAL_NAME);
-    signal = value === null ? null : validSignal(value) ? { since: String(value.since || ""), updatedAt: String(value.updatedAt || ""), reads: value.reads, recent: value.recent.slice(-RECENT_MAX) } : { malformed: true };
+    if (value === null) signal = null;
+    else if (!validSignal(value)) signal = { malformed: true };
+    else {
+      const instances = withInstanceLines(value.instances);
+      const notOff = Object.values(instances).filter(v => v.mode !== "off").map(v => v.lastSeenAt).sort(cmp);
+      signal = { since: String(value.since || ""), updatedAt: String(value.updatedAt || ""), reads: value.reads, recent: value.recent.slice(-RECENT_MAX), instances, lastShadowOrOnSeenAt: notOff.length ? notOff[notOff.length - 1] : null };
+    }
   } catch { signal = { unavailable: true }; }
   return {
     setting: MI.READS_SETTING, mode,
@@ -410,6 +484,6 @@ async function readsStatus(container, deps = {}, state = undefined) {
 }
 
 module.exports = {
-  READS, READ_NAMES, FALLBACK_REASONS, SIGNAL_NAME, RECENT_MAX, FLUSH_INTERVAL_MS,
+  READS, READ_NAMES, FALLBACK_REASONS, SIGNAL_NAME, RECENT_MAX, FLUSH_INTERVAL_MS, INSTANCES_MAX, SHADOW_BUDGET_MS, RACE_FIELDS,
   readsMode, isOff, trustReason, tenantKeys, classUserDocs, tenantClassDocs, readsStatus, instanceCounters
 };

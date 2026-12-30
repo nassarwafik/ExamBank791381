@@ -119,7 +119,16 @@ maintenance-off periods or by requiring a repair after every switch-on. **Decide
 - A reader that sees maintenance off also records (best effort).
 - The repair now records `lastRepair.scanStartedAt`. The reads trust a settled repair only when
   `scanStartedAt ≥ unmaintained.lastAt + UNMAINTAINED_MARGIN_MS` (`QUARANTINE_MS` + the throttle, 3.5 min). So after maintenance was
-  off with the reads on, the owner repairs again (until settled) and the reads come back.
+  off with the reads on, the owner repairs again (until settled) and the reads come back. The margin is measured from the scan's
+  **start**, not from the repair's end: a long repair whose scan began inside the margin can have missed a late commit, whatever time it
+  ended (test «the margin is measured from the repair's SCAN START», mutant H14-F16).
+- The mark never moves back: a record carrying an earlier time than the stored one (another process, a slow retry) keeps the latest
+  (test «the unmaintained mark never moves BACK», mutant H14-U4).
+- **Clock tolerance.** An unmaintained commit lands at most `WRITER_DEADLINE_MS` (2 min) plus the commit's own flight after the record
+  that covers it, by the writer's clock. The margin (3.5 min) leaves about **90 s minus that flight** for a writer whose clock is behind
+  the repair's. Beyond that, a repair can be trusted although a late commit missed it, and on would serve fewer members until a write
+  touches that student or the next repair (§12 item 2). The platform's clock synchronisation is far inside this; the owner also runs a
+  periodic `verify` while the reads are on (§10).
 
 **Why this design** (the alternatives considered):
 
@@ -140,17 +149,30 @@ In shadow mode the full read runs and is served. After it, inside a wrapper that
 2. for each population the read uses, the H1-2 comparator (`computeMembershipTruth` with the read's predicate, restricted to the read's
    classes, against the loaded entries) and, separately, the read's predicate applied to the documents of both sides;
 3. a difference while the gate is clear is re-checked: each differing document is read once more, and when **every** one now differs
-   from the copy one side saw, the comparison is counted as **raced** (a writer changed it between the two reads), not as a violation;
-   a document unchanged on both sides keeps it a difference (a persistent fault shows on the next read of the class, when nothing is
-   being written);
+   from the copy one side saw **in a field its membership depends on** (students: `userId`, `role`, `archived`, `classId`,
+   `sharedClasses`, `transferHistory`, `sharedHistory`; classes: `classId`, `ownerId`), the comparison is counted as **raced** (a writer
+   changed it between the two reads), not as a violation. A document unchanged in those fields on both sides keeps it a difference: a
+   sign-in stamp or a name change on a student the index lacks is a violation, never a race (Review Fix 1, L1; tests «a race is decided on
+   the fields membership depends on» and «a race needs EVERY differing document changed», mutants H14-S4, H14-S5). A persistent fault
+   shows on the next read of the class, when nothing is being written;
 4. counters are bumped and, on a trusted difference or any throw, a recent violation is recorded and a warning logged.
 
 **Nothing the shadow does can change the answer, its status or the request's success.** Tested with a comparator that throws, every
 read of `platform/member-index/` failing, a synchronous throw from the storage client, a signal that cannot be written (test group D).
 
+**The shadow's time budget** (`SHADOW_BUDGET_MS`, 5 s): the index view, the comparison and the race re-check together. Past it the
+response goes out at once with the full read already computed, a `timeouts` count is kept, and whatever the abandoned work does later is
+ignored (test «the shadow has a TIME BUDGET», mutant H14-S6).
+
 **Counters** per read and per storage location: on {served, fallback by reason}; shadow {trusted equal / different / raced, untrusted
-equal / different by reason, throws}. **The signal document** `platform/member-index/reads-signal.json` is flushed best effort (ETag
-compare-and-set, three attempts), at most once a minute per process and at once after a violation, with at most 20 recent violations.
+equal / different by reason, throws, timeouts}. **Instances:** each flush also writes this process's line in `instances` — a random id
+drawn at the process's start (never the host, a user or a key), its mode (`shadow` / `on`) and the time of the flush — keeping the 20
+most recent lines. A process whose reads are off runs none of this code, so it writes nothing: the lines show the processes that still
+read through the index. **The signal document** `platform/member-index/reads-signal.json` is flushed best effort (ETag
+compare-and-set, three attempts), at most once a minute per process, with at most 20 recent violations. A violation writes it at once,
+but at most once a minute per process **for the same class** (or, for a throw, the same read): a persistent fault on a busy class does not
+make every shadow read pay a signal write; its counts and its recent line go out with the next flush (test «a persistent fault forces a
+signal write at most once a minute per class», mutant H14-S7).
 A flush takes its batch first: a count or a violation recorded while a flush is in flight goes to the next flush, and a batch that
 could not be written goes back, so nothing is lost or counted twice.
 
@@ -165,8 +187,12 @@ searches the stored document for every id and name of the world.
 
 ```
 { setting: "MEMBER_INDEX_READS", mode, trusted, reason, unmaintainedLastAt, trustedRepairNotBefore,
-  instance: { since, reads: { <read>: counters } }, signal: { since, updatedAt, reads, recent } | null }
+  instance: { id, since, reads: { <read>: counters } },
+  signal: { since, updatedAt, reads, recent, instances: { <id>: { mode, lastSeenAt } }, lastShadowOrOnSeenAt } | null }
 ```
+
+`mode` is the mode of the instance that answered. `signal.lastShadowOrOnSeenAt` is the latest time any instance reported reading
+through the index (an instance that serves or shadows a read reports within a minute of it).
 
 It writes nothing (test: the store's names and ETags are unchanged by the GET). There is no action that changes the mode: the mode is a
 server setting (tests: `POST` / `GET` of `reads`, `mode`, `shadow`, `on` answer 404 and change nothing). The existing POSTs keep the
@@ -208,27 +234,47 @@ suites. Every fallback condition is removed by its own mutant (15), plus: `compl
 archived population dropped from a read's proof, a shadow failure leaking into the response, a difference not recorded, every
 difference taken for a race, the teacher-wide listing wired with no `classId`, the mode parse inverted, an unmaintained write not
 recorded, its failed record swallowed, its deadline ignored. The campaign restores every file byte for byte (SHA-256 verified) and
-compares `git status` before and after. **28 mutants, 28 KILLED**, none TIMEOUT or SURVIVED; every file restored byte for byte and
-`git status` unchanged (the run and the tests that killed each mutant are in the phase report).
+compares `git status` before and after. Review Fix 1 added six mutants: the margin measured from the repair's end (H14-F16), a race when
+only some differing documents changed (H14-S4), a race decided on the whole document (H14-S5), the time budget ignored (H14-S6), a
+persistent fault's signal writes not throttled (H14-S7), the unmaintained mark moved back (H14-U4). The run on the final head and the
+tests that killed each mutant are in the phase report.
 
 `scripts/member-index-mutation-campaign.h14.test.mjs` keeps the campaign valid (required classes, unique ids, one anchor per file).
 
 ## 10. Owner steps (the owner's action, never an agent's)
 
-**Before:** H1-3 §13 done — maintenance on, the index built, `settled: true`, verify `ok`. The rule of §12 item 1 applies: if there was
-**any** period with both settings off after that repair, or a restore from backup, repair again until `settled` and verify first.
+**Change one setting per save** (Review Fix 1, L3). Changing `MEMBER_INDEX_MAINTENANCE` and `MEMBER_INDEX_READS` in one save is not
+safe: while instances restart, an old one can still read through the index while a new one already writes with both settings off,
+which records nothing — and that reader then serves fewer members.
 
-1. **Shadow.** Set `MEMBER_INDEX_READS=shadow` on the Static Web App's API. Nothing changes for teachers.
-2. Watch `GET /api/owner-member-index` → `reads` for a representative period (a school week is suggested): `trusted: true`; in
-   `signal.reads`, `shadow.trusted.different` and `shadow.throws` stay **0**, `recent` stays empty. A few `raced` are expected under
-   writes. Any trusted difference or throw: set the setting back (step 5) and report it; `POST verify` shows whether the index itself is
+**Start:**
+
+1. `MEMBER_INDEX_MAINTENANCE=on` alone (H1-3 §13 step 1). Wait for the restart (a few minutes).
+2. Repair until `settled` and verify (H1-3 §13 steps 2–5). This also covers any period with both settings off before, and a restore from
+   backup (§12 item 1): **always repair after maintenance comes on, before the reads.**
+3. `MEMBER_INDEX_READS=shadow` alone. Nothing changes for teachers.
+4. Watch `GET /api/owner-member-index` → `reads` for a representative period (a school week is suggested): `trusted: true`; in
+   `signal.reads`, `shadow.trusted.different`, `shadow.throws` and `shadow.timeouts` stay **0**, `recent` stays empty. A few `raced` are
+   expected under writes. Any trusted difference or throw: stop (below) and report it; `POST verify` shows whether the index itself is
    EQUIVALENT.
-3. **On.** Set `MEMBER_INDEX_READS=on`. Watch `instance.reads.<read>.served` grow and `fallback` stay explained (for example
-   `entryMissing` for a class created since the last repair).
-4. After maintenance was off for any time with the reads on, `reason` is `maintenanceWasOff`: repair (H1-3 §13 steps 3–5) after
+5. `MEMBER_INDEX_READS=on` alone. Watch `instance.reads.<read>.served` grow and `fallback` stay explained (for example `entryMissing` for
+   a class created since the last repair).
+6. While on: `POST verify` periodically (weekly is suggested) — the check that catches what the gate assumes away (clock skew beyond the
+   tolerance of §5, a restore).
+7. After maintenance was off for any time with the reads on, `reason` is `maintenanceWasOff`: repair (H1-3 §13 steps 3–5) after
    `trustedRepairNotBefore` until `settled`.
-5. **Back / rollback:** remove the setting (or set anything other than `shadow` / `on`). Every read is the full read again at once, with
-   no storage step. The index and the signal stay (regenerable / operational); nothing is deleted.
+
+**Stop (rollback):**
+
+1. Remove `MEMBER_INDEX_READS` alone (or set anything other than `shadow` / `on`). Every instance that restarts reads the full read again,
+   with no storage step.
+2. **Wait until no instance reads through the index:** `GET` answers `mode: "off"`, at least 10 minutes have passed since the save, and
+   `signal.lastShadowOrOnSeenAt` is older than the save while teachers are using the app (an instance that still serves or shadows reads
+   reports within a minute).
+3. Only then, if maintenance is to stop too, remove `MEMBER_INDEX_MAINTENANCE` alone (H1-3 §13 step 6). From then on it is a period
+   with both settings off: before the reads come back, start again at step 1 of **Start** (repair until settled).
+
+The index and the signal stay (regenerable / operational); nothing is deleted.
 
 ## 11. Cold cost (counted on the storage calls, not timed)
 
@@ -264,10 +310,17 @@ students (`read-cost-member-index-h14.test.js`). Downloads of one cold open (an 
    may lack those students. **Owner rule (§10):** after any period with maintenance off and the reads off, or a restore from backup,
    repair until `settled` and verify before `shadow` or `on`. The limitation test «LIMITATION … both settings off» shows the gap and
    that the rule closes it.
-2. **Clock skew.** The margin assumes instance clocks agree within the throttle interval (30 s) on top of H1-3's assumptions (H1-3 §14
-   item 3). A writer whose clock is far behind could record a time before the repair's scan.
-3. **A shadow difference can be a race the re-check does not catch** (a document changed twice, back to the first copy). It is then
-   counted as a difference: a false alarm, never a wrong answer.
+2. **Clock skew.** The margin tolerates a writer clock about 90 s (minus its commit's flight) behind the repair's (§5), on top of H1-3's
+   assumptions (H1-3 §14 item 3). Beyond it, a repair can be trusted although a late unmaintained commit missed it, and on serves fewer
+   members for that student until a write touches them or the next repair; nothing in on corrects it by itself. The periodic owner
+   `verify` (§10 Start step 6) is the check.
+3. **Race classification** is decided on the membership fields only, and only when every differing document changed in them. A real
+   index fault whose student is moved (a membership change) between the two reads of the same shadow is still counted as raced: it
+   shows again on the next quiet read of that class. A document changed twice, back to the first copy, is counted as a difference: a
+   false alarm, never a wrong answer.
+3a. **Settings changed in one save** (§10): the restart overlap can serve fewer members. The owner procedure is one setting per save,
+   reads off before maintenance off; it is a procedure, not enforced by code (an instance whose reads are off writes nothing, so it cannot
+   take part).
 4. **A class created after the last repair** has no member entry until its first student joins or the next repair: its reads fall back.
    A teacher with no class has no teacher entry: progress and the roster's class check fall back.
 5. **Single mode** (no tenant) always uses the full read for the teacher-classes lookups.
@@ -275,7 +328,8 @@ students (`read-cost-member-index-h14.test.js`). Downloads of one cold open (an 
    Counters are per process; the stored signal sums the processes that flushed.
 7. **The remaining growth** of progress, the roster and the archive (§11) is the assignment scans', not the members'.
 8. **Shadow costs more than off.** A shadow read makes its full read and then the index lookups of on (and, on a difference, one more
-   read of each differing document), inside the same request. Shadow is for a bounded observation period, not a resting state.
+   read of each differing document), inside the same request, bounded by the 5 s budget. Shadow is for a bounded observation period, not
+   a resting state.
 
 ## 13. Decisions taken by default (for the owner to confirm or change)
 
@@ -289,3 +343,8 @@ students (`read-cost-member-index-h14.test.js`). Downloads of one cold open (an 
 | Reads switched | the seven of the H1-1 inventory; the teacher-wide listing is not |
 | Single mode | full read for the teacher-classes lookups |
 | Shadow period before on | not enforced by code; a school week of zero trusted differences suggested (§10) |
+| Race fields | students: `userId`, `role`, `archived`, `classId`, `sharedClasses`, `transferHistory`, `sharedHistory`; classes: `classId`, `ownerId` |
+| Shadow budget | 5 s for the index view, the comparison and the re-check; past it a `timeouts` count |
+| Forced signal writes | at most one a minute per class (per read for a throw) per process; counts never lost |
+| Instance reports | a random id per process, its mode, last flush time; 20 most recent in the signal |
+| Owner procedure | one setting per save; reads off and confirmed before maintenance off; repair after maintenance on, before the reads; periodic verify while on |

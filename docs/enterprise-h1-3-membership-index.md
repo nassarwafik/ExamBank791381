@@ -447,8 +447,13 @@ signal), item 5 (the owner rule, §10 and §12 there), item 6 (not switched, tes
    `settled: true`.
 5. `POST /api/owner-member-index/verify`. The result must be `ok: true`, with the index EQUIVALENT (or SAFE_WITH_EXTRAS) and every read
    population `ok`.
-6. To stop: remove the setting. The documents stay (they are regenerable), and H1-4 must then fall back (§12 item 2). Deleting them is
-   not needed, and is not done automatically.
+6. To stop: **one setting per save** (H1-4 Review Fix 1, L3). While `MEMBER_INDEX_READS` is `shadow` or `on`, first set the reads off
+   and wait until no instance reads through the index (`docs/enterprise-h1-4-index-reads.md` §10); only then remove this setting.
+   Removing both in one save is not safe: during the restart overlap an old instance can still read through the index while a new one
+   already writes with both settings off, which records nothing. The reads fall back after maintenance comes off only while they are
+   still `shadow` / `on` (they then record the unmaintained writes, §12 item 2); with the reads off, a period with maintenance off is the
+   H1-4 owner rule's case (repair until settled and verify before the reads come back). The documents stay (they are regenerable).
+   Deleting them is not needed, and is not done automatically.
 7. Switching the teacher reads onto the index is H1-4's owner steps (`docs/enterprise-h1-4-index-reads.md` §10).
 
 ## 14. Known limitations

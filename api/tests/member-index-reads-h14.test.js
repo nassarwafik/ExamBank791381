@@ -7,7 +7,10 @@
 //   B. equivalence: after H1-3's failure and race scenarios (maintenance on, a settled repair) every read answers the SAME in off,
 //      shadow and on, the shadow sees no trusted difference, and on serves from the index;
 //   C. every unsafe state falls back to the full read (and says why), with the answer still identical to the full read;
-//   D. the shadow never changes an answer: storage failures on the index path, a comparator that throws, a signal that cannot be written.
+//   D. the shadow never changes an answer: storage failures on the index path, a comparator that throws, a signal that cannot be written,
+//      a shadow past its time budget; a race is decided on the fields membership depends on only; a persistent fault's signal writes
+//      are throttled per class without losing a count;
+//   E. the documented limitation (a pin): writes made with BOTH settings off leave no record.
 // Synthetic data only.
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createRequire } from "node:module";
@@ -41,6 +44,8 @@ afterEach(() => {
 /** The clock of the scenario, the repair and the reads: the faked Date, so every time the code reads agrees. */
 const clock = { now: () => Date.now(), advance: ms => { vi.setSystemTime(Date.now() + (Number(ms) || 0)); return Date.now(); } };
 const AFTER_MARGIN = MI.UNMAINTAINED_MARGIN_MS + 1000;
+/** The default shadow budget: bounded, and long enough for an index path of one class (seconds, not minutes). */
+const SHADOW_BUDGET_DEFAULT_OK = ms => Number.isFinite(ms) && ms >= 1000 && ms <= 10000;
 
 // ---------------------------------------------------------------------------------------------------------------------------- worlds
 const readJson = (memory, name) => { const e = memory.store.get(name); return e ? JSON.parse(e.content.toString("utf8")) : null; };
@@ -207,6 +212,39 @@ describe("H1-4 A — the library: mode, trust gate, unmaintained-write record, s
     expect(readJson(mem, W.userBlob("u1")).classId).toBe("c1");
   });
 
+  it("the unmaintained mark never moves BACK: a later record carrying an earlier time (another process, a slow retry) keeps the latest", async () => {
+    const mem = createMemoryContainer();
+    // two processes (two client objects: each has its own throttle), the second one's clock 10 s behind
+    const a = { ...mem.container }, b = { ...mem.container };
+    const t = clock.now();
+    expect(await MI.recordUnmaintained(a, { memberIndex: { now: () => t } })).toEqual({ recorded: true, coveredAt: t });
+    expect(await MI.recordUnmaintained(b, { memberIndex: { now: () => t - 10000 } })).toEqual({ recorded: true, coveredAt: t - 10000 });
+    expect(readJson(mem, MI.STATE_NAME).unmaintained).toEqual({ lastAt: t });
+    // and a later time still moves it forward
+    expect((await MI.recordUnmaintained({ ...mem.container }, { memberIndex: { now: () => t + 5 } })).recorded).toBe(true);
+    expect(readJson(mem, MI.STATE_NAME).unmaintained).toEqual({ lastAt: t + 5 });
+  });
+
+  it("each process reports its mode in the signal (a random id, its mode, when it last flushed): at most INSTANCES_MAX lines, the latest kept", async () => {
+    const mem = createMemoryContainer();
+    const old = Object.fromEntries(Array.from({ length: R.INSTANCES_MAX + 10 }, (_, i) => ["old-" + String(i).padStart(2, "0"), { mode: i % 2 ? "on" : "shadow", lastSeenAt: new Date(clock.now() - (i + 1) * 60000).toISOString() }]));
+    mem.setJson(R.SIGNAL_NAME, { schemaVersion: 1, kind: "member-index-reads-signal", since: new Date(0).toISOString(), updatedAt: new Date(0).toISOString(), reads: {}, recent: [], instances: old });
+    mem.setJson(W.userBlob("u1"), { role: "student", userId: "u1", classId: "c1" });
+    const deps = { memberIndex: { enabled: true, now: () => clock.now() }, memberIndexReads: { mode: "shadow" } };
+    await R.classUserDocs(mem.container, { read: R.READS.ITEM_ANALYSIS, classIds: ["c1"], populations: ["membership"], fullScan: async () => [readJson(mem, W.userBlob("u1"))], deps });
+    const stored = readJson(mem, R.SIGNAL_NAME).instances;
+    const me = R.instanceCounters(mem.container).id;
+    expect(Object.keys(stored).length).toBe(R.INSTANCES_MAX);
+    expect(stored[me]).toEqual({ mode: "shadow", lastSeenAt: new Date(clock.now()).toISOString() });
+    expect(stored["old-00"]).toBeTruthy();
+    expect(stored["old-" + String(R.INSTANCES_MAX + 9)]).toBeUndefined();                          // the oldest lines go
+    const status = await R.readsStatus(mem.container, { memberIndex: { enabled: true }, memberIndexReads: { mode: "on" } });
+    expect(status.mode).toBe("on");
+    expect(status.instance.id).toBe(me);
+    expect(status.signal.lastShadowOrOnSeenAt).toBe(new Date(clock.now()).toISOString());
+    expect(Object.keys(status.signal.instances).length).toBe(R.INSTANCES_MAX);
+  });
+
   it("the signal: counts and hashed keys only — no user id, class id, teacher id, name or message — at most RECENT_MAX recent violations", async () => {
     const prep = await preparedWorld({ users: 500, seed: 43, steps: 20 });
     const memory = H.copySorted(prep.memory);
@@ -216,7 +254,8 @@ describe("H1-4 A — the library: mode, trust gate, unmaintained-write record, s
     const victim = entry.memberIds.find(id => studentsOf(memory).some(u => u.userId === id && !u.archived && u.classId === classId));
     memory.setJson(MI.classEntryName(classId), { ...entry, memberIds: entry.memberIds.filter(id => id !== victim) });
     const ctx = ctxOf(prep, classId);
-    for (let i = 0; i < R.RECENT_MAX + 5; i++) await H.runRead("roster", memory, ctx, "shadow");
+    // one read per flush interval: a violation of the same class forces a signal write at most once a minute per process (L5)
+    for (let i = 0; i < R.RECENT_MAX + 5; i++) { await H.runRead("roster", memory, ctx, "shadow"); clock.advance(R.FLUSH_INTERVAL_MS); }
     const signal = readJson(memory, R.SIGNAL_NAME);
     expect(signal).toMatchObject({ schemaVersion: 1, kind: "member-index-reads-signal" });
     expect(signal.recent.length).toBe(R.RECENT_MAX);
@@ -329,6 +368,29 @@ describe("H1-4 C — every unsafe state falls back to the full read, says why, a
       const back = await expectSameInEveryMode(prep.memory, cases);
       expect(sum(back.on, c => Object.values(c.fallback).reduce((x, y) => x + y, 0))).toBe(0);
       expect(sum(back.shadow, c => c.trusted.different)).toBe(0);
+    }, 240000);
+
+    it(users + " users — the margin is measured from the repair's SCAN START: a repair that began inside it is not trusted even when it ENDED after it", async () => {
+      const prep = await base(users);
+      const [classId] = pickClasses(prep, 1);
+      const m = prep.memory;
+      // an unmaintained-write record (a reader saw maintenance off): nothing for the repair to add, so ONE pass settles
+      const mark = (await MI.recordUnmaintained({ ...m.container }, { memberIndex: { now: () => clock.now() } })).coveredAt;
+      // the scan begins 10 s before mark + margin; listing the users takes 60 s, so the repair ENDS 50 s after mark + margin
+      clock.advance(MI.UNMAINTAINED_MARGIN_MS - 10000);
+      const c = plainContainer(m);
+      let slowed = false;
+      const slow = { ...c, listBlobsFlat: o => { if (!slowed && o && String(o.prefix || "").startsWith(W.USER_PREFIX)) { slowed = true; clock.advance(60000); } return c.listBlobsFlat(o); } };
+      await MI.repairMemberIndex(slow, { apply: true, deps: { memberIndex: { enabled: true, now: () => clock.now() } } });
+      expect(slowed).toBe(true);
+      const last = readJson(m, MI.STATE_NAME).lastRepair;
+      expect(last.settled).toBe(true);
+      expect(last.scanStartedAt).toBeLessThan(mark + MI.UNMAINTAINED_MARGIN_MS);
+      expect(last.at).toBeGreaterThanOrEqual(mark + MI.UNMAINTAINED_MARGIN_MS);
+      const a = await expectSameInEveryMode(m, [ctxOf(prep, classId)]);
+      expect(sum(memberReads(a.on), c => c.served)).toBe(0);
+      expect(fallbacksOf(a.on, "maintenanceWasOff")).toBeGreaterThan(0);
+      expect(sum(a.shadow, c => c.trusted.equal + c.trusted.different + c.trusted.raced)).toBe(0);
     }, 240000);
 
     it(users + " users — a QUARANTINED, MALFORMED (shape / bytes) or MISSING entry: the full read for that class", async () => {
@@ -511,11 +573,105 @@ describe("H1-4 D — the shadow never changes an answer, a status or a request's
     await H.runRead("roster", gated, ctxOf(prep, good), "shadow");                                   // counted while it is in flight
     release();
     await inFlight;
+    clock.advance(R.FLUSH_INTERVAL_MS);                                                              // (the same class forces once a minute)
     await H.runRead("roster", gated, ctxOf(prep, bad), "shadow");                                    // a second violation: flushes again
     const stored = readJson(m, R.SIGNAL_NAME).reads["manage-students.roster.members"].shadow.trusted;
     expect(stored).toEqual({ equal: 2, different: 2, raced: 0 });
     expect(readJson(m, R.SIGNAL_NAME).recent.length).toBe(2);
   }, 120000);
+
+  /** A copy of the world whose class entry LACKS `victims` (an index fault, still «settled»), and a container that runs `during()` once,
+   *  when the shadow first reads that entry (after the full read, before the index documents and the race re-check). */
+  function faultWithWrite(prep, classId, victims, during) {
+    const m = H.copySorted(prep.memory);
+    const entry = readJson(m, MI.classEntryName(classId));
+    m.setJson(MI.classEntryName(classId), { ...entry, memberIds: entry.memberIds.filter(id => !victims.includes(id)) });
+    const c = m.container;
+    let fired = false;
+    const container = { ...c, getBlobClient: n => { if (n === MI.classEntryName(classId) && !fired) { fired = true; during(m); } return c.getBlobClient(n); } };
+    return { m, container };
+  }
+  const rawEdit = (m, userId, change) => { const name = W.userBlob(userId); m.setJson(name, change(readJson(m, name))); };
+
+  it("a race is decided on the fields membership depends on: a missing member whose document changed only in an UNRELATED field is a difference", async () => {
+    const prep = await preparedWorld({ users: 500, seed: 91, steps: 20 });
+    const [classId] = pickClasses(prep, 1);
+    const victim = studentsOf(prep.memory).find(u => u.classId === classId && !u.archived && !(u.sharedClasses || []).length);
+    // the student signs in during the shadow: a raw write of a stamp, every reference kept
+    const { container } = faultWithWrite(prep, classId, [victim.userId], m => rawEdit(m, victim.userId, u => ({ ...u, lastLoginAt: "2026-03-01T10:00:05.000Z" })));
+    const off = await H.runRead("roster", H.copySorted(prep.memory), ctxOf(prep, classId), undefined);
+    const shadow = await H.runRead("roster", container, ctxOf(prep, classId), "shadow");
+    expect(shadow.body.students.map(s => s.userId)).toContain(victim.userId);                          // the full read is served
+    expect(shadow.body.students.length).toBe(off.body.students.length);
+    expect(R.instanceCounters(container).reads["manage-students.roster.members"].shadow.trusted).toMatchObject({ different: 1, raced: 0 });
+  }, 120000);
+
+  it("a race needs EVERY differing document changed: one changed (in a membership field) and one unchanged is a difference", async () => {
+    const prep = await preparedWorld({ users: 500, seed: 93, steps: 20 });
+    const [classId] = pickClasses(prep, 1);
+    const [a, b] = studentsOf(prep.memory).filter(u => u.classId === classId && !u.archived && !(u.sharedClasses || []).length);
+    const other = [...prep.owners.keys()].find(id => id !== classId);
+    // during the shadow, A's transfer history gains a line (a membership field); B is not touched
+    const { container } = faultWithWrite(prep, classId, [a.userId, b.userId], m => rawEdit(m, a.userId, u => ({ ...u, transferHistory: [...(u.transferHistory || []), { fromClassId: other, toClassId: classId, at: "2026-03-01T10:00:05.000Z" }] })));
+    await H.runRead("roster", container, ctxOf(prep, classId), "shadow");
+    expect(R.instanceCounters(container).reads["manage-students.roster.members"].shadow.trusted).toMatchObject({ different: 1, raced: 0 });
+    // control: when BOTH changed in a membership field, it is a race
+    const both = faultWithWrite(prep, classId, [a.userId, b.userId], m => { for (const id of [a.userId, b.userId]) rawEdit(m, id, u => ({ ...u, transferHistory: [...(u.transferHistory || []), { fromClassId: other, toClassId: classId, at: "2026-03-01T10:00:05.000Z" }] })); });
+    await H.runRead("roster", both.container, ctxOf(prep, classId), "shadow");
+    expect(R.instanceCounters(both.container).reads["manage-students.roster.members"].shadow.trusted).toMatchObject({ different: 0, raced: 1 });
+  }, 120000);
+
+  it("a persistent fault forces a signal write at most once a minute per class per process — and never loses a count", async () => {
+    const prep = await preparedWorld({ users: 500, seed: 95, steps: 20 });
+    const [x, y] = pickClasses(prep, 2);
+    const m = H.copySorted(prep.memory);
+    for (const classId of [x, y]) {
+      const e = readJson(m, MI.classEntryName(classId));
+      const victim = e.memberIds.find(id => studentsOf(m).some(u => u.userId === id && !u.archived && u.classId === classId));
+      m.setJson(MI.classEntryName(classId), { ...e, memberIds: e.memberIds.filter(id => id !== victim) });
+    }
+    const c = m.container;
+    let uploads = 0;
+    const counting = { ...c, getBlockBlobClient: n => { const b = c.getBlockBlobClient(n); return n === R.SIGNAL_NAME ? { upload: async (...a) => { uploads++; return b.upload(...a); } } : b; } };
+    const different = () => (readJson(m, R.SIGNAL_NAME) || { reads: {} }).reads["manage-students.roster.members"]?.shadow.trusted.different || 0;
+    await H.runRead("roster", counting, ctxOf(prep, x), "shadow");                                   // the first violation of X: written
+    const first = uploads;
+    expect(first).toBeGreaterThan(0);
+    expect(different()).toBe(1);
+    for (let i = 0; i < 2; i++) await H.runRead("roster", counting, ctxOf(prep, x), "shadow");       // the same class, the same minute
+    expect(uploads).toBe(first);                                                                      // no signal write at all
+    expect(R.instanceCounters(counting).reads["manage-students.roster.members"].shadow.trusted.different).toBe(3);
+    await H.runRead("roster", counting, ctxOf(prep, y), "shadow");                                   // ANOTHER class: its own write
+    expect(uploads).toBe(first + 1);
+    expect(different()).toBe(4);                                                                       // the counts of X went with it
+    expect(readJson(m, R.SIGNAL_NAME).recent.length).toBe(4);
+    clock.advance(R.FLUSH_INTERVAL_MS);
+    await H.runRead("roster", counting, ctxOf(prep, x), "shadow");                                   // a minute later X is written again
+    expect(uploads).toBeGreaterThan(first + 1);
+    expect(different()).toBe(5);
+  }, 120000);
+
+  it("the shadow has a TIME BUDGET: past it the full read is answered at once, a timeout is counted, and the late work changes nothing", async () => {
+    const mem = createMemoryContainer();
+    const doc = { role: "student", userId: "u1", classId: "c1" };
+    mem.setJson(W.userBlob("u1"), doc);
+    let finish = null;
+    const late = new Promise(r => { finish = r; setTimeout(r, 2500); });                             // (never longer than 2.5 s)
+    const c = mem.container;
+    const slow = { ...c, getBlobClient: n => { const b = c.getBlobClient(n); return n === MI.STATE_NAME ? { ...b, download: async () => { await late; throw storageError(500, "InternalError"); } } : b; } };
+    const deps = { memberIndex: { enabled: true, now: () => clock.now() }, memberIndexReads: { mode: "shadow", shadowBudgetMs: 50 } };
+    const t0 = performance.now();
+    const docs = await R.classUserDocs(slow, { read: R.READS.ITEM_ANALYSIS, classIds: ["c1"], populations: ["membership"], fullScan: async () => [doc], deps });
+    const elapsed = performance.now() - t0;
+    expect(docs).toEqual([doc]);
+    expect(elapsed).toBeLessThan(1500);
+    const counters = () => R.instanceCounters(slow).reads[R.READS.ITEM_ANALYSIS].shadow;
+    expect(counters().timeouts).toBe(1);
+    finish();                                                                                         // the abandoned work now fails
+    for (let i = 0; i < 20; i++) await new Promise(r => setImmediate(r));
+    expect(counters()).toMatchObject({ timeouts: 1, throws: 0, trusted: { equal: 0, different: 0, raced: 0 }, untrusted: { equal: 0, different: 0 } });
+    expect(SHADOW_BUDGET_DEFAULT_OK(R.SHADOW_BUDGET_MS)).toBe(true);
+  }, 30000);
 
   it("a RACE is not a violation: a writer that changes a member between the full read and the index read is counted as raced", async () => {
     const prep = await preparedWorld({ users: 500, seed: 83, steps: 20 });
