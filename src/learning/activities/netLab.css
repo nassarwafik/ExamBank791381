@@ -1,0 +1,55 @@
+/* NET4 — «تتبّع الرزمة» (net-flow) and «مختبر الشبكات الفرعية» (subnet-lab). Tokens only. The drawing is 360 units wide, so its words
+   keep their size on a phone; a meaning is never in a colour alone (a word, a mark or a dash says it too). */
+.netlab{ display:flex; flex-direction:column; gap:var(--eb-space-3); min-width:0; color:var(--eb-text); line-height:var(--eb-lh-body); }
+.netlab p{ margin:0; }
+.netlab-row{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--eb-space-2); }
+.netlab-row .learning-trace-btn[aria-pressed="true"], .netlab-options .learning-trace-btn[aria-pressed="true"]{ background:var(--eb-primary-050); border-width:2px; font-weight:var(--eb-fw-bold); }
+.netlab-options{ display:flex; flex-direction:column; gap:var(--eb-space-2); }
+.netlab-options .learning-trace-btn{ text-align:start; border-radius:var(--eb-r); }
+.netlab-figure{ margin:0; display:flex; flex-direction:column; align-items:center; gap:var(--eb-space-1); }
+.netlab-svg{ display:block; width:100%; max-width:620px; height:auto; border:1px solid var(--eb-line); border-radius:var(--eb-r); background:var(--eb-surface); }
+.netlab-where{ font-weight:var(--eb-fw-semibold); color:var(--eb-text-heading); }
+.netlab-zone{ fill:var(--eb-surface-2); stroke:var(--eb-line-2); stroke-dasharray:4 3; }
+.netlab-zonelabel{ fill:var(--eb-text-secondary); font-size:11px; font-weight:600; }
+.netlab-link{ stroke:var(--eb-muted); stroke-width:1.5; }
+.netlab-link.is-trunk{ stroke-width:4; }
+.netlab-link.is-wifi{ stroke-dasharray:2 5; stroke-width:2.5; }
+.netlab-link.is-down{ stroke:var(--eb-danger); stroke-dasharray:7 5; }
+.netlab-link.is-on{ stroke:var(--eb-primary); stroke-width:4; }
+.netlab-box{ fill:var(--eb-surface); stroke:var(--eb-text-secondary); stroke-width:1.5; }
+.netlab-device.is-on .netlab-box{ fill:var(--eb-primary-050); stroke:var(--eb-primary); stroke-width:3; }
+.netlab-device.is-reached .netlab-box{ stroke:var(--eb-primary); stroke-width:2.5; stroke-dasharray:4 2; }
+.netlab-name{ fill:var(--eb-text-heading); font-size:12.5px; font-weight:700; }
+.netlab-sub, .netlab-port{ fill:var(--eb-text); font-size:10.5px; font-family:var(--eb-font-mono, ui-monospace, monospace); paint-order:stroke; stroke:var(--eb-surface); stroke-width:3px; }
+.netlab-port{ fill:var(--eb-text-secondary); font-size:10px; }
+.netlab-port.is-label{ font-weight:700; }
+.netlab-name, .netlab-sub, .netlab-port{ direction:ltr; unicode-bidi:plaintext; }
+.netlab-cross{ fill:var(--eb-danger); font-size:18px; font-weight:900; }
+.netlab-packet rect{ fill:var(--eb-surface); stroke:var(--eb-primary-strong); stroke-width:2; }
+.netlab-packet path{ fill:none; stroke:var(--eb-primary-strong); stroke-width:1.5; }
+.netlab-packet.is-moving{ transform:translate(var(--tx), var(--ty)); animation:netlab-travel 900ms var(--eb-ease, ease-in-out); }
+@keyframes netlab-travel{ from{ transform:translate(var(--fx), var(--fy)); } to{ transform:translate(var(--tx), var(--ty)); } }
+@media (prefers-reduced-motion: reduce){ .netlab-packet.is-moving{ animation:none; } }
+.netlab-step{ display:flex; flex-direction:column; gap:var(--eb-space-2); }
+.netlab-end{ align-self:flex-start; padding:var(--eb-space-1) var(--eb-space-3); border-radius:var(--eb-pill); font-weight:var(--eb-fw-bold); }
+.netlab-end.is-delivered{ background:var(--eb-success-bg); color:var(--eb-success-tx); }
+.netlab-end.is-dropped{ background:var(--eb-danger-bg); color:var(--eb-danger-tx); }
+.netlab-panels{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap:var(--eb-space-3); align-items:start; }
+.netlab-scroll{ overflow-x:auto; min-width:0; }
+.netlab-scroll:focus-visible, .netlab pre:focus-visible, .netlab-field input:focus-visible{ outline:2px solid var(--eb-primary); outline-offset:2px; }
+.netlab-table{ width:100%; border-collapse:collapse; font-size:var(--eb-fs-14); }
+.netlab-table caption{ text-align:start; padding-block:var(--eb-space-1); font-weight:var(--eb-fw-semibold); color:var(--eb-text-heading); }
+.netlab-table th, .netlab-table td{ padding:var(--eb-space-1) var(--eb-space-2); border:1px solid var(--eb-line); text-align:start; }
+.netlab-table th[dir="ltr"]{ text-align:left; font-size:var(--eb-fs-13); }
+.netlab-table td[dir="ltr"], .netlab-table[dir="ltr"] td{ text-align:left; font-family:var(--eb-font-mono, ui-monospace, monospace); font-size:var(--eb-fs-13); }
+.netlab-table .is-changed > *{ background:var(--eb-primary-050); font-weight:var(--eb-fw-bold); }
+.netlab-repair{ display:flex; flex-direction:column; gap:var(--eb-space-2); padding:var(--eb-space-3); border:1px solid var(--eb-line-2); border-inline-start:4px solid var(--eb-success); border-radius:var(--eb-r); }
+.netlab-repair pre{ margin:0; padding:var(--eb-space-2) var(--eb-space-3); overflow-x:auto; border:1px solid var(--eb-line); border-radius:var(--eb-r-sm); background:var(--eb-surface-2); font-size:var(--eb-fs-14); text-align:left; }
+.netlab-limits{ font-size:var(--eb-fs-13); color:var(--eb-muted); }
+.netlab-field{ display:flex; flex-direction:column; gap:var(--eb-space-1); flex:1 1 12rem; font-size:var(--eb-fs-14); font-weight:var(--eb-fw-semibold); }
+.netlab-field input{ min-height:44px; min-width:0; padding-inline:var(--eb-space-2); border:1px solid var(--eb-line-2); border-radius:var(--eb-r-sm); background:var(--eb-surface); color:var(--eb-text); font-family:var(--eb-font-mono, ui-monospace, monospace); font-size:var(--eb-fs-16); }
+.netlab-field input[aria-invalid="true"]{ border:2px solid var(--eb-danger); }
+.netlab-answers{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap:var(--eb-space-3); }
+.netlab-solve{ margin:0; padding-inline-start:var(--eb-space-5, 24px); display:flex; flex-direction:column; gap:var(--eb-space-2); }
+.netlab-code{ font-family:var(--eb-font-mono, ui-monospace, monospace); font-weight:var(--eb-fw-semibold); unicode-bidi:isolate; }
+@media print{ .netlab-row, .learning-trace-predict{ display:none; } }

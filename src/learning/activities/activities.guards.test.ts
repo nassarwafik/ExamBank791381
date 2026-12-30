@@ -137,8 +137,10 @@ describe("production registry is an exact allowlist", () => {
       { kind: "simulation", key: "xml-editor", versions: [1] },         // WL — the XML editor: well-formedness, tree, table
       { kind: "simulation", key: "web-editor", versions: [1] },         // WL — the HTML + CSS editor with a sandboxed preview
       { kind: "simulation", key: "regex-tester", versions: [1] },       // WL-V — «محاكي Regex» (own grammar, step budget, never RegExp on input)
+      { kind: "simulation", key: "net-flow", versions: [1] },           // NET4 — «تتبّع الرزمة» (a written flow, data only; nothing run or marked)
+      { kind: "simulation", key: "subnet-lab", versions: [1] },         // NET4 — «مختبر الشبكات الفرعية» (local practice)
     ]);
-    expect(productionActivityRegistry.size).toBe(38);   // + flashcards/v1 (SNET4); + ds-growth/v1 (DS2);   // + staged-help/v1 (EDU-11), + machine-figure/v1 (EDU-12), + automaton-build/v1 (EDU-05), + write-reasoning/v1 (EDU-10), 32 since «ابنِها في مختبر الآلات» (AUTO-B2)
+    expect(productionActivityRegistry.size).toBe(40);   // + flashcards/v1 (SNET4); + net-flow/v1 and subnet-lab/v1 (NET4), + ds-growth/v1 (DS2);   // + staged-help/v1 (EDU-11), + machine-figure/v1 (EDU-12), + automaton-build/v1 (EDU-05), + write-reasoning/v1 (EDU-10), 32 since «ابنِها في مختبر الآلات» (AUTO-B2)
     expect(productionActivityRegistry.list().filter(e => /cli/i.test(e.key)).map(e => e.key)).toEqual(["cli-terminal"]);
     expect(productionActivityRegistry.list().some(e => /vlan|subnet-calc/i.test(e.key))).toBe(false);
   });

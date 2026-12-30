@@ -1174,7 +1174,8 @@ const m01: ContentModule = {
               "type": "diagram",
               "alt": "حاسوبان متّصلان بخط متقطّع: التلميذ 1 بالعنوان 192.168.1.1 والتلميذ 2 بالعنوان 192.168.1.2.",
               "origin": "book",
-              "src": "/learning-assets/791381b/0404b6294b0d6939.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/603fc76c749fd434.png"
             },
             {
               "id": "m01-l02-p06-h01",
@@ -5362,7 +5363,8 @@ const m01: ContentModule = {
               "type": "diagram",
               "alt": "الحاسوب Host A موصول بمفتاح، والمفتاح موصول بالمنفذ Fa 0/0 للراوتر R1. الراوتر R1 موصول بخط تسلسلي من المنفذ S0/0/0 (العنوان 10.10.1.1/24) إلى المنفذ S0/0/1 للراوتر R2 (العنوان 10.10.1.2/24)، والراوتر R2 مكتوب عليه DHCP Server.",
               "origin": "book",
-              "src": "/learning-assets/791381b/dd8de153018868cb.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/2aee08996396b9f3.png"
             },
             {
               "id": "m01-l03-p11-b03",
@@ -5541,7 +5543,8 @@ const m01: ContentModule = {
               "type": "diagram",
               "alt": "الراوتر R1 في الوسط بين منطقتين، كل واحدة منهما AREA 0: على اليسار الشبكة 192.168.10.0/24 وعلى اليمين الشبكة 172.16.0.0/16.",
               "origin": "book",
-              "src": "/learning-assets/791381b/4b6393d61c980ddf.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/cafa5ef9af1509a8.png"
             },
             {
               "id": "m01-l03-p12-b03",
@@ -6044,7 +6047,8 @@ const m01: ContentModule = {
               "type": "diagram",
               "alt": "الراوتر R2 موصول بالإنترنت، وموصول بخط تسلسلي بالراوتر R1: عنوان R2 هو 192.16.3.2/24 وعنوان R1 هو 192.16.3.1/24. للراوتر R1 منفذان، كلاهما مكتوب عليه Fa0/0: الأيسر 192.16.2.254/24 نحو مفتاح والحاسوب PC-2 بالعنوان 192.16.2.1/24، والأيمن 192.16.1.254/24 نحو مفتاح والحاسوب PC-1 بالعنوان 192.16.1.1/24.",
               "origin": "book",
-              "src": "/learning-assets/791381b/d51992ef6f6ff84b.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/83443320f7619070.png"
             },
             {
               "id": "m01-l03-p13-h01",
@@ -7206,7 +7210,8 @@ const m01: ContentModule = {
               "type": "diagram",
               "alt": "الراوتر R1 بالمنفذ Gi0/0 موصول بالمنفذ Gi1/1 لمفتاح. في المفتاح: المنفذ Fa0/1 موصول بالحاسوب PC-1 في VLAN 10، والمنفذ Fa0/15 موصول بالحاسوب PC-2 في VLAN 20.",
               "origin": "book",
-              "src": "/learning-assets/791381b/8cb490875d284f2b.png"
+              "zoom": true,
+              "src": "/learning-assets/791381b/068b42182e674740.png"
             },
             {
               "id": "m01-l03-p17-b03",

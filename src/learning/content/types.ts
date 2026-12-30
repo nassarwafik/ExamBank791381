@@ -143,6 +143,8 @@ export interface DiagramBlock extends BlockBase {
   /** Required unless `decorative` is true (accessibility, §13). */
   alt: string;
   decorative?: boolean;
+  /** BNET4 — the Reader offers «تكبير الرسم», and the drawing again under each answer of its page. */
+  zoom?: true;
   diagramType?: string;
   caption?: string;
 }
