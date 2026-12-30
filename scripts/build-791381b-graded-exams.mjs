@@ -51,7 +51,7 @@ export const EXAMS = Object.freeze([
   Object.freeze({ n: 2, module: "m11", source: "scripts/bagrut-course/791381b/p2.mjs", minutes: 90 }),
 ]);
 /** Images of an earlier edition of an item. An exam already assigned was frozen with their paths, so they stay served when a drawing is replaced. */
-export const EARLIER_IMAGES = Object.freeze({ "BG791381-01": [], "BG791381-02": ["9f151c2eb079de58.png"] });
+export const EARLIER_IMAGES = Object.freeze({ "BG791381-01": ["b214df068642a8fb.png"], "BG791381-02": ["9f151c2eb079de58.png"] });
 export const itemId = n => "BG791381-" + String(n).padStart(2, "0");
 export const questionId = (n, i) => `${itemId(n)}-Q${String(i + 1).padStart(2, "0")}`;
 

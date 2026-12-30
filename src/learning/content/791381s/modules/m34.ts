@@ -186,6 +186,9 @@ const m34: ContentModule = {
                 completion: "✓ أحسنت — المنفذ g0/1 أصبح Trunk ينقل VLAN 10 و 20 و 30، والـ Native VLAN عليه 99 لأغراض الأمان.",
               }),
             },
+            {
+              id: "m34-l01-p02-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "القائمة 10,20,30 لا تحوي 99. إذا أردنا أن تمرّ بيانات VLAN 99 أيضًا نضيفها: " }, { text: "switchport trunk allowed vlan add 99", style: "code" }, { text: "." }],
+            },
           ],
         },
         {
@@ -306,6 +309,9 @@ const m34: ContentModule = {
                 { text: " (لا Access) لتمرير وسوم كل الـ VLANs." },
               ],
             },
+            {
+              id: "m34-l01-p04-clar1", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للتوجيه بين شبكتين نحتاج واجهة فرعية ثانية: " }, { text: "interface gi0/0.20", style: "code" }, { text: " ثم " }, { text: "encapsulation dot1Q 20", style: "code" }, { text: " ثم " }, { text: "ip address 192.168.20.1 255.255.255.0", style: "code" }, { text: ". المثال الكامل في الوحدة 40." }],
+            },
           ],
         },
         {
@@ -326,6 +332,9 @@ const m34: ContentModule = {
             {
               id: "m34-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
               spans: [{ text: "يصبح Root Bridge السويتش صاحب " }, { text: "أصغر Bridge ID", style: "strong" }, { text: ": الأولوية أولًا (32768 في الأصل)، وإذا تساوت يفوز أصغر عنوان MAC." }],
+            },
+            {
+              id: "m34-l01-p05-clar2", origin: "teacher-enrichment", revision: true, type: "callout", kind: "clarification", spans: [{ text: "للفحص: " }, { text: "show spanning-tree", style: "code" }, { text: "، والسطر " }, { text: "This bridge is the root", style: "code" }, { text: " يعني أن هذا السويتش هو Root. لنجعله Root نصغّر أولويته: " }, { text: "spanning-tree vlan 1 priority 4096", style: "code" }, { text: "." }],
             },
             {
               // ENRICHMENT: reuse of 791381/m16/stp-loop-blocking — generic SW1 / SW2 / SW3 loop with one redundant path blocked.
@@ -557,6 +566,16 @@ const m34: ContentModule = {
                 options: [{ id: "a", text: "يحذف الإطار فورًا" }, { id: "b", text: "Flooding: يرسله لكل المنافذ عدا المصدر", correct: true }, { id: "c", text: "يعيده إلى منفذ المصدر فقط" }, { id: "d", text: "يعطّل المنفذ بـ STP" }],
                 feedback: { explanation: "عند استقبال إطار بعنوان MAC غير موجود في الجدول، يقوم السويتش بـ Flooding: يرسله لكل المنافذ عدا المصدر. وعندما يردّ الجهاز الهدف، يتعلّم السويتش العنوان ويضيفه إلى جدول MAC." },
               },
+            },
+            {
+              id: "m34-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l07-p05" },
+                { id: "i2", text: [{ text: "أوامر عنوان السويتش (SVI)" }], pageId: "791381s-m40-l03-p05" },
+                { id: "i3", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l02-p04" },
+                { id: "i4", text: [{ text: "اقرأ الرسم: من هو Root Bridge؟" }], pageId: "791381s-m41-l08-p02" },
+                { id: "i5", text: [{ text: "أين الخطأ؟ السويتش" }], pageId: "791381s-m41-l03-p01" },
+                { id: "i6", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p06" },
+              ],
             },
           ],
         },

@@ -7065,6 +7065,12 @@
           "correct": [
             "b"
           ]
+        },
+        "m39-l08-p06-q2": {
+          "kind": "multipleChoice",
+          "correct": [
+            "b"
+          ]
         }
       }
     },
@@ -7185,6 +7191,17 @@
         }
       }
     },
+    "791381s-m40-l03-p05": {
+      "moduleId": "791381s-m40",
+      "activities": {
+        "m40-l03-p05-q1": {
+          "kind": "multipleChoice",
+          "correct": [
+            "a"
+          ]
+        }
+      }
+    },
     "791381s-m40-l04-p01": {
       "moduleId": "791381s-m40",
       "activities": {
@@ -7246,6 +7263,15 @@
           "correct": [
             "d"
           ]
+        }
+      }
+    },
+    "791381s-m40-l05-p05": {
+      "moduleId": "791381s-m40",
+      "activities": {
+        "m40-l05-p05-q1": {
+          "kind": "shortInput",
+          "answer": "ipv6 unicast-routing"
         }
       }
     },

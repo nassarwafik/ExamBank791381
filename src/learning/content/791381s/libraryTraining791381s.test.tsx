@@ -49,9 +49,9 @@ describe("the 36 trainings in the summary booklet", () => {
       expect(block.label, id).toBe(all.find(t => t.trainingId === id)!.label);
       expect(block.id, id).toBe(page.id.replace(CID + "-", "") + "-lib-" + id.toLowerCase());
       expect(Object.keys(block).sort(), id).toEqual(["id", "label", "origin", "requiredModuleId", "trainingId", "type"]);
-      // the cards come after every exercise of the page
+      // the cards come after every exercise of the page; only the links of SNET6 (a revision block) follow them
       const at = page.blocks.indexOf(block);
-      expect(page.blocks.slice(at).every(b => b.type === "library-training"), id).toBe(true);
+      expect(page.blocks.slice(at).every(b => b.type === "library-training" || b.revision === true), id).toBe(true);
     }
   }, 30000);
 

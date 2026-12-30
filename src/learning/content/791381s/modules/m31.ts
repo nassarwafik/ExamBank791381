@@ -542,6 +542,16 @@ const m31: ContentModule = {
                 feedback: { explanation: "تذكّر: الألياف Fiber هي الأسرع والأبعد والأكثر مقاومة للتشويش. UTP نحاسي بدون حماية، وSTP نحاسي مع حماية ضد التشويش." },
               },
             },
+            {
+              id: "m31-l02-p01-rv1", origin: "teacher-enrichment", revision: true, type: "list", variant: "plain", title: "بعد التدريب", items: [
+                { id: "i1", text: [{ text: "بطاقة المراجعة السريعة" }], pageId: "791381s-m39-l07-p01" },
+                { id: "i2", text: [{ text: "تدريب إضافي ومراجعة" }], pageId: "791381s-m41-l07-p01" },
+                { id: "i3", text: [{ text: "بطاقة: الفئات والقناع" }], pageId: "791381s-m39-l01-p04" },
+                { id: "i4", text: [{ text: "بطاقة: الكوابل وعنوان MAC" }], pageId: "791381s-m39-l02-p03" },
+                { id: "i5", text: [{ text: "حساب الأعداد خطوة بخطوة" }], pageId: "791381s-m42-l05-p01" },
+                { id: "i6", text: [{ text: "الدرس الكامل وأسئلة البجروت" }], pageId: "791381s-m42-l06-p06" },
+              ],
+            },
           ],
         },
       ],

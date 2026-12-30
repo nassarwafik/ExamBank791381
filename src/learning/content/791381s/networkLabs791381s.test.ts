@@ -35,7 +35,7 @@ describe("the booklet's network labs", () => {
         expect(lab.studyEligible, lab.id).toBeUndefined();
         expect(lab.id.startsWith(unit + "-l02-p01-lab-"), lab.id).toBe(true);
         expect(page.blocks.slice(0, at).every(b => b.type === "practice" || b.type === "practice-table"), lab.id + " follows the questions").toBe(true);
-        expect(page.blocks.slice(at + 1).every(b => b.type === "library-training"), lab.id + " precedes only the Exam Library cards").toBe(true);
+        expect(page.blocks.slice(at + 1).every(b => b.type === "library-training" || b.revision === true), lab.id + " precedes only the Exam Library cards").toBe(true);
         expect(lab.fallback?.text, lab.id).toBeTruthy();
       }
     }
