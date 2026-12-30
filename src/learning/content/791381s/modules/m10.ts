@@ -80,6 +80,10 @@ const m10: ContentModule = {
                 ["ARP", "يربط عنوان IP بعنوان MAC داخل الشبكة.", "MAC ← IP", "—"],
               ],
             },
+            {
+              id: "m10-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "العلامة — تعني: لا يستعمل TCP ولا UDP. و" }, { text: "SMTP يرسل البريد", style: "strong" }, { text: " من جهازك إلى الخادم أيضًا، وليس بين الخوادم فقط. والاستلام يكون بـ POP أو IMAP." }],
+            },
             { id: "m10-l01-p01-rule-h", type: "heading", origin: "book", level: 4, text: "القاعدة" },
             {
               id: "m10-l01-p01-rule-1", type: "text", origin: "book",
@@ -89,6 +93,10 @@ const m10: ContentModule = {
                 { text: "UDP", style: "strong" },
                 { text: " للسرعة: DNS و DHCP و TFTP والبث." },
               ],
+            },
+            {
+              id: "m10-l01-p01-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "يستعمل DHCP بروتوكول UDP لأن الجهاز الجديد بلا عنوان فيرسل بثًّا، ولا يمكن فتح اتصال TCP بالبثّ." }],
             },
             {
               id: "m10-l01-p01-rule-2", type: "text", origin: "book",
@@ -193,7 +201,7 @@ const m10: ContentModule = {
               question: {
                 kind: "multipleChoice", prompt: "أيّ بروتوكول نستعمله لاستلام البريد الإلكتروني من الخادم؟",
                 options: [{ id: "a", text: "SMTP" }, { id: "b", text: "FTP" }, { id: "c", text: "POP / IMAP", correct: true }, { id: "d", text: "ARP" }],
-                feedback: { explanation: "POP / IMAP: استلام البريد الإلكتروني من الخادم. أما SMTP فلإرسال البريد الإلكتروني بين الخوادم." },
+                feedback: { explanation: "POP / IMAP: استلام البريد الإلكتروني من الخادم. أما SMTP فلإرسال البريد: من جهازك إلى الخادم، ومن خادم إلى خادم." },
               },
             },
             {
