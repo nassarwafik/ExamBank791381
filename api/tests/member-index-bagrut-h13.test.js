@@ -1,6 +1,6 @@
 // Phase H1-3 Review Fix 1 (independent review L3) — the layer coordinator's homeroom create (functions/bagrut-build.js) with index
 // maintenance ON, through the REAL handler: the new class is in its teacher's entry of the per-teacher class index after the write, and
-// a class the handler creates and then takes back (a full layer) leaves no entry behind. Checked against the full scan
+// a class the handler creates and then takes back (the layer filled up meanwhile) leaves no entry behind. Checked against the full scan
 // (verifyMemberIndex). With maintenance OFF the same request writes no member-index document. Synthetic data only.
 import { describe, it, expect, beforeEach } from "vitest";
 import { createRequire } from "node:module";
@@ -42,13 +42,22 @@ describe("H1-3 — bagrut-build's homeroom create keeps the per-teacher class in
     expect(teacherEntry(BASIL).classIds).toEqual(["cB", classId].sort());
   });
 
-  it("a class created and then taken back (the layer is full) leaves its teacher's entry as it was", async () => {
+  it("a class created and then taken back (the layer filled up meanwhile) leaves its teacher's entry as it was", async () => {
     await MI.repairMemberIndex(p.mem.container, { apply: true, deps: ON });
-    p.mem.setJson(cohortDocName(cohortId), { ...p.mem.getJson(cohortDocName(cohortId)), homerooms: Array.from({ length: 40 }, (_, i) => ({ classId: "full" + i })) });
-    const r = await newClass(ON);
+    // the layer fills up after the request's own check and before the class joins it: the handler creates the class, is refused
+    // when it adds it to the layer, and takes back what it created (bagrut-build's maintained deleteClass)
+    let filled = false;
+    const recordOwnerAuditEvent = async () => {
+      if (filled) return;
+      filled = true;
+      p.mem.setJson(cohortDocName(cohortId), { ...p.mem.getJson(cohortDocName(cohortId)), homerooms: Array.from({ length: 40 }, (_, i) => ({ classId: "full" + i })) });
+    };
+    const r = await newClass({ ...ON, recordOwnerAuditEvent });
     expect([r.status, r.jsonBody.code]).toEqual([409, "BAGRUT_TOO_MANY_HOMEROOMS"]);
-    expect(p.mem.names("platform/classes/").length).toBe(2);               // the class this request created is gone
-    expect(teacherEntry(BASIL).classIds).toEqual(["cB"]);
+    expect(filled).toBe(true);
+    expect(p.mem.names("platform/classes/").length).toBe(2);               // the class this request created is gone again
+    expect(teacherEntry(BASIL).classIds).toEqual(["cB"]);                  // and so is its id in its teacher's entry
+    expect(teacherEntry(BASIL).pending).toEqual([]);
     expect((await MI.verifyMemberIndex(p.mem.container)).ok).toBe(true);
   });
 
