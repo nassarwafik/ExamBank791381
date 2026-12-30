@@ -1,40 +1,35 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Box, Cell, Frame, Group, Link, Msg } from "../../kit";
 
 /**
  * «الشبكة المباشرة P2P» (Book 791381, PDF 58) — the ONLY concept this page teaches: two devices communicate DIRECTLY,
- * node-to-node, with NO intermediate device between them. (Bus/Ring appear later on PDF 59, and Star/Tree/Hybrid on
- * PDF 60 — none of them belong to this page.) Motion: one packet travels straight from device A to device B and back
- * along the single direct link. Reduced motion ⇒ a still packet resting on the link. Names render LTR.
+ * node-to-node, with NO intermediate device between them (the page's own names: جهاز 1 و جهاز 2, a direct cable). The other
+ * topologies belong to later pages. Motion: one packet travels straight from one device to the other and back along the
+ * single cable. Reduced motion ⇒ a still packet resting on the cable.
  */
-const A = { x: 78, y: 92 };
-const B = { x: 302, y: 92 };
-const LINK_D = `M ${A.x + 30} ${A.y} L ${B.x - 30} ${B.y}`;
-export default function P2pDirect({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
-  const device = (p: { x: number; y: number }, label: string) => (
+export default function P2pDirect({ reducedMotion, ...svg }: LearningVisualProps) {
+  const device = (x: number, label: string) => (
     <g>
-      <rect className="eb-visual-node" x={p.x - 30} y={p.y - 22} width="60" height="44" rx="8" />
-      <text className="eb-visual-node-label" x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" direction="ltr">{label}</text>
+      <Cell c="node" x={x - 46} y={42} w={92} h={60} s={17}>{label}</Cell>
     </g>
   );
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 176"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="30" textAnchor="middle" direction="ltr">P2P</text>
-      {/* the single DIRECT link */}
-      <line className="eb-visual-link is-strong" x1={A.x + 30} y1={A.y} x2={B.x - 30} y2={B.y} />
-      <path id="p2p-link" className="eb-visual-route" d={LINK_D} />
-      {device(A, "جهاز A")}
-      {device(B, "جهاز B")}
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 140">
+      <Base c="row-label" x={190} y={24} s={18}>P2P</Base>
+      {/* the single DIRECT link, two-way */}
+      <Link d="M 100 72 H 280 m -10 -6 l 10 6 l -10 6 M 110 66 l -10 6 l 10 6" />
+      <Base c="caption-svg" x={190} y={54} s={14}>كابل مباشر</Base>
       {/* the packet travels straight between the two devices — nothing sits in the middle */}
       {!reducedMotion ? (
-        <g className="eb-visual-packet"><rect x="-7" y="-6" width="14" height="12" rx="3" />
-          <animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear"><mpath href="#p2p-link" /></animateMotion>
-        </g>
+        <Group c="packet"><Msg w={20} h={16} />
+          <animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" path="M 84 72 L 296 72" />
+        </Group>
       ) : (
-        <rect className="eb-visual-packet-static" x={(A.x + B.x) / 2 - 7} y={A.y - 6} width="14" height="12" rx="3" />
+        <Box c="packet-static" x={180} y={64} w={20} h={16} r={3} />
       )}
-      <text className="eb-visual-part-label" x="190" y={A.y + 44} textAnchor="middle">اتصال مباشر — لا يوجد جهاز وسيط بينهما</text>
-      <text className="eb-visual-caption-svg" x="190" y="168" textAnchor="middle">‏P2P: تواصل مباشر بين جهازين (نقطة إلى نقطة)</text>
-    </svg>
+      {device(50, "جهاز 1")}
+      {device(330, "جهاز 2")}
+      <Base c="caption-svg" x={190} y={128} s={14}>لا يوجد جهاز وسيط بينهما</Base>
+    </Frame>
   );
 }

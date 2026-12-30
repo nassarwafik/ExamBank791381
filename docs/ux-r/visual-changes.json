@@ -2655,6 +2655,11 @@
       "page": "learning",
       "viewport": "all",
       "reason": "«المراجعة السريعة» in the summary booklet (docs/enterprise-snet2-quick-revision.md) — the booklet 791381s has one more section, so its library card reads «10 أقسام» instead of «9 أقسام»; nothing else on the page moves."
+    },
+    {
+      "page": "learning-reader",
+      "viewport": "all",
+      "reason": "NET3 (docs/enterprise-net3-visuals.md) — the drawings of book 791381 are redrawn, the one on the captured page of unit 1 among them; the rest of the page keeps its place."
     }
   ]
 }

@@ -1,59 +1,47 @@
 import type { LearningVisualProps } from "../../types";
+import { Base, Cell, Frame, Wire, Start, Title, Txt } from "../../kit";
 
 /**
- * «Native / Tagged / Untagged VLAN» (Book 791381, PDF 135–137) — the three cases exactly as the page describes them:
- *   • TAGGED: a frame crosses a Trunk carrying its VLAN number as a Tag (example VLAN 10,20).
- *   • UNTAGGED / ACCESS: a frame on an access port for a normal device (PC/Printer), with no tag.
- *   • NATIVE: the native VLAN (example 99) crosses the Trunk WITHOUT a tag.
- * Motion TEACHES the difference: on the trunk, the VLAN-10 and VLAN-20 frames each carry a visible Tag badge, while the
- * Native-99 frame crosses with no tag; the access frame on the left is untagged. Reduced motion ⇒ all frames shown
- * statically with their tag state. No Router-on-a-Stick (next batch).
+ * «Native / Tagged / Untagged VLAN» (Book 791381, PDF 135–137) — the page's three cases: TAGGED frames (VLAN 10, 20) cross the
+ * Trunk F0/24 carrying their number; the NATIVE VLAN (99) crosses it WITHOUT a tag; an ACCESS port (F0/1) serves a normal
+ * device, untagged. Motion: the three frames cross the trunk one behind the other, evenly spaced (negative begins, so no frame
+ * waits outside the cable). Reduced motion ⇒ the three frames parked on the trunk.
  */
-const SW1 = { x: 96, y: 72 };
-const SW2 = { x: 284, y: 72 };
-const TRUNK = { x1: SW1.x + 26, x2: SW2.x - 26, y: 72 };
+const X1 = 84, X2 = 296, Y = 86;
 const FRAMES = [
-  { id: "t10", label: "VLAN 10", tag: "Tag 10", tagged: true, off: 0 },
-  { id: "t20", label: "VLAN 20", tag: "Tag 20", tagged: true, off: 0.5 },
-  { id: "nat", label: "Native 99", tag: "بلا Tag", tagged: false, off: 1.0 },
+  { id: "t10", vlan: "VLAN 10", tag: "Tag 10", tagged: true },
+  { id: "t20", vlan: "VLAN 20", tag: "Tag 20", tagged: true },
+  { id: "nat", vlan: "VLAN 99", tag: "بلا Tag", tagged: false },
 ];
-export default function TaggedUntaggedNative({ ariaLabel, reducedMotion, className }: LearningVisualProps) {
-  const sw = (p: { x: number; y: number }, l: string) => (
-    <g><rect className="eb-visual-switch-box" x={p.x - 26} y={p.y - 15} width="52" height="30" rx="6" /><text className="eb-visual-node-label is-inverse" x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" direction="ltr">{l}</text></g>
-  );
+export default function TaggedUntaggedNative({ reducedMotion, ...svg }: LearningVisualProps) {
   return (
-    <svg className={"eb-visual" + (className ? " " + className : "")} viewBox="0 0 380 214"
-      role="img" aria-label={ariaLabel} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-      <text className="eb-visual-row-label" x="190" y="20" textAnchor="middle">‏Tagged / Untagged / Native عبر Trunk</text>
-      {/* trunk between switches */}
-      <line data-trunk="1" className="eb-visual-link is-strong" x1={TRUNK.x1} y1={TRUNK.y} x2={TRUNK.x2} y2={TRUNK.y} strokeWidth="4" />
-      <text className="eb-visual-part-label" x="190" y="44" textAnchor="middle">Trunk</text>
-      {sw(SW1, "SW1")}
-      {sw(SW2, "SW2")}
-      {/* access device on the left — untagged */}
-      <g data-access="1">
-        <line className="eb-visual-link is-strong" x1={SW1.x} y1={SW1.y + 15} x2={SW1.x} y2="132" stroke="var(--eb-primary)" />
-        <rect className="eb-visual-node is-target" x={SW1.x - 26} y="132" width="52" height="26" rx="5" />
-        <text className="eb-visual-node-label" x={SW1.x} y="145" textAnchor="middle" dominantBaseline="central" fontSize="10">PC — Access</text>
-        <text className="eb-visual-meta" x={SW1.x} y="172" textAnchor="middle">بلا Tag (Untagged)</text>
-      </g>
-      {/* frames crossing the trunk: tagged carry a badge, native crosses with none */}
-      {!reducedMotion ? FRAMES.map(f => (
-        <g key={f.id} data-frame={f.id} className="eb-visual-packet">
-          <rect x="-20" y="-9" width="40" height="18" rx="3" className={f.tagged ? "eb-visual-octet is-network" : "eb-visual-octet is-host"} />
-          <text x="0" y="0" textAnchor="middle" dominantBaseline="central" fontSize="8" fill="var(--eb-text)" direction="ltr">{f.tag}</text>
-          <animateMotion dur="3s" begin={`${f.off}s`} repeatCount="indefinite" path={`M ${TRUNK.x1} ${TRUNK.y} L ${TRUNK.x2} ${TRUNK.y}`} />
-        </g>
-      )) : FRAMES.map((f, i) => (
-        <g key={f.id} data-frame={f.id} transform={`translate(${TRUNK.x1 + 26 + i * 46} ${TRUNK.y})`}>
-          <rect x="-20" y="-9" width="40" height="18" rx="3" className={f.tagged ? "eb-visual-octet is-network" : "eb-visual-octet is-host"} />
-          <text x="0" y="0" textAnchor="middle" dominantBaseline="central" fontSize="8" fill="var(--eb-text)" direction="ltr">{f.tag}</text>
+    <Frame {...svg} preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 214">
+      <Title>‏ثلاث حالات: Tagged و Native و Untagged</Title>
+      <Base x={190} y={44}>‏Trunk بين السويتشين</Base>
+      <Wire data-trunk="1" x1={X1 - 14} y1={Y} x2={X2 + 14} y2={Y} style={{ strokeWidth: 4 }} />
+      {FRAMES.map((f, i) => (
+        <g key={f.id} data-frame={f.id} transform={reducedMotion ? `translate(${118 + i * 72} ${Y})` : undefined}>
+          <Base x={0} y={-18} s={12}>{f.vlan}</Base>
+          <Cell x={-26} y={-12} w={52} h={24} r={4} c={f.tagged ? "node is-target" : "node"} strokeDasharray={f.tagged ? undefined : "4 3"} style={f.tagged ? undefined : { stroke: "var(--eb-success-tx)", strokeWidth: 2 }} s={12}>{f.tag}</Cell>
+          {!reducedMotion && <animateMotion dur="6s" begin={`${i * 2 - 4}s`} repeatCount="indefinite" path={`M ${X1} ${Y} L ${X2} ${Y}`} />}
         </g>
       ))}
+      {["SW1", "SW2"].map((l, i) => (
+        <g key={l}>
+          <Cell c="switch-box" x={12 + i * 298} y={Y - 32} w={58} h={60} r={6} t="node-label is-inverse">{l}</Cell>
+        </g>
+      ))}
+      <Txt c="token" x={76} y={112}>F0/24</Txt>
+      {/* the access device — untagged */}
+      <g data-access="1">
+        <Wire x1={41} y1={Y + 28} x2={41} y2={160} />
+        <Start c="token" x={48} y={138}>F0/1</Start>
+        <Cell c="node" x={12} y={160} w={58} h={30} r={5}>PC</Cell>
+      </g>
       {/* legend */}
-      <text data-legend="tagged" className="eb-visual-part-label" x="20" y="192">‏Tagged: VLAN 10,20 تحمل Tag</text>
-      <text data-legend="native" className="eb-visual-part-label" x="20" y="208">‏Native: VLAN 99 تعبر Trunk بلا Tag</text>
-      <text className="eb-visual-caption-svg" x="300" y="200" textAnchor="middle">‏الوسم يخبر السويتش لأي VLAN تنتمي الحزمة</text>
-    </svg>
+      <Txt data-legend="tagged" x={368} y={146} textAnchor="end">‏Tagged: حزم VLAN 10 و 20 تحمل Tag</Txt>
+      <Txt data-legend="native" x={368} y={170} textAnchor="end">‏Native: VLAN 99 تعبر Trunk بلا Tag</Txt>
+      <Txt data-legend="access" x={368} y={194} textAnchor="end">‏Untagged: منفذ Access للجهاز بلا Tag</Txt>
+    </Frame>
   );
 }

@@ -112,7 +112,7 @@ const m18: ContentModule = {
               visualId: "791381/m18/encapsulation-stack", motion: true,
               source: src(116),
               title: "مخطط: التغليف: Data ثم Segment ثم Packet ثم Frame",
-              alt: "مخطط تغليف متداخل يبيّن كل طبقة تضيف غلافًا حول ما قبله: Segment يغلّف Data ثم Packet يغلّف Segment ثم Frame يغلّف Packet.",
+              alt: "مخطط تغليف متداخل يبيّن كل طبقة تضيف غلافًا حول ما قبله: Segment يغلّف Data ثم Packet يغلّف Segment ثم Frame يغلّف Packet، ثم تخرج على الكابل بتات (Bits).",
               caption: "‏كل طبقة تضيف غلافًا حول الوحدة الأصغر.",
             },
           ],
