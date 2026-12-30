@@ -167,7 +167,7 @@ const recordCaches = new WeakMap();
  *     nothing); a record is the same object while its blob keeps its ETag and its stored bytes, so the SAME records in the SAME
  *     order with the SAME options give the same truth, and it is reused;
  *   - the verdict is a pure function of the truth and the candidate (compareMembershipIndex changes neither); an adapter whose
- *     loadCandidate parses once per ETag (candidate-loader.js) hands the SAME entry objects for unchanged blobs, so the same truth and
+ *     loadCandidate parses once per ETag (candidate-loader.js; reference-index.js) hands the SAME entry objects for unchanged blobs, so the same truth and
  *     the same entries in the same order give the same verdict, and it is reused. An adapter that builds new objects never matches.
  *   - when NOTHING was stored since the last check (the in-memory store's change counter, `memory.store.version`, which every set,
  *     delete and clear advances), the last verdict is given again without scanning: the truth and the candidate are functions of the
