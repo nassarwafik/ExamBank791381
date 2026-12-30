@@ -35,10 +35,11 @@ describe("«نسخ الأوامر»", () => {
     let shown = 0, listings = 0;
     for (const course of ["791381", "791381b", "791381s"]) for (const file of readdirSync(DATA + course)) for (const lesson of JSON.parse(readFileSync(DATA + course + "/" + file, "utf8")).lessons) for (const page of lesson.pages) for (const b of page.blocks) {
       if (b.type !== "code" || b.language !== "cli") continue;
-      listings++;
+      const own = !/-e\d\d$/.test(b.id);   // the share is the books' own listings; the listings NET2 added are mostly outputs to read
+      if (own) listings++;
       const text = typedCommands(b.code);
       if (!text) continue;
-      shown++;
+      if (own) shown++;
       for (const line of text.split("\n")) {
         expect(line, b.id).toMatch(/^[a-z]/i);
         expect(line, b.id).not.toMatch(/ \/ |_{3}|[①-⑳✓]|^\S*(?:\([\w-]+\))?[#>]/);

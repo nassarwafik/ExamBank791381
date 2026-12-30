@@ -2670,6 +2670,16 @@
       "page": "learning-reader",
       "viewport": "all",
       "reason": "NET3 (docs/enterprise-net3-visuals.md) — the drawings of book 791381 are redrawn, the one on the captured page of unit 1 among them; the rest of the page keeps its place."
+    },
+    {
+      "page": "learning",
+      "viewport": "all",
+      "reason": "BNET5 (docs/enterprise-bnet-excellence.md §4) — the book «791381 حلول امتحانات بجروت» (791381b) gains one section, «تدريب حسب النمط» (m12), so the section count on its card is one higher; only that number changes, nothing on the page moves."
+    },
+    {
+      "page": "learning-search",
+      "viewport": "all",
+      "reason": "BNET5 (docs/enterprise-bnet-excellence.md §4) — the pages of 791381b are also found by their topic, and its new module m12 «تدريب حسب النمط» has VLAN pages: the search for «VLAN» lists 90 results instead of 75, all the new ones in 791381b, whose page totals grow, and the book's card counts one more section; the result list is taller, nothing else on the page moves."
     }
   ]
 }

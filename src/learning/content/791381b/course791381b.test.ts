@@ -34,6 +34,8 @@ import { resolveVisual } from "../../visuals/registry";
 const CID = "791381b";
 /** BGB-P1 (§15): the two practice exams built from the bank of the nine Bagrut exams. */
 const PRACTICE_EXAMS = ["m10", "m11"];
+/** BNET5: every module the book wrote itself — the two practice exams and the training by pattern. */
+const OWN_MODULES = [...PRACTICE_EXAMS, "m12"];
 const server = apiRegistry as unknown as { listLearningModules: (c: string) => { moduleId: string; title: string; order: number }[] };
 const root = (rel: string) => fileURLToPath(new URL("../../../../" + rel, import.meta.url));
 async function loadAll(): Promise<ContentModule[]> {
@@ -92,7 +94,7 @@ describe("791381b — the bodies", () => {
     for (const p of pagesOf(mods)) {
       expect(p.source.sourceId, p.id).toBe(CID);
       expect(p.source.pdfPageStart, p.id).toBeGreaterThan(0);
-      const practiceExam = PRACTICE_EXAMS.some(m => p.id.startsWith(CID + "-" + m + "-"));
+      const practiceExam = OWN_MODULES.some(m => p.id.startsWith(CID + "-" + m + "-"));
       for (const b of p.blocks) {
         if (b.type === "practice" || b.type === "callout" || b.type === "simulation") expect(b.origin, b.id).toBe("teacher-enrichment");   // BGB3: «جرّب في المختبر»
         // BGB-P1 (§15): the question map the generator adds to «عن الامتحان», and the stem of a practice exam's question, are the solver's
@@ -119,7 +121,7 @@ describe("791381b — the bodies", () => {
   it("BGB-P1: the exam books keep the questions of their PDFs; only the two practice exams hold the solver's own stems", async () => {
     for (const mod of await loadAll()) {
       const own = pagesOf([mod]).flatMap(p => p.blocks).filter(b => b.type === "text" && b.origin === "teacher-enrichment" && !/-t\d\d$/.test(b.id));   // BNET3: the card is no stem
-      if (PRACTICE_EXAMS.some(m => mod.id === CID + "-" + m)) expect(own.length, mod.id).toBeGreaterThan(0);
+      if (OWN_MODULES.some(m => mod.id === CID + "-" + m)) expect(own.length, mod.id).toBeGreaterThan(0);
       else expect(own, mod.id).toEqual([]);
     }
   });
@@ -142,8 +144,8 @@ describe("791381b — the bodies", () => {
     ["m10", "امتحان تدريبي 1 — من مخزن الأسئلة", "b4", 21], ["m11", "امتحان تدريبي 2 — من مخزن الأسئلة", "b4", 22],
   ];
   it("BGB2: nine exams, newest first, each in the batch of its structure, with every question of the exam (BGB-P1: then the two practice exams)", async () => {
-    expect(manifest.modules.map(m => m.id)).toEqual(EXAMS.map(([m]) => CID + "-" + m));
-    expect(manifest.modules.map(m => m.title)).toEqual(EXAMS.map(([, t]) => t));
+    expect(manifest.modules.map(m => m.id)).toEqual([...EXAMS.map(([m]) => CID + "-" + m), CID + "-m12"]);   // BNET5: then the training by pattern
+    expect(manifest.modules.slice(0, -1).map(m => m.title)).toEqual(EXAMS.map(([, t]) => t));
     for (const [m, , batch] of EXAMS) expect(manifest.batches!.find(b => b.moduleIds.includes(CID + "-" + m))?.id, m).toBe(batch);
     const mods = await loadAll();
     for (const [m, , , last] of EXAMS) {
@@ -510,7 +512,8 @@ describe("791381b — BGB-P1: the practice exams, the exam map and the skin", ()
   it("every exam's first page ends with «ما في هذا الامتحان» and «خريطة الأسئلة», derived from its pages: no answer in them, no activity", () => {
     const KIND = { multipleChoice: "اختيار من متعدد", trueFalse: "صح / خطأ", shortInput: "إجابة مكتوبة", wordBank: "اختيار من مخزن", matching: "قوائم منسدلة", ordering: "ترتيب", classify: "تصنيف" } as Record<string, string>;
     const check = checkIndex();
-    for (const m of manifest.modules) {
+    for (const m of manifest.modules.filter(x => x.id !== CID + "-m12"))   // BNET5: the training is no exam, it opens with a guide
+     {
       const lessons = servedPages(m.id.slice(CID.length + 1));
       expect(lessons[0].title, m.id).toBe("عن الامتحان");
       const about = lessons[0].pages[0];
@@ -543,7 +546,7 @@ describe("791381b — BGB-P1: the practice exams, the exam map and the skin", ()
     expect(["m03", "m02", "m01"].map(tone)).toEqual(["b1", "b1", "b1"]);
     expect(["m04", "m05"].map(tone)).toEqual(["b2", "b2"]);
     expect(["m06", "m07", "m08", "m09"].map(tone)).toEqual(["b3", "b3", "b3", "b3"]);
-    expect(PRACTICE_EXAMS.map(tone)).toEqual(["b4", "b4"]);
+    expect(OWN_MODULES.map(tone)).toEqual(["b4", "b4", "b5"]);
   });
   // BGB-D1 — the network drawings of the practice exams: a trusted SVG each, on the question whose network it draws, before the answer
   it("BGB-D1: each network drawing is a registered SVG on its question, before the answer; it takes an id of its own and moves no block id", async () => {
