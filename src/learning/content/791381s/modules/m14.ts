@@ -98,6 +98,10 @@ const m14: ContentModule = {
               spans: [{ text: "الترتيب عند الإرسال: البيانات \u200F←\u200F Segment \u200F←\u200F Packet \u200F←\u200F Frame", style: "strong" }],
             },
             {
+              id: "m14-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "بعد Frame تأتي المرحلة الأخيرة: " }, { text: "Bits", style: "strong" }, { text: " في الطبقة الفيزيائية. تسمّى العملية عند الإرسال التغليف (Encapsulation)، وعند الاستلام فكّ التغليف (Decapsulation)." }],
+            },
+            {
               id: "m14-l01-p01-analogy", type: "callout", origin: "book", kind: "summary", title: "تشبيه",
               spans: [
                 { text: "تكتب رسالة (" },
@@ -110,6 +114,10 @@ const m14: ContentModule = {
                 { text: "Frame", style: "strong" },
                 { text: "). عند الاستلام نفتح الأغلفة بالعكس." },
               ],
+            },
+            {
+              id: "m14-l01-p01-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "عنوان IP يبقى نفسه من المرسل إلى الهدف. أما عنوان MAC فهو عنوان " }, { text: "المحطة التالية فقط", style: "strong" }, { text: "، ولذلك يصنع كل راوتر Frame جديدًا بعنواني MAC جديدين." }],
             },
             {
               id: "m14-l01-p01-memo", type: "callout", origin: "book", kind: "summary", title: "احفظ",
@@ -145,7 +153,7 @@ const m14: ContentModule = {
               description: "اضغط «الخطوة التالية» لترى كل رسالة بين الجهاز الأول والجهاز الثاني مع جملتها من الرسم.",
               source: src(40, 41),
               capabilities: { fullscreen: true, reset: true, interactive: true },
-              fallback: { text: "المصافحة الثلاثية في TCP: 1) SYN — الجهاز الأول يطلب بدء الاتصال. 2) SYN-ACK — الجهاز الثاني يوافق ويردّ. 3) ACK — الجهاز الأول يؤكّد، ثم يبدأ تبادل البيانات. الطرفان يتأكدان أن الاتصال جاهز قبل إرسال البيانات الفعلية، لذلك TCP موثوق." },
+              fallback: { text: "المصافحة الثلاثية في TCP: 1) SYN — الجهاز الأول يطلب بدء الاتصال. 2) SYN-ACK — الجهاز الثاني يوافق ويردّ. 3) ACK — الجهاز الأول يؤكّد، ثم يبدأ تبادل البيانات. الطرفان يتأكدان أن الاتصال جاهز قبل إرسال البيانات. بعدها يحافظ TCP على الموثوقية بالترقيم والتأكيد وإعادة إرسال ما ضاع." },
               config: {
                 first: "الجهاز الأول", second: "الجهاز الثاني",
                 steps: [
@@ -153,7 +161,7 @@ const m14: ContentModule = {
                   { label: "SYN-ACK", from: "second", text: "الجهاز الثاني يوافق ويردّ." },
                   { label: "ACK", from: "first", text: "الجهاز الأول يؤكّد، ثم يبدأ تبادل البيانات." },
                 ],
-                summary: "الطرفان يتأكدان أن الاتصال جاهز قبل إرسال البيانات الفعلية، لذلك TCP موثوق.",
+                summary: "الطرفان يتأكدان أن الاتصال جاهز قبل إرسال البيانات. بعدها يحافظ TCP على الموثوقية بالترقيم والتأكيد وإعادة إرسال ما ضاع.",
                 nextLabel: "الخطوة التالية", prevLabel: "الخطوة السابقة", startHint: "لم تبدأ المصافحة بعد.",
               },
             },
@@ -174,6 +182,10 @@ const m14: ContentModule = {
                 { text: ". الترتيب: " },
                 { text: "ACK ← SYN-ACK ← SYN", style: "strong" },
               ],
+            },
+            {
+              id: "m14-l01-p02-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "المصافحة " }, { text: "تفتح", style: "strong" }, { text: " الاتصال فقط. أما موثوقية TCP فتأتي مما يحدث بعدها: يرقّم القطع، ويطلب تأكيدًا على وصولها، ويعيد إرسال ما ضاع، ويرتّبها." }],
             },
           ],
         },
@@ -286,7 +298,7 @@ const m14: ContentModule = {
             },
             {
               id: "m14-l02-p01-q11", type: "practice", origin: "teacher-enrichment", reveal: true,
-              question: { kind: "trueFalse", prompt: "في المصافحة الثلاثية يبدأ تبادل البيانات قبل أن يتأكد الطرفان أن الاتصال جاهز.", answer: false, feedback: { explanation: "المصافحة عملية من 3 خطوات لإنشاء اتصال موثوق قبل تبادل أي بيانات: الطرفان يتأكدان أن الاتصال جاهز قبل إرسال البيانات الفعلية، لذلك TCP موثوق." } },
+              question: { kind: "trueFalse", prompt: "في المصافحة الثلاثية يبدأ تبادل البيانات قبل أن يتأكد الطرفان أن الاتصال جاهز.", answer: false, feedback: { explanation: "المصافحة 3 خطوات لفتح الاتصال قبل تبادل أي بيانات، فلا تُرسل البيانات قبل أن يتأكد الطرفان أن الاتصال جاهز." } },
             },
             {
               id: "m14-l02-p01-q12", type: "practice", origin: "teacher-enrichment", reveal: true,

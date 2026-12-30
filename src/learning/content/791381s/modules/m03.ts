@@ -56,6 +56,10 @@ const m03: ContentModule = {
               spans: [{ text: "عنوان IP = رقم خاص لكل جهاز على الشبكة. يشبه عنوان البيت: بدون عنوان لا تصل الرسالة إلى المكان الصحيح.", style: "strong" }],
             },
             {
+              id: "m03-l01-p01-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "كلمة «خاص» هنا تعني أن الرقم يميّز جهازًا واحدًا داخل شبكته. هذا غير " }, { text: "العنوان الخاص (Private)", style: "strong" }, { text: " الذي سنتعلّمه في هذه الوحدة." }],
+            },
+            {
               id: "m03-l01-p01-role", type: "text", origin: "book",
               spans: [
                 { text: "وظيفته:", style: "strong" },
@@ -176,6 +180,10 @@ const m03: ContentModule = {
               ],
             },
             {
+              id: "m03-l01-p04-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "قاعدة «لا ينتهي بـ 0 أو 255» صحيحة مع القناع ", style: "strong" }, { text: "/24", style: "code" }, { text: ".", style: "strong" }, { text: " القاعدة العامة: ننظر إلى جزء الجهاز كله. إذا كان كله أصفارًا فهو عنوان الشبكة، وإذا كانت كل بتاته 1 فهو عنوان البث. لذلك " }, { text: "10.0.255.0/8", style: "code" }, { text: " عنوان صالح لجهاز. وكل عنوان يبدأ بـ 224 أو أكثر لا نعطيه لحاسوب." }],
+            },
+            {
               id: "m03-l01-p04-warning", type: "callout", origin: "book", kind: "warning", title: "انتبه!",
               spans: [
                 { text: "الرقم 255 ممنوع فقط في " },
@@ -186,6 +194,10 @@ const m03: ContentModule = {
                 { text: "169.254", style: "code" },
                 { text: " فقط." },
               ],
+            },
+            {
+              id: "m03-l01-p04-clar2", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "هذا الكلام للقناع " }, { text: "/24", style: "code" }, { text: ". مع القناع " }, { text: "/16", style: "code" }, { text: " العنوان " }, { text: "172.18.5.255", style: "code" }, { text: " صالح لجهاز، أما " }, { text: "172.18.255.255", style: "code" }, { text: " فهو عنوان البث." }],
             },
             { id: "m03-l01-p04-solved-label", type: "heading", origin: "book", level: 4, text: "أمثلة محلولة" },
             {
@@ -258,6 +270,10 @@ const m03: ContentModule = {
                 ["Class C", "192.168.x.x", "192.168.100.6"],
               ],
               columnDirs: ["rtl", "ltr", "ltr"],
+            },
+            {
+              id: "m03-l01-p05-clar1", type: "callout", origin: "teacher-enrichment", revision: true, kind: "clarification",
+              spans: [{ text: "في الفئة B يبدأ العنوان الخاص من " }, { text: "172.16.0.0", style: "code" }, { text: " " }, { text: "حتى", style: "strong" }, { text: " " }, { text: "172.31.255.255", style: "code" }, { text: ". أي أن القسم الثاني من 16 إلى 31 فقط: " }, { text: "172.32.0.1", style: "code" }, { text: " عنوان عام." }],
             },
             { id: "m03-l01-p05-remember-label", type: "heading", origin: "book", level: 4, text: "تذكّر" },
             {
@@ -356,7 +372,7 @@ const m03: ContentModule = {
               question: {
                 kind: "multipleChoice", prompt: "أيّ عنوان من التالية صالح للحاسوب؟",
                 options: [{ id: "a", text: "192.168.10.255" }, { id: "b", text: "127.11.10.1" }, { id: "c", text: "192.255.10.10", correct: true }, { id: "d", text: "169.254.10.234" }],
-                feedback: { explanation: "192.255.10.10 صالح: الرقم 255 ممنوع فقط في القسم الأول والأخير، وفي الوسط مسموح. أما 192.168.10.255 فينتهي بـ 255، و 127.11.10.1 يبدأ بـ 127، و 169.254.10.234 يبدأ بـ 169.254 (APIPA)." },
+                feedback: { explanation: "192.255.10.10 صالح: الرقم 255 في وسط العنوان مسموح. أما 192.168.10.255 فهو عنوان البث في شبكته، و 127.11.10.1 يبدأ بـ 127، و 169.254.10.234 يبدأ بـ 169.254 (APIPA)." },
               },
             },
             {
@@ -369,7 +385,7 @@ const m03: ContentModule = {
             },
             {
               id: "m03-l02-p01-q06", type: "practice", origin: "teacher-enrichment", reveal: true,
-              question: { kind: "trueFalse", prompt: "العنوان 192.255.10.10 غير صالح لأن فيه الرقم 255.", answer: false, feedback: { explanation: "الرقم 255 ممنوع فقط في القسم الأول والأخير. إذا جاء في الوسط فالعنوان صالح، مثل 192.255.10.10." } },
+              question: { kind: "trueFalse", prompt: "العنوان 192.255.10.10 غير صالح لأن فيه الرقم 255.", answer: false, feedback: { explanation: "الرقم 255 في وسط العنوان مسموح. مع القناع \u2066/24\u2069 نمنعه في القسم الأخير لأنه يعطي عنوان البث. لذلك 192.255.10.10 صالح." } },
             },
             {
               id: "m03-l02-p01-q07", type: "practice", origin: "teacher-enrichment", reveal: true,
