@@ -318,19 +318,32 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
       {p.bulkBar}
     </>
   );
+  // ES4 — from a card's button to the control it names, in the panel beside the sheet or the drawer.
+  const [tabFocus, setTabFocus] = useState<{ part?: "code" } | null>(null);
+  useEffect(() => {
+    if (!tabFocus) return;
+    const timer = window.setTimeout(() => {                               // after the drawer has taken focus to its first control
+      const panel = [...document.querySelectorAll<HTMLElement>(".st-inspector [role='tabpanel']")].at(-1);
+      const part = tabFocus.part === "code" ? panel?.querySelector(".sb-code-stimulus") : panel;
+      const el = (tabFocus.part && part?.querySelector<HTMLElement>("textarea:not([disabled])")) || part?.querySelector<HTMLElement>("button:not([disabled]), input:not([disabled]):not([type='file']), select:not([disabled])");
+      el?.scrollIntoView?.({ block: "nearest" });
+      el?.focus({ preventScroll: true });
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [tabFocus]);
   // Stable identities for what every (memoized) question card receives: an edit re-renders the edited card only.
   const cardEvents = useStableHandlers({
     onActivate: (id: string) => { p.onOpenSection(null); p.onActivate(id); },
     onWrite: (id: string) => { p.onOpenSection(null); p.onWrite(id); },
     onDeactivate: () => p.onActivate(null),
-    onOpenMedia: () => { p.onInspectorTab("media"); p.onOpenSection(null); if (!inspectorBeside) setDrawer("inspector"); },
+    onOpenTab: (tab: InspectorTab, part?: "code") => { p.onInspectorTab(tab); p.onOpenSection(null); if (!inspectorBeside) setDrawer("inspector"); setTabFocus({ part }); },
     onOpenProperties: () => { p.onOpenSection(null); setDrawer("inspector"); }
   });
   const canvas = (
     <StudioCanvas sections={sections} scope={p.scope} actions={p.actions} activeId={p.activeId} selectedIds={p.selectedIds} flashId={p.flashId} disabled={p.saving}
       issuesOfSection={p.issuesOfSection} questionIssuesOfSection={p.questionIssuesOfSection} revealedQuestions={p.revealedQuestions}
       onActivate={cardEvents.onActivate} onWrite={cardEvents.onWrite} onDeactivate={cardEvents.onDeactivate} onOpenSection={openSection}
-      onOpenMedia={cardEvents.onOpenMedia} onOpenProperties={simple ? cardEvents.onOpenProperties : undefined} onAddSection={p.onAddSection}
+      onOpenTab={cardEvents.onOpenTab} onOpenProperties={simple ? cardEvents.onOpenProperties : undefined} onAddSection={p.onAddSection}
       header={header} insertOpen={insertOpen} onInsertOpen={setInsertOpen} insertExtras={p.addItems} onInsertPlace={placedAt} />
   );
   const bodyClass = "st-body" + (step !== "content" ? " is-wide" : !outlineBeside ? " no-outline no-inspector" : !inspectorBeside ? " no-inspector" : "");

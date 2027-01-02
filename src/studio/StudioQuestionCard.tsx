@@ -1,4 +1,4 @@
-import { memo, useCallback, useContext, useMemo } from "react";
+import { memo, useCallback, useContext, useMemo, useState } from "react";
 import type { BuilderQuestion } from "../examTypes";
 import type { StructuredIssue } from "../examQuality";
 import type { BuilderActions } from "../builder/builderActions";
@@ -10,7 +10,10 @@ import { headerFieldIssues, HEADER_FIELD_CODES } from "../teacher/questionFieldI
 import { domIdPart, questionLabelOf } from "../builder/issueIndex";
 import { questionTypeDefinition, questionTypeLabel } from "../questionTypeCatalog";
 import { typeSpecificContentPresent } from "../questionTypes/typeContent";
-import { IconEye, IconCopy, IconTrash, IconArrowUp, IconArrowDown, IconChevronUp, IconImage, IconWarning, IconSliders } from "../icons";
+import { IconEye, IconCopy, IconTrash, IconArrowUp, IconArrowDown, IconChevronUp, IconImage, IconWarning, IconSliders, IconCode, IconPlus, IconMore } from "../icons";
+import { hasImage, isImageHidden } from "../questionMedia";
+import { codeStimulusLanguageLabel } from "../codeStimulus";
+import type { InspectorTab } from "./studioSteps";
 import QuestionSummary from "./QuestionSummary";
 import StudioTypeIcon from "./StudioTypeIcon";
 
@@ -37,8 +40,12 @@ type Props = {
   scenarioLabel?: string;
   onActivate: (questionId: string) => void;
   onDeactivate: () => void;
-  onOpenMedia: () => void;
+  /** The question's properties at one tab («code»: at the attached code of the media tab). */
+  onOpenTab: (tab: InspectorTab, part?: "code") => void;
   onOpenProperties?: () => void;
+  /** ES4 — after this question: a clean one of the same type, or the palette of every type. */
+  onAddSame: (sectionId: string, questionId: string) => void;
+  onAddOther: (sectionId: string, questionId: string) => void;
 };
 
 const marksText = (n: number) => (n === 1 ? "علامة واحدة" : n === 2 ? "علامتان" : Number.isFinite(n) ? n + (n >= 3 && n <= 10 && Number.isInteger(n) ? " علامات" : " علامة") : "—");
@@ -46,7 +53,7 @@ const marksText = (n: number) => (n === 1 ? "علامة واحدة" : n === 2 ? 
 export default memo(StudioQuestionCard);
 
 function StudioQuestionCard(props: Props) {
-  const { question: q, index, total, sectionId, scope, actions, active, selected, flash, disabled, issues, revealIssues, scenarioLabel, onActivate, onDeactivate, onOpenMedia, onOpenProperties } = props;
+  const { question: q, index, total, sectionId, scope, actions, active, selected, flash, disabled, issues, revealIssues, scenarioLabel, onActivate, onDeactivate, onOpenTab, onOpenProperties, onAddSame, onAddOther } = props;
   const id = q.examQuestionId;
   const label = questionLabelOf(q.displayNumber, index);
   const prompt = (q.text || "").trim();
@@ -59,7 +66,10 @@ function StudioQuestionCard(props: Props) {
   const register = useCallback((el: HTMLElement | null) => actions.registerNode(id, el as HTMLDivElement | null), [actions, id]);
   const onChange = useCallback((p: Partial<BuilderQuestion>) => actions.changeQuestion(scope, sectionId, id, p), [actions, scope, sectionId, id]);
   const fieldIssues = useMemo(() => headerFieldIssues(q), [q]);
-  const revealed = useContext(FieldRevealContext) || !!revealIssues;
+  // ES4 — a question opened with errors it already had shows each one beside its field at once; a new one, after the teacher leaves the field.
+  const [opened, setOpened] = useState({ active, faulty: active && errors > 0 });
+  if (opened.active !== active) setOpened({ active, faulty: active && errors > 0 });
+  const revealed = useContext(FieldRevealContext) || !!revealIssues || opened.faulty;
   const typeName = questionTypeLabel(q.presentationType) ?? String(q.presentationType);
   const def = questionTypeDefinition(q.presentationType);
   const needsImage = !!def?.capabilities.requiresImage && !(q.image?.assets || []).some(a => a?.dataUrl || a?.blobName);
@@ -90,6 +100,24 @@ function StudioQuestionCard(props: Props) {
     );
   }
 
+  // ES4 — the picture and the attached code, one click from the text, saying what is already there.
+  const image = hasImage(q);
+  const tools = (
+    <div className="st-card-tools" role="group" aria-label="مرفقات السؤال">
+      {!needsImage && <button type="button" className={"st-btn is-small" + (image ? " is-set" : "")} onClick={() => onOpenTab("media")}><IconImage size={15} aria-hidden="true" />{!image ? "إضافة صورة" : isImageHidden(q) ? "صورة مرفقة (مخفية عن الطالب)" : "صورة مرفقة"}</button>}
+      <button type="button" className={"st-btn is-small" + (q.codeStimulus ? " is-set" : "")} onClick={() => onOpenTab("media", "code")}><IconCode size={15} aria-hidden="true" />{q.codeStimulus ? <>كود مرفق: <bdi>{codeStimulusLanguageLabel(q.codeStimulus.language)}</bdi></> : "إرفاق كود"}</button>
+    </div>
+  );
+  const classified = !!q.assessmentMeta && Object.values(q.assessmentMeta).some(v => (Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null && v !== ""));
+  const present = [...(classified ? ["تصنيف"] : []), ...(q.displayNumber?.trim() ? ["رقم ظاهر"] : []), ...(q.groupId ? ["مادة مشتركة"] : []), ...(q.activity ? ["نشاط تفاعلي"] : [])];
+  const more = (
+    <div className="st-more-links">
+      <button type="button" className="st-btn is-ghost is-small" onClick={() => onOpenTab("classify")}>التصنيف والمستوى</button>
+      <button type="button" className="st-btn is-ghost is-small" onClick={() => onOpenTab("question")}>الرقم الظاهر والقسم</button>
+      <button type="button" className="st-btn is-ghost is-small" onClick={() => onOpenTab("advanced")}>النشاط التفاعلي</button>
+    </div>
+  );
+
   return (
     <article className={className} id={"sb-q-" + id} data-question-id={id} data-active="true" tabIndex={-1} ref={register} aria-label={"تحرير السؤال " + label}>
       <div className="st-card-bar">
@@ -114,20 +142,21 @@ function StudioQuestionCard(props: Props) {
             <div className="st-hint-row" role="note">
               <IconImage size={16} aria-hidden="true" />
               <span>هذا النوع يحتاج صورة.</span>
-              <button type="button" className="st-btn is-ghost is-small" onClick={onOpenMedia}>إضافة صورة</button>
+              <button type="button" className="st-btn is-ghost is-small" onClick={() => onOpenTab("media")}>إضافة صورة</button>
             </div>
           )}
-          <QuestionComposer question={q} onChange={onChange} disabled={disabled} framed />
+          <QuestionComposer question={q} onChange={onChange} disabled={disabled} framed card={{ tools, more, present }} />
           {q.assetRequest && (
             <div className="sb-warn sb-asset-request" role="note" data-testid="ai-asset-request">
               <strong>صورة مطلوبة (اقتراح المؤلف الذكي):</strong> {q.assetRequest.description}
               <button type="button" className="st-btn is-small" onClick={() => onChange({ assetRequest: undefined })} disabled={disabled}>تم إرفاق الصورة — إزالة الطلب</button>
             </div>
           )}
-          <p className="st-card-foot">
-            <span>الرقم الظاهر، التصنيف، الوسائط والكود المرفق في لوحة الخصائص.</span>
+          <div className="st-card-foot">
+            {questionTypeDefinition(q.presentationType) && <button type="button" className="st-btn is-small" onClick={() => onAddSame(sectionId, id)} disabled={disabled}><IconPlus size={15} aria-hidden="true" />سؤال جديد من نفس النوع</button>}
+            <button type="button" className="st-btn is-ghost is-small" onClick={() => onAddOther(sectionId, id)} disabled={disabled} aria-haspopup="dialog"><IconMore size={15} aria-hidden="true" />نوع آخر…</button>
             {onOpenProperties && <button type="button" className="st-btn is-ghost is-small" onClick={onOpenProperties} aria-haspopup="dialog"><IconSliders size={15} aria-hidden="true" />خصائص السؤال</button>}
-          </p>
+          </div>
         </div>
       </FieldRevealContext.Provider>
     </article>

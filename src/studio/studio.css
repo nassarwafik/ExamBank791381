@@ -486,7 +486,12 @@
   .st-home .st-home-create { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .st-home .st-home-create > li:first-child { grid-column: 1 / -1; }
 }
-.st-studio .st-card-foot .st-btn { margin-inline-start: auto; }
+/* ES4 — the daily card: the picture and the code under the text, the rest in «خيارات إضافية», the next question at the foot */
+.st-studio .st-card-foot > [aria-haspopup="dialog"]:last-child:not(:nth-child(2)) { margin-inline-start: auto; }
+.st-studio .st-card-tools, .st-studio .st-more-head, .st-studio .st-more-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.st-studio .st-card-tools .is-set { background: var(--eb-primary-050); border-color: var(--eb-primary); }
+.st-studio .st-more-head [aria-expanded="true"] svg { transform: rotate(180deg); }
+.st-studio .st-more-body:not([hidden]) { display: grid; gap: 10px; padding: 12px; margin-block-start: 8px; border: 1px solid var(--eb-line); border-radius: var(--eb-r); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1279px) {
