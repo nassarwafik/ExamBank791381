@@ -180,3 +180,29 @@
    radius, a large shadow and a slate #0f172a heading); scoped to the login root so the legacy rules elsewhere stay. */
 .auth .auth-card{ border-radius:var(--eb-r); box-shadow:none; }
 .auth .auth-card h1{ color:var(--eb-text-heading); }
+
+/* ============================================================
+   UX1 (docs/enterprise-ux1-mobile-login.md) — the teacher / student sign-in on a phone: a one-glance banner, then the form. Both
+   fields, «دخول» and «الدخول بالباركود» are on screen without scrolling from 320×640 up; fields at 16px (no zoom on focus) and
+   44px touch targets. Everything is scoped to .auth--signin, the class of that page only: the owner's, invitation, QR and
+   session pages share the .auth-* classes and do not change.
+   ============================================================ */
+@media (max-width:600px){
+  .auth--signin{ grid-template-rows:auto 1fr; min-height:100dvh; }              /* spare height goes to the form, not to the banner */
+  .auth--signin .auth-brand{ padding:14px 18px 16px; gap:10px; }
+  .auth--signin .auth-logo{ width:44px; height:44px; border-radius:14px; }
+  .auth--signin .auth-hero h2{ font-size:18px; }
+  .auth--signin .auth-lead{ display:none; }                                     /* like the kicker and the points: the phone banner is brand + headline */
+  .auth--signin .auth-form-wrap{ padding:14px 14px 18px; }
+  .auth--signin .auth-card{ padding:16px; }
+  .auth--signin .eb-account-switch{ margin-block-end:12px; }
+  .auth--signin .eb-account-switch-item{ min-height:44px; padding-inline:var(--eb-space-1); }
+  .auth--signin .auth-welcome{ margin-block-end:2px; font-size:22px; line-height:1.35; }
+  .auth--signin .auth-card > .auth-sub{ margin-block-end:12px; font-size:13px; line-height:1.5; }
+  .auth--signin .auth-form{ gap:12px; }
+  .auth--signin .auth-field{ gap:5px; }
+  .auth--signin .auth-input input{ font-size:16px; }
+  .auth--signin .eb-qr-entry{ min-height:44px; margin-block-start:10px; }
+  .auth--signin .eb-install-signin{ margin-block-start:4px; }
+  .auth--signin .auth-note{ margin-block-start:8px; }
+}
