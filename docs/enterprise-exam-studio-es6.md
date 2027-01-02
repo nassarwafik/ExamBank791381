@@ -50,7 +50,7 @@ fits a pasted text. The reader (`src/studio/pastedQuestions.ts`) is pure and run
 - Planted defects: 38, all killed, in separate worktrees, each file restored byte for byte.
 - Chromium, synthetic text, 360 / 390 / 768 / 1024 / 1366 px: no page overflow, nothing outside the window, no page error; up to 1023 px the window's own
   fields and buttons are at least 44 px high.
-- Visual gate: two pages declared in `docs/ux-r/visual-changes.json` (the empty exam gains the entry).
+- Visual gate: three pages declared in `docs/ux-r/visual-changes.json` (the empty exam gains the entry; on a phone it shows behind the publishing dialog).
 
 ## 6. Left as it is
 

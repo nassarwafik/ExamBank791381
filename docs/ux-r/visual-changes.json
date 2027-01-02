@@ -2840,6 +2840,11 @@
       "page": "state-studio-title-focus",
       "viewport": "all",
       "reason": "ES6 (docs/enterprise-exam-studio-es6.md) — the ways to start an empty exam in the Studio gain «لصق أسئلة من نص»; the entries after it move by one place."
+    },
+    {
+      "page": "state-governance",
+      "viewport": "phone",
+      "reason": "ES6 (docs/enterprise-exam-studio-es6.md) — the empty exam behind the publishing dialog gains «لصق أسئلة من نص»."
     }
   ]
 }
