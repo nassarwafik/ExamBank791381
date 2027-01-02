@@ -2,6 +2,7 @@
 //
 // ES3 — a direct start and one way to add, on the REAL builder with the REAL history hook and the REAL bank picker: a question added from the
 // bank, the AI or by hand lands in the section and the place it was asked for; an empty exam starts without a placeholder question.
+import { networkingBlueprint } from "../assessmentBlueprintFixtures";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useEffect, useRef } from "react";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
@@ -22,7 +23,7 @@ const blank = (): StructuredExam => ({ examId: "N3", title: "امتحان منظ
 const row = (id: string) => ({ id, questionNumber: id, section: "A", type: "mcq", presentationType: "multipleChoice", text: "سؤال بنك " + id, options: [{ text: "أ", value: "0" }, { text: "ب", value: "1" }], fields: [], wordBank: [], topic: "", difficulty: 2, official: false, sourceKind: "manual", hasImage: false, answer: { correctOptionIndex: 1 } });
 const canonical = (id: string) => ({ examQuestionId: "", origin: "bank", bankQuestionId: id, presentationType: "multipleChoice", marks: 0, text: "سؤال بنك " + id, options: [{ text: "أ" }, { text: "ب" }], answer: { correctOptionIndex: 1 } });
 let release: (() => void) | null = null, hold = false;
-const bank = { list: async () => ["K1", "K2", "K3"].map(row), select: async (ids: string[]) => { if (hold) await new Promise<void>(r => { release = r; }); return ids.map(canonical); } };
+const bank = { scope: { subjectId: "networking", courseId: "791381" }, list: async () => ["K1", "K2", "K3"].map(row), select: async (ids: string[]) => { if (hold) await new Promise<void>(r => { release = r; }); return ids.map(canonical); } };
 const draft = { examQuestionId: "ai", presentationType: "trueFalse", marks: 2, text: "من الذكاء", answer: { correct: true } };
 const ai = { author: async () => ({ ok: true as const, intent: "trueFalse", question: draft, notes: [] }), authorScenario: async () => ({ ok: false as const }), composeExam: async () => ({}) };
 
@@ -36,14 +37,15 @@ function Host({ initial, startTool, layout = "studio" }: { initial: StructuredEx
   if (!h.present) return null;
   return (
     <div className="structured-builder-overlay" role="dialog" aria-modal="true" aria-labelledby="sb-builder-title" tabIndex={-1}>
-      <StructuredExamBuilder exam={h.present} onChange={h.update} onUndo={h.undo} onRedo={h.redo} canUndo={h.canUndo} canRedo={h.canRedo} layout={layout} onLayoutChange={() => {}} onSave={() => {}}
+      <StructuredExamBuilder exam={h.present} onChange={h.update} onUndo={h.undo} onRedo={h.redo} canUndo={h.canUndo} canRedo={h.canRedo} layout={layout} onLayoutChange={() => {}} onSave={onSave}
         saveState={examSaveState(h.history, false)} backupStorage={null} bankPicker={bank as never} aiAuthor={ai as never} startTool={startTool as never} />
     </div>
   );
 }
+const onSave = vi.fn();
 let narrow = false;
 beforeEach(() => {
-  hold = false; release = null; narrow = false; localStorage.removeItem(STUDIO_VIEW_KEY);
+  onSave.mockClear(); hold = false; release = null; narrow = false; localStorage.removeItem(STUDIO_VIEW_KEY);
   window.matchMedia = ((q: string) => ({ matches: narrow && /max-width/.test(q), media: q, addEventListener() {}, removeEventListener() {}, onchange: null, addListener() {}, removeListener() {}, dispatchEvent: () => false })) as unknown as typeof window.matchMedia;
 });
 afterEach(() => { cleanup(); localStorage.removeItem(STUDIO_VIEW_KEY); vi.restoreAllMocks(); });
@@ -134,6 +136,10 @@ describe("ES3 — the destination is always said", () => {
     await open("simple"); await click(plus(1, 2)); await click(screen.getByRole("button", { name: "إضافة من بنك الأسئلة" }));
     const d = await pick("K1");
     expect(destination(d)).toBe("سيُضاف السؤال في بداية القسم 2 («البنى»)");
+    const select = within(d).getByRole("combobox", { name: "القسم الهدف" });
+    await act(async () => { fireEvent.change(select, { target: { value: "a" } }); });
+    expect(destination(d)).toBe("سيُضاف السؤال في نهاية القسم 1 («أساسيات»)");   // «first» was meant for section 2 only
+    await act(async () => { fireEvent.change(select, { target: { value: "b" } }); });
     await click(within(d).getByRole("button", { name: "إضافة 1 أسئلة" }));
     expect(names(1)).toEqual(["K1", "b1", "b2", "b3", "b4", "b5"]);
   });
@@ -157,6 +163,15 @@ describe("ES3 — the destination is always said", () => {
     await edit("b4");
     await click(screen.getByRole("button", { name: "إضافة أسئلة" })); await click(document.querySelector('.eb-menu-panel [data-action="bank"]')!);
     expect(destination(await pick("K1"))).toBe("سيُضاف السؤال بعد السؤال 4 في القسم 2 («البنى»)");
+  });
+  it("a bank search started from the blueprint analysis has no place of its own: an earlier, cancelled one is not reused", async () => {
+    const blueprint = { ...networkingBlueprint, constraints: [{ id: "c-ip", dimension: "topic" as const, ref: "IP_ADDRESSING", metric: "count" as const, unit: "absolute" as const, target: 2 }] };
+    await open("pro", { ...exam(), blueprint } as unknown as StructuredExam);
+    await click(plus(2, 2)); await click(screen.getByRole("button", { name: "إضافة من بنك الأسئلة" }));
+    await click(within(await bankDialog()).getByRole("button", { name: "إلغاء" }));
+    await click(screen.getByRole("button", { name: "أدوات الامتحان" })); await click(document.querySelector('.eb-menu-panel [data-action="coverage"]')!);
+    await click(within(await screen.findByRole("dialog", { name: "تحليل المخطط الحي" })).getByRole("button", { name: "ابحث في بنك الأسئلة" }));
+    expect(destination(await bankDialog())).toBe("سيُضاف السؤال في نهاية القسم 1 («أساسيات»)");
   });
   it("between two questions of one scenario: after the scenario, which stays whole", async () => {
     const e = exam(); (e.sections[1] as { scenarios?: unknown }).scenarios = [{ v: 1, id: "sc", title: "سيناريو", sources: [], questionIds: ["b2", "b3", "b4"] }];
@@ -229,6 +244,18 @@ describe("ES3 — a new exam", () => {
     expect(document.activeElement?.closest("[data-insert]")?.getAttribute("data-insert")).toBe("b:0");
     await click(document.activeElement!);
     expect(qs(0)).toHaveLength(0); expect(qs(1)).toHaveLength(1);
+  });
+  it("an exam without any question is saved as a draft but not finalized, and says why; a written question lifts it", async () => {
+    await open("simple", blank());
+    const step = () => screen.getByRole("navigation", { name: "خطوات العمل" });
+    await click(within(step()).getByRole("button", { name: /المراجعة والاعتماد/ }));
+    await click(screen.getByRole("button", { name: "متابعة إلى الاعتماد" }));
+    expect(document.querySelector("[data-finalize-reasons]")!.textContent).toContain("لا توجد أسئلة في الامتحان بعد.");
+    for (const b of screen.getAllByRole("button", { name: /اعتماد نهائي/ })) await click(b);
+    expect(onSave).not.toHaveBeenCalledWith("final");
+    await act(async () => { hist.current!.update((e: StructuredExam) => ({ ...e, sections: [{ ...e.sections![0], questions: [tf("z")] }] }) as unknown as StructuredExam); });
+    await settle();
+    expect(document.querySelector("[data-finalize-reasons]")).toBeNull();
   });
 });
 

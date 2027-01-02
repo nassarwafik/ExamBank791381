@@ -19,7 +19,7 @@ import {
   type StructuredExamUpdater, genId } from "./examBuilderState";
 import { hasBlockingErrors, type StructuredIssue } from "./examQuality";
 import { examActivityContext } from "./assessmentActivityPolicy";
-import { evaluateExamFinalization } from "./examFinalization";
+import { evaluateDraftFinalization } from "./draftFinalization";
 import { withQualityPolicy } from "./assessmentQualityPolicy";
 import ExamSectionEditor from "./ExamSectionEditor";
 import ExamCoverEditor from "./ExamCoverEditor";
@@ -1092,7 +1092,7 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
   const blueprintIssueCount = useMemo(() => (exam.blueprint ? validateBlueprintForExam(exam.blueprint, exam).length : 0), [exam]);   // R4: section refs checked against the real exam
 
   // ── Phase 13C-C · ONE canonical finalization decision (structural validity + quality gates), derived from the exam ──
-  const decision = useMemo(() => evaluateExamFinalization(exam), [exam]);
+  const decision = useMemo(() => evaluateDraftFinalization(exam), [exam]);
   const errors = decision.structuralErrors;
   const warnings = decision.structuralWarnings;
   const hasPolicy = !!exam.blueprint?.qualityPolicy;
@@ -1109,7 +1109,7 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
   // snapshot it persists (second-line guard).
   const requestFinalSave = () => {
     if (!onSave) return;
-    const latest = evaluateExamFinalization(latestExamRef.current);
+    const latest = evaluateDraftFinalization(latestExamRef.current);
     if (!latest.canFinalize) { setReadinessOpen(true); return; }
     onSave("final");
   };
