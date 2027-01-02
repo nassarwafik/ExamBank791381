@@ -17,9 +17,17 @@ describe("20G bundle hygiene", () => {
     const prod = [...walk(path.join(repo, "src")), ...walk(path.join(repo, "api/src"))].filter(f => /\.(t|j)sx?$/.test(f) && !/\.test\.|[\\/]testing[\\/]/.test(f));
     const TEST_CODE = /certification-20g|certification20g|aiComposer\/testing|api\/tests\/|\/testing\/composer/;
     const imports = text => text.split("\n").filter(l => /^\s*(import\b|export\b[^;]*\bfrom\b|.*\brequire\(|.*\bimport\()/.test(l));
+    // FU2 — a statement split over several lines (`import {\n  a,\n} from "../api/tests/…"`, the same for `export … from`, and
+    // `require(` / `import(` with the path on the next line) escaped the per-line test: its first line names no test code and its last
+    // line does not start with import/export. These patterns read whole statements from the file text: a static import or re-export up
+    // to its `from "…"` (no `;` inside, so it never runs past the statement), a side-effect import, and a call whose argument is a string.
+    // Review Fix 1 (INFO): the gap before `from` is bounded (4000 characters, far above any import statement it scans: the longest
+    // today is 116 characters) so a huge file of semicolon-free `export` lines cannot make the lazy scan quadratic.
+    const STATEMENTS = [/^[ \t]*(?:import|export)\b[^;]{0,4000}?\bfrom\s*(["'`])[^"'`]*\1/gm, /^[ \t]*import\s*(["'`])[^"'`]*\1/gm, /\b(?:require|import)\s*\(\s*(["'`])[^"'`]*\1\s*\)/g];
+    const statements = text => STATEMENTS.flatMap(re => [...text.matchAll(re)].map(m => m[0]));
     // TR1 — an offending import line holds one of these names, so a file whose text holds none of them cannot offend: only the
     // others are split into lines (the per-line test over ~45 MB of production source was most of this case's time).
-    const offenders = prod.filter(f => { const text = fs.readFileSync(f, "utf8"); return TEST_CODE.test(text) && imports(text).some(l => TEST_CODE.test(l)); });
+    const offenders = prod.filter(f => { const text = fs.readFileSync(f, "utf8"); return TEST_CODE.test(text) && [...imports(text), ...statements(text)].some(l => TEST_CODE.test(l)); });
     expect(offenders.map(f => path.relative(repo, f))).toEqual([]);
   });
   it("the AI composer dialog is reached ONLY through a lazy edge (the bundle guard checks every built chunk; this pins the source edge)", () => {

@@ -165,11 +165,17 @@ curl -fsS https://white-grass-0ce642c10.7.azurestaticapps.net/ | grep -oE '/asse
 
 ```bash
 node scripts/rollback-drill-preview.mjs --url https://white-grass-0ce642c10-<رقم-الطلب>.<المنطقة>.7.azurestaticapps.net
-node scripts/rollback-drill-preview.mjs --url <عنوان-المعاينة> --expect <buildId>
+node scripts/rollback-drill-preview.mjs --url <عنوان-المعاينة> --expect <appBuildId>
+node scripts/rollback-drill-preview.mjs --url <عنوان-المعاينة> --expect-full <buildId>
 ```
 
-رمز الخروج: 0 قُرئ (ومطابق لـ`--expect` إن أُعطي)، 1 مختلف عن `--expect`، 2 هدف مرفوض، 3 خطأ استعمال أو قراءة. الأداة تقرأ ثلاثة ملفات
-عامة ثابتة بـGET (`/` و`/offline-lab.json` و`/rollback-drill.txt`)، ولا تقرأ `/api/` أبدًا، ولا تتبع إعادة توجيه، ولا تكتب شيئًا.
+الأداة تطبع بصمتين: `appBuildId` (بصمة التطبيق: ملفات الدخول و`index.html` وصفحة المختبر `lab.html` والعلامة، **بلا**
+`offline-lab.json`) و`buildId` (البصمة الكاملة: كل ما في بصمة التطبيق ومعه `offline-lab.json`، فكل ما يغيّر الأولى يغيّر الثانية). `--expect` يقارن `appBuildId`، و`--expect-full` يقارن `buildId` (المقارنة الصارمة)، ولا يجتمعان،
+والسطر الأخير من المخرج يذكر أي البصمتين قورنت. رمز الخروج: 0 قُرئ (ومطابق للبصمة المتوقعة إن أُعطيت)، 1 مختلف عنها، 2 هدف مرفوض، 3 خطأ
+استعمال أو قراءة. الأداة تقرأ أربعة ملفات
+عامة ثابتة بـGET (`/` و`/lab.html` و`/offline-lab.json` و`/rollback-drill.txt`)، ولا تقرأ `/api/` أبدًا، ولا تتبع إعادة توجيه، ولا تكتب شيئًا.
+**`/lab.html`:** رد 404 يُطبع `absent` ويدخل البصمة غائبًا (بناء أقدم من صفحة المختبر)، فلا يطابق بناءً فيه الصفحة. أي رد آخر غير 200،
+أو صفحة ليست صفحة المختبر، خطأ قراءة (رمز 3)، لا مقارنة. **بصمة سُجّلت قبل إضافة `lab.html` إليها لا تُقارن:** اقرأ X من جديد.
 
 ### 5.3 لا فقد إجابة ولا علامة (أداة DR1)
 
@@ -211,8 +217,11 @@ node <المستودع>/scripts/restore-verify.mjs --original drill/before-rollb
 
 ## 7. تمرين تراجع الويب على معاينة طلب دمج (يجريه الوكيل)
 
-**ما يثبته:** تغيير في المصدر (Y) ثم عكسه العادي على معاينة طلب دمج يعيدان البناء السابق: X، ثم Y، ثم X مرة أخرى، بالبصمة نفسها
-(`buildId`). **ما لا يثبته:** عكس إيداع دمج (`-m 1`) على الإنتاج، والبيانات (§7.3).
+**ما يثبته:** تغيير في المصدر (Y) ثم عكسه العادي على معاينة طلب دمج يعيدان البناء السابق: X، ثم Y، ثم X مرة أخرى، ببصمة التطبيق
+نفسها (`appBuildId`). **لماذا بصمة التطبيق:** في تمرين RB1 لم تعد البصمة الكاملة (`buildId`) إلى المطابقة أبدًا، لأن `offline-lab.json`
+يتغيّر في كل نشر: مختبر C# يُبنى من جديد بأحدث إصدار من قناة .NET 10 ولو لم يُلمس. فبصمة التطبيق تترك `offline-lab.json` خارجها، وتحسب صفحتي
+التطبيق كلتيهما (`index.html` و`lab.html`، مدخلا البناء في `vite.config.ts`)، والأداة تطبع البصمة الكاملة بجانبها، ويبقى `--expect-full`
+للمقارنة الصارمة. **ما لا يثبته:** عكس إيداع دمج (`-m 1`) على الإنتاج، والبيانات (§7.3).
 
 **قواعد التمرين:**
 - على معاينة طلب الدمج وحدها. لا إنتاج، ولا مشغّل، ولا Azure، ولا تشغيل يدوي لسير عمل: كل نشر يأتي من دفع إيداع عادي إلى الطلب.
@@ -226,11 +235,11 @@ node <المستودع>/scripts/restore-verify.mjs --original drill/before-rollb
 | الخطوة | الفعل | المتوقع |
 |---|---|---|
 | 0 | طلب الدمج مفتوح، ورأسه X نجح عليه `Build and Deploy Job` | عنوان المعاينة في سجل العمل أو في تعليق الطلب |
-| 1 | `node scripts/rollback-drill-preview.mjs --url <المعاينة> --json` | رمز 0، العلامة `absent`. سجّل `buildId` باسم X |
+| 1 | `node scripts/rollback-drill-preview.mjs --url <المعاينة> --json` | رمز 0، العلامة `absent`. سجّل `appBuildId` باسم X، و`buildId` بجانبه |
 | 2 | إيداع Y: إنشاء `public/rollback-drill.txt` بالنص أدناه، ودفعه | البوابة والنشر ينجحان على Y |
-| 3 | `node scripts/rollback-drill-preview.mjs --url <المعاينة> --expect <X>` | رمز 1 (`DIFFERS`)، والعلامة ظاهرة. سجّل `buildId` باسم Y |
+| 3 | `node scripts/rollback-drill-preview.mjs --url <المعاينة> --expect <X>` | رمز 1 (`DIFFERS: expected appBuildId`)، والعلامة ظاهرة. سجّل `appBuildId` باسم Y |
 | 4 | إيداع عكس عادي: `git revert --no-edit <Y>`، ودفعه | البوابة والنشر ينجحان |
-| 5 | `node scripts/rollback-drill-preview.mjs --url <المعاينة> --expect <X>` | رمز 0 (`MATCH`)، والعلامة `absent` |
+| 5 | `node scripts/rollback-drill-preview.mjs --url <المعاينة> --expect <X>` | رمز 0 (`MATCH: appBuildId`)، والعلامة `absent`. سجّل `buildId` أيضًا |
 | 6 | `git ls-tree HEAD public/rollback-drill.txt` و`git diff origin/main...HEAD -- public/rollback-drill.txt` | لا مخرج لكليهما |
 
 نص العلامة (سطر واحد):
@@ -242,11 +251,14 @@ RB1 web rollback drill marker. Never ships to production: the next commit revert
 **الأزمنة:** سجّل وقت دفع كل إيداع، ووقت نجاح `Build and Deploy Job` عليه، ووقت قراءة الأداة. **زمن التراجع** = من دفع إيداع العكس إلى
 `MATCH`.
 
-**إن اختلف `buildId` في الخطوة 5 والعلامة غائبة:** قارن `entryAssets` و`indexSha256` و`offlineLabSha256` بين X والخطوة 5 في مخرج
-`--json`:
-- فرق في `entryAssets` أو `indexSha256`: بناء التطبيق غير حتمي. انحراف، والتمرين «معلّق» لا «ناجح».
-- فرق في `offlineLabSha256` وحده: **انزياح في أدوات البناء**، لا عدم حتمية في التطبيق. مختبر C# يُبنى بأحدث إصدار من قناة .NET 10
-  في كل نشر، فإصدار جديد بين X والعكس يغيّر قائمة المختبر. يُسجّل انحرافًا بسببه، ويُحكم على عودة التطبيق بـ`entryAssets` و`indexSha256`.
+**الحكم بـ`appBuildId`:** `MATCH` في الخطوة 5 يعني أن ملفات الدخول و`index.html` و`lab.html` عادت كما كانت في X، وأن العلامة غائبة.
+
+**إن اختلف `appBuildId` في الخطوة 5 والعلامة غائبة:** قارن `entryAssets` و`indexSha256` و`labSha256` بين X والخطوة 5 في مخرج
+`--json`. فرق في أحدها: بناء التطبيق غير حتمي. انحراف، والتمرين «معلّق» لا «ناجح».
+
+**إن طابق `appBuildId` واختلف `buildId`:** الفرق في `offlineLabSha256` وحده: **انزياح في أدوات البناء**، لا عدم حتمية في التطبيق. مختبر
+C# يُبنى بأحدث إصدار من قناة .NET 10 في كل نشر، فإصدار جديد بين X والعكس يغيّر قائمة المختبر. يُسجّل في المحضر ملاحظةً، ولا يغيّر الحكم.
+من أراد المقارنة الصارمة يستعمل `--expect-full <buildId>` (رمز 1 عند هذا الفرق).
 
 ### 7.2 محضر تمرين الويب
 
@@ -254,10 +266,10 @@ RB1 web rollback drill marker. Never ships to production: the next commit revert
 محضر تمرين تراجع الويب (RB1)
 التاريخ:              المنفّذ: الوكيل (بتكليف المالك)       المراجع:
 طلب الدمج:            عنوان المعاينة:
-الإيداع | الدور | وقت الدفع | نجاح Build and Deploy Job (رقم التشغيل) | وقت القراءة | رمز الخروج | buildId | العلامة
-X       | أساس  |           |                                          |             | 0          |         | absent
-Y       | علامة |           |                                          |             | 1          |         | ظاهرة
-عكس Y   | تراجع |           |                                          |             | 0          | = X     | absent
+الإيداع | الدور | وقت الدفع | نجاح Build and Deploy Job (رقم التشغيل) | وقت القراءة | رمز الخروج | appBuildId | buildId (الكامل) | العلامة
+X       | أساس  |           |                                          |             | 0          |            |                  | absent
+Y       | علامة |           |                                          |             | 1          |            |                  | ظاهرة
+عكس Y   | تراجع |           |                                          |             | 0          | = X        | = X / مختلف (offline-lab وحده) | absent
 زمن التراجع (دفع العكس → MATCH):
 الرأس النهائي بلا العلامة (الخطوة 6): نعم / لا
 البيانات (§7.3): لم تُختبر — معلّق على المالك / النتيجة:

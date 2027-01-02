@@ -87,18 +87,29 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.useRealTimers(); setOnline(true); });
 
 // UX-7b-2: the final submit lives on the review screen (last question → "مراجعة الإجابات" → "تسليم الامتحان"); the shared ConfirmDialog stays the gate.
+// FU2 — the cases whose time was the page's own timers (the 800 ms autosave debounce, the first save back-off of 2 s ±20 %, the 1 s
+// countdown tick) run them on a faked clock that still advances on its own: `advance` moves it by exactly the window the case used to
+// wait for in real time, `advanceUntil` steps it 100 ms at a time until the condition holds or the former waitFor timeout has passed.
+// The assertion after each move is unchanged and still decides; a waitFor after a move has its timeout cut to what is left of
+// its former window (Review Fix 1), so no case tolerates more time than it did on real timers.
+const useClock = () => vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
+const advance = (ms: number) => vi.advanceTimersByTimeAsync(ms);
+async function advanceUntil(done: () => boolean, maxMs: number) { let t = 0; for (; t < maxMs && !done(); t += 100) await advance(100); return t; }
 async function pressSubmit() { fireEvent.click(await screen.findByRole("button", { name: "مراجعة الإجابات" })); fireEvent.click(await screen.findByRole("button", { name: "تسليم الامتحان" })); }
 describe("R10/R11 reliability", () => {
   it("1: RETRYING is visible during backoff (not masked by SAVING), then converges to saved", async () => {
+    useClock();
     // First save 500 → backoff (RETRYING) → retry 200. The RETRYING label must appear during the backoff
     // window; SAVING is only shown while a request is actually in flight.
     saveHandler = (n) => n === 1 ? json(500, { ok: false, error: "خطأ" }) : json(200, { ok: true, savedAt: "2026-01-01T10:32:00.000Z" });
     const r = mount();
     const ta = await r.findByPlaceholderText("اكتب إجابتك هنا...");
     fireEvent.change(ta, { target: { value: "إجابة" } });
-    await waitFor(() => expect(saveCalls).toBe(1), { timeout: 2000 });       // first save attempt (500) done
+    await advance(800);                                                      // the autosave debounce
+    await waitFor(() => expect(saveCalls).toBe(1), { timeout: 1200 });       // first save attempt (500) done
     await waitFor(() => expect(saveState(r)).toContain("تتم إعادة المحاولة"), { timeout: 2000 }); // RETRYING during backoff
-    await waitFor(() => expect(saveState(r)).toContain("تم الحفظ"), { timeout: 3000 }); // retry → saved
+    await advance(2400);                                                     // the first back-off: 2 s +20 % at most
+    await waitFor(() => expect(saveState(r)).toContain("تم الحفظ"), { timeout: 600 }); // retry → saved (the rest of the former 3000 ms)
     expect(saveCalls).toBe(2);
   });
 
@@ -151,11 +162,12 @@ describe("R10/R11 reliability", () => {
   });
 
   it("8: timed expiry while offline locks inputs and fires ZERO finalize calls (no storm)", async () => {
+    useClock();
     subGetHandler = () => json(200, { ok: true, state: timedExpiredState });
     setOnline(false);
     const r = mount();
     await waitFor(() => expect(r.container.textContent || "").toContain("انتهى وقت المحاولة"), { timeout: 2000 }); // inputs locked
-    await new Promise(res => setTimeout(res, 1200));   // let a countdown tick or two pass
+    await advance(1200);                               // let a countdown tick or two pass
     expect(finalizeCalls).toBe(0);                     // never finalized while offline
   });
 
@@ -206,13 +218,14 @@ describe("R10/R11 reliability", () => {
   });
 
   it("F: starting attempt 2 (no user edit) schedules NO autosave and inherits nothing from attempt 1", async () => {
+    useClock();
     subGetHandler = () => json(200, { ok: true, state: completedState }); // attempt 1 done, can start 2
     const r = mount();
     await r.findByText(/تم تسليم المحاولة/);           // result screen
     fireEvent.click(await r.findByText(/بدء محاولة جديدة/));
     await r.findByText("سؤال الاختبار السري");         // attempt 2 revealed (empty server draft)
     const saveBaseline = saveCalls;
-    await new Promise(res => setTimeout(res, 900));    // past the autosave debounce
+    await advance(900);                                // past the autosave debounce
     expect(saveCalls).toBe(saveBaseline);              // hydration did NOT schedule a save
     const be = new Event("beforeunload", { cancelable: true }) as BeforeUnloadEvent;
     window.dispatchEvent(be);
@@ -221,25 +234,29 @@ describe("R10/R11 reliability", () => {
     expect(saveState(r)).not.toContain("آخر حفظ:");    // no inherited attempt-1 saved time (draftSavedAt "")
     // Now a real edit → exactly one save, carrying attempt-2 identity.
     fireEvent.change(r.container.querySelector(".iex-open") as HTMLTextAreaElement, { target: { value: "attempt2 answer" } });
-    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 2000 });
+    await advance(800);                                // the autosave debounce
+    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 1200 });
     expect(lastSaveBody && lastSaveBody.expectedAttemptNumber).toBe(2);
     expect(lastSaveBody && lastSaveBody.expectedStartedAt).toBe("2026-01-01T12:00:00.000Z");
   });
 
   it("H: a stale-attempt 409 save adopts attempt 2's server draft (no auto-save, no tracking suffix); a later edit uses attempt-2 identity", async () => {
+    useClock();
     subGetHandler = (n) => n === 1 ? json(200, { ok: true, state: legacyState }) : json(200, { ok: true, state: attempt2State });
     saveHandler = () => json(409, { ok: false, error: "تم بدء محاولة جديدة لهذا الواجب." });
     const r = mount();
     const ta = await r.findByPlaceholderText("اكتب إجابتك هنا...");
     fireEvent.change(ta, { target: { value: "ATTEMPT1_LOCAL" } });
-    await waitFor(() => expect(saveCalls).toBe(1), { timeout: 2000 });        // save → 409 → reconcile
+    await advance(800);                                                      // the autosave debounce
+    await waitFor(() => expect(saveCalls).toBe(1), { timeout: 1200 });        // save → 409 → reconcile
     await waitFor(() => expect((r.container.querySelector(".iex-open") as HTMLTextAreaElement).value).toBe("ATTEMPT2_SERVER_DRAFT"), { timeout: 2000 });
     expect(r.container.textContent).not.toContain("رمز التتبع");             // expected 409 → no tracking suffix
     const saveBaseline = saveCalls;
-    await new Promise(res => setTimeout(res, 900));
+    await advance(900);
     expect(saveCalls).toBe(saveBaseline);                                    // adoption did NOT auto-save
     fireEvent.change(r.container.querySelector(".iex-open") as HTMLTextAreaElement, { target: { value: "attempt2 edit" } });
-    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 2000 });
+    await advance(800);                                                      // the autosave debounce
+    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 1200 });
     expect(lastSaveBody && lastSaveBody.expectedAttemptNumber).toBe(2);       // attempt-2 identity only
   });
 
@@ -256,6 +273,7 @@ describe("R10/R11 reliability", () => {
   });
 
   it("A: same-attempt resync on a CLEAN tab adopts the newer server draft (server wins); no autosave; a later edit builds on it with attempt-1 identity", async () => {
+    useClock();
     Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
     const r = mount();                                 // attempt 1, empty server draft → clean
     await r.findByPlaceholderText("اكتب إجابتك هنا...");
@@ -266,14 +284,15 @@ describe("R10/R11 reliability", () => {
     // Server wins for a clean tab: the newer draft is adopted…
     await waitFor(() => expect((r.container.querySelector(".iex-open") as HTMLTextAreaElement).value).toBe("NEWER_FROM_OTHER_TAB"), { timeout: 2000 });
     await waitFor(() => expect(saveState(r)).toContain("آخر حفظ:"), { timeout: 2000 }); // displays the server draftSavedAt
-    await new Promise(res => setTimeout(res, 900));     // past the autosave debounce
+    await advance(900);                                 // past the autosave debounce
     expect(saveCalls).toBe(saveBaseline);              // hydration scheduled ZERO saves
     const be = new Event("beforeunload", { cancelable: true }) as BeforeUnloadEvent;
     window.dispatchEvent(be);
     expect(be.defaultPrevented).toBe(false);           // clean → no warning
     // A real edit now → exactly one save, built on the hydrated draft, carrying attempt-1 identity.
     fireEvent.change(r.container.querySelector(".iex-open") as HTMLTextAreaElement, { target: { value: "NEWER_FROM_OTHER_TAB +edit" } });
-    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 2000 });
+    await advance(800);                                // the autosave debounce
+    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 1200 });
     expect(lastSaveBody && lastSaveBody.expectedAttemptNumber).toBe(1);
     expect(lastSaveBody && lastSaveBody.expectedStartedAt).toBe(START);
     const saved = lastSaveBody && (lastSaveBody.answers as Record<string, { value?: string }>);
@@ -317,6 +336,7 @@ describe("R10/R11 reliability", () => {
   });
 
   it("A (epoch): a stale attempt-1 200 arriving after adopting attempt 2 never marks attempt 2 saved; attempt-2 edit needs its own confirmation", async () => {
+    useClock();
     let resolve1: (v: Response) => void = () => {}, resolve2: (v: Response) => void = () => {};
     saveHandler = (n) => {
       if (n === 1) return new Promise<Response>(res => { resolve1 = res; });
@@ -328,7 +348,8 @@ describe("R10/R11 reliability", () => {
     const r = mount();
     const ta = await r.findByPlaceholderText("اكتب إجابتك هنا...");
     fireEvent.change(ta, { target: { value: "ATTEMPT1_LOCAL" } });
-    await waitFor(() => expect(saveCalls).toBe(1), { timeout: 2000 });   // attempt-1 save in flight (held)
+    await advance(800);                                                  // the autosave debounce
+    await waitFor(() => expect(saveCalls).toBe(1), { timeout: 1200 });   // attempt-1 save in flight (held)
     document.dispatchEvent(new Event("visibilitychange"));               // another tab → attempt 2 authoritative
     await waitFor(() => expect((r.container.querySelector(".iex-open") as HTMLTextAreaElement).value).toBe("ATTEMPT2_SERVER_DRAFT"), { timeout: 2000 });
     resolve1(await json(200, { ok: true, savedAt: "2026-01-01T10:31:00.000Z" })); // stale attempt-1 200 (must be dropped)
@@ -336,7 +357,8 @@ describe("R10/R11 reliability", () => {
     expect(saveState(r)).toContain("تم الحفظ");                          // attempt 2 clean from its OWN server state
     // Edit attempt 2 → must not read saved until its own save confirms (proves savedRevision wasn't contaminated).
     fireEvent.change(r.container.querySelector(".iex-open") as HTMLTextAreaElement, { target: { value: "attempt2 edit" } });
-    await waitFor(() => expect(saveCalls).toBe(2), { timeout: 2000 });   // attempt-2 save in flight (held)
+    await advance(800);                                                  // the autosave debounce
+    await waitFor(() => expect(saveCalls).toBe(2), { timeout: 1200 });   // attempt-2 save in flight (held)
     expect(saveState(r)).not.toContain("تم الحفظ");                      // pending/saving, NOT saved
     const be = new Event("beforeunload", { cancelable: true }) as BeforeUnloadEvent;
     window.dispatchEvent(be);
@@ -451,6 +473,7 @@ describe("R10/R11 reliability", () => {
   });
 
   it("C (legacy gen): startNext begins a clean local attempt (no save, no inherited saved-time, no warn); first edit saves at the new generation", async () => {
+    useClock();
     const legacyDone = { ...legacyUntimed, attemptsUsed: 1, canWrite: true, canAttempt: true, latestResult: priorResult, attempts: [priorResult], draftSavedAt: "2026-01-01T09:30:00.000Z" };
     subGetHandler = () => json(200, { ok: true, state: legacyDone });
     saveHandler = () => json(200, { ok: true, savedAt: "2026-01-01T11:00:00.000Z" });
@@ -459,14 +482,15 @@ describe("R10/R11 reliability", () => {
     fireEvent.click(await r.findByText(/بدء محاولة جديدة/));
     await r.findByText("سؤال الاختبار السري");                        // attempt 2 revealed locally
     const saveBaseline = saveCalls;
-    await new Promise(res => setTimeout(res, 900));                   // past debounce
+    await advance(900);                                               // past debounce
     expect(saveCalls).toBe(saveBaseline);                            // Start Next itself schedules no save
     expect(saveState(r)).not.toContain("آخر حفظ:");                   // no inherited attempt-1 saved-time
     const be = new Event("beforeunload", { cancelable: true }) as BeforeUnloadEvent;
     window.dispatchEvent(be);
     expect(be.defaultPrevented).toBe(false);                         // clean → no warn
     fireEvent.change(r.container.querySelector(".iex-open") as HTMLTextAreaElement, { target: { value: "attempt2 legacy answer" } });
-    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 2000 });
+    await advance(800);                                               // the autosave debounce
+    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 1200 });
     expect("expectedAttemptNumber" in lastSaveBody!).toBe(false);     // legacy generation → no modern identity
   });
 
@@ -486,17 +510,19 @@ describe("R10/R11 reliability", () => {
   });
 
   it("A (timeout): a successful timeout finalize adopts the closed state — result shown, no post-deadline save, no beforeunload warn", async () => {
+    useClock();
     subGetHandler = () => json(200, { ok: true, state: timedSoonState });
     saveHandler = () => json(403, { ok: false, error: "الحفظ ممنوع مؤقتًا" });   // keep the edit unsaved (dirty) at timeout
     finalizeHandler = () => json(200, { ok: true, result: timedOutResult, state: { ...timedSoonState, activeAttempt: null, canWrite: false, attemptExpired: true, draftAnswers: {}, draftSavedAt: "", latestResult: timedOutResult, attempts: [timedOutResult] } });
     const r = mount();
     const ta = await r.findByPlaceholderText("اكتب إجابتك هنا...");
-    await new Promise(res => setTimeout(res, 800));                       // edit before the ~2s countdown timeout
+    await advance(800);                       // edit before the ~2s countdown timeout
     fireEvent.change(ta, { target: { value: "DIRTY_BEFORE_TIMEOUT" } });
-    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 });// countdown → finalize success
+    const spent = await advanceUntil(() => finalizeCalls === 1, 4000);    // the countdown tick that reaches zero
+    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 - spent });// countdown → finalize success
     await r.findByText(/تم تسليم المحاولة/);                              // result screen
     const baseline = saveCalls;
-    await new Promise(res => setTimeout(res, 900));                       // well past any pending debounce
+    await advance(900);                                                   // well past any pending debounce
     expect(saveCalls).toBe(baseline);                                    // no post-deadline / post-result save
     const be = new Event("beforeunload", { cancelable: true }) as BeforeUnloadEvent;
     window.dispatchEvent(be);
@@ -504,51 +530,58 @@ describe("R10/R11 reliability", () => {
   });
 
   it("B (timeout): finalize 409 with the SAME attempt live (extension) preserves local unsaved answers, resumes, no stale error", async () => {
+    useClock();
     subGetHandler = (n) => n === 1 ? json(200, { ok: true, state: timedSoonState }) : json(200, { ok: true, state: timedLiveState });
     saveHandler = () => json(403, { ok: false, error: "الحفظ ممنوع مؤقتًا" });
     finalizeHandler = () => json(409, { ok: false, error: "انتهى وقت المحاولة." });
     const r = mount();
     const ta = await r.findByPlaceholderText("اكتب إجابتك هنا...");
-    await new Promise(res => setTimeout(res, 800));
+    await advance(800);
     fireEvent.change(ta, { target: { value: "LOCAL_UNSAVED_TIMEOUT" } });
-    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 });// timeout → finalize 409 → GET same live
+    const spent = await advanceUntil(() => finalizeCalls === 1, 4000);    // the countdown tick that reaches zero
+    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 - spent });// timeout → finalize 409 → GET same live
     await waitFor(() => expect((r.container.querySelector(".iex-open") as HTMLTextAreaElement)?.value).toBe("LOCAL_UNSAVED_TIMEOUT"), { timeout: 2000 }); // resumed, local preserved
     expect(r.container.textContent).not.toContain("انتهى الوقت");         // no stale timeout error
   });
 
   it("C (timeout): finalize 409 with a DIFFERENT live attempt adopts attempt 2 (discards attempt-1 answers); later edit uses attempt-2 identity", async () => {
+    useClock();
     subGetHandler = (n) => n === 1 ? json(200, { ok: true, state: timedSoonState }) : json(200, { ok: true, state: attempt2State });
     saveHandler = () => json(403, { ok: false, error: "الحفظ ممنوع مؤقتًا" });
     finalizeHandler = () => json(409, { ok: false, error: "انتهى وقت المحاولة." });
     const r = mount();
     const ta = await r.findByPlaceholderText("اكتب إجابتك هنا...");
-    await new Promise(res => setTimeout(res, 800));
+    await advance(800);
     fireEvent.change(ta, { target: { value: "ATTEMPT1_LOCAL" } });
-    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 });
+    const spent = await advanceUntil(() => finalizeCalls === 1, 4000);    // the countdown tick that reaches zero
+    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 - spent });
     await waitFor(() => expect((r.container.querySelector(".iex-open") as HTMLTextAreaElement)?.value).toBe("ATTEMPT2_SERVER_DRAFT"), { timeout: 2000 }); // attempt 2 adopted
     const saveBaseline = saveCalls;
-    await new Promise(res => setTimeout(res, 300));
+    await advance(300);
     expect(saveCalls).toBe(saveBaseline);                                // no autosave merely from hydration
     fireEvent.change(r.container.querySelector(".iex-open") as HTMLTextAreaElement, { target: { value: "attempt2 edit" } });
-    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 2000 });
+    await advance(800);                                                  // the autosave debounce
+    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 1200 });
     expect(lastSaveBody && lastSaveBody.expectedAttemptNumber).toBe(2);   // attempt-2 identity
   });
 
   it("D (timeout): finalize 409 with no active attempt (already closed) shows the result, no retry, no warn, no stale error", async () => {
+    useClock();
     subGetHandler = (n) => n === 1 ? json(200, { ok: true, state: timedSoonState }) : json(200, { ok: true, state: completedState });
     saveHandler = () => json(403, { ok: false, error: "الحفظ ممنوع مؤقتًا" });
     finalizeHandler = () => json(409, { ok: false, error: "انتهى وقت المحاولة." });
     const r = mount();
     const ta = await r.findByPlaceholderText("اكتب إجابتك هنا...");
-    await new Promise(res => setTimeout(res, 800));
+    await advance(800);
     fireEvent.change(ta, { target: { value: "ATTEMPT1_LOCAL" } });
-    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 });
+    const spent = await advanceUntil(() => finalizeCalls === 1, 4000);    // the countdown tick that reaches zero
+    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 - spent });
     await r.findByText(/تم تسليم المحاولة/);                              // authoritative result adopted
     expect(r.container.textContent).not.toContain("انتهى الوقت");         // no stale timeout error
     const be = new Event("beforeunload", { cancelable: true }) as BeforeUnloadEvent;
     window.dispatchEvent(be);
     expect(be.defaultPrevented).toBe(false);
-    await new Promise(res => setTimeout(res, 300));
+    await advance(300);
     expect(finalizeCalls).toBe(1);                                       // no finalize retry
   });
 
