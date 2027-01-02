@@ -3,9 +3,9 @@
 // ES3 — a direct start and one way to add, on the REAL builder with the REAL history hook and the REAL bank picker: a question added from the
 // bank, the AI or by hand lands in the section and the place it was asked for; an empty exam starts without a placeholder question.
 import { networkingBlueprint } from "../assessmentBlueprintFixtures";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { useEffect, useRef } from "react";
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import StructuredExamBuilder from "../StructuredExamBuilder";
 import { useStructuredExamHistory } from "../useStructuredExamHistory";
 import { examSaveState } from "../examHistory";
@@ -42,6 +42,11 @@ function Host({ initial, startTool, layout = "studio" }: { initial: StructuredEx
     </div>
   );
 }
+// The builder loads these on demand: loaded once here, so no case waits for a module on a busy machine.
+beforeAll(async () => {
+  await Promise.all([import("./StudioWorkspace"), import("./StudioReview"), import("./StudioSetup"), import("./StudioPublish"), import("../BankQuestionPicker"), import("../BlueprintCoveragePanel"),
+    import("../aiAuthoring/AiQuestionAuthorDialog"), import("../aiAuthoring/AiScenarioAuthorDialog"), import("../aiComposer/AiExamComposerDialog"), import("../FinalizationPanel")]);
+});
 const onSave = vi.fn();
 let narrow = false;
 beforeEach(() => {
@@ -234,9 +239,9 @@ describe("ES3 — a new exam", () => {
     narrow = true; await open("simple", blank()); expect(document.activeElement).not.toBe(title()); cleanup(); narrow = false;
     await open("simple"); expect(document.activeElement).not.toBe(title()); cleanup();
     await open("simple", { ...blank(), examId: "SAVED" }); expect(document.activeElement).not.toBe(title()); cleanup();
-    await open("simple", blank(), { examId: "N3", key: "ai-composer" }); await settle(200);
-    const composer = screen.getByRole("dialog", { name: "المؤلف الذكي للامتحان" });
-    expect(composer.contains(document.activeElement)).toBe(true);
+    await open("simple", blank(), { examId: "N3", key: "ai-composer" });
+    const composer = await screen.findByRole("dialog", { name: "المؤلف الذكي للامتحان" });
+    await waitFor(() => expect(composer.contains(document.activeElement)).toBe(true));
   });
   it("another empty section: «إضافة سؤال» goes to the section in hand, not to the first start panel on the page", async () => {
     await open("simple", { ...blank(), sections: [sec("a", "", []), sec("b", "", [])] } as unknown as StructuredExam);
