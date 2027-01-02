@@ -1,6 +1,6 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { IconPlus, IconSearch, IconRefresh, IconCopy, IconUpload, IconSparkles, IconBuilder, IconTrash, IconWarning, IconCheck } from "../icons";
-import { HOME_FILTERS, filterHomeExams, homeCounts, type HomeExam, type HomeFilter } from "./studioHome";
+import { HOME_FILTERS, filterHomeExams, homeCounts, lastDraft, type HomeExam, type HomeFilter } from "./studioHome";
 import { startNewTeacherSimple } from "./studioPreference";
 import "./studio.css";
 import "./studio-home-cards.css";
@@ -27,6 +27,8 @@ type Props = {
   onConvertLegacy?: (exam: HomeExam) => void;
   /** Back to the classic access bar (the layout preference). */
   onClassic?: () => void;
+  /** ES3 — the owner's free-words request panel, placed after the direct ways to start. */
+  request?: ReactNode;
 };
 
 const qCount = (n: number) => (n === 1 ? "سؤال واحد" : n === 2 ? "سؤالان" : n >= 3 && n <= 10 ? n + " أسئلة" : n + " سؤالًا");
@@ -45,9 +47,10 @@ export default function StudioExamsHome(p: Props) {
   const firstList = useRef(p.exams);
   useEffect(() => { if (!p.loading && p.exams !== firstList.current && p.exams.length === 0) startNewTeacherSimple(); }, [p.loading, p.exams]);
   const counts = homeCounts(p.exams);
+  const draft = p.onContinue ? null : lastDraft(p.exams);
   const visible = filterHomeExams(p.exams, filter, query);
   const creators = [
-    { key: "blank", tone: "indigo", label: "امتحان فارغ", note: "ابدأ بقسم واحد وأضف أسئلتك.", icon: <IconPlus size={22} />, run: p.onCreateBlank },
+    { key: "blank", tone: "indigo", label: "امتحان فارغ", note: "اكتب أسئلتك مباشرة، أو خذها من بنك الأسئلة.", icon: <IconPlus size={22} />, run: p.onCreateBlank },
     { key: "preset", tone: "teal", label: "من قالب أكاديمي", note: "تصميم محفوظ: المواضيع والأهداف والأقسام.", icon: <IconCopy size={22} />, run: p.onCreateFromPreset },
     { key: "import", tone: "amber", label: "استيراد ملف", note: "امتحان منظّم من ملف JSON أو HTML.", icon: <IconUpload size={22} />, run: p.onImport },
     { key: "compose", tone: "violet", label: "المؤلف الذكي", note: "صِف الامتحان ودع الذكاء الاصطناعي يقترحه.", icon: <IconSparkles size={22} />, run: p.onCompose }
@@ -84,6 +87,15 @@ export default function StudioExamsHome(p: Props) {
           </li>
         ))}
       </ul>
+
+      {draft && (
+        <div className="st-home-draft" data-last-draft={draft.examId}>
+          <span><b>آخر مسودة:</b> {draft.title} <small>{fmtDate(draft.savedAt)}</small></span>
+          <button type="button" className="st-btn is-primary" onClick={() => p.onOpen(draft)}><IconBuilder size={16} aria-hidden="true" />متابعة آخر مسودة</button>
+        </div>
+      )}
+
+      {p.request}
 
       <div className="st-home-bar">
         <label className="st-home-search" htmlFor={searchId}>

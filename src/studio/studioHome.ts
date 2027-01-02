@@ -30,6 +30,12 @@ export function filterHomeExams(exams: readonly HomeExam[], filter: HomeFilter, 
   return exams.filter(e => matchesFilter(e, filter) && (!q || searchKey(e.title).includes(q)));
 }
 
+/** ES3 — «متابعة آخر مسودة»: the structured draft saved last (a draft without a readable date comes after every dated one). */
+export function lastDraft(exams: readonly HomeExam[]): HomeExam | null {
+  const at = (e: HomeExam) => Date.parse(e.savedAt) || 0;
+  return exams.filter(e => matchesFilter(e, "draft")).reduce<HomeExam | null>((best, e) => (!best || at(e) > at(best) ? e : best), null);
+}
+
 export function homeCounts(exams: readonly HomeExam[]): Record<HomeFilter, number> {
   const out = { all: 0, draft: 0, final: 0, fix: 0, legacy: 0 };
   for (const e of exams) for (const f of HOME_FILTERS) if (matchesFilter(e, f.key)) out[f.key] += 1;

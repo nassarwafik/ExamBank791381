@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import type { InsertDestination } from "./studio/insertPlace";
 import { bankFiltersFromFocus, type BankPickerFocus, type BankPickerScope } from "./bankPickerFocus";
 import Dialog from "./ui/Dialog";
 import StatusBadge from "./ui/StatusBadge";
@@ -19,7 +20,7 @@ import { isValidQuestionMarks, MAX_BANK_SELECT, type BankExamQuestion } from "./
 /** `scope` (Review Fix 1 / R1) is DATA declared by the service owner: guided discovery from Blueprint coverage is offered only
  *  when the Blueprint is compatible with it; the manual picker never depends on it. */
 export type BankPickerService = { list: () => Promise<BankQuestionRow[]>; select: (ids: string[]) => Promise<BankExamQuestion[]>; scope?: BankPickerScope };
-export type InsertOutcome = "ok" | "missing-target" | "already-used" | "stale";
+export type InsertOutcome = "ok" | "missing-target" | "missing-place" | "already-used" | "stale";
 export const ALREADY_USED_MESSAGE = "أحد الأسئلة المحددة أُضيف إلى الامتحان أثناء العملية. راجع التحديد ثم أعد المحاولة.";
 type Props = {
   open: boolean;
@@ -30,15 +31,20 @@ type Props = {
   /** Owner applies the batch in ONE updater; exam id, target and exact bank duplicates are re-validated against the LATEST
    *  exam there. The outcome may be deferred (a promise settled once the updater's decision is committed): "ok" is only
    *  ever reported for a batch the exam authority actually applied. */
-  onInsert: (questions: BankExamQuestion[], targetSectionId: string, marks: number) => InsertOutcome | Promise<InsertOutcome>;
+  onInsert: (questions: BankExamQuestion[], targetSectionId: string, marks: number, afterId?: string | null) => InsertOutcome | Promise<InsertOutcome>;
   /** Phase 13C-B — optional EXACT initial filter (topic id / difficulty / bank presentation type) from a live coverage row.
    *  Only prefills the filters; the teacher edits them freely and nothing is selected or inserted automatically. */
   focus?: BankPickerFocus;
+  /** ES3 — the section the batch was asked for (else the first one). */
+  defaultSectionId?: string;
+  /** ES3 — where a batch would land in a section, as the exam stands now: shown to the teacher, and handed back with the insertion. Absent:
+   *  the end of the chosen section, as always. */
+  destinationOf?: (sectionId: string) => InsertDestination | null;
 };
 
 const NO_ROWS: BankQuestionRow[] = [];
 
-export default function BankQuestionPicker({ open, onClose, service, sections, usedBankQuestionIds, onInsert, focus }: Props) {
+export default function BankQuestionPicker({ open, onClose, service, sections, usedBankQuestionIds, onInsert, focus, defaultSectionId, destinationOf }: Props) {
   const uid = useId();
   const [rows, setRows] = useState<BankQuestionRow[] | null>(null);
   const [loadError, setLoadError] = useState("");
@@ -46,7 +52,7 @@ export default function BankQuestionPicker({ open, onClose, service, sections, u
   const [filters, setFilters] = useState<BankFilters & { topic: string }>(() => bankFiltersFromFocus(focus));
   const [selected, setSelected] = useState<Set<string>>(() => new Set());
   const [preview, setPreview] = useState<BankQuestionRow | null>(null);
-  const [target, setTarget] = useState(() => sections[0]?.id ?? "");
+  const [target, setTarget] = useState(() => sections.find(s => s.id === defaultSectionId)?.id ?? sections[0]?.id ?? "");
   const [marks, setMarks] = useState("1");
   const [busy, setBusy] = useState(false);
   const [insertError, setInsertError] = useState("");
@@ -70,6 +76,7 @@ export default function BankQuestionPicker({ open, onClose, service, sections, u
   const visible = useMemo(() => filterRows(list, filters).filter(r => !filters.topic || r.topic === filters.topic), [list, filters]);
   const filtered = !!(filters.q || filters.section || filters.type || filters.difficulty || filters.source || filters.topic);
   const targetValid = sections.some(s => s.id === target);
+  const destination = targetValid ? destinationOf?.(target) ?? null : null;
   const marksValue = marks.trim() === "" ? NaN : Number(marks);
   const marksValid = isValidQuestionMarks(marksValue);
   // Effective selection = selected minus the ids the LATEST exam already uses (derived every render, never stored, never
@@ -92,10 +99,11 @@ export default function BankQuestionPicker({ open, onClose, service, sections, u
     try {
       const canonical = await service.select(ids);
       if (!mounted.current) return;                                   // the exam changed / picker gone: never apply
-      const outcome = await onInsert(canonical, target, marksValue);   // settled only once the exam authority decided
+      const outcome = await (destination ? onInsert(canonical, target, marksValue, destination.afterId) : onInsert(canonical, target, marksValue));   // settled only once the exam authority decided
       if (!mounted.current) return;
       if (outcome === "ok") { setSelected(new Set()); onClose(); return; }
       if (outcome === "missing-target") { setTarget(""); setInsertError("القسم المستهدف لم يعد موجودًا. اختر قسمًا آخر ثم أعد المحاولة."); return; }
+      if (outcome === "missing-place") { setInsertError("السؤال الذي كانت الأسئلة ستُضاف بعده لم يعد في مكانه. راجع الوجهة ثم أعد المحاولة."); return; }
       if (outcome === "already-used") { setInsertError(ALREADY_USED_MESSAGE); return; }              // selection kept (minus the used ids)
       setInsertError("تغيّر الامتحان المفتوح، أعد المحاولة.");
     } catch (e) {
@@ -179,6 +187,7 @@ export default function BankQuestionPicker({ open, onClose, service, sections, u
                 {sections.map(s => <option key={s.id} value={s.id}>{s.title || "قسم"}</option>)}
               </select></label>
             <label className="sb-inline"><span>العلامة لكل سؤال</span><input className="sb-input sb-input-xs" type="number" step="0.25" min="0.25" aria-label="العلامة لكل سؤال" value={marks} onChange={e => setMarks(e.target.value)} disabled={busy} /></label>
+            {destination && <span className="sb-hint" data-insert-destination>{(effective.size > 1 ? "ستُضاف الأسئلة " : "سيُضاف السؤال ") + destination.text}</span>}
             {!marksValid && <span className="sb-bulk-error">العلامة يجب أن تكون رقمًا أكبر من صفر.</span>}
           </div>
           {insertError && <p className="sb-banner sb-banner-error" role="alert">{insertError}</p>}

@@ -11,6 +11,7 @@ import { questionReadiness, readinessState, readinessTitle, reviewItems, distrib
 import { fmtMarks as fmt, marksSummary } from "./studioMarks";
 import MarksNote from "./MarksNote";
 import { ReviewFixContext } from "./reviewFix";
+import { SimpleViewContext } from "./simpleView";
 import type { StudioStepKey } from "./studioSteps";
 
 // Phase 21F.6 — the Studio's review step: is the exam ready, what must be fixed, and what does it assess. Every figure is the builder's
@@ -68,6 +69,7 @@ export default function StudioReview({ exam, decision, issuesOfQuestion, targets
   const marks = useMemo(() => marksSummary(sections), [sections]);
   // ES1 — every fix is announced to the workspace, whose next-step button then leads back here.
   const { begin } = useContext(ReviewFixContext);
+  const simple = useContext(SimpleViewContext);
   const fixOf = (item: ReviewItem): { label: string; run: () => void } | null => {
     const fix = item.fix;
     if (!fix) return null;
@@ -94,7 +96,7 @@ export default function StudioReview({ exam, decision, issuesOfQuestion, targets
           </div>
           <div className="st-row-actions">
             <button type="button" className="st-btn" onClick={onPreview}><IconEye size={16} aria-hidden="true" />معاينة كما يراه الطالب</button>
-            <button type="button" className="st-btn is-primary" onClick={() => onStep("publish")}>الانتقال إلى النشر<IconChevronBack size={16} aria-hidden="true" /></button>
+            <button type="button" className="st-btn is-primary" onClick={() => onStep("publish")}>{simple ? "الانتقال إلى الاعتماد" : "الانتقال إلى النشر"}<IconChevronBack size={16} aria-hidden="true" /></button>
           </div>
         </header>
         <div className="st-cols">
@@ -103,7 +105,7 @@ export default function StudioReview({ exam, decision, issuesOfQuestion, targets
             <h3 id="st-review-ready">جاهزية الامتحان للاعتماد</h3>
             <p className={"st-ready-state is-" + state} data-readiness={state} data-blocker-count={blockers.length}>
               <b>{readinessTitle(state, blockers.length, warnings.length)}</b>
-              <span>{STATE_NOTE[state]}</span>
+              <span>{simple && state === "empty" ? "أضف أسئلة في خطوة «الأسئلة»، ثم عُد للمراجعة." : STATE_NOTE[state]}</span>
               {state === "blocked" && readiness.error === 0 && <span>لا يوجد خطأ مانع داخل أي سؤال؛ العائق على مستوى الامتحان أو أحد أقسامه.</span>}
             </p>
             {firstFix?.fix && <button type="button" className="st-btn is-primary" onClick={firstFix.fix.run} aria-describedby="st-review-first">إصلاح أول مشكلة</button>}

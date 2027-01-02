@@ -832,7 +832,8 @@ function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; o
       examId,
       title: title?.trim() || "امتحان منظّم جديد",
       status: "draft",
-      sections: [newSection({ title: "القسم الأول", questions: [newQuestion("multipleChoice")] })]
+      // ES3 — the Studio starts without a placeholder question: its empty section offers the ways to add the first one.
+      sections: [newSection({ title: "القسم الأول", questions: builderLayout === "studio" ? [] : [newQuestion("multipleChoice")] })]
     }, "unsaved", null);
     setStructuredBuilderOpen(true);
     return examId;
