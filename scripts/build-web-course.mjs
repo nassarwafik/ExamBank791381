@@ -5,7 +5,7 @@
 //   node scripts/build-web-course.mjs --check  exit 1 when the committed files differ from what the units produce
 //
 // Every unit is authored once in scripts/web-course/uNN.mjs (helpers: dsl.mjs). This script numbers everything (stable ids from the
-// authored order: `<id>-mNN-lNN-pNN`, block ids `mNN-lNN-pNN-bNN`), gives each page its source, drops the authoring-only fields
+// authored order: `<id>-mNN-lNN-pNN`, block ids `mNN-lNN-pNN-bNN`; an added block keeps an id of its own, see blockIds), gives each page its source, drops the authoring-only fields
 // (`_broken` …) and writes TypeScript modules in the same JSON-literal style as the other generated courses.
 // course883589w.test.ts runs `render()` and compares it with the files.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
@@ -28,6 +28,21 @@ function clean(v) {
   return v;
 }
 
+/**
+ * The ids of a page's blocks. A published block is numbered from the authored order (b01, b02 …). A block ADDED to a published page —
+ * ADD("c01", block) — takes an id of its own and no number, so every block after it keeps its id, and with it the learner's answers.
+ */
+export function blockIds(pid, blocks) {
+  let n = 0;
+  const ids = blocks.map(b => {
+    if (b._own === undefined) return pid + "-b" + pad(++n);
+    if (!/^[c-z]\d\d$/.test(b._own)) throw new Error("an added block is named like c01 (a letter from c on, then two digits): " + b._own);
+    return pid + "-" + b._own;
+  });
+  if (new Set(ids).size !== ids.length) throw new Error("an added block's id is used twice on " + pid);
+  return ids;
+}
+
 /** The whole course: modules with numbered ids, plus the raw blocks (authoring fields kept) for the proof test. */
 export function buildCourse() {
   const modules = [], raw = [];
@@ -41,8 +56,9 @@ export function buildCourse() {
         pages: l.pages.map((p, pi) => {
           const pid = lid + "-p" + pad(pi + 1);
           pageNo++;
+          const ids = blockIds(pid, p.blocks);
           const blocks = p.blocks.map((b, bi) => {
-            const id = pid + "-b" + pad(bi + 1);
+            const id = ids[bi];
             raw.push({ unit: u.n, pageId: COURSE.id + "-" + pid, block: { ...b, id } });
             return clean({ id, ...b });
           });

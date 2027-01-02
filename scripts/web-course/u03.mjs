@@ -1,5 +1,5 @@
 // Unit 3 — SQL 1.2: الاستعلام SELECT
-import { P, H, DEF, NOTE, TIP, REM, LIST, TABLE, CODE, SQL, SQLTASK, MC, MATCH, ORDER, TF, QUESTIONS } from "./dsl.mjs";
+import { P, H, DEF, NOTE, TIP, REM, SUM, LIST, TABLE, CODE, SQL, SQLTASK, MC, MATCH, ORDER, TF, QUESTIONS, ADD } from "./dsl.mjs";
 
 export default {
   n: 3,
@@ -29,7 +29,14 @@ export default {
             SQL("عمودان من جدول الأشخاص", "SELECT PersonFirstName, PersonVillage\nFROM Persons", { ask: "أضف عمودًا ثالثًا: اكتب فاصلة ثم PersonAge بعد PersonVillage." }),
             P("الأعمدة تظهر **بالترتيب الذي كتبته**، لا بترتيبها في الجدول. جرّب أن تبدّل مكان العمودين."),
             TIP("حروف كبيرة أم صغيرة؟", "`SQL` لا تهتمّ: `SELECT` و `select` و `Select` كلها تعمل. نكتب الكلمات المحجوزة بحروف كبيرة لأن الكود يصير **أسهل للقراءة**."),
-            NOTE("أشهر خطأين", "**نسيان الفاصلة** بين عمودين، أو **فاصلة زائدة** قبل `FROM`. المحرّر يقول لك أين الخطأ."),
+            NOTE("أشهر خطأين", "**فاصلة زائدة** قبل `FROM`: المحرّر يرفض الاستعلام ويقول لك أين الخطأ. أمّا **نسيان الفاصلة** بين عمودين فأخطر، لأنه يمرّ **بلا رسالة خطأ**: يظهر عمود واحد فقط، وعنوانه اسم العمود الثاني."),
+            ADD("c01", SQLTASK("صحّح الخطأ: أين العمود الثاني؟", {
+              ask: "أراد طالب عمودين من جدول Persons: الاسم ثم العمر. ظهر عمود واحد عنوانه PersonAge وتحته أسماء! صحّح الاستعلام.",
+              start: "SELECT PersonFirstName PersonAge\nFROM Persons",
+              answer: "SELECT PersonFirstName, PersonAge\nFROM Persons",
+              goal: "عمودان: الاسم ثم العمر",
+              hints: ["كم اسم عمود كُتب بعد SELECT؟ وماذا يجب أن يكون بينهما؟", "ضع فاصلة بعد PersonFirstName."],
+            })),
             SQLTASK("مهمة: البنوك ومدنها", {
               ask: "اعرض من جدول Banks عمودين فقط: اسم البنك bankName ثم المدينة bankCity.",
               start: "SELECT \nFROM Banks",
@@ -37,6 +44,16 @@ export default {
               goal: "عمودان: bankName ثم bankCity، لكل البنوك",
               hints: ["بعد SELECT اكتب اسمَي العمودين وبينهما فاصلة.", "SELECT bankName, bankCity"],
             }),
+            ADD("c02", H("أعمدة أم صفوف؟")),
+            ADD("c03", P("فكّر في قائمة طلاب على ورقة. «أريد الأسماء فقط» تعني **عمودًا** من القائمة. «أريد معلومات طالبة واحدة» تعني **صفًّا** منها. هذان طلبان مختلفان، ولكل منهما كلمة في الاستعلام.")),
+            ADD("c04", LIST([
+              ["العمود", "معلومة واحدة عن كل السجلّات، مثل اسم البنك. نختار الأعمدة بعد `SELECT`."],
+              ["الصفّ", "سجلّ واحد بكل معلوماته، مثل بنك واحد. نختار الصفوف بالشرط `WHERE`، وهو موضوع الفصل القادم."],
+            ])),
+            ADD("c05", MC("توقّع قبل أن تنزل إلى المحرّر: في جدول Banks ستة سجلّات وثلاثة أعمدة. كم صفًّا وكم عمودًا في نتيجة `SELECT bankName FROM Banks`؟",
+              ["صفّ واحد و 3 أعمدة", "*6 صفوف وعمود واحد", "6 صفوف و 3 أعمدة", "صفّ واحد وعمود واحد"],
+              "اخترنا عمودًا واحدًا، ولم نطلب حذف أي صفّ. لذلك بقيت الصفوف الستة كلها.")),
+            ADD("c06", SQL("افحص توقّعك", "SELECT bankName\nFROM Banks", { ask: "عُدّ الصفوف والأعمدة. ثم أضف سطرًا أخيرًا: `WHERE bankCode = 12`. ما الذي تغيّر: عدد الصفوف أم عدد الأعمدة؟", schema: false })),
           ],
         },
         {
@@ -51,6 +68,8 @@ export default {
             P("بعد `SELECT` نستطيع أن نكتب **حسابًا**، لا اسم عمود فقط: `+` جمع، `-` طرح، `*` ضرب، `/` قسمة. والعلامة `+` بين نصّين **تلصقهما**."),
             SQL("العمر بعد سنة، والاسم الكامل", "SELECT PersonFirstName + N' ' + PersonLastName AS FullName,\n       PersonAge + 1 AS AgeNextYear\nFROM Persons", { schema: false }),
             REM("عمود الحساب بلا اسم", "العمود الذي فيه حساب لا اسم له في النتيجة. لذلك نعطيه دائمًا اسمًا بـ `AS`."),
+            ADD("c01", NOTE("القسمة تحذف الكسر أحيانًا", "العمر `PersonAge` عدد صحيح. إذا قسمنا عددًا صحيحًا على عدد صحيح، تحذف `SQL` ما بعد الفاصلة: `41 / 2` تعطي `20` لا `20.5`. إذا أردنا الكسر نكتب `2.0` بدل `2`. المبلغ `chequeAmount` معرَّف بعدد عشري، فلا يضيع كسره.")),
+            ADD("c02", SQL("نصف العمر بطريقتين", "SELECT PersonFirstName, PersonAge,\n       PersonAge / 2 AS HalfInt,\n       PersonAge / 2.0 AS HalfExact\nFROM Persons", { ask: "قارن العمودين الأخيرين في سطر لينا، ثم في سطر ماهر الأول. متى يتساويان؟", schema: false })),
             SQLTASK("مهمة: نصف المبلغ", {
               ask: "اعرض من جدول cheque: رقم الشيك chequeCode، والمبلغ chequeAmount، وعمودًا ثالثًا اسمه Half فيه نصف المبلغ (المبلغ مقسومًا على 2).",
               start: "SELECT chequeCode, chequeAmount\nFROM cheque",
@@ -72,7 +91,7 @@ export default {
           keywords: ["ORDER BY", "ASC", "DESC", "ترتيب"],
           blocks: [
             H("ORDER BY: رتّب بحسب…", 2),
-            P("بلا ترتيب، السجلّات تظهر كما هي محفوظة. بالكلمتين `ORDER BY` في **آخر** الاستعلام نرتّب النتيجة بحسب عمود."),
+            P("بلا `ORDER BY` **لا ترتيب مضمون**: قد تظهر السجلّات اليوم بترتيب، وفي مرّة أخرى بترتيب آخر. بالكلمتين `ORDER BY` في **آخر** الاستعلام نطلب الترتيب الذي نريده، بحسب عمود نختاره."),
             TABLE(["نكتب", "المعنى", "مثال"], [
               ["`ORDER BY PersonAge`", "من الأصغر إلى الأكبر (تصاعدي). هذا هو الترتيب العادي", "NULL, 26, 29 …"],
               ["`ORDER BY PersonAge ASC`", "الشيء نفسه: `ASC` = تصاعدي", "NULL, 26, 29 …"],
@@ -92,6 +111,8 @@ export default {
               uses: ["orderBy"],
               hints: ["ORDER BY تأتي في آخر الاستعلام.", "عمودان في ORDER BY وبينهما فاصلة؛ DESC بعد الأول فقط."],
             }),
+            ADD("c01", TF("كتب طالب `SELECT PersonFirstName FROM Persons` فظهر ماهر أولًا. إذن سيظهر ماهر أولًا في كل مرّة، على أي خادم.", false,
+              "لا يوجد `ORDER BY`، فلا ترتيب مضمون. هذا المحرّر يعيد الترتيب نفسه كل مرّة، لكن خادم قاعدة بيانات حقيقي قد يغيّره.")),
           ],
         },
         {
@@ -101,11 +122,14 @@ export default {
           blocks: [
             H("TOP: أول السجلّات فقط", 2),
             P("`TOP 5` بعد `SELECT` تعني: أعطني **أول خمسة سجلّات** فقط. مع `ORDER BY` تصير مفيدة جدًّا: «أكبر خمسة»، «أحدث ثلاثة»."),
-            SQL("أكبر خمسة شيكات", "SELECT TOP 5 chequeCode, chequeAmount, chequeDate\nFROM cheque\nORDER BY chequeAmount DESC"),
+            SQL("أكبر خمسة شيكات", "SELECT TOP 5 chequeCode, chequeAmount, chequeDate\nFROM cheque\nORDER BY chequeAmount DESC, chequeCode", { ask: "غيّر الرقم 5 إلى 8 وانظر إلى المبلغ في السطر الأخير." }),
+            ADD("c01", NOTE("التعادل عند الحدّ", "في الجدول **سبعة شيكات** مبلغها 27500، و `TOP 5` تعرض خمسة منها فقط. لو رتّبنا بحسب المبلغ وحده لما عرفنا أيّ خمسة ستظهر. لذلك أضفنا عمودًا ثانيًا لا يتكرّر: `chequeCode`.")),
             TIP("TOP بلا ORDER BY", "بلا ترتيب، «أول خمسة» لا معنى واضحًا لها. اكتب دائمًا `ORDER BY` مع `TOP`."),
             H("DISTINCT: بلا تكرار"),
             P("من أي بلدات الأشخاص؟ لو كتبنا `SELECT PersonVillage` تظهر `عرابة` مرتين. الكلمة `DISTINCT` بعد `SELECT` تعرض كل قيمة **مرة واحدة**."),
             SQL("البلدات، كل واحدة مرة", "SELECT DISTINCT PersonVillage\nFROM Persons", { ask: "احذف الكلمة DISTINCT وقارن عدد الصفوف.", schema: false }),
+            ADD("c02", P("`DISTINCT` تنظر إلى **الصفّ كلّه**، لا إلى العمود الأول وحده. صفّان من البلدة نفسها وفيهما اسمان مختلفان ليسا مكرّرين، فيبقيان معًا.")),
+            ADD("c03", SQL("DISTINCT مع عمودين", "SELECT DISTINCT PersonVillage, PersonFirstName\nFROM Persons", { ask: "عدد البلدات المختلفة 7. كم صفًّا ظهر هنا؟ ابحث عن عرابة واشرح لماذا بقيت مرّتين.", schema: false })),
             SQLTASK("مهمة: أحدث ثلاثة شيكات", {
               ask: "اعرض رقم الشيك chequeCode وتاريخه chequeDate لأحدث ثلاثة شيكات (الأحدث أولًا). إذا تساوى تاريخان فبحسب رقم الشيك تصاعديًّا.",
               start: "SELECT chequeCode, chequeDate\nFROM cheque",
@@ -116,13 +140,30 @@ export default {
               hints: ["الأحدث = أكبر تاريخ: رتّب بحسب chequeDate تنازليًّا.", "SELECT TOP 3 … ORDER BY chequeDate DESC, chequeCode"],
             }),
             SQLTASK("مهمة: من أي بنوك كُتبت الشيكات؟", {
-              ask: "اعرض رموز البنوك bankCode التي تظهر في جدول cheque، كل رمز مرة واحدة.",
+              ask: "اعرض رموز البنوك bankCode التي تظهر في جدول cheque، كل رمز مرة واحدة. سيظهر أيضًا سطر NULL، لأن في الجدول شيكات لم يُسجَّل لها بنك.",
               start: "SELECT bankCode\nFROM cheque",
               answer: "SELECT DISTINCT bankCode\nFROM cheque",
-              goal: "كل رمز بنك يظهر مرة واحدة",
+              goal: "كل رمز بنك يظهر مرة واحدة، ومعها سطر NULL واحد",
               uses: ["distinct"],
               hints: ["كلمة واحدة بعد SELECT تحذف التكرار."],
             }),
+            ADD("c04", H("اجمع ما تعلّمت")),
+            ADD("c05", MC("حلّل: أيّ استعلام يعرض أكبر ثلاثة أشخاص عمرًا؟", [
+              "`SELECT TOP 3 PersonFirstName, PersonAge FROM Persons`",
+              "`SELECT TOP 3 PersonFirstName, PersonAge FROM Persons ORDER BY PersonAge`",
+              "*`SELECT TOP 3 PersonFirstName, PersonAge FROM Persons ORDER BY PersonAge DESC`",
+              "`SELECT DISTINCT PersonFirstName, PersonAge FROM Persons ORDER BY PersonAge DESC`",
+            ], "الأول بلا ترتيب. الثاني يبدأ من الأصغر، وأول سطر فيه بلا عمر. الأخير مرتّب صحيحًا لكنه يعرض الجميع. الثالث وحده يرتّب من الأكبر ثم يأخذ ثلاثة.")),
+            ADD("c06", SQLTASK("مسألة: تكريم كبار السنّ", {
+              ask: "يريد المجلس المحلي تكريم أكبر أربعة أشخاص عمرًا في جدول Persons. جهّز له قائمة بعمودين: الاسم الكامل باسم FullName (الاسم الشخصي، فراغ، ثم اسم العائلة)، والعمر PersonAge. الأكبر أولًا.",
+              start: "SELECT \nFROM Persons",
+              answer: "SELECT TOP 4 PersonFirstName + N' ' + PersonLastName AS FullName, PersonAge\nFROM Persons\nORDER BY PersonAge DESC",
+              ordered: true,
+              goal: "أربعة أشخاص بالاسم الكامل والعمر، الأكبر أولًا",
+              uses: ["top", "orderBy", "alias"],
+              hints: ["ابدأ بالأعمدة: كيف ألصقنا الاسمين في صفحة «اسم مستعار للعمود»؟", "بعد أن تظهر الأعمدة الصحيحة، رتّب بحسب العمر من الأكبر.", "بقي العدد: كلمة واحدة ورقم بعد `SELECT`."],
+            })),
+            ADD("c07", SUM("خلاصة الفصل", "`SELECT` تختار الأعمدة، و `FROM` تحدّد الجدول، و `AS` تسمّي العمود في النتيجة فقط. `ORDER BY` وحدها تضمن الترتيب، و `TOP` تحتاج إليها. `DISTINCT` تحذف الصفوف المتطابقة كليًّا.")),
           ],
         },
       ],
