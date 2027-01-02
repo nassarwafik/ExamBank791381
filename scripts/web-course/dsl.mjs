@@ -84,6 +84,13 @@ export const plain = md => {
 
 const enr = b => ({ ...b, origin: "teacher-enrichment" });
 
+/**
+ * A block added to a page that is already published: its own id (`…-c01`), so the numbered blocks after it keep theirs. An added question
+ * is judged and explained like the others but not COUNTED (`studyEligible: false`): a unit's Strength is completed / counted, so a new
+ * counted question would take points from a learner who had finished the unit.
+ */
+export const ADD = (key, block) => ({ ...block, ...(block.type === "practice" ? { studyEligible: false } : {}), _own: key });
+
 /** Removes the common indentation of a code literal, and its first / last empty lines. */
 export function dedent(text) {
   const lines = text.replace(/\t/g, "  ").split("\n");
