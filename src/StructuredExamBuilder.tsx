@@ -64,7 +64,7 @@ const StudioSetup = lazy(() => import("./studio/StudioSetup"));
 const StudioPublish = lazy(() => import("./studio/StudioPublish"));
 import useModalSurface from "./ui/useModalSurface";
 import { SAVE_LABELS, SAVE_STATE_LABELS } from "./teacher/saveLabels";
-import { IconBank, IconSparkles, IconCompass, IconBuilder, IconReports, IconCheck, IconInfo, IconHistory, IconCopy, IconImage, IconMaximize, IconSave, IconChevronDown, IconLayers, IconPrint, IconSliders } from "./icons";
+import { IconBank, IconSparkles, IconCompass, IconBuilder, IconReports, IconCheck, IconInfo, IconHistory, IconCopy, IconImage, IconMaximize, IconSave, IconChevronDown, IconLayers, IconPrint, IconSliders, IconText } from "./icons";
 import { printExam, type ExamPrintMode } from "./print/examPrint";   // D5 (item 9) — student paper / answer key
 import "./structured-builder.css";
 import "./builder/builder-issues.css";
@@ -98,6 +98,8 @@ const GovernancePanel = lazy(() => import("./GovernancePanel"));
 // Phase 15A — «القوالب الأكاديمية» (personal Assessment Presets): lazy like the governance panel.
 const PresetLibraryPanel = lazy(() => import("./presets/PresetLibraryPanel"));
 // Phase 19A — «سؤال بالذكاء الاصطناعي»: lazy like the other panels (the dialog + its canonical re-verification never enter the initial graph).
+// ES6 — a group of questions pasted as text, read in the browser (the Studio only).
+const PasteQuestionsDialog = lazy(() => import("./studio/PasteQuestionsDialog"));
 const AiQuestionAuthorDialog = lazy(() => import("./aiAuthoring/AiQuestionAuthorDialog"));
 // Phase 19G — AI scenario authoring (shared sources + questions), its own lazy chunk.
 const AiScenarioAuthorDialog = lazy(() => import("./aiAuthoring/AiScenarioAuthorDialog"));
@@ -971,12 +973,12 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
   const [addPlace, setAddPlace] = useState<{ examId: string; place: InsertPlace } | null>(null);
   const insertPlace = addPlace?.examId === exam.examId ? addPlace.place : null;
   const destinationOf = (sectionId: string) => destinationIn(exam.sections || [], sectionId, insertPlace);
-  const insertBankQuestions = (openedFor: string) => (questions: BankExamQuestion[], targetSectionId: string, marks: number, afterId?: string | null): InsertOutcome | Promise<InsertOutcome> => {
+  /** One group of questions, one updater, one history step: the bank's and (ES6) the pasted ones. */
+  const insertBatchInto = (openedFor: string, build: () => BuilderQuestion[], bankIds: string[], targetSectionId: string, afterId?: string | null): InsertOutcome | Promise<InsertOutcome> => {
     if (!alive.current) return "stale";
-    const bankIds = questions.map(q => String(q.bankQuestionId || ""));
     const verdict = decideInsertion(latestExamRef.current, openedFor, targetSectionId, bankIds, afterId);
     if (verdict !== "ok") return verdict;                              // committed authority already rejects: nothing dispatched
-    const converted = questions.map(q => bankExamQuestionToBuilderQuestion(q, marks));
+    const converted = build();
     const batch = ++insertBatchSeq.current;
     return new Promise<InsertOutcome>(settle => {
       // ES3 — in the Studio the last question added opens, so that what the teacher adds next follows it.
@@ -993,9 +995,13 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
       });
     });
   };
+  const insertBankQuestions = (openedFor: string) => (questions: BankExamQuestion[], targetSectionId: string, marks: number, afterId?: string | null) =>
+    insertBatchInto(openedFor, () => questions.map(q => bankExamQuestionToBuilderQuestion(q, marks)), questions.map(q => String(q.bankQuestionId || "")), targetSectionId, afterId);
+  const insertPasted = (openedFor: string) => (questions: BuilderQuestion[], targetSectionId: string, afterId: string | null) => insertBatchInto(openedFor, () => questions, [], targetSectionId, afterId);
   // Phase 19A — AI authoring: the dialog is opened FOR one exam id (like the bank picker). The verified draft is inserted as ONE
   // functional update with fresh ids, re-checked against the latest exam (same id, target section still present) both before and
   // inside the updater; anything else is "stale" and nothing is inserted.
+  const [pasteOpenFor, setPasteOpenFor] = useState("");   // ES6: opened FOR one exam id, like the bank picker
   const [aiOpenFor, setAiOpenFor] = useState("");
   const aiOpen = !!aiAuthor && aiOpenFor === exam.examId;
   // Phase 19G — AI scenario authoring: the verified scenario + its questions are inserted as ONE functional update with fresh ids (questions,
@@ -1290,6 +1296,7 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
   // The toolbar's menus (21E.2), shared by the classic toolbar and the Studio's top bar — the same handlers either way.
   const addMenuItems: ToolbarItem[] = [
           ...(bankPicker ? [{ key: "bank", label: "إضافة من بنك الأسئلة", icon: <IconBank size={16} />, onSelect: () => { setPickerFocus(null); setPickerOpenFor(exam.examId); }, disabled: saving, dialog: true }] : []),
+          ...(studio ? [{ key: "paste", label: "لصق أسئلة من نص", icon: <IconText size={16} />, onSelect: () => setPasteOpenFor(exam.examId), disabled: saving, dialog: true }] : []),
           ...(aiAuthor ? [{ key: "ai-question", label: "سؤال بالذكاء الاصطناعي", icon: <IconSparkles size={16} />, onSelect: () => setAiOpenFor(exam.examId), disabled: saving, dialog: true }] : []),
           ...(aiAuthor?.authorScenario ? [{ key: "ai-scenario", label: "سيناريو بالذكاء الاصطناعي", icon: <IconSparkles size={16} />, onSelect: () => setAiScenarioOpenFor(exam.examId), disabled: saving, dialog: true }] : []),
           ...(aiAuthor?.composeExam ? [{ key: "ai-composer", label: "المؤلف الذكي للامتحان", icon: <IconSparkles size={16} />, onSelect: () => setComposerOpenFor(exam.examId), disabled: saving, dialog: true }] : []),
@@ -1356,6 +1363,12 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
         </Suspense>
       )}
 
+      {studio && pasteOpenFor === exam.examId && (
+        <Suspense fallback={<p className="sb-hint" role="status">جارٍ فتح نافذة اللصق…</p>}>
+          <PasteQuestionsDialog key={exam.examId} onClose={() => { setPasteOpenFor(""); setAddPlace(null); }} sections={sectionOptions} defaultSectionId={insertPlace?.sectionId}
+            destinationOf={destinationOf} onInsert={insertPasted(exam.examId)} disabled={saving} />
+        </Suspense>
+      )}
       {aiOpen && aiAuthor && (
         <Suspense fallback={<p className="sb-hint" role="status">جارٍ تحميل أداة الذكاء الاصطناعي…</p>}>
           <AiQuestionAuthorDialog key={exam.examId} open onClose={() => { setAiOpenFor(""); setAddPlace(null); }} service={aiAuthor} sections={sectionOptions}

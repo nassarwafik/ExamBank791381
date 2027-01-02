@@ -206,7 +206,7 @@ describe("ES3 — a new exam", () => {
     expect(document.activeElement).toBe(title);
     expect([title.selectionStart, title.selectionEnd]).toEqual([0, title.value.length]);
     expect(starter().textContent).toMatch(/ابدأ بسؤالك الأول/);
-    expect(within(starter()).getAllByRole("button").map(b => b.textContent)).toEqual(["اختيار من متعدد", "صح أو خطأ", "إجابة قصيرة", "كل الأنواع…", "إضافة من بنك الأسئلة", "سؤال بالذكاء الاصطناعي", "سيناريو بالذكاء الاصطناعي", "المؤلف الذكي للامتحان"]);
+    expect(within(starter()).getAllByRole("button").map(b => b.textContent)).toEqual(["اختيار من متعدد", "صح أو خطأ", "إجابة قصيرة", "كل الأنواع…", "إضافة من بنك الأسئلة", "لصق أسئلة من نص", "سؤال بالذكاء الاصطناعي", "سيناريو بالذكاء الاصطناعي", "المؤلف الذكي للامتحان"]);
   });
   it("started from the bank, it holds the bank's questions only", async () => {
     await open("simple", blank());

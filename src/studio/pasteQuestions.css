@@ -1,0 +1,31 @@
+/* ES6 — «لصق أسئلة من نص» (loaded with its dialog). Tokens only. */
+.pq-body { display: grid; gap: 10px; min-inline-size: 0; }
+.pq-label { font-weight: 700; }
+.pq-dialog textarea { inline-size: 100%; box-sizing: border-box; resize: vertical; white-space: pre-wrap; }
+.pq-source { line-height: 1.9; }
+.pq-help summary { cursor: pointer; min-block-size: 44px; padding-block: 10px; box-sizing: border-box; font-weight: 700; color: var(--eb-primary-strong); }
+.pq-help ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+.pq-help pre { margin: 10px 0; padding: 12px; border: 1px solid var(--eb-line); border-radius: var(--eb-r); background: var(--eb-surface-2); font: inherit; white-space: pre-wrap; }
+.pq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.pq-item { display: grid; gap: 8px; min-inline-size: 0; padding: 12px; border: 1px solid var(--eb-line); border-radius: var(--eb-r); }
+.pq-item.is-blocked { border-color: var(--eb-danger); }
+.pq-item.is-out { opacity: .7; }
+.pq-item-head, .pq-target, .pq-option, .pq-code { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pq-check, .pq-marks, .pq-target label, .pq-option label { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; }
+.pq-type { color: var(--eb-muted); font-size: 13px; flex: 1 1 auto; }
+.pq-marks input, .pq-target input { inline-size: 76px; }
+.pq-option { flex-wrap: nowrap; }
+.pq-option > .sb-input { flex: 1 1 auto; min-inline-size: 0; }
+.pq-option.is-correct > label { color: var(--eb-success-tx); font-weight: 700; }
+.pq-code > span { flex: 1 1 auto; }
+.pq-code textarea { font-family: var(--eb-font-mono); font-size: 14px; }
+.pq-add { justify-self: start; }
+.pq-problems, .pq-notes { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.pq-problems li { color: var(--eb-danger-tx); font-weight: 700; font-size: 13px; }
+.pq-notes li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--eb-r); background: var(--eb-warn-bg); color: var(--eb-warn-tx); font-size: 13px; }
+.pq-notes code { font: inherit; font-weight: 700; max-inline-size: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pq-target { gap: 4px 16px; padding: 4px 12px 10px; border-radius: var(--eb-r); background: var(--eb-surface-2); }
+.pq-state.is-error { color: var(--eb-danger-tx); }
+.pq-state { margin: 0; margin-inline-end: auto; font-weight: 700; font-size: 13px; }
+@media (max-width: 767px) { .pq-state { flex-basis: 100%; } }
+@media (max-width: 1023px) { .pq-dialog :is(.eb-button, .sb-input) { min-block-size: 44px; } }
