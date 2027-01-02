@@ -25,6 +25,25 @@
 .qt-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
 .qt-chip{font-size:11px;border-radius:999px;padding:1px 8px;background:var(--eb-surface-2);border:1px solid var(--eb-line-2)}
 .qt-card-cat{grid-column:2;font-size:11px;color:var(--eb-muted)}
+.qt-shelf{display:grid;gap:8px;min-width:0}
+.qt-shelf h3{margin:0;font-size:13px;color:var(--eb-muted)}
+.qt-shelf .qt-all-title{font-size:1rem;color:inherit;margin-top:6px}
+.qt-shelf-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.qt-shelf-row h3{flex:0 0 96px}
+.qt-shelf-row .sb-hint{margin:0}
+.qt-shelf-item{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--eb-line-2);background:var(--eb-surface);color:inherit;cursor:pointer;font:inherit;font-size:14px}
+.qt-shelf-item:hover{border-color:var(--eb-primary-strong)}
+.qt-shelf-item small{margin-inline-start:6px;color:var(--eb-muted)}
+.qt-shelf-item:focus-visible,.qt-star:focus-visible{outline:var(--eb-focus-ring);outline-offset:var(--eb-focus-offset)}
+.qt-star-item{position:relative;display:grid;min-width:0}
+.qt-star-item .qt-card{padding-inline-end:48px}
+.qt-star{min-width:44px;min-height:44px;border:0;background:none;color:var(--eb-primary-strong);font-size:20px;line-height:1;cursor:pointer}
+.qt-star:disabled{opacity:.4;cursor:not-allowed}
+.qt-star-item>.qt-star{position:absolute;inset-block-start:0;inset-inline-end:0}
+.qt-preset-item:has(>.qt-star){position:relative}
+.qt-preset-item:has(>.qt-star)>.qt-card{padding-inline-end:48px}
+.qt-preset-item>.qt-star{position:absolute;inset-block-start:0;inset-inline-end:0}
+.qt-shelf select{inline-size:220px;max-inline-size:100%}
 .qt-empty{border:1px dashed var(--eb-line-2);border-radius:12px;padding:20px;text-align:center;color:var(--eb-muted)}
 .qt-editor{display:flex;flex-direction:column;gap:8px}
 .qt-two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
@@ -51,6 +70,7 @@
 @media (max-width:640px){
   .qt-grid{grid-template-columns:1fr}
   .qt-two-col{grid-template-columns:1fr}
+  .qt-shelf-row h3{flex-basis:100%}
   .qt-card{padding:10px}
 }
 

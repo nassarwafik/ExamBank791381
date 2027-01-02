@@ -344,7 +344,7 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
       issuesOfSection={p.issuesOfSection} questionIssuesOfSection={p.questionIssuesOfSection} revealedQuestions={p.revealedQuestions}
       onActivate={cardEvents.onActivate} onWrite={cardEvents.onWrite} onDeactivate={cardEvents.onDeactivate} onOpenSection={openSection}
       onOpenTab={cardEvents.onOpenTab} onOpenProperties={simple ? cardEvents.onOpenProperties : undefined} onAddSection={p.onAddSection}
-      header={header} insertOpen={insertOpen} onInsertOpen={setInsertOpen} insertExtras={p.addItems} onInsertPlace={placedAt} />
+      header={header} insertOpen={insertOpen} onInsertOpen={setInsertOpen} insertExtras={p.addItems} subjectLabel={exam.blueprint?.subject?.label} onInsertPlace={placedAt} />
   );
   const bodyClass = "st-body" + (step !== "content" ? " is-wide" : !outlineBeside ? " no-outline no-inspector" : !inspectorBeside ? " no-inspector" : "");
   // ES2 — the tools menu: in the professional view the switch comes last, so every item keeps its place; in the simple view it comes

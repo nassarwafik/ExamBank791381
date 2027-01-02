@@ -33,6 +33,14 @@ const ICONS: Readonly<Record<string, string>> = Object.freeze({ chartSelection: 
 // designed mode: coding@1 is designed hybrid but grades manually until a trusted executor exists — never «تصحيح تلقائي».
 const GRADING_CHIP_OVERRIDES: Readonly<Record<string, readonly string[]>> = Object.freeze({ coding: Object.freeze(["تصحيح يدوي حاليًا", "إجابة برمجية"]) });
 
+/** ES5 — other names teachers search by, beside the card's own words (never shown). */
+const KEYWORDS: Readonly<Record<string, string>> = Object.freeze({
+  multipleChoice: "امريكي امريكية بدائل خيارات mcq", trueFalse: "صواب صحيح", multiTrueFalse: "صواب صحيح", multipleSelect: "عدة إجابات بدائل خيارات",
+  shortAnswer: "مفتوح نصي", openResponse: "مقالي مفتوح", ordering: "تسلسل", matching: "توصيل وصل", cliFill: "شبكات سيسكو cisco راوتر سويتش", networkCli: "شبكات سيسكو cisco راوتر سويتش",
+  smartSim: "شبكات سمارت سيم راوتر سويتش", coding: "سي شارب c# csharp بايثون python جافا java كود", automatonDesign: "اوتوماتا dfa nfa", machineDesign: "اوتومات اوتوماتا pda turing تورنج تورينج",
+  machineTrace: "اوتومات اوتوماتا turing تورنج تورينج", numericResponse: "حساب رقم عدد", parametricNumeric: "حساب رقم عدد"
+});
+export const typeKeywords = (d: QuestionTypeDefinition): string => KEYWORDS[d.key] ?? "";
 export const typeDescription = (d: QuestionTypeDefinition): string => d.description || DESCRIPTIONS[d.key] || "";
 export const typeIcon = (d: QuestionTypeDefinition): string => d.icon || ICONS[d.key] || "▫";
 export function chipsFor(d: QuestionTypeDefinition): string[] {
