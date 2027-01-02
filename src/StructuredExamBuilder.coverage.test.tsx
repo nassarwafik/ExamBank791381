@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { useEffect, useRef, useState } from "react";
 import { render, cleanup, fireEvent, screen, act, within, waitFor } from "@testing-library/react";
 import StructuredExamBuilder from "./StructuredExamBuilder";
@@ -76,6 +76,10 @@ const openClassify = async () => { fireEvent.click(within(bulkBar()!).getByRole(
 
 beforeEach(() => { window.confirm = vi.fn(() => true); h.updateCalls = 0; });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+
+// TR1 — the lazy chunks these cases open are loaded once here, before them: a cold first import (module transform) took ~0.5 s idle
+// and ~1 s with the machine busy, the whole default bound of the `findBy` that waits for the opened editor / dialog.
+beforeAll(async () => { await Promise.all([import("./BlueprintCoveragePanel"), import("./BulkClassifyDialog"), import("./BlueprintPanel"), import("./BankQuestionPicker")]); });
 
 describe("F5 — تحليل المخطط الحي: live, factual, derived from the canonical exam", () => {
   it("opens as a lazy dialog with the overview (questions / official marks vs targets, unclassified, unmapped, constraints) and one row per constraint; open/close creates no history and no dirt", async () => {

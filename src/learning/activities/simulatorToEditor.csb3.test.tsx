@@ -7,7 +7,7 @@
 //     (scripts/ds-course/ds-course.proof.test.ts). The line under the button says what it is;
 //   • it is the lab's FIRST structure, whatever the learner did in the lab since, and the lab does not change;
 //   • only where the page's tool bar offers a C# editor that runs (a book; never an exam's bar); a lab without a program has no button.
-import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, within, act } from "@testing-library/react";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -61,6 +61,10 @@ const editorOf = async () => {
   return { tool, code: () => (within(tool).getByRole("textbox", { name: "كود C#" }) as HTMLTextAreaElement).value, input: () => (tool.querySelector(".stt-cs-input") as HTMLTextAreaElement).value };
 };
 const proofs = JSON.parse(readFileSync(join(process.cwd(), "scripts", "ds-course", "proofs.json"), "utf8")) as { editor: Record<string, { sha: string; out: string; error?: string }> };
+
+// TR1 — the lazy chunk these cases open is loaded once here, before them: a cold first import (module transform) took ~0.5 s idle
+// and ~1 s with the machine busy, the whole default bound of the `findBy` that waits for the opened editor / dialog.
+beforeAll(async () => { await import("../../studentTools/CSharpEditorTool"); });
 
 describe("CS-B3 — the course's labs carry a starter program", () => {
   it("the book's tool bar offers a C# editor that runs; 15 labs — every one with a program the activity reads", () => {
