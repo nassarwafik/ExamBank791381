@@ -29,7 +29,7 @@ function routed(input: RequestInfo | URL, init?: RequestInit) {
   return json({ ok: true });
 }
 beforeEach(() => { calls = []; (window as unknown as { scrollTo: () => void }).scrollTo = () => {}; globalThis.fetch = vi.fn(routed) as unknown as typeof fetch; });
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
 
 const posts = () => calls.filter(c => c.method === "POST" && c.url.startsWith("/api/assignments")).map(c => c.body);
 const getAssignmentsCount = () => calls.filter(c => c.method === "GET" && c.url.startsWith("/api/assignments")).length;
@@ -72,6 +72,10 @@ describe("AssignmentsPanel — Phase 5A class-wide time & deadline", () => {
   });
 
   it("a valid future extension posts the exact updateTiming payload, reconciles with no page reload, and shows the success notice", async () => {
+    // The dialog checks «in the future» against the browser clock: pin it (Date only, so findBy/waitFor keep real timers) to an
+    // instant after A1's past deadline and before the new one, so the extension below is future on every calendar day.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-06-15T09:00:00.000Z"));
     await mount();
     const d = await openTimingDialog();
     const dueInput = d.querySelector(".assignment-timing-due") as HTMLInputElement;
