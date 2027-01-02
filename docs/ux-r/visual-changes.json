@@ -2750,6 +2750,31 @@
       "page": "state-studio-title-focus",
       "viewport": "tablet",
       "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline beside the focused title has the new total, question and readiness lines; only the outline column moves."
+    },
+    {
+      "page": "studio-content",
+      "viewport": "all",
+      "reason": "ES2 (docs/enterprise-exam-studio-es2.md) — the sheet opens with the offer of the simple view, shown to a teacher who has not chosen a view yet; what follows on the sheet moves down by its height, nothing else changes."
+    },
+    {
+      "page": "state-studio-title-focus",
+      "viewport": "all",
+      "reason": "ES2 (docs/enterprise-exam-studio-es2.md) — the sheet under the focused title opens with the offer of the simple view, shown to a teacher who has not chosen a view yet; what follows on the sheet moves down by its height, nothing else changes."
+    },
+    {
+      "page": "state-question-types",
+      "viewport": "all",
+      "reason": "ES2 (docs/enterprise-exam-studio-es2.md) — the sheet behind the question type palette opens with the offer of the simple view, shown to a teacher who has not chosen a view yet; what follows on the sheet moves down by its height, nothing else changes."
+    },
+    {
+      "page": "state-governance",
+      "viewport": "all",
+      "reason": "ES2 (docs/enterprise-exam-studio-es2.md) — the sheet behind the publishing dialog opens with the offer of the simple view, shown to a teacher who has not chosen a view yet; what follows on the sheet moves down by its height, nothing else changes."
+    },
+    {
+      "page": "state-ai-composer",
+      "viewport": "all",
+      "reason": "ES2 (docs/enterprise-exam-studio-es2.md) — the sheet behind the AI author dialog opens with the offer of the simple view, shown to a teacher who has not chosen a view yet; what follows on the sheet moves down by its height, nothing else changes."
     }
   ]
 }

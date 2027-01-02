@@ -33,3 +33,27 @@ export function readExperimentalTools(): boolean {
 export function writeExperimentalTools(on: boolean): void {
   try { if (on) localStorage.setItem(STUDIO_EXPERIMENTAL_KEY, "1"); else localStorage.removeItem(STUDIO_EXPERIMENTAL_KEY); } catch { /* storage unavailable */ }
 }
+
+// ES2 — how much the Studio shows around the sheet: «العرض المبسّط» (the sheet, the total, the save state, add / preview / next; the
+// outline and the properties on demand) or «العرض الاحترافي» (both beside the sheet, every tool in the bar). One editor and one exam either
+// way: a per-browser preference like the layout, never exam data. Nothing stored = not chosen yet: the professional view, with an offer.
+export type StudioView = "simple" | "pro";
+export const STUDIO_VIEW_KEY = "tadris.studio.view";
+let viewThisVisit: StudioView | null = null;                             // only where the browser refuses to store
+
+export function readStudioView(): StudioView | null {
+  try {
+    const stored = localStorage.getItem(STUDIO_VIEW_KEY);
+    if (stored === "simple" || stored === "pro") return stored;
+  } catch { /* storage unavailable */ }
+  return viewThisVisit;
+}
+export function writeStudioView(view: StudioView): void {
+  try { localStorage.setItem(STUDIO_VIEW_KEY, view); viewThisVisit = null; } catch { viewThisVisit = view; }
+}
+/** A teacher with no saved exam, and no Studio choice of any kind in this browser, starts in the simple view. Anyone else keeps what
+ *  they have. */
+export function startNewTeacherSimple(): void {
+  try { if (localStorage.getItem(STUDIO_LAYOUT_KEY) !== null || localStorage.getItem(STUDIO_EXPERIMENTAL_KEY) !== null) return; } catch { /* nothing stored to respect */ }
+  if (readStudioView() === null) writeStudioView("simple");
+}
