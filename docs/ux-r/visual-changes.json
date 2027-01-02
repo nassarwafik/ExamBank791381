@@ -2825,6 +2825,11 @@
       "page": "state-classic-builder",
       "viewport": "all",
       "reason": "ES3 (docs/enterprise-exam-studio-es3.md) — a new exam starts without a placeholder question; opened from the Studio in the classic layout, it shows the empty section notice instead of a missing text error."
+    },
+    {
+      "page": "state-question-types",
+      "viewport": "all",
+      "reason": "ES5 (docs/enterprise-exam-studio-es5.md) — the question type palette of the Studio starts with the subject's, the starred and the last used types, and each card has a star."
     }
   ]
 }

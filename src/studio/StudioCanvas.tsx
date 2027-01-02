@@ -12,6 +12,7 @@ import type { ToolbarItem } from "../builder/BuilderToolbar";
 import StudioQuestionCard from "./StudioQuestionCard";
 import { placeAtIndex } from "./insertPlace";
 import { sameTypeQuestion } from "./sameType";
+import { readShelf, writeShelf, shelfQuestion, shelfQuick, shelfRows, subjectOfBlueprint, withStar, withUsed, SHELF_STARS_MAX, SHELF_SUBJECTS, type ShelfEntry, type ShelfState, type ShelfSubject } from "./typeShelf";
 import { useStableHandlers } from "./useStableHandlers";
 import type { InspectorTab } from "./studioSteps";
 const QuestionTypePalette = lazy(() => import("../questionTypes/QuestionTypePalette"));
@@ -48,6 +49,8 @@ type Props = {
   insertOpen?: string | null;
   onInsertOpen?: (key: string | null) => void;
   insertExtras?: ToolbarItem[];
+  /** ES5 — the subject written in the exam's blueprint: its types come first until the teacher chooses a subject. */
+  subjectLabel?: string;
   /** ES3 — said before an extra opens: its questions go to this position. */
   onInsertPlace?: (sectionId: string, index: number) => void;
 };
@@ -65,10 +68,14 @@ const mCount = (n: number) => (n === 1 ? "علامة واحدة" : n === 2 ? "ع
 export default memo(StudioCanvas);
 
 function StudioCanvas(props: Props) {
-  const { sections, scope, actions, disabled, onWrite, onAddSection, header, insertOpen = null, onInsertOpen, insertExtras = [], onInsertPlace } = props;
+  const { sections, scope, actions, disabled, onWrite, onAddSection, header, insertOpen = null, onInsertOpen, insertExtras = [], onInsertPlace, subjectLabel } = props;
   // The type palette, opened for one section (and, from a scenario, for that scenario: the new question joins it; from an insert bar,
   // at that position).
   const [palette, setPalette] = useState<{ sectionId: string; scenarioId: string | null; index?: number } | null>(null);
+  const [shelf, setShelf] = useState(readShelf);
+  const changeShelf = (next: ShelfState) => { setShelf(next); writeShelf(next); };
+  const subject = shelf.subject ?? subjectOfBlueprint(subjectLabel);
+  const rows = shelfRows(shelf, subject);
   const addPicked = (q: BuilderQuestion) => {
     const target = palette;
     setPalette(null);
@@ -109,7 +116,8 @@ function StudioCanvas(props: Props) {
               const close = () => onInsertOpen(null);
               return <InsertBar key={"ins-" + key} place={key} start={section.questions.length === 0} first={sections.every(s => s.questions.length === 0)} open={insertOpen === key} disabled={disabled} label={"إضافة سؤال في الموضع " + (position + 1) + " من القسم " + (si + 1)}
                 onToggle={() => onInsertOpen(insertOpen === key ? null : key)}
-                onQuick={type => { close(); const q = newQuestion(type); actions.insertQuestion(scope, sectionId, position, q); onWrite(q.examQuestionId); }}
+                own={shelfQuick(subject)}
+                onQuick={id => { const q = shelfQuestion(id); close(); if (!q) return; changeShelf(withUsed(shelf, id)); actions.insertQuestion(scope, sectionId, position, q); onWrite(q.examQuestionId); }}
                 onAll={() => { close(); setPalette({ sectionId, scenarioId: null, index: position }); }}
                 extras={insertExtras.map(item => ({ ...item, onSelect: () => { close(); onInsertPlace?.(sectionId, position); item.onSelect(); } }))} />;
             } : undefined} />
@@ -118,7 +126,13 @@ function StudioCanvas(props: Props) {
       </div>
       {palette && (
         <Suspense fallback={null}>
-          <QuestionTypePalette open onClose={() => setPalette(null)} onPick={key => addPicked(newQuestion(key as BuilderQuestionType))} onPickNode={q => addPicked(q)} />
+          <QuestionTypePalette open onClose={() => setPalette(null)} onPick={key => addPicked(newQuestion(key as BuilderQuestionType))} onPickNode={q => addPicked(q)}
+            shelf={{
+              subjects: SHELF_SUBJECTS, subject, onSubject: key => changeShelf({ ...shelf, subject: key as ShelfSubject }),
+              rows: [{ title: "الشائع", entries: rows.common }, { title: "المفضلة", entries: rows.stars, empty: "اضغط النجمة على أي نوع ليظهر هنا." }, { title: "المستخدم مؤخرًا", entries: rows.recent }],
+              starred: id => shelf.stars.includes(id), onStar: id => changeShelf(withStar(shelf, id)), starsFull: shelf.stars.length >= SHELF_STARS_MAX,
+              onUse: id => changeShelf(withUsed(shelf, id)), question: shelfQuestion
+            }} />
         </Suspense>
       )}
     </main>
@@ -174,7 +188,7 @@ function StudioSection({ section, index, scope, actions, activeId, selectedIds, 
 
 /** Phase 21F.5 — «+» between two cards: the quick types, every type, and the bank / AI entries; the new question takes that place.
  *  ES3 — an empty section shows the choices at once, as the way to start it. */
-function InsertBar({ place, start, first, open, disabled, label, onToggle, onQuick, onAll, extras }: { place: string; start: boolean; first: boolean; open: boolean; disabled: boolean; label: string; onToggle: () => void; onQuick: (type: BuilderQuestionType) => void; onAll: () => void; extras: ToolbarItem[] }) {
+function InsertBar({ place, start, first, open, disabled, label, onToggle, own, onQuick, onAll, extras }: { own: readonly ShelfEntry[]; place: string; start: boolean; first: boolean; open: boolean; disabled: boolean; label: string; onToggle: () => void; onQuick: (id: string) => void; onAll: () => void; extras: ToolbarItem[] }) {
   return (
     <>
       {!start && <div className={"st-insert" + (open ? " is-open" : "")}>
@@ -183,7 +197,8 @@ function InsertBar({ place, start, first, open, disabled, label, onToggle, onQui
       {(open || start) && (
         <div className={"st-insert-menu" + (start ? " is-start" : "")} role="group" aria-label={label} data-insert={place}>
           {start && <p className="st-start-line"><b>{first ? "ابدأ بسؤالك الأول" : "أضف أول سؤال في هذا القسم"}</b> اكتبه بنفسك أو خذه من مصدر آخر.</p>}
-          {QUICK_TYPES.map(t => <button key={t.type} type="button" className="st-btn" onClick={() => onQuick(t.type)} disabled={disabled}>{t.icon}{t.label}</button>)}
+          {own.map(e => <button key={e.id} type="button" className="st-btn" onClick={() => onQuick(e.id)} disabled={disabled}>{e.label}</button>)}
+          {QUICK_TYPES.map(t => <button key={t.type} type="button" className="st-btn" onClick={() => onQuick("type:" + t.type)} disabled={disabled}>{t.icon}{t.label}</button>)}
           <button type="button" className="st-btn" onClick={onAll} disabled={disabled} aria-haspopup="dialog"><IconMore size={15} aria-hidden="true" />كل الأنواع…</button>
           {extras.length > 0 && <span className="st-sep" aria-hidden="true" />}
           {extras.map(item => <button key={item.key} type="button" className={"st-btn" + (item.key.startsWith("ai") ? " is-ai" : "")} onClick={item.onSelect} disabled={item.disabled} aria-haspopup={item.dialog ? "dialog" : undefined}>{item.icon}{item.label}</button>)}
