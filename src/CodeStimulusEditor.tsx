@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useRef } from "react";
 import type { BuilderQuestion } from "./examTypes";
 import { CODE_STIMULUS_LANGUAGES, CODE_STIMULUS_LIMITS, validateCodeStimulus } from "./codeStimulus";
 
@@ -10,9 +10,10 @@ type Props = { question: BuilderQuestion; onChange: (patch: Partial<BuilderQuest
 export default function CodeStimulusEditor({ question, onChange, disabled }: Props) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const s = question.codeStimulus;
+  const added = useRef(false);   // the button that adds the code is gone once it is added: the cursor goes to the code
   if (!s) return (
     <div className="sb-code-stimulus" data-testid="code-stimulus-editor">
-      <button type="button" className="sb-btn" disabled={disabled} onClick={() => onChange({ codeStimulus: { language: "python", source: "print(1)\n" } })}>إضافة كود مرفق للقراءة (توقع الناتج / تتبع التنفيذ)</button>
+      <button type="button" className="sb-btn" disabled={disabled} onClick={() => { added.current = true; onChange({ codeStimulus: { language: "python", source: "print(1)\n" } }); }}>إضافة كود مرفق للقراءة (توقع الناتج / تتبع التنفيذ)</button>
     </div>
   );
   const set = (patch: Partial<typeof s>) => onChange({ codeStimulus: { ...s, ...patch } });
@@ -33,7 +34,7 @@ export default function CodeStimulusEditor({ question, onChange, disabled }: Pro
         <button type="button" className="sb-btn" disabled={disabled} onClick={() => onChange({ codeStimulus: undefined })}>إزالة الكود المرفق</button>
       </div>
       <label htmlFor={"sb-cs-" + uid}>الكود</label>
-      <textarea id={"sb-cs-" + uid} className="sb-input sb-code-stimulus-source" dir="ltr" lang="en" rows={Math.min(18, Math.max(4, s.source.split("\n").length + 1))} value={s.source} disabled={disabled}
+      <textarea ref={el => { if (el && added.current) { added.current = false; el.focus(); } }} id={"sb-cs-" + uid} className="sb-input sb-code-stimulus-source" dir="ltr" lang="en" rows={Math.min(18, Math.max(4, s.source.split("\n").length + 1))} value={s.source} disabled={disabled}
         spellCheck={false} autoComplete="off" autoCorrect="off" autoCapitalize="off" aria-invalid={!v.ok || undefined} aria-describedby={!v.ok ? "sb-cs-err-" + uid : undefined}
         onChange={e => set({ source: e.target.value })} />
       {!v.ok && <p className="sb-code-stimulus-error" id={"sb-cs-err-" + uid} role="alert">{v.issues[0].message}</p>}

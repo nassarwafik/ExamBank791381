@@ -3,6 +3,7 @@
 // form the builder hosts merge. Pure, builder-only: kept out of the shared build and the initial graph.
 import type { BuilderPart, BuilderPartType, BuilderQuestion, BuilderQuestionType } from "../examTypes";
 import { changePartType, changeQuestionType } from "../examBuilderState";
+import { codingStarterTemplate } from "../codingLanguages";
 // Phase 19B / 19C — the default parametric variables (v1 and the v2 questionTypeDefaults) serialized, so an untouched default never
 // counts as content.
 const PARAMETRIC_DEFAULT_VARIABLES = [JSON.stringify([{ id: "a", kind: "int", min: 1, max: 10, step: 1 }, { id: "b", kind: "int", min: 1, max: 10, step: 1 }]), JSON.stringify([{ id: "a", kind: "integer", min: 1, max: 10, step: 1 }, { id: "b", kind: "integer", min: 1, max: 10, step: 1 }])];
@@ -49,7 +50,7 @@ export function typeSpecificContentPresent(node: Record<string, unknown>): boole
   // Phase 17A — coding: starter code, public samples, hidden tests or reference solutions are authored content.
   if (isObj(node.coding)) {
     const c = node.coding;
-    if (isObj(c.starterCode) && Object.values(c.starterCode).some(v => text(v))) return true;
+    if (isObj(c.starterCode) && Object.entries(c.starterCode).some(([l, v]) => text(v) && v !== codingStarterTemplate(l))) return true;   // ES4: a language's untouched empty shell is not authored
     if (Array.isArray(c.publicTests) && c.publicTests.length) return true;
   }
   // Phase 18C — networkCli: a non-default initial state or any target check is authored content.

@@ -1,5 +1,6 @@
 import { useContext, useState, type ReactNode } from "react";
 import { FieldRevealContext, useFieldIds } from "./fieldContext";
+import { afterPress } from "./afterPress";
 import "./field.css";
 
 /**
@@ -54,7 +55,7 @@ export default function Field({ label, help, error, showError = "touched", hideL
   const describedBy = [help ? helpId : "", visibleError ? errorId : ""].filter(Boolean).join(" ") || undefined;
   const a11y: FieldA11y = { id, ...(describedBy ? { "aria-describedby": describedBy } : {}), ...(visibleError ? { "aria-invalid": true as const } : {}) };
   return (
-    <div className={["eb-field", "is-" + layout, visibleError ? "is-invalid" : "", className || ""].filter(Boolean).join(" ")} {...issueAttrs(visibleError, issueCode, issueNth)} onBlur={() => { if (!touched) setTouchedFor(touchKey); }}>
+    <div className={["eb-field", "is-" + layout, visibleError ? "is-invalid" : "", className || ""].filter(Boolean).join(" ")} {...issueAttrs(visibleError, issueCode, issueNth)} onBlur={() => { if (!touched) afterPress(() => setTouchedFor(touchKey)); }}>
       <label htmlFor={id} className={hideLabel ? "eb-field-label eb-visually-hidden" : "eb-field-label"}>{label}</label>
       <div className="eb-field-control">{children(a11y)}</div>
       {help && <p id={helpId} className="eb-field-help">{help}</p>}
@@ -76,7 +77,7 @@ export function FieldGroup({ legend, help, error, showError = "touched", classNa
   const visibleError = hasError && (showError === "always" || touched || reveal);
   const describedBy = [help ? helpId : "", visibleError ? errorId : ""].filter(Boolean).join(" ") || undefined;
   return (
-    <fieldset className={["eb-field-group", visibleError ? "is-invalid" : "", className || ""].filter(Boolean).join(" ")} aria-describedby={describedBy} {...issueAttrs(visibleError, issueCode, issueNth)} onBlur={e => { if (!touched && !e.currentTarget.contains(e.relatedTarget as Node | null)) setTouched(true); }}>
+    <fieldset className={["eb-field-group", visibleError ? "is-invalid" : "", className || ""].filter(Boolean).join(" ")} aria-describedby={describedBy} {...issueAttrs(visibleError, issueCode, issueNth)} onBlur={e => { if (!touched && !e.currentTarget.contains(e.relatedTarget as Node | null)) afterPress(() => setTouched(true)); }}>
       <legend className="eb-field-label">{legend}</legend>
       {help && <p id={helpId} className="eb-field-help">{help}</p>}
       {children(visibleError ? { "aria-invalid": true, "aria-describedby": errorId } : {})}

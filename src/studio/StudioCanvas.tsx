@@ -10,6 +10,10 @@ import { domIdPart } from "../builder/issueIndex";
 import { IconPlus, IconSettings, IconLayers, IconChoice, IconToggle, IconText, IconMore } from "../icons";
 import type { ToolbarItem } from "../builder/BuilderToolbar";
 import StudioQuestionCard from "./StudioQuestionCard";
+import { placeAtIndex } from "./insertPlace";
+import { sameTypeQuestion } from "./sameType";
+import { useStableHandlers } from "./useStableHandlers";
+import type { InspectorTab } from "./studioSteps";
 const QuestionTypePalette = lazy(() => import("../questionTypes/QuestionTypePalette"));
 const ScenarioBlockEditor = lazy(() => import("../scenario/ScenarioBlockEditor"));
 
@@ -34,7 +38,7 @@ type Props = {
   onWrite: (questionId: string) => void;
   onDeactivate: () => void;
   onOpenSection: (sectionId: string) => void;
-  onOpenMedia: () => void;
+  onOpenTab: (tab: InspectorTab, part?: "code") => void;
   /** ES2 — the simple view: the active card opens its own properties (no panel stands beside the sheet). */
   onOpenProperties?: () => void;
   onAddSection: () => void;
@@ -76,12 +80,29 @@ function StudioCanvas(props: Props) {
     else actions.addQuestion(scope, section.id, q);
     onWrite(q.examQuestionId);
   };
+  // ES4 — from the open card: the next question, right after it (after its scenario when it is part of one).
+  const after = (sectionId: string, questionId: string) => {
+    const section = sections.find(s => s.id === sectionId), at = section ? section.questions.findIndex(q => q.examQuestionId === questionId) : -1;
+    if (!section || at < 0) return null;
+    const { afterId } = placeAtIndex(section, at + 1);
+    return { question: section.questions[at], index: section.questions.findIndex(q => q.examQuestionId === afterId) + 1 };
+  };
+  const next = useStableHandlers({
+    onAddSame: (sectionId: string, questionId: string) => {
+      const at = after(sectionId, questionId), q = at && sameTypeQuestion(at.question);
+      if (at && q) { actions.insertQuestion(scope, sectionId, at.index, q); onWrite(q.examQuestionId); }
+    },
+    onAddOther: (sectionId: string, questionId: string) => {
+      const at = after(sectionId, questionId);
+      if (at) setPalette({ sectionId, scenarioId: null, index: at.index });
+    }
+  });
   return (
     <main className="st-canvas" aria-label="محتوى الامتحان" data-studio-scroller>
       <div className="st-sheet">
         {header}
         {sections.map((section, si) => (
-          <StudioSection key={section.id} {...props} section={section} index={si} onAddQuestion={() => setPalette({ sectionId: section.id, scenarioId: null })}
+          <StudioSection key={section.id} {...props} next={next} section={section} index={si} onAddQuestion={() => setPalette({ sectionId: section.id, scenarioId: null })}
             onAddToScenario={scenarioId => setPalette({ sectionId: section.id, scenarioId })}
             renderInsert={onInsertOpen ? (sectionId, position) => {
               const key = sectionId + ":" + position;
@@ -104,7 +125,7 @@ function StudioCanvas(props: Props) {
   );
 }
 
-function StudioSection({ section, index, scope, actions, activeId, selectedIds, flashId, disabled, issuesOfSection, questionIssuesOfSection, revealedQuestions, onActivate, onDeactivate, onOpenSection, onOpenMedia, onOpenProperties, onAddQuestion, onAddToScenario, renderInsert }: Props & { section: BuilderSection; index: number; onAddQuestion: () => void; onAddToScenario: (scenarioId: string) => void; renderInsert?: (sectionId: string, position: number) => ReactNode }) {
+function StudioSection({ section, index, scope, actions, activeId, selectedIds, flashId, disabled, issuesOfSection, questionIssuesOfSection, revealedQuestions, onActivate, onDeactivate, onOpenSection, onOpenTab, onOpenProperties, next, onAddQuestion, onAddToScenario, renderInsert }: Props & { next: { onAddSame: (sectionId: string, questionId: string) => void; onAddOther: (sectionId: string, questionId: string) => void }; section: BuilderSection; index: number; onAddQuestion: () => void; onAddToScenario: (scenarioId: string) => void; renderInsert?: (sectionId: string, position: number) => ReactNode }) {
   const scenarios = Array.isArray(section.scenarios) ? section.scenarios : [];
   // ES3 — an empty section says so by offering its first question, not by a warning next to the offer.
   const sectionIssues = section.questions.length ? issuesOfSection.get(section.id) : issuesOfSection.get(section.id)?.filter(i => i.code !== "EMPTY_SECTION");
@@ -138,7 +159,7 @@ function StudioSection({ section, index, scope, actions, activeId, selectedIds, 
             <StudioQuestionCard question={q} index={i} total={section.questions.length} sectionId={section.id} scope={scope} actions={actions}
               active={activeId === q.examQuestionId} selected={selectedIds.has(q.examQuestionId)} flash={flashId === q.examQuestionId} disabled={disabled}
               issues={qIssues?.get(q.examQuestionId)} revealIssues={revealedQuestions.get(q.examQuestionId)} scenarioLabel={sc ? (sc.title?.trim() || "سيناريو") : undefined}
-              onActivate={onActivate} onDeactivate={onDeactivate} onOpenMedia={onOpenMedia} onOpenProperties={onOpenProperties} />
+              onActivate={onActivate} onDeactivate={onDeactivate} onOpenTab={onOpenTab} onOpenProperties={onOpenProperties} {...next} />
             {renderInsert?.(section.id, i + 1)}
           </div>
         );
