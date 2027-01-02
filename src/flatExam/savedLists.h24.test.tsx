@@ -99,6 +99,40 @@ describe("H2-4 — saved exams", () => {
     await act(() => hook.current.deleteSavedExam(saved("a")));
     expect([hook.current.savedExams.map(e => e.examId), log.at(-1)]).toEqual([["b"], ["notice", "✓ تم حذف الامتحان المحفوظ."]]);
   });
+
+  // TR1 — the scroll to an opened flat exam is due 80 ms later. A page that is gone by then never scrolls: its timer is cleared, so
+  // nothing touches `document` after the page (or a test's environment) was torn down.
+  describe("TR1 — the scroll to an opened flat exam", () => {
+    afterEach(() => { vi.useRealTimers(); document.getElementById("generated-exam")?.remove(); });
+    function opened() {
+      const { common, say } = page([{ exam: flat }]);
+      const view = renderHook(() => useSavedExams({ ...common, openStructured: say("structured"), openFlat: say("flat") }));
+      const target = document.createElement("div");
+      target.id = "generated-exam";
+      document.body.append(target);
+      const scrolled = vi.fn();
+      target.scrollIntoView = scrolled;
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      return { view, scrolled };
+    }
+    it("pin: the opened exam is scrolled to 80 ms later, once", async () => {
+      const { view, scrolled } = opened();
+      await act(() => view.result.current.openSavedExam(saved("a")));
+      vi.advanceTimersByTime(79);
+      expect(scrolled).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(1);
+      expect(scrolled.mock.calls).toEqual([[{ behavior: "smooth", block: "start" }]]);
+    });
+    it("a page unmounted before the 80 ms never scrolls and never reads the document", async () => {
+      const { view, scrolled } = opened();
+      await act(() => view.result.current.openSavedExam(saved("a")));
+      view.unmount();
+      const lookups = vi.spyOn(document, "getElementById");
+      vi.advanceTimersByTime(500);
+      expect(lookups).not.toHaveBeenCalled();
+      expect(scrolled).not.toHaveBeenCalled();
+    });
+  });
 });
 
 describe("H2-4 — templates", () => {

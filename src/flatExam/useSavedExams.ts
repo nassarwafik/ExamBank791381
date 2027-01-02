@@ -1,6 +1,6 @@
 // H2-4 (docs/enterprise-h2-4-saved-exams-templates.md) — «الامتحانات المحفوظة»: the list and its actions (read, open, delete, turn a flat
 // exam into a structured one). Moved out of App.tsx as it was. What an opened exam replaces on the page is App's: openStructured / openFlat.
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import type { ExamDraft } from "../App";
 import { newExamId } from "../examIds";
 import { isStructuredExam } from "../examShape";
@@ -33,6 +33,9 @@ export function useSavedExams({ apiRequest, confirm, setBuilderError, setActionN
   const [savedExams, setSavedExams] = useState<SavedExamListItem[]>([]);
   const [savedExamsOpen, setSavedExamsOpen] = useState(false);
   const [savedExamsBusy, setSavedExamsBusy] = useState(false);
+  // TR1 — the scroll to an opened flat exam is due 80 ms later: a page that is gone by then (signed out, closed) never scrolls.
+  const scrollTimer = useRef<number | undefined>(undefined);
+  useEffect(() => { const timer = scrollTimer; return () => window.clearTimeout(timer.current); }, []);
 
   async function loadSavedExams() {
     setSavedExamsBusy(true);
@@ -101,7 +104,8 @@ export function useSavedExams({ apiRequest, confirm, setBuilderError, setActionN
       openFlat(loadedExam);
       setSavedExamsOpen(false);
       setActionNotice("✓ تم فتح الامتحان المحفوظ ويمكنك متابعة تعديله.");
-      window.setTimeout(() => {
+      window.clearTimeout(scrollTimer.current);
+      scrollTimer.current = window.setTimeout(() => {
         document.getElementById("generated-exam")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 80);
     }
