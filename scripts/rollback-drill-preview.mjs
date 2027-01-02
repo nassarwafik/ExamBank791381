@@ -7,11 +7,18 @@
 //     REFUSED before any request (exit 2). `localhost` / `127.0.0.1` are allowed for a local `vite preview` rehearsal only.
 // The fingerprint uses what the build already publishes: the content-hashed entry files named by index.html, the hash of index.html
 // and of the offline lab pack list, and the drill marker file (absent outside the drill). Nothing secret exists in any of them.
+// Two ids come from it (FU2):
+//   - appBuildId: the entry files, index.html and the marker — the app itself. The offline lab pack list is LEFT OUT: the C# lab is
+//     rebuilt on every deploy with the newest .NET patch, so `offline-lab.json` changes even when the app did not (the RB1 drill's X
+//     never matched again on the full id for that reason alone).
+//   - buildId: all of it, the offline lab pack list included (the strict id).
+// `--expect <id>` compares with appBuildId; `--expect-full <id>` with buildId. Both ids are 16 hex characters, so the tool never guesses
+// which one it was given: the flag names it, the output says which id was compared, and the two flags cannot be combined.
 //
 // Usage:
-//   node scripts/rollback-drill-preview.mjs --url https://<app>-<PR>.<region>.<n>.azurestaticapps.net [--expect <buildId>] [--json]
-//   node scripts/rollback-drill-preview.mjs --dist dist [--expect <buildId>] [--json]        (a local build folder, no network)
-// Exit: 0 read (and equal to --expect when given), 1 differs from --expect, 2 target refused, 3 usage or read error.
+//   node scripts/rollback-drill-preview.mjs --url https://<app>-<PR>.<region>.<n>.azurestaticapps.net [--expect <appBuildId> | --expect-full <buildId>] [--json]
+//   node scripts/rollback-drill-preview.mjs --dist dist [--expect <appBuildId> | --expect-full <buildId>] [--json]   (a local build folder, no network)
+// Exit: 0 read (and equal to the expected id when one is given), 1 differs from it, 2 target refused, 3 usage or read error.
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -80,7 +87,8 @@ export function cleanMarker(text) {
   return String(text).replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, " ").trim().slice(0, MAX_MARKER_CHARS);
 }
 
-/** PURE: the build fingerprint from the three public files (null = absent). */
+/** PURE: the build fingerprint from the three public files (null = absent). appBuildId leaves the offline lab pack list out; buildId
+ *  holds it (FU2). The full id is computed exactly as before, so a buildId recorded by an earlier run still compares with --expect-full. */
 export function fingerprint({ indexHtml, offlineLab, marker }) {
   if (typeof indexHtml !== "string" || !/<div id="root"><\/div>/.test(indexHtml)) throw new Error("index.html is not the app shell");
   const assets = entryAssets(indexHtml);
@@ -91,8 +99,17 @@ export function fingerprint({ indexHtml, offlineLab, marker }) {
     offlineLabSha256: offlineLab == null ? null : sha256(offlineLab),
     markerSha256: marker == null ? null : sha256(marker)
   };
+  const app = { entryAssets: parts.entryAssets, indexSha256: parts.indexSha256, markerSha256: parts.markerSha256 };
+  const appBuildId = sha256(JSON.stringify({ app })).slice(0, 16);
   const buildId = sha256(JSON.stringify(parts)).slice(0, 16);
-  return { buildId, ...parts, marker: cleanMarker(marker) };
+  return { appBuildId, buildId, ...parts, marker: cleanMarker(marker) };
+}
+
+/** PURE: which id an expectation names and whether the build has it. `expect` is { kind: "app" | "full", id } or null. */
+export function compare(fp, expect) {
+  if (!expect) return null;
+  const live = expect.kind === "full" ? fp.buildId : fp.appBuildId;
+  return { kind: expect.kind, idName: expect.kind === "full" ? "buildId" : "appBuildId", expected: expect.id, live, match: live === expect.id };
 }
 
 async function get(origin, pathname, fetchImpl) {
@@ -133,24 +150,39 @@ export function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--json") out.json = true;
-    else if (a === "--url" || a === "--dist" || a === "--expect") { const v = argv[++i]; if (v === undefined) throw new Error(a + " needs a value"); out[a.slice(2)] = v; }
+    else if (a === "--url" || a === "--dist" || a === "--expect" || a === "--expect-full") {
+      const v = argv[++i];
+      if (v === undefined) throw new Error(a + " needs a value");
+      const key = a === "--expect-full" ? "expectFull" : a.slice(2);
+      if (out[key] !== undefined) throw new Error(a + " is given twice");
+      out[key] = v;
+    }
     else throw new Error("unknown argument " + a);
   }
   if (!!out.url === !!out.dist) throw new Error("give exactly one of --url or --dist");
-  if (out.expect !== undefined && !/^[0-9a-f]{16}$/.test(out.expect)) throw new Error("--expect is a 16-character buildId");
+  if (out.expect !== undefined && out.expectFull !== undefined) throw new Error("give at most one of --expect (appBuildId) or --expect-full (buildId)");
+  if (out.expect !== undefined && !/^[0-9a-f]{16}$/.test(out.expect)) throw new Error("--expect is a 16-character appBuildId");
+  if (out.expectFull !== undefined && !/^[0-9a-f]{16}$/.test(out.expectFull)) throw new Error("--expect-full is a 16-character buildId");
+  out.expected = out.expect !== undefined ? { kind: "app", id: out.expect } : out.expectFull !== undefined ? { kind: "full", id: out.expectFull } : null;
   return out;
 }
 
-export function render(fp, source, expect) {
+export function render(fp, source, expected) {
   const lines = [
     "Web rollback drill — " + source,
+    "appBuildId:     " + fp.appBuildId,
     "buildId:        " + fp.buildId,
+    "                (appBuildId: entry assets, index.html and marker, offline-lab left out; buildId: all of it, offline-lab included)",
     "entry assets:   " + fp.entryAssets.join(", "),
     "index.html:     sha256 " + fp.indexSha256,
     "offline-lab:    " + (fp.offlineLabSha256 ? "sha256 " + fp.offlineLabSha256 : "absent"),
     "drill marker:   " + (fp.marker == null ? "absent" : JSON.stringify(fp.marker))
   ];
-  if (expect) lines.push(fp.buildId === expect ? "MATCH: the expected build " + expect + " is live" : "DIFFERS: expected " + expect + ", live " + fp.buildId);
+  const c = compare(fp, expected);
+  if (c) {
+    const what = c.kind === "full" ? "the full buildId (offline-lab included; --expect-full)" : "the appBuildId (offline-lab left out; --expect)";
+    lines.push(c.match ? "MATCH: " + c.idName + " " + c.expected + " is live — compared " + what : "DIFFERS: expected " + c.idName + " " + c.expected + ", live " + c.live + " — compared " + what);
+  }
   return lines.join("\n");
 }
 
@@ -168,12 +200,13 @@ export async function main(argv, { env = process.env, fetchImpl = fetch, out = s
     try { fp = readLocalBuild(args.dist); } catch (e) { err("read failed: " + e.message); return 3; }
     source = "local folder " + args.dist;
   }
-  out(args.json ? JSON.stringify({ source, ...fp, expected: args.expect ?? null, match: args.expect ? fp.buildId === args.expect : null }, null, 2) : render(fp, source, args.expect));
-  return args.expect && fp.buildId !== args.expect ? 1 : 0;
+  const c = compare(fp, args.expected);
+  out(args.json ? JSON.stringify({ source, ...fp, expected: c ? c.expected : null, compared: c ? c.idName : null, match: c ? c.match : null }, null, 2) : render(fp, source, args.expected));
+  return c && !c.match ? 1 : 0;
 }
 
 // Run directly? Both sides are real file-system paths (a folder with a space, Arabic letters or a symlink compares equal), and a run that
-// cannot confirm it was invoked never ends as a silent exit 0 — with --expect, 0 means MATCH (Review Fix 1, M-1).
+// cannot confirm it was invoked never ends as a silent exit 0 — with --expect or --expect-full, 0 means MATCH (Review Fix 1, M-1).
 const SELF = fileURLToPath(import.meta.url);
 export function invokedDirectly(argv1, self = SELF) {
   if (!argv1) return false;

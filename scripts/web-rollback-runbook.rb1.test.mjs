@@ -61,7 +61,8 @@ describe("the web rollback runbook", () => {
   });
 
   it("keeps the verification: health, the drill tool and its production refusal, and the DR1 tool", () => {
-    for (const s of ["/api/health", "node scripts/rollback-drill-preview.mjs --url", "node scripts/rollback-drill-preview.mjs --dist dist", "--expect <buildId>", "scripts/restore-verify.mjs --original", "ترفض مضيف الإنتاج"]) expect(doc, s).toContain(s);
+    // FU2: `--expect` now takes the app fingerprint and `--expect-full` the full one (the former "--expect <buildId>" check, split in two).
+    for (const s of ["/api/health", "node scripts/rollback-drill-preview.mjs --url", "node scripts/rollback-drill-preview.mjs --dist dist", "--expect <appBuildId>", "--expect-full <buildId>", "scripts/restore-verify.mjs --original", "ترفض مضيف الإنتاج"]) expect(doc, s).toContain(s);
     for (const f of ["scripts/rollback-drill-preview.mjs", "scripts/restore-verify.mjs", "scripts/production-health-check.mjs"]) expect(fs.existsSync(path.join(repo, f)), f).toBe(true);
   });
 
@@ -70,6 +71,19 @@ describe("the web rollback runbook", () => {
     expect(doc).toContain("**رأس الطلب النهائي لا يحويه**");
     expect(doc).toContain("git ls-tree HEAD public/rollback-drill.txt");
     for (const t of ["محضر تراجع تطبيق الويب", "محضر تمرين تراجع الويب (RB1)", "محضر تمرين تراجع المشغّل (RB1)"]) expect(doc, t).toContain(t);
+  });
+
+  it("judges the drill on the app fingerprint, prints the full one beside it, and keeps the strict comparison (FU2)", () => {
+    const s7 = doc.slice(doc.indexOf("## 7. تمرين تراجع الويب"), doc.indexOf("### 7.2 محضر تمرين الويب"));
+    for (const t of ["ببصمة التطبيق\nنفسها (`appBuildId`)", "`offline-lab.json`", "`--expect-full`", "**الحكم بـ`appBuildId`:**", "**إن طابق `appBuildId` واختلف `buildId`:**", "**انزياح في أدوات البناء**"]) expect(s7, t).toContain(t);
+    for (const step of ["سجّل `appBuildId` باسم X", "سجّل `appBuildId` باسم Y", "رمز 0 (`MATCH: appBuildId`)"]) expect(s7, step).toContain(step);
+    expect(s7).not.toMatch(/سجّل `buildId` باسم/);                          // the verdict is never recorded on the full id again
+    const record = doc.slice(doc.indexOf("محضر تمرين تراجع الويب (RB1)"), doc.indexOf("### 7.3"));
+    expect(record).toContain("| appBuildId | buildId (الكامل) |");
+    // The tool and the runbook agree on the flag names and on which id each compares.
+    const tool = read("scripts/rollback-drill-preview.mjs");
+    expect(tool).toContain('a === "--expect-full"');
+    expect(tool).toMatch(/expect\.kind === "full" \? fp\.buildId : fp\.appBuildId/);
   });
 
   it("is linked from the Runner rollback guide, the restore drill and the README", () => {
