@@ -14,14 +14,17 @@ const repo = path.resolve(import.meta.dirname, "..");
 const PREVIEW = "https://white-grass-0ce642c10-1234.centralus.7.azurestaticapps.net";
 const HTML_X = '<!doctype html><html><head><script type="module" crossorigin src="/assets/index-aaaa1111.js"></script><link rel="stylesheet" crossorigin href="/assets/index-bbbb2222.css"></head><body><div id="root"></div></body></html>';
 const LAB = '{"files":["/lab.html","/assets/lab-cccc3333.js"]}';
+// The offline lab page: the build's second entry (Review Fix 1, L-1), the app shell whose module entry is /assets/lab-….js.
+const LAB_HTML = '<!doctype html><html><head><script type="module" crossorigin src="/assets/lab-cccc3333.js"></script></head><body><div id="root"></div></body></html>';
 const response = (status, text) => ({ status, text: async () => text, headers: new Headers() });
 
-function site({ html = HTML_X, lab = LAB, marker = null } = {}) {
+function site({ html = HTML_X, labPage = LAB_HTML, labPageStatus = null, lab = LAB, marker = null } = {}) {
   const calls = [];
   const fetchImpl = async (url, init) => {
     calls.push({ url, method: init.method, redirect: init.redirect });
     const p = new URL(url).pathname;
     if (p === "/") return response(200, html);
+    if (p === "/lab.html") return labPageStatus ? response(labPageStatus, "<!doctype html>error") : labPage == null ? response(404, "<!doctype html>not found") : response(200, labPage);
     if (p === "/offline-lab.json") return lab == null ? response(404, "<!doctype html>not found") : response(200, lab);
     if (p === "/rollback-drill.txt") return marker == null ? response(404, "<!doctype html>not found") : response(200, marker);
     return response(500, "unexpected");
@@ -89,6 +92,7 @@ describe("the fingerprint", () => {
 
 describe("the app-only fingerprint (FU2): offline-lab.json left out of appBuildId, kept in the full buildId", () => {
   const LAB_REBUILT = LAB.replace("cccc3333", "eeee5555");   // the C# lab rebuilt with a newer .NET patch; the app untouched
+  const io = f => { const out = [], err = []; return { out, err, opts: { env: {}, fetchImpl: f, out: s => out.push(s), err: s => err.push(s) } }; };
   it("appBuildId leaves offline-lab.json out: the same app with another (or no) lab list has the same appBuildId, another buildId", () => {
     const x = fingerprint({ indexHtml: HTML_X, offlineLab: LAB, marker: null });
     expect(x.appBuildId).toMatch(/^[0-9a-f]{16}$/);
@@ -107,13 +111,54 @@ describe("the app-only fingerprint (FU2): offline-lab.json left out of appBuildI
     expect(fingerprint({ indexHtml: HTML_X.replace("bbbb2222", "ffff6666"), offlineLab: LAB, marker: null }).appBuildId).not.toBe(x.appBuildId);
     expect(fingerprint({ indexHtml: HTML_X, offlineLab: LAB, marker: "RB1 drill Y" }).appBuildId).not.toBe(x.appBuildId);
   });
-  it("the full buildId is computed as before FU2 (an id recorded by an earlier run still compares with --expect-full)", () => {
-    const x = fingerprint({ indexHtml: HTML_X, offlineLab: LAB, marker: null });
-    const parts = { entryAssets: x.entryAssets, indexSha256: x.indexSha256, offlineLabSha256: x.offlineLabSha256, markerSha256: x.markerSha256 };
-    expect(x.buildId).toBe(createHash("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 16));
+  it("the full buildId holds everything appBuildId holds plus offline-lab.json: whatever changes the app id changes the full id", () => {
+    const x = fingerprint({ indexHtml: HTML_X, labHtml: LAB_HTML, offlineLab: LAB, marker: null });
+    const app = { entryAssets: x.entryAssets, indexSha256: x.indexSha256, labSha256: x.labSha256, markerSha256: x.markerSha256 };
+    expect(x.appBuildId).toBe(createHash("sha256").update(JSON.stringify({ app })).digest("hex").slice(0, 16));
+    expect(x.buildId).toBe(createHash("sha256").update(JSON.stringify({ app, offlineLabSha256: x.offlineLabSha256 })).digest("hex").slice(0, 16));
+    for (const other of [
+      { indexHtml: HTML_X.replace("<body>", '<body data-x="1">'), labHtml: LAB_HTML, offlineLab: LAB, marker: null },
+      { indexHtml: HTML_X, labHtml: LAB_HTML.replace("<body>", '<body data-x="1">'), offlineLab: LAB, marker: null },
+      { indexHtml: HTML_X, labHtml: null, offlineLab: LAB, marker: null },
+      { indexHtml: HTML_X, labHtml: LAB_HTML, offlineLab: LAB, marker: "RB1 drill Y" }
+    ]) {
+      const fp = fingerprint(other);
+      expect(fp.appBuildId).not.toBe(x.appBuildId);
+      expect(fp.buildId).not.toBe(x.buildId);
+    }
   });
 
-  const io = f => { const out = [], err = []; return { out, err, opts: { env: {}, fetchImpl: f, out: s => out.push(s), err: s => err.push(s) } }; };
+  it("appBuildId changes with the offline lab page (lab.html, the build's second entry): a changed lab.html DIFFERS under --expect", async () => {
+    const x = fingerprint({ indexHtml: HTML_X, labHtml: LAB_HTML, offlineLab: LAB, marker: null });
+    const labChanged = LAB_HTML.replace("lab-cccc3333", "lab-dddd4444");
+    expect(fingerprint({ indexHtml: HTML_X, labHtml: labChanged, offlineLab: LAB, marker: null }).appBuildId).not.toBe(x.appBuildId);
+    const r = io(site().fetchImpl);
+    expect(await main(["--url", PREVIEW, "--json"], r.opts)).toBe(0);
+    const id = JSON.parse(r.out.pop()).appBuildId;
+    const d = io(site({ labPage: labChanged }).fetchImpl);
+    expect(await main(["--url", PREVIEW, "--expect", id], d.opts)).toBe(1);
+    expect(d.out.pop()).toMatch(/^DIFFERS: expected appBuildId /m);
+  });
+
+  it("/lab.html: 404 is reported absent and never equals present; another status or a page that is not the lab page is a read error (exit 3)", async () => {
+    const r = io(site().fetchImpl);
+    expect(await main(["--url", PREVIEW, "--json"], r.opts)).toBe(0);
+    const x = JSON.parse(r.out.pop());
+    expect(x.labSha256).toMatch(/^[0-9a-f]{64}$/);
+    const gone = io(site({ labPage: null }).fetchImpl);
+    expect(await main(["--url", PREVIEW, "--expect", x.appBuildId], gone.opts)).toBe(1);
+    const text = gone.out.pop();
+    expect(text).toMatch(/^lab\.html: +absent$/m);
+    expect(text).toMatch(/^DIFFERS: /m);
+    for (const s of [site({ labPageStatus: 500 }), site({ labPageStatus: 403 }), site({ labPage: HTML_X }), site({ labPage: "<!doctype html><html>fallback</html>" })]) {
+      const e = io(s.fetchImpl);
+      expect(await main(["--url", PREVIEW, "--expect", x.appBuildId], e.opts)).toBe(3);
+      expect(e.out).toEqual([]);
+      expect(e.err.join("\n")).toMatch(/read failed: (GET \/lab\.html answered (500|403)|lab\.html is not the offline lab page)/);
+    }
+    expect(() => fingerprint({ indexHtml: HTML_X, labHtml: HTML_X, offlineLab: LAB, marker: null })).toThrow(/lab\.html is not the offline lab page/);
+  });
+
   async function readX() {
     const r = io(site().fetchImpl);
     expect(await main(["--url", PREVIEW, "--json"], r.opts)).toBe(0);
@@ -179,11 +224,11 @@ describe("the app-only fingerprint (FU2): offline-lab.json left out of appBuildI
 });
 
 describe("reading a preview", () => {
-  it("three GETs of public static files, never /api/, never a followed redirect", async () => {
+  it("four GETs of public static files, never /api/, never a followed redirect", async () => {
     const { calls, fetchImpl } = site({ marker: "drill Y" });
     const fp = await readLiveBuild(PREVIEW, { fetchImpl });
     expect(fp.marker).toBe("drill Y");
-    expect(calls.map(c => c.url)).toEqual([PREVIEW + "/", PREVIEW + "/offline-lab.json", PREVIEW + "/rollback-drill.txt"]);
+    expect(calls.map(c => c.url)).toEqual([PREVIEW + "/", PREVIEW + "/lab.html", PREVIEW + "/offline-lab.json", PREVIEW + "/rollback-drill.txt"]);
     expect(calls.every(c => c.method === "GET" && c.redirect === "error")).toBe(true);
     expect(Object.values(DRILL_PATHS).some(p => p.startsWith("/api"))).toBe(false);
   });
@@ -222,9 +267,16 @@ describe("reading a preview", () => {
     try {
       fs.writeFileSync(path.join(dir, "index.html"), HTML_X);
       fs.writeFileSync(path.join(dir, "offline-lab.json"), LAB);
+      fs.writeFileSync(path.join(dir, "lab.html"), LAB_HTML);
       const live = await readLiveBuild(PREVIEW, { fetchImpl: site().fetchImpl });
       expect(readLocalBuild(dir).buildId).toBe(live.buildId);
       expect(readLocalBuild(dir).appBuildId).toBe(live.appBuildId);
+      // Review Fix 1 (L-1): a folder without lab.html reads it as absent (another app id); a lab.html that is not the lab page is refused.
+      fs.rmSync(path.join(dir, "lab.html"));
+      expect(readLocalBuild(dir).labSha256).toBeNull();
+      expect(readLocalBuild(dir).appBuildId).not.toBe(live.appBuildId);
+      fs.writeFileSync(path.join(dir, "lab.html"), HTML_X);
+      expect(() => readLocalBuild(dir)).toThrow(/lab\.html is not the offline lab page/);
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   });
 });
@@ -248,6 +300,7 @@ describe("run directly from any folder (Review Fix 1, M-1)", () => {
     fs.mkdirSync(dist, { recursive: true });
     fs.writeFileSync(path.join(dist, "index.html"), HTML_X);
     fs.writeFileSync(path.join(dist, "offline-lab.json"), LAB);
+    fs.writeFileSync(path.join(dist, "lab.html"), LAB_HTML);
     return { script: path.join(dir, "rollback-drill-preview.mjs"), dist };
   };
   const run = (args, opts = {}) => spawnSync(process.execPath, args, { encoding: "utf8", timeout: 30000, env: { PATH: process.env.PATH }, ...opts });

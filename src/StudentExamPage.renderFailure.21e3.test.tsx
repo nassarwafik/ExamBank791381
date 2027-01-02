@@ -55,7 +55,8 @@ const posts = () => calls.filter(c => c.method === "POST").map(c => c.body!);
 const next = () => fireEvent.click(screen.getByRole("button", { name: "التالي" }));
 // FU2 — the two slow cases wait for the page's own timers (the report sync 1200 ms after a card fails or recovers, the 800 ms autosave
 // debounce). A faked clock that still advances on its own runs them: `advance` moves it by exactly that window, and the waitFor / expect
-// after it is unchanged and still decides.
+// after it keeps its assertion, with its timeout cut to what is left of the former window (Review Fix 1): no case tolerates more
+// time than it did on real timers.
 const useClock = () => vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
 const advance = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
 const cell = (label: string) => Array.from(document.querySelectorAll(".iex-review-stats > div")).find(d => d.querySelector("dt")?.textContent === label)?.querySelector("dd")?.textContent;
@@ -112,12 +113,12 @@ describe("a question whose renderer cannot recover", () => {
     next();
     await screen.findByTestId("question-recovery");
     await advance(1200);                                                    // the report sync
-    await waitFor(() => expect(posts().some(b => b.action === "saveDraft" && Array.isArray(b.renderFailures) && b.renderFailures.length === 1)).toBe(true), { timeout: 4000 });
+    await waitFor(() => expect(posts().some(b => b.action === "saveDraft" && Array.isArray(b.renderFailures) && b.renderFailures.length === 1)).toBe(true), { timeout: 2800 });
     ctl.mode = "ok";
     fireEvent.click(screen.getByRole("button", { name: "إعادة المحاولة" }));
     await screen.findByLabelText("الإجابة الرقمية");
     await advance(1200);                                                    // the report sync after the recovery
-    await waitFor(() => expect(posts().some(b => b.action === "saveDraft" && Array.isArray(b.renderFailures) && b.renderFailures.length === 0)).toBe(true), { timeout: 4000 });
+    await waitFor(() => expect(posts().some(b => b.action === "saveDraft" && Array.isArray(b.renderFailures) && b.renderFailures.length === 0)).toBe(true), { timeout: 2800 });
     fireEvent.click(screen.getByRole("button", { name: /قائمة الأسئلة/ }));
     expect(await screen.findByRole("button", { name: "السؤال 2 — الحالي" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: /تعذّر عرضه/ })).toBeNull();
@@ -159,7 +160,7 @@ describe("Review Fix 4 (P1) — a report the sync could not persist is retried",
     await screen.findByText("ما هي عاصمة فلسطين؟");
     fireEvent.click(screen.getByLabelText("القدس"));
     await advance(800);                                                                    // the autosave debounce
-    await waitFor(() => expect(posts().some(b => b.action === "saveDraft")).toBe(true), { timeout: 4000 });
+    await waitFor(() => expect(posts().some(b => b.action === "saveDraft")).toBe(true), { timeout: 3200 });
     Object.defineProperty(navigator, "onLine", { configurable: true, value: false });
     await act(async () => { window.dispatchEvent(new Event("offline")); });
     next();

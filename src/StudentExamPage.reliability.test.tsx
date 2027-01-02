@@ -90,10 +90,11 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.useRealTimers(); setOnline
 // FU2 — the cases whose time was the page's own timers (the 800 ms autosave debounce, the first save back-off of 2 s ±20 %, the 1 s
 // countdown tick) run them on a faked clock that still advances on its own: `advance` moves it by exactly the window the case used to
 // wait for in real time, `advanceUntil` steps it 100 ms at a time until the condition holds or the former waitFor timeout has passed.
-// The waitFor / expect after each move is unchanged and still decides.
+// The assertion after each move is unchanged and still decides; a waitFor after a move has its timeout cut to what is left of
+// its former window (Review Fix 1), so no case tolerates more time than it did on real timers.
 const useClock = () => vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
 const advance = (ms: number) => vi.advanceTimersByTimeAsync(ms);
-async function advanceUntil(done: () => boolean, maxMs: number) { for (let t = 0; t < maxMs && !done(); t += 100) await advance(100); }
+async function advanceUntil(done: () => boolean, maxMs: number) { let t = 0; for (; t < maxMs && !done(); t += 100) await advance(100); return t; }
 async function pressSubmit() { fireEvent.click(await screen.findByRole("button", { name: "مراجعة الإجابات" })); fireEvent.click(await screen.findByRole("button", { name: "تسليم الامتحان" })); }
 describe("R10/R11 reliability", () => {
   it("1: RETRYING is visible during backoff (not masked by SAVING), then converges to saved", async () => {
@@ -105,10 +106,10 @@ describe("R10/R11 reliability", () => {
     const ta = await r.findByPlaceholderText("اكتب إجابتك هنا...");
     fireEvent.change(ta, { target: { value: "إجابة" } });
     await advance(800);                                                      // the autosave debounce
-    await waitFor(() => expect(saveCalls).toBe(1), { timeout: 2000 });       // first save attempt (500) done
+    await waitFor(() => expect(saveCalls).toBe(1), { timeout: 1200 });       // first save attempt (500) done
     await waitFor(() => expect(saveState(r)).toContain("تتم إعادة المحاولة"), { timeout: 2000 }); // RETRYING during backoff
     await advance(2400);                                                     // the first back-off: 2 s +20 % at most
-    await waitFor(() => expect(saveState(r)).toContain("تم الحفظ"), { timeout: 3000 }); // retry → saved
+    await waitFor(() => expect(saveState(r)).toContain("تم الحفظ"), { timeout: 600 }); // retry → saved (the rest of the former 3000 ms)
     expect(saveCalls).toBe(2);
   });
 
@@ -234,7 +235,7 @@ describe("R10/R11 reliability", () => {
     // Now a real edit → exactly one save, carrying attempt-2 identity.
     fireEvent.change(r.container.querySelector(".iex-open") as HTMLTextAreaElement, { target: { value: "attempt2 answer" } });
     await advance(800);                                // the autosave debounce
-    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 2000 });
+    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 1200 });
     expect(lastSaveBody && lastSaveBody.expectedAttemptNumber).toBe(2);
     expect(lastSaveBody && lastSaveBody.expectedStartedAt).toBe("2026-01-01T12:00:00.000Z");
   });
@@ -247,7 +248,7 @@ describe("R10/R11 reliability", () => {
     const ta = await r.findByPlaceholderText("اكتب إجابتك هنا...");
     fireEvent.change(ta, { target: { value: "ATTEMPT1_LOCAL" } });
     await advance(800);                                                      // the autosave debounce
-    await waitFor(() => expect(saveCalls).toBe(1), { timeout: 2000 });        // save → 409 → reconcile
+    await waitFor(() => expect(saveCalls).toBe(1), { timeout: 1200 });        // save → 409 → reconcile
     await waitFor(() => expect((r.container.querySelector(".iex-open") as HTMLTextAreaElement).value).toBe("ATTEMPT2_SERVER_DRAFT"), { timeout: 2000 });
     expect(r.container.textContent).not.toContain("رمز التتبع");             // expected 409 → no tracking suffix
     const saveBaseline = saveCalls;
@@ -255,7 +256,7 @@ describe("R10/R11 reliability", () => {
     expect(saveCalls).toBe(saveBaseline);                                    // adoption did NOT auto-save
     fireEvent.change(r.container.querySelector(".iex-open") as HTMLTextAreaElement, { target: { value: "attempt2 edit" } });
     await advance(800);                                                      // the autosave debounce
-    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 2000 });
+    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 1200 });
     expect(lastSaveBody && lastSaveBody.expectedAttemptNumber).toBe(2);       // attempt-2 identity only
   });
 
@@ -291,7 +292,7 @@ describe("R10/R11 reliability", () => {
     // A real edit now → exactly one save, built on the hydrated draft, carrying attempt-1 identity.
     fireEvent.change(r.container.querySelector(".iex-open") as HTMLTextAreaElement, { target: { value: "NEWER_FROM_OTHER_TAB +edit" } });
     await advance(800);                                // the autosave debounce
-    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 2000 });
+    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 1200 });
     expect(lastSaveBody && lastSaveBody.expectedAttemptNumber).toBe(1);
     expect(lastSaveBody && lastSaveBody.expectedStartedAt).toBe(START);
     const saved = lastSaveBody && (lastSaveBody.answers as Record<string, { value?: string }>);
@@ -348,7 +349,7 @@ describe("R10/R11 reliability", () => {
     const ta = await r.findByPlaceholderText("اكتب إجابتك هنا...");
     fireEvent.change(ta, { target: { value: "ATTEMPT1_LOCAL" } });
     await advance(800);                                                  // the autosave debounce
-    await waitFor(() => expect(saveCalls).toBe(1), { timeout: 2000 });   // attempt-1 save in flight (held)
+    await waitFor(() => expect(saveCalls).toBe(1), { timeout: 1200 });   // attempt-1 save in flight (held)
     document.dispatchEvent(new Event("visibilitychange"));               // another tab → attempt 2 authoritative
     await waitFor(() => expect((r.container.querySelector(".iex-open") as HTMLTextAreaElement).value).toBe("ATTEMPT2_SERVER_DRAFT"), { timeout: 2000 });
     resolve1(await json(200, { ok: true, savedAt: "2026-01-01T10:31:00.000Z" })); // stale attempt-1 200 (must be dropped)
@@ -357,7 +358,7 @@ describe("R10/R11 reliability", () => {
     // Edit attempt 2 → must not read saved until its own save confirms (proves savedRevision wasn't contaminated).
     fireEvent.change(r.container.querySelector(".iex-open") as HTMLTextAreaElement, { target: { value: "attempt2 edit" } });
     await advance(800);                                                  // the autosave debounce
-    await waitFor(() => expect(saveCalls).toBe(2), { timeout: 2000 });   // attempt-2 save in flight (held)
+    await waitFor(() => expect(saveCalls).toBe(2), { timeout: 1200 });   // attempt-2 save in flight (held)
     expect(saveState(r)).not.toContain("تم الحفظ");                      // pending/saving, NOT saved
     const be = new Event("beforeunload", { cancelable: true }) as BeforeUnloadEvent;
     window.dispatchEvent(be);
@@ -489,7 +490,7 @@ describe("R10/R11 reliability", () => {
     expect(be.defaultPrevented).toBe(false);                         // clean → no warn
     fireEvent.change(r.container.querySelector(".iex-open") as HTMLTextAreaElement, { target: { value: "attempt2 legacy answer" } });
     await advance(800);                                               // the autosave debounce
-    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 2000 });
+    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 1200 });
     expect("expectedAttemptNumber" in lastSaveBody!).toBe(false);     // legacy generation → no modern identity
   });
 
@@ -517,8 +518,8 @@ describe("R10/R11 reliability", () => {
     const ta = await r.findByPlaceholderText("اكتب إجابتك هنا...");
     await advance(800);                       // edit before the ~2s countdown timeout
     fireEvent.change(ta, { target: { value: "DIRTY_BEFORE_TIMEOUT" } });
-    await advanceUntil(() => finalizeCalls === 1, 4000);                  // the countdown tick that reaches zero
-    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 });// countdown → finalize success
+    const spent = await advanceUntil(() => finalizeCalls === 1, 4000);    // the countdown tick that reaches zero
+    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 - spent });// countdown → finalize success
     await r.findByText(/تم تسليم المحاولة/);                              // result screen
     const baseline = saveCalls;
     await advance(900);                                                   // well past any pending debounce
@@ -537,8 +538,8 @@ describe("R10/R11 reliability", () => {
     const ta = await r.findByPlaceholderText("اكتب إجابتك هنا...");
     await advance(800);
     fireEvent.change(ta, { target: { value: "LOCAL_UNSAVED_TIMEOUT" } });
-    await advanceUntil(() => finalizeCalls === 1, 4000);                  // the countdown tick that reaches zero
-    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 });// timeout → finalize 409 → GET same live
+    const spent = await advanceUntil(() => finalizeCalls === 1, 4000);    // the countdown tick that reaches zero
+    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 - spent });// timeout → finalize 409 → GET same live
     await waitFor(() => expect((r.container.querySelector(".iex-open") as HTMLTextAreaElement)?.value).toBe("LOCAL_UNSAVED_TIMEOUT"), { timeout: 2000 }); // resumed, local preserved
     expect(r.container.textContent).not.toContain("انتهى الوقت");         // no stale timeout error
   });
@@ -552,15 +553,15 @@ describe("R10/R11 reliability", () => {
     const ta = await r.findByPlaceholderText("اكتب إجابتك هنا...");
     await advance(800);
     fireEvent.change(ta, { target: { value: "ATTEMPT1_LOCAL" } });
-    await advanceUntil(() => finalizeCalls === 1, 4000);                  // the countdown tick that reaches zero
-    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 });
+    const spent = await advanceUntil(() => finalizeCalls === 1, 4000);    // the countdown tick that reaches zero
+    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 - spent });
     await waitFor(() => expect((r.container.querySelector(".iex-open") as HTMLTextAreaElement)?.value).toBe("ATTEMPT2_SERVER_DRAFT"), { timeout: 2000 }); // attempt 2 adopted
     const saveBaseline = saveCalls;
     await advance(300);
     expect(saveCalls).toBe(saveBaseline);                                // no autosave merely from hydration
     fireEvent.change(r.container.querySelector(".iex-open") as HTMLTextAreaElement, { target: { value: "attempt2 edit" } });
     await advance(800);                                                  // the autosave debounce
-    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 2000 });
+    await waitFor(() => expect(saveCalls).toBe(saveBaseline + 1), { timeout: 1200 });
     expect(lastSaveBody && lastSaveBody.expectedAttemptNumber).toBe(2);   // attempt-2 identity
   });
 
@@ -573,8 +574,8 @@ describe("R10/R11 reliability", () => {
     const ta = await r.findByPlaceholderText("اكتب إجابتك هنا...");
     await advance(800);
     fireEvent.change(ta, { target: { value: "ATTEMPT1_LOCAL" } });
-    await advanceUntil(() => finalizeCalls === 1, 4000);                  // the countdown tick that reaches zero
-    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 });
+    const spent = await advanceUntil(() => finalizeCalls === 1, 4000);    // the countdown tick that reaches zero
+    await waitFor(() => expect(finalizeCalls).toBe(1), { timeout: 4000 - spent });
     await r.findByText(/تم تسليم المحاولة/);                              // authoritative result adopted
     expect(r.container.textContent).not.toContain("انتهى الوقت");         // no stale timeout error
     const be = new Event("beforeunload", { cancelable: true }) as BeforeUnloadEvent;

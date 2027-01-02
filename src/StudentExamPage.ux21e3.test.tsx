@@ -76,10 +76,11 @@ const saveText = () => document.querySelector(".iex-progress .iex-save-state")?.
 // FU2 — cases whose time was the page's own timers (the 800 ms autosave debounce, the 1 s countdown tick on performance.now(), the
 // announcer's 1.5 s gap) run them on a faked clock that still advances on its own. `advance` moves it by exactly the window the case
 // used to wait for in real time; `advanceUntil` steps it one tick (or `step`) at a time, at most `maxMs` (the former waitFor timeout).
-// The waitFor / expect after each move is unchanged and still decides.
+// The assertion after each move is unchanged and still decides; a waitFor after a move has its timeout cut to what is left of
+// its former window (Review Fix 1), so no case tolerates more time than it did on real timers.
 const useClock = () => vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
 const advance = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
-const advanceUntil = async (done: () => boolean, maxMs: number, step = 1000) => { for (let t = 0; t < maxMs && !done(); t += step) await advance(step); };
+const advanceUntil = async (done: () => boolean, maxMs: number, step = 1000) => { let t = 0; for (; t < maxMs && !done(); t += step) await advance(step); return t; };
 
 describe("21E.3 A — a failing question renderer never takes down the exam", () => {
   it("shows a recovery card for THAT question; the exam, the other questions and the answers stay; no save / submit; nothing leaks", async () => {
@@ -89,7 +90,7 @@ describe("21E.3 A — a failing question renderer never takes down the exam", ()
     mount();
     fireEvent.click(await screen.findByRole("radio", { name: /القدس/ }));
     await advance(800);                                                           // the autosave debounce
-    await waitFor(() => expect(saveText()).toContain("تم الحفظ"));
+    await waitFor(() => expect(saveText()).toContain("تم الحفظ"), { timeout: 200 }); // the rest of the former 1000 ms
     const savesBefore = saves();
     goNext();                                                                     // → the failing question
     const card = await screen.findByTestId("question-recovery");
@@ -109,7 +110,7 @@ describe("21E.3 A — a failing question renderer never takes down the exam", ()
     goNext(); goNext();
     fireEvent.change(await screen.findByRole("textbox", { name: "اشرح مفهوم الشبكة المحلية." }), { target: { value: "شبكة" } });
     await advance(800);                                                           // the autosave debounce
-    await waitFor(() => expect(saves()).toBe(savesBefore + 1));                   // the only new save is the student's own edit
+    await waitFor(() => expect(saves()).toBe(savesBefore + 1), { timeout: 200 }); // the rest of the former 1000 ms                   // the only new save is the student's own edit
     expect(submits()).toBe(0);
   });
 
@@ -244,8 +245,8 @@ describe("21E.3 C — timer thresholds announced once", () => {
     mount(timedAt(300_000 + 1_200));
     await screen.findByText("ما هي عاصمة فلسطين؟");
     expect(announcer()).toBe("");
-    await advanceUntil(() => announcer() !== "", 4000);
-    await waitFor(() => expect(announcer()).toBe("تنبيه: بقيت 5 دقائق على انتهاء وقت المحاولة."), { timeout: 4000 });
+    const spent = await advanceUntil(() => announcer() !== "", 4000);
+    await waitFor(() => expect(announcer()).toBe("تنبيه: بقيت 5 دقائق على انتهاء وقت المحاولة."), { timeout: 4000 - spent });
     const region = screen.getByTestId("exam-announcer");
     const changes: string[] = [];
     const mo = new MutationObserver(() => changes.push(region.textContent || ""));
@@ -262,8 +263,8 @@ describe("21E.3 C — timer thresholds announced once", () => {
     const first = mount(assignment);
     await screen.findByText("ما هي عاصمة فلسطين؟");
     // Below 5 minutes from the start: the lower band is announced as "less than 5", then the 1-minute crossing.
-    await advanceUntil(() => announcer() === "تنبيه: بقيت دقيقة واحدة على انتهاء وقت المحاولة.", 4000);
-    await waitFor(() => expect(announcer()).toBe("تنبيه: بقيت دقيقة واحدة على انتهاء وقت المحاولة."), { timeout: 4000 });
+    const spent = await advanceUntil(() => announcer() === "تنبيه: بقيت دقيقة واحدة على انتهاء وقت المحاولة.", 4000);
+    await waitFor(() => expect(announcer()).toBe("تنبيه: بقيت دقيقة واحدة على انتهاء وقت المحاولة."), { timeout: 4000 - spent });
     first.unmount();
     mount(assignment);
     await screen.findByText("ما هي عاصمة فلسطين؟");
@@ -288,7 +289,7 @@ describe("21E.3 D — calm save announcements", () => {
     const ta = await screen.findByRole("textbox", { name: "اشرح مفهوم الشبكة المحلية." });
     fireEvent.change(ta, { target: { value: "أ" } });
     await advance(800);                                                                // the autosave debounce
-    await waitFor(() => expect(saveText()).toContain("تم الحفظ · آخر حفظ"));
+    await waitFor(() => expect(saveText()).toContain("تم الحفظ · آخر حفظ"), { timeout: 200 }); // the rest of the former 1000 ms
     expect(announcer()).toBe("");
     Object.defineProperty(navigator, "onLine", { configurable: true, value: false });
     act(() => { window.dispatchEvent(new Event("offline")); });
@@ -297,8 +298,8 @@ describe("21E.3 D — calm save announcements", () => {
     expect(saveText()).toContain("غير متصل");                                          // the visible label keeps its wording
     Object.defineProperty(navigator, "onLine", { configurable: true, value: true });
     act(() => { window.dispatchEvent(new Event("online")); });
-    await advanceUntil(() => announcer() === "تم حفظ إجاباتك على الخادم.", 4000, 100);  // the announcer's 1.5 s gap after the last message
-    await waitFor(() => expect(announcer()).toBe("تم حفظ إجاباتك على الخادم."), { timeout: 4000 });
+    const spent = await advanceUntil(() => announcer() === "تم حفظ إجاباتك على الخادم.", 4000, 100);  // the announcer's 1.5 s gap
+    await waitFor(() => expect(announcer()).toBe("تم حفظ إجاباتك على الخادم."), { timeout: 4000 - spent });
   });
 });
 

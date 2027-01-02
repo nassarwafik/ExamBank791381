@@ -78,6 +78,12 @@ describe("the web rollback runbook", () => {
     for (const t of ["ببصمة التطبيق\nنفسها (`appBuildId`)", "`offline-lab.json`", "`--expect-full`", "**الحكم بـ`appBuildId`:**", "**إن طابق `appBuildId` واختلف `buildId`:**", "**انزياح في أدوات البناء**"]) expect(s7, t).toContain(t);
     for (const step of ["سجّل `appBuildId` باسم X", "سجّل `appBuildId` باسم Y", "رمز 0 (`MATCH: appBuildId`)"]) expect(s7, step).toContain(step);
     expect(s7).not.toMatch(/سجّل `buildId` باسم/);                          // the verdict is never recorded on the full id again
+    // Review Fix 1 (L-1): the app id covers both pages the build emits (index.html and lab.html), and the runbook says how /lab.html is read.
+    expect(s7).toContain("`index.html` و`lab.html`");
+    expect(s7).toContain("`labSha256`");
+    for (const t of ["أربعة ملفات", "`/lab.html`", "**بصمة سُجّلت قبل إضافة `lab.html` إليها لا تُقارن:**"]) expect(doc, t).toContain(t);
+    expect(read("vite.config.ts")).toMatch(/lab: fileURLToPath\(new URL\('\.\/lab\.html'/);
+    expect(read("scripts/rollback-drill-preview.mjs")).toContain('labPage: "/lab.html"');
     const record = doc.slice(doc.indexOf("محضر تمرين تراجع الويب (RB1)"), doc.indexOf("### 7.3"));
     expect(record).toContain("| appBuildId | buildId (الكامل) |");
     // The tool and the runbook agree on the flag names and on which id each compares.

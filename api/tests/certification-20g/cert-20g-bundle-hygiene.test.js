@@ -21,7 +21,9 @@ describe("20G bundle hygiene", () => {
     // `require(` / `import(` with the path on the next line) escaped the per-line test: its first line names no test code and its last
     // line does not start with import/export. These patterns read whole statements from the file text: a static import or re-export up
     // to its `from "…"` (no `;` inside, so it never runs past the statement), a side-effect import, and a call whose argument is a string.
-    const STATEMENTS = [/^[ \t]*(?:import|export)\b[^;]*?\bfrom\s*(["'`])[^"'`]*\1/gm, /^[ \t]*import\s*(["'`])[^"'`]*\1/gm, /\b(?:require|import)\s*\(\s*(["'`])[^"'`]*\1\s*\)/g];
+    // Review Fix 1 (INFO): the gap before `from` is bounded (4000 characters, far above any import statement it scans: the longest
+    // today is 116 characters) so a huge file of semicolon-free `export` lines cannot make the lazy scan quadratic.
+    const STATEMENTS = [/^[ \t]*(?:import|export)\b[^;]{0,4000}?\bfrom\s*(["'`])[^"'`]*\1/gm, /^[ \t]*import\s*(["'`])[^"'`]*\1/gm, /\b(?:require|import)\s*\(\s*(["'`])[^"'`]*\1\s*\)/g];
     const statements = text => STATEMENTS.flatMap(re => [...text.matchAll(re)].map(m => m[0]));
     // TR1 — an offending import line holds one of these names, so a file whose text holds none of them cannot offend: only the
     // others are split into lines (the per-line test over ~45 MB of production source was most of this case's time).

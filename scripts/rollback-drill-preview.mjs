@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 // RB1 (OP-14) — the web rollback drill's build reader (docs/operations-web-rollback.md §7). It says WHICH BUILD a pull request preview
 // environment serves, so the drill can record X → Y → X. READ-ONLY and PREVIEW-ONLY:
-//   - three GET requests for public static files (`/`, `/offline-lab.json`, `/rollback-drill.txt`), never `/api/`, never a login,
+//   - four GET requests for public static files (`/`, `/lab.html`, `/offline-lab.json`, `/rollback-drill.txt`), never `/api/`, never a login,
 //     never a write, never a redirect followed;
 //   - the production Static Web App, the host in PRODUCTION_BASE_URL and every host that is not a pull request preview of this app are
 //     REFUSED before any request (exit 2). `localhost` / `127.0.0.1` are allowed for a local `vite preview` rehearsal only.
 // The fingerprint uses what the build already publishes: the content-hashed entry files named by index.html, the hash of index.html
-// and of the offline lab pack list, and the drill marker file (absent outside the drill). Nothing secret exists in any of them.
+// and of the offline lab page (lab.html, the build's second entry), of the offline lab pack list, and the drill marker file (absent
+// outside the drill). Nothing secret exists in any of them.
 // Two ids come from it (FU2):
-//   - appBuildId: the entry files, index.html and the marker — the app itself. The offline lab pack list is LEFT OUT: the C# lab is
+//   - appBuildId: the entry files, index.html, lab.html and the marker — the app's two pages. The offline lab pack list is LEFT OUT: the C# lab is
 //     rebuilt on every deploy with the newest .NET patch, so `offline-lab.json` changes even when the app did not (the RB1 drill's X
 //     never matched again on the full id for that reason alone).
-//   - buildId: all of it, the offline lab pack list included (the strict id).
+//   - buildId: all of it, the offline lab pack list included (the strict id; whatever changes appBuildId changes it too).
 // `--expect <id>` compares with appBuildId; `--expect-full <id>` with buildId. Both ids are 16 hex characters, so the tool never guesses
 // which one it was given: the flag names it, the output says which id was compared, and the two flags cannot be combined.
 //
@@ -25,7 +26,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { DEFAULT_PRODUCTION_BASE_URL } from "./production-health-check.mjs";
 
-export const DRILL_PATHS = Object.freeze({ index: "/", offlineLab: "/offline-lab.json", marker: "/rollback-drill.txt" });
+export const DRILL_PATHS = Object.freeze({ index: "/", labPage: "/lab.html", offlineLab: "/offline-lab.json", marker: "/rollback-drill.txt" });
+export const LAB_PAGE_FILE = "lab.html";
 export const MARKER_FILE = "rollback-drill.txt";
 const TIMEOUT_MS = 15000;
 const MAX_MARKER_CHARS = 200;
@@ -87,22 +89,30 @@ export function cleanMarker(text) {
   return String(text).replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, " ").trim().slice(0, MAX_MARKER_CHARS);
 }
 
-/** PURE: the build fingerprint from the three public files (null = absent). appBuildId leaves the offline lab pack list out; buildId
- *  holds it (FU2). The full id is computed exactly as before, so a buildId recorded by an earlier run still compares with --expect-full. */
-export function fingerprint({ indexHtml, offlineLab, marker }) {
+/** PURE: is this the offline lab page (the app shell whose module entry is `/assets/lab-….js`)? */
+export function isLabPage(html) {
+  return typeof html === "string" && /<div id="root"><\/div>/.test(html) && entryAssets(html).some(a => /^\/assets\/lab-[0-9a-z_-]+\.js$/i.test(a));
+}
+
+/** PURE: the build fingerprint from the four public files (null = absent). appBuildId holds the entry files, index.html, lab.html and
+ *  the marker, and leaves the offline lab pack list out; buildId holds all of that AND the pack list, so whatever changes appBuildId
+ *  also changes buildId (--expect-full is never weaker than --expect). Review Fix 1 (L-1) added lab.html to both: a buildId recorded
+ *  before it is not comparable (read X again). A lab.html that is present must be the lab page: anything else is refused, never hashed. */
+export function fingerprint({ indexHtml, labHtml = null, offlineLab, marker }) {
   if (typeof indexHtml !== "string" || !/<div id="root"><\/div>/.test(indexHtml)) throw new Error("index.html is not the app shell");
   const assets = entryAssets(indexHtml);
   if (!assets.length) throw new Error("index.html names no /assets/ entry file");
-  const parts = {
+  if (labHtml != null && !isLabPage(labHtml)) throw new Error("lab.html is not the offline lab page");
+  const app = {
     entryAssets: assets,
     indexSha256: sha256(indexHtml),
-    offlineLabSha256: offlineLab == null ? null : sha256(offlineLab),
+    labSha256: labHtml == null ? null : sha256(labHtml),
     markerSha256: marker == null ? null : sha256(marker)
   };
-  const app = { entryAssets: parts.entryAssets, indexSha256: parts.indexSha256, markerSha256: parts.markerSha256 };
+  const offlineLabSha256 = offlineLab == null ? null : sha256(offlineLab);
   const appBuildId = sha256(JSON.stringify({ app })).slice(0, 16);
-  const buildId = sha256(JSON.stringify(parts)).slice(0, 16);
-  return { appBuildId, buildId, ...parts, marker: cleanMarker(marker) };
+  const buildId = sha256(JSON.stringify({ app, offlineLabSha256 })).slice(0, 16);
+  return { appBuildId, buildId, ...app, offlineLabSha256, marker: cleanMarker(marker) };
 }
 
 /** PURE: which id an expectation names and whether the build has it. `expect` is { kind: "app" | "full", id } or null. */
@@ -128,10 +138,16 @@ const looksLikeHtml = text => /^\s*<(!doctype|html)/i.test(text);
 export async function readLiveBuild(origin, { fetchImpl = fetch } = {}) {
   const index = await get(origin, DRILL_PATHS.index, fetchImpl);
   if (index.status !== 200) throw new Error("GET / answered " + index.status);
+  // Review Fix 1 (L-1): the lab page is part of the app id. 404 = absent (a build from before the lab page; reported as absent, and
+  // absent never equals present); any other status is a read error (exit 3), never a comparison; a 200 that is not the lab page is
+  // refused by fingerprint().
+  const labPage = await get(origin, DRILL_PATHS.labPage, fetchImpl);
+  if (labPage.status !== 200 && labPage.status !== 404) throw new Error("GET /lab.html answered " + labPage.status);
   const lab = await get(origin, DRILL_PATHS.offlineLab, fetchImpl);
   const marker = await get(origin, DRILL_PATHS.marker, fetchImpl);
   return fingerprint({
     indexHtml: index.text,
+    labHtml: labPage.status === 200 ? labPage.text : null,
     offlineLab: lab.status === 200 && !looksLikeHtml(lab.text) ? lab.text : null,
     marker: marker.status === 200 && !looksLikeHtml(marker.text) ? marker.text : null
   });
@@ -142,7 +158,7 @@ export function readLocalBuild(dir) {
   const read = name => { const p = path.join(dir, name); return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null; };
   const indexHtml = read("index.html");
   if (indexHtml == null) throw new Error("no index.html in " + dir);
-  return fingerprint({ indexHtml, offlineLab: read("offline-lab.json"), marker: read(MARKER_FILE) });
+  return fingerprint({ indexHtml, labHtml: read(LAB_PAGE_FILE), offlineLab: read("offline-lab.json"), marker: read(MARKER_FILE) });
 }
 
 export function parseArgs(argv) {
@@ -172,9 +188,10 @@ export function render(fp, source, expected) {
     "Web rollback drill — " + source,
     "appBuildId:     " + fp.appBuildId,
     "buildId:        " + fp.buildId,
-    "                (appBuildId: entry assets, index.html and marker, offline-lab left out; buildId: all of it, offline-lab included)",
+    "                (appBuildId: entry assets, index.html, lab.html and marker; buildId: the same plus offline-lab)",
     "entry assets:   " + fp.entryAssets.join(", "),
     "index.html:     sha256 " + fp.indexSha256,
+    "lab.html:       " + (fp.labSha256 ? "sha256 " + fp.labSha256 : "absent"),
     "offline-lab:    " + (fp.offlineLabSha256 ? "sha256 " + fp.offlineLabSha256 : "absent"),
     "drill marker:   " + (fp.marker == null ? "absent" : JSON.stringify(fp.marker))
   ];
