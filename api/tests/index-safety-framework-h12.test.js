@@ -759,7 +759,11 @@ describe("H1-2 D — the oracle's memo changes no answer (hotfix H1-3 test cost)
     expect(answers(on)).toEqual(answers(off));
     expect(answers(verify)).toEqual(answers(off));
     expect(on.checks.calls).toBe(off.summary.steps + 1);              // one check after every step, and the final one
+    // each reuse really happened: in "verify" mode each was checked against the computed answer; in the default mode the unchanged-store
+    // reuse (the counter AND every entry by identity, FU1) really answered without a scan
     for (const kind of ["unchangedStore", "sameTruth", "sameVerdict"]) expect({ kind, used: verify.checks[kind] > 0 }).toEqual({ kind, used: true });
+    expect(on.checks.unchangedStore).toBe(verify.checks.unchangedStore);
+    expect(on.checks.unchangedStore).toBeGreaterThan(0);
   });
 
   it("two scenarios run at the same time keep their gates apart (one shared operation context)", async () => {
@@ -776,6 +780,21 @@ describe("H1-2 D — the oracle's memo changes no answer (hotfix H1-3 test cost)
     memory.store.set(name, { ...entry, content: Buffer.from("{\"memberIds\":[", "utf8") });   // same ETag, other bytes
     expect(kindsOf(check())).toContain("unreadable");
     memory.store.set(name, entry);
+    expect(check().ok).toBe(true);
+  });
+
+  // Follow-up FU1 (independent review of the test-cost hotfix, F4): an entry changed IN PLACE (its object given new bytes without the
+  // store's set, as api/tests/analytics-read-cache-pa.test.js does) is seen by the default memo, exactly as by a fresh checker.
+  it("a checker sees an entry whose bytes were replaced in place, without the store's set", async () => {
+    const { memory } = await freshWorld(500, 35);
+    const check = createChecker(memory, adapter);
+    expect(check().ok).toBe(true);
+    const name = R.classEntryName(pickMember(memory).classId), entry = memory.store.get(name), good = entry.content, version = memory.store.version;
+    entry.content = Buffer.from("{\"memberIds\":[", "utf8");                                   // in place: the change counter does not move
+    expect(memory.store.version).toBe(version);
+    expect(kindsOf(createChecker(memory, adapter)())).toContain("unreadable");
+    expect(kindsOf(check())).toContain("unreadable");
+    entry.content = good;
     expect(check().ok).toBe(true);
   });
 });

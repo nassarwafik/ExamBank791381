@@ -153,7 +153,8 @@ In shadow mode the full read runs and is served. After it, inside a wrapper that
    `sharedClasses`, `transferHistory`, `sharedHistory`; classes: `classId`, `ownerId`), the comparison is counted as **raced** (a writer
    changed it between the two reads), not as a violation. A document unchanged in those fields on both sides keeps it a difference: a
    sign-in stamp or a name change on a student the index lacks is a violation, never a race (Review Fix 1, L1; tests «a race is decided on
-   the fields membership depends on» and «a race needs EVERY differing document changed», mutants H14-S4, H14-S5). A persistent fault
+   the fields membership depends on» and «a race needs EVERY differing document changed», mutants H14-S4, H14-S5; follow-up FU1: one
+   case per race field, «each race field alone makes a race, and an unrelated field does not», mutants H14-R1..R9). A persistent fault
    shows on the next read of the class, when nothing is being written;
 4. counters are bumped and, on a trusted difference or any throw, a recent violation is recorded and a warning logged.
 
@@ -161,14 +162,24 @@ In shadow mode the full read runs and is served. After it, inside a wrapper that
 read of `platform/member-index/` failing, a synchronous throw from the storage client, a signal that cannot be written (test group D).
 
 **The shadow's time budget** (`SHADOW_BUDGET_MS`, 5 s): the index view, the comparison and the race re-check together. Past it the
-response goes out at once with the full read already computed, a `timeouts` count is kept, and whatever the abandoned work does later is
-ignored (test «the shadow has a TIME BUDGET», mutant H14-S6).
+response goes out at once with the full read already computed, a `timeouts` count is kept, and the abandoned work's answer is never
+counted or recorded (test «the shadow has a TIME BUDGET», mutant H14-S6). Follow-up FU1 (re-review I-a, I-b):
+- **The abandoned work is not stopped.** It runs on in the background and can still write the reader's maintenance-off record
+  (`state.unmaintained`, §5) when it finds maintenance off; the independent re-review observed that write about 300 ms after a response
+  that had timed out at 50 ms.
+  It only ever makes the trust check more cautious (a later mark means a repair must begin later to be trusted), never less.
+- **The budget is per index lookup, not per request.** Each shadowed lookup has its own 5 s. Progress and the roster make two lookups
+  (the teacher's classes, then the class's members), so their shadow can add up to about 10 s to a request. The signal's flush after
+  the shadow is outside the budget (best effort, §6: three compare-and-set attempts).
 
 **Counters** per read and per storage location: on {served, fallback by reason}; shadow {trusted equal / different / raced, untrusted
 equal / different by reason, throws, timeouts}. **Instances:** each flush also writes this process's line in `instances` — a random id
 drawn at the process's start (never the host, a user or a key), its mode (`shadow` / `on`) and the time of the flush — keeping the 20
 most recent lines. A process whose reads are off runs none of this code, so it writes nothing: the lines show the processes that still
-read through the index. **The signal document** `platform/member-index/reads-signal.json` is flushed best effort (ETag
+read through the index. **Instance reporting is best effort** (follow-up FU1, re-review I-c): a process in `shadow` or `on` appears only
+when one of its flushes succeeds, and it flushes only after a read. A process whose signal writes fail, or that serves no read, is
+invisible in `instances` and in `lastShadowOrOnSeenAt`. That is why the 10-minute wait of the Stop procedure (§10) is a firm rule, not
+advice: the signal can show that a process still reads through the index, never that none does. **The signal document** `platform/member-index/reads-signal.json` is flushed best effort (ETag
 compare-and-set, three attempts), at most once a minute per process, with at most 20 recent violations. A violation writes it at once,
 but at most once a minute per process **for the same class** (or, for a throw, the same read): a persistent fault on a busy class does not
 make every shadow read pay a signal write; its counts and its recent line go out with the next flush (test «a persistent fault forces a
@@ -236,7 +247,8 @@ difference taken for a race, the teacher-wide listing wired with no `classId`, t
 recorded, its failed record swallowed, its deadline ignored. The campaign restores every file byte for byte (SHA-256 verified) and
 compares `git status` before and after. Review Fix 1 added six mutants: the margin measured from the repair's end (H14-F16), a race when
 only some differing documents changed (H14-S4), a race decided on the whole document (H14-S5), the time budget ignored (H14-S6), a
-persistent fault's signal writes not throttled (H14-S7), the unmaintained mark moved back (H14-U4). The run on the final head and the
+persistent fault's signal writes not throttled (H14-S7), the unmaintained mark moved back (H14-U4). Follow-up FU1 added nine: each race
+field dropped on its own (H14-R1..R9, killed by «each race field alone makes a race, and an unrelated field does not»). The run on the final head and the
 tests that killed each mutant are in the phase report.
 
 `scripts/member-index-mutation-campaign.h14.test.mjs` keeps the campaign valid (required classes, unique ids, one anchor per file).
@@ -270,7 +282,8 @@ which records nothing — and that reader then serves fewer members.
    with no storage step.
 2. **Wait until no instance reads through the index:** `GET` answers `mode: "off"`, at least 10 minutes have passed since the save, and
    `signal.lastShadowOrOnSeenAt` is older than the save while teachers are using the app (an instance that still serves or shadows reads
-   reports within a minute).
+   reports within a minute). **All three are required; the 10 minutes are never shortened**, even when the signal already looks quiet: an
+   instance whose signal writes fail, or that served no read, does not report at all (§6, instance reporting is best effort).
 3. Only then, if maintenance is to stop too, remove `MEMBER_INDEX_MAINTENANCE` alone (H1-3 §13 step 6). From then on it is a period
    with both settings off: before the reads come back, start again at step 1 of **Start** (repair until settled).
 
@@ -328,8 +341,8 @@ students (`read-cost-member-index-h14.test.js`). Downloads of one cold open (an 
    Counters are per process; the stored signal sums the processes that flushed.
 7. **The remaining growth** of progress, the roster and the archive (§11) is the assignment scans', not the members'.
 8. **Shadow costs more than off.** A shadow read makes its full read and then the index lookups of on (and, on a difference, one more
-   read of each differing document), inside the same request, bounded by the 5 s budget. Shadow is for a bounded observation period, not
-   a resting state.
+   read of each differing document), inside the same request, bounded by the 5 s budget **per index lookup** (two for progress and the
+   roster, so up to about 10 s; the signal flush is outside it, §6). Shadow is for a bounded observation period, not a resting state.
 
 ## 13. Decisions taken by default (for the owner to confirm or change)
 
@@ -344,7 +357,7 @@ students (`read-cost-member-index-h14.test.js`). Downloads of one cold open (an 
 | Single mode | full read for the teacher-classes lookups |
 | Shadow period before on | not enforced by code; a school week of zero trusted differences suggested (§10) |
 | Race fields | students: `userId`, `role`, `archived`, `classId`, `sharedClasses`, `transferHistory`, `sharedHistory`; classes: `classId`, `ownerId` |
-| Shadow budget | 5 s for the index view, the comparison and the re-check; past it a `timeouts` count |
+| Shadow budget | 5 s per index lookup for the index view, the comparison and the re-check; past it a `timeouts` count; the abandoned work is not stopped |
 | Forced signal writes | at most one a minute per class (per read for a throw) per process; counts never lost |
 | Instance reports | a random id per process, its mode, last flush time; 20 most recent in the signal |
 | Owner procedure | one setting per save; reads off and confirmed before maintenance off; repair after maintenance on, before the reads; periodic verify while on |

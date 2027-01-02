@@ -621,6 +621,59 @@ describe("H1-4 D — the shadow never changes an answer, a status or a request's
     expect(R.instanceCounters(both.container).reads["manage-students.roster.members"].shadow.trusted).toMatchObject({ different: 0, raced: 1 });
   }, 120000);
 
+  // Follow-up FU1 (independent re-review of H1-4, L-a): ONE CASE PER RACE FIELD. A missing member (or class) whose document changes, during
+  // the shadow, in that field ALONE is a race; the same document changed only in an unrelated field is a difference. The table must name
+  // exactly the fields of RACE_FIELDS, so a field added there needs its own case here.
+  it("each race field alone makes a race, and an unrelated field does not (student: 7 fields, class: 2)", async () => {
+    const prep = await preparedWorld({ users: 200, seed: 97, steps: 20 });
+    const studs = studentsOf(prep.memory);
+    const homeOnly = classId => studs.find(u => u.classId === classId && !u.archived && !(u.sharedClasses || []).length);
+    const [classId] = [...prep.owners.keys()].sort().filter(id => MI.isTeacherAccountKey(prep.owners.get(id)) && homeOnly(id));
+    const owner = prep.owners.get(classId), victim = homeOnly(classId), other = [...prep.owners.keys()].sort().find(id => id !== classId);
+    const otherOwner = prep.world.teacherIds.find(t => t !== owner && MI.isTeacherAccountKey(t));
+    const AT2 = "2026-03-01T10:00:05.000Z";
+    const STUDENT = {
+      userId: u => ({ ...u, userId: u.userId + "x" }),
+      role: u => ({ ...u, role: "teacher" }),
+      archived: u => ({ ...u, archived: true }),
+      classId: u => ({ ...u, classId: other }),
+      sharedClasses: u => ({ ...u, sharedClasses: [...(u.sharedClasses || []), { classId: other, addedAt: AT2, addedBy: "owner-synthetic" }] }),
+      transferHistory: u => ({ ...u, transferHistory: [...(u.transferHistory || []), { fromClassId: other, toClassId: classId, at: AT2 }] }),
+      sharedHistory: u => ({ ...u, sharedHistory: [...(u.sharedHistory || []), { classId: other, action: "removed", at: AT2, by: "owner-synthetic" }] })
+    };
+    const CLASS = { classId: c => ({ ...c, classId: c.classId + "x" }), ownerId: c => ({ ...c, ownerId: otherOwner }) };
+    expect({ userId: Object.keys(STUDENT), classId: Object.keys(CLASS) }).toEqual({ userId: [...R.RACE_FIELDS.userId], classId: [...R.RACE_FIELDS.classId] });
+    const unrelatedStudent = u => ({ ...u, displayName: "اسم آخر", lastLoginAt: AT2 }), unrelatedClass = c => ({ ...c, name: "صف معاد تسميته", updatedAt: AT2 });
+
+    const studentVerdict = async change => {
+      const { container } = faultWithWrite(prep, classId, [victim.userId], m => rawEdit(m, victim.userId, change));
+      await H.runRead("roster", container, ctxOf(prep, classId), "shadow");
+      const t = R.instanceCounters(container).reads["manage-students.roster.members"].shadow.trusted;
+      return { different: t.different, raced: t.raced };
+    };
+    const classVerdict = async change => {
+      const m = H.copySorted(prep.memory), name = MI.teacherEntryName(owner), entry = readJson(m, name);
+      m.setJson(name, { ...entry, classIds: entry.classIds.filter(id => id !== classId) });         // the teacher's entry lacks the class
+      const c = m.container;
+      let fired = false;
+      const container = { ...c, getBlobClient: n => { if (n === name && !fired) { fired = true; m.setJson(W.classBlob(classId), change(readJson(m, W.classBlob(classId)))); } return c.getBlobClient(n); } };
+      await H.runRead("roster", container, ctxOf(prep, classId), "shadow");
+      expect(fired).toBe(true);
+      const t = R.instanceCounters(container).reads["manage-students.roster.classes"].shadow.trusted;
+      return { different: t.different, raced: t.raced };
+    };
+    const got = {}, want = {};
+    for (const [field, change] of Object.entries(STUDENT)) {
+      got["student." + field] = { alone: await studentVerdict(change), unrelated: await studentVerdict(unrelatedStudent) };
+      want["student." + field] = { alone: { different: 0, raced: 1 }, unrelated: { different: 1, raced: 0 } };
+    }
+    for (const [field, change] of Object.entries(CLASS)) {
+      got["class." + field] = { alone: await classVerdict(change), unrelated: await classVerdict(unrelatedClass) };
+      want["class." + field] = { alone: { different: 0, raced: 1 }, unrelated: { different: 1, raced: 0 } };
+    }
+    expect(got).toEqual(want);
+  }, 120000);
+
   it("a persistent fault forces a signal write at most once a minute per class per process — and never loses a count", async () => {
     const prep = await preparedWorld({ users: 500, seed: 95, steps: 20 });
     const [x, y] = pickClasses(prep, 2);

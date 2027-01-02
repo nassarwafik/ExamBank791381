@@ -8,6 +8,7 @@
 //   H14-T*  the teacher-classes lookup: «@unowned» not resolved;
 //   H14-D*  a read's own per-document check skipped on the index path;
 //   H14-P*  a read's own population dropped from its shadow proof (moved-out, archived);
+//   H14-R*  one race field dropped from the projection a race is decided on (one mutant per field);
 //   H14-S*  the shadow: a failure leaking into the response, a difference not recorded, every difference taken for a race, a race when
 //           only SOME differing documents changed, a race decided on the whole document (an unrelated field), the time budget ignored,
 //           a persistent fault's signal writes not throttled;
@@ -15,6 +16,7 @@
 //   H14-M*  the setting: the mode parse inverted;
 //   H14-U*  the unmaintained-write record: not recorded, its failure swallowed, its deadline ignored, the mark moved back.
 // Review Fix 1 added H14-F16 (the margin measured from the repair's end), H14-S4..S7 and H14-U4 (the reviewer's RV14-5, RV14-3, RV14-8).
+// Follow-up FU1 added H14-R1..R9: each field of RACE_FIELDS dropped on its own (the re-review's L-a; RV14-11 is H14-R3).
 //
 // Each mutant plants ONE defect (a `find` that must match its file exactly once, else INVALID), runs the H1-4 suites, and is KILLED only
 // if a test FAILED (Vitest's JSON report through scripts/lib/bagrut-mutation-runner.mjs `vitest`); a timeout is TIMEOUT and a run whose
@@ -41,6 +43,11 @@ const RESULTS = "api/src/functions/assignment-results.js";
 const ITEMS = "api/src/functions/assignment-item-analysis.js";
 
 const m = (id, what, file, find, replace) => ({ id, what, edits: [{ file, find, replace }] });
+/** One mutant per field of RACE_FIELDS[key]: that field dropped from the projection a race is decided on. */
+function raceFieldMutants(key, fields, prefix, first) {
+  const list = f => "  " + key + ": Object.freeze([" + f.map(x => JSON.stringify(x)).join(", ") + "])";
+  return fields.map((field, i) => m(prefix + (first + i), "the race field " + key + "." + field + " dropped (a change in it alone is no race)", READS, list(fields), list(fields.filter(x => x !== field))));
+}
 export const MUTANTS = [
   // ---- the fallback conditions (one per mutant)
   m("H14-F1", "a fallback condition removed: maintenance OFF now", READS, '  if (!maintenance) return "maintenanceOff";\n', ""),
@@ -75,6 +82,9 @@ export const MUTANTS = [
   m("H14-S5", "a race decided on the whole document (a change to an unrelated field makes a race)", READS, "  const changed = (a, b) => JSON.stringify(project(a, fields)) !== JSON.stringify(project(b, fields));", "  const changed = (a, b) => JSON.stringify(a === undefined ? null : a) !== JSON.stringify(b === undefined ? null : b);"),
   m("H14-S6", "the shadow's time budget ignored (the response waits for the shadow)", READS, "  return Promise.race([run, timeout]).finally(() => clearTimeout(timer));", "  return run.finally(() => clearTimeout(timer));"),
   m("H14-S7", "a persistent fault's signal writes not throttled (every violation writes the signal)", READS, "  if (Number.isFinite(last) && at >= last && at - last < FLUSH_INTERVAL_MS) return false;\n", ""),
+  // ---- one race field dropped (follow-up FU1, the re-review's L-a): a change in that field alone is then a difference, not a race
+  ...raceFieldMutants("userId", ["userId", "role", "archived", "classId", "sharedClasses", "transferHistory", "sharedHistory"], "H14-R", 1),
+  ...raceFieldMutants("classId", ["classId", "ownerId"], "H14-R", 8),
   // ---- the teacher-wide listing
   m("H14-W1", "listStudents wired to the index with no classId", STUDENTS, "  const viaIndex = !!classId && !memberIndexReads.isOff(opts.readDeps || {});", "  const viaIndex = !memberIndexReads.isOff(opts.readDeps || {});"),
   // ---- the setting

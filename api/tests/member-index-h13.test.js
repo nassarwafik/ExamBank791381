@@ -662,7 +662,44 @@ describe("H1-3 E — the oracle's memo changes no answer (hotfix H1-3 test cost)
     expect(answers(on)).toEqual(answers(off));
     expect(answers(verify)).toEqual(answers(off));
     expect(on.checks.calls).toBe(off.summary.steps + 1);
+    // each reuse really happened: in "verify" mode each was checked against the computed answer; in the default mode the unchanged-store
+    // reuse (the counter AND every entry by identity, FU1) really answered without a scan
     for (const kind of ["unchangedStore", "sameTruth", "sameVerdict"]) expect({ kind, used: verify.checks[kind] > 0 }).toEqual({ kind, used: true });
+    expect(on.checks.unchangedStore).toBe(verify.checks.unchangedStore);
+    expect(on.checks.unchangedStore).toBeGreaterThan(0);
+  });
+
+  // Follow-up FU1 (independent review of the test-cost hotfix, F1): the H1-3 candidate loader parses an entry again when its stored
+  // BYTES change, even under the same ETag (the twin of the H1-2 D test, through createH13Adapter's own loader).
+  it("the H1-3 candidate loader sees bytes replaced under the same ETag, and the entry put back", async () => {
+    const { memory, adapter } = await freshWorld(150, 85);
+    const check = createChecker(memory, adapter, POP);
+    expect(check().ok).toBe(true);
+    const name = MI.classEntryName(pickMember(memory).classId), entry = memory.store.get(name);
+    memory.store.set(name, { ...entry, content: Buffer.from("{\"memberIds\":[", "utf8") });   // same ETag, other bytes
+    expect(memory.store.get(name).etag).toBe(entry.etag);
+    expect(kindsOf(check())).toContain("unreadable");
+    expect(kindsOf(createChecker(memory, adapter, POP)())).toContain("unreadable");          // a fresh checker, the same adapter's loader
+    memory.store.set(name, entry);
+    expect(check().ok).toBe(true);
+  });
+
+  // Follow-up FU1 (F2): the per-call options are part of the memo's key. One checker asked for two populations, with nothing stored in
+  // between, gives each population's own answer (the same as a fresh checker), in either order.
+  it("one checker asked for two read populations with no write between them gives each its own answer", async () => {
+    const { world, memory, adapter } = await freshWorld(150, 87);
+    const u = pickMember(memory), from = u.classId;
+    await adapter.apply(plainContainer(memory), { id: "op1", type: "transfer", userId: u.userId, to: otherClass(world, from) });
+    const left = memory.getJson(MI.classEntryName(from));
+    memory.setJson(MI.classEntryName(from), { ...left, memberIds: left.memberIds.filter(id => id !== u.userId) });   // the moved-out member lost
+    const { membership, movedOut } = MI.READ_POPULATIONS;
+    const freshOf = options => createChecker(memory, adapter, options)();
+    expect(freshOf(membership).ok).toBe(true);
+    expect(freshOf(movedOut).counts.falseNegatives).toBe(1);
+    for (const order of [[membership, movedOut, membership], [movedOut, membership, movedOut]]) {
+      const one = createChecker(memory, adapter, POP);
+      for (const options of order) expect(one(options)).toEqual(freshOf(options));
+    }
   });
 });
 

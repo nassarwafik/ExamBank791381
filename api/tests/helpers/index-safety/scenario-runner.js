@@ -169,10 +169,14 @@ const recordCaches = new WeakMap();
  *   - the verdict is a pure function of the truth and the candidate (compareMembershipIndex changes neither); an adapter whose
  *     loadCandidate parses once per ETag (candidate-loader.js; reference-index.js) hands the SAME entry objects for unchanged blobs, so the same truth and
  *     the same entries in the same order give the same verdict, and it is reused. An adapter that builds new objects never matches.
- *   - when NOTHING was stored since the last check (the in-memory store's change counter, `memory.store.version`, which every set,
- *     delete and clear advances), the last verdict is given again without scanning: the truth and the candidate are functions of the
- *     store alone (the adapter contract: loadCandidate(memory)), and no stored entry is ever changed in place (the container, the
- *     runner's external events and the tests always store a new value).
+ *   - when NOTHING was stored since the last check, the last verdict is given again without scanning or loading the candidate. That
+ *     is decided in two steps (follow-up FU1, reviews F4 and FU1-1): the store's change counter (`memory.store.version`, advanced by
+ *     every set, delete and clear) is unchanged, AND one walk of the store finds, in the same order, the very entry objects of the
+ *     last full check, each still holding the same content buffer and the same ETag. The counter alone would miss an entry changed
+ *     in place, without the store's set (api/tests/analytics-read-cache-pa.test.js does that); the walk catches it, and also an entry
+ *     replaced past the counter. The walk compares references only (no name, no parse), so it costs far less than the scan. The truth
+ *     and the candidate are functions of the store alone (the adapter contract: loadCandidate(memory)). Bytes changed INSIDE a stored
+ *     buffer are not seen, here or by the parse caches; nothing does that.
  * Otherwise every call scans the store, loads the candidate and decides afresh whether anything changed. `{ memo: false }` computes
  * every call from scratch; `{ memo: "verify" }` computes every call from scratch AND checks that what the memo would have answered
  * (each of the three reuses) is deep-equal to it (the proof test).
@@ -204,11 +208,22 @@ function createChecker(memory, adapter, truthOptions, { memo = true } = {}) {
   };
   const versionOf = () => (typeof memory.store.version === "number" ? memory.store.version : null);
   const stats = { calls: 0, unchangedStore: 0, sameTruth: 0, sameVerdict: 0 };
+  /** Every stored entry of the last full check, flat: entry, its content buffer, its ETag (FU1-1). */
+  const watch = () => { const out = []; for (const e of memory.store.values()) out.push(e, e.content, e.etag); return out; };
+  const untouched = seen => {
+    if (!seen) return false;
+    let i = 0;
+    for (const e of memory.store.values()) {
+      if (i >= seen.length || e !== seen[i] || e.content !== seen[i + 1] || e.etag !== seen[i + 2]) return false;
+      i += 3;
+    }
+    return i === seen.length;
+  };
   const checker = (options = truthOptions) => {
     stats.calls++;
     const version = versionOf();
-    // nothing stored since the last check (the store's change counter, memory-container.js): the same store gives the same answer
-    const unchangedStore = !!last && version !== null && last.version === version && last.options === options;
+    // nothing stored since the last check: the store's change counter (memory-container.js) AND every entry by identity (FU1)
+    const unchangedStore = !!last && version !== null && last.version === version && last.options === options && untouched(last.seen);
     if (unchangedStore) stats.unchangedStore++;
     if (memo === true && unchangedStore) return last.report;
     const scan = { users: records(USER_PREFIX), classes: records(CLASS_PREFIX) };
@@ -225,7 +240,7 @@ function createChecker(memory, adapter, truthOptions, { memo = true } = {}) {
       if (!isDeepStrictEqual(check.truth, truth) || !isDeepStrictEqual(check.report, report) || (unchangedStore && !isDeepStrictEqual(check.report, last.report)))
         throw new Error("scenario checker: a remembered answer differs from the computed one");
     }
-    last = { version, users: scan.users, classes: scan.classes, options, truth, candidate, report };
+    last = { version, seen: version === null ? null : watch(), users: scan.users, classes: scan.classes, options, truth, candidate, report };
     return report;
   };
   checker.stats = stats;                                          // how often each reuse applied (counted in every mode)
