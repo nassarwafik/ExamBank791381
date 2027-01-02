@@ -58,7 +58,8 @@ describe("R1 — the runner subtree exists, is self-contained and is the ONLY pl
     // import() of the in-place chunk recovery, fed only by validated same-origin asset URLs). Nothing else is exempt.
     const OWNER_EXCEPTIONS = new Set(["src/recoverableLazy.ts: non-literal import"]);
     const hits = [];
-    for (const f of [...walk("src"), ...walk("api/src")].filter(f => !isTest(f))) for (const [n, re] of EXEC) if (re.test(read(f)) && !OWNER_EXCEPTIONS.has(f + ": " + n)) hits.push(f + ": " + n);
+    // TR1 — each file is read and stripped once, then tested against every pattern (it was read again for each of the 8 patterns).
+    for (const f of [...walk("src"), ...walk("api/src")].filter(f => !isTest(f))) { const src = read(f); for (const [n, re] of EXEC) if (re.test(src) && !OWNER_EXCEPTIONS.has(f + ": " + n)) hits.push(f + ": " + n); }
     expect(hits).toEqual([]);
   });
   it("inside runner/, child_process appears ONLY in gateway/sandbox.js; no eval / vm / workers / exec / execFile / shell anywhere", () => {

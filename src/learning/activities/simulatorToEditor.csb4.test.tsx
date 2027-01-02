@@ -7,7 +7,7 @@
 //   • the page id comes from the book's reader through the activity host; an exam's activity host passes none, so no place is handed;
 //   • every place a simulator of the two books hands is one the SERVER accepts, and the server accepts no simulator that hands none.
 import INV from "../../../scripts/ds-course/inventory.json";
-import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, within, act } from "@testing-library/react";
 import { readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -87,6 +87,10 @@ const editorOf = async () => {
   const dialog = await screen.findByRole("dialog", { name: "محرر C#" });
   return within(dialog).findByTestId("csharp-editor-tool");
 };
+
+// TR1 — the lazy chunk these cases open is loaded once here, before them: a cold first import (module transform) took ~0.5 s idle
+// and ~1 s with the machine busy, the whole default bound of the `findBy` that waits for the opened editor / dialog.
+beforeAll(async () => { await import("../../studentTools/CSharpEditorTool"); });
 
 describe("CS-B4 — the place a simulator hands", () => {
   it("placeOf: the page and the block; nothing without a page", () => {

@@ -15,8 +15,11 @@ describe("20G bundle hygiene", () => {
   it("the initial JS gzip budget is unchanged (125 KB)", () => { expect(fs.readFileSync(path.join(repo, "scripts/check-bundle-budget.mjs"), "utf8")).toMatch(/^export const INITIAL_JS_GZIP_BUDGET_KB = 125;$/m); });
   it("no production module (src/** non-test, api/src/**) imports the certification harness, fixtures or the scripted-model test helpers", () => {
     const prod = [...walk(path.join(repo, "src")), ...walk(path.join(repo, "api/src"))].filter(f => /\.(t|j)sx?$/.test(f) && !/\.test\.|[\\/]testing[\\/]/.test(f));
-    const imports = f => fs.readFileSync(f, "utf8").split("\n").filter(l => /^\s*(import\b|export\b[^;]*\bfrom\b|.*\brequire\(|.*\bimport\()/.test(l));
-    const offenders = prod.filter(f => imports(f).some(l => /certification-20g|certification20g|aiComposer\/testing|api\/tests\/|\/testing\/composer/.test(l)));
+    const TEST_CODE = /certification-20g|certification20g|aiComposer\/testing|api\/tests\/|\/testing\/composer/;
+    const imports = text => text.split("\n").filter(l => /^\s*(import\b|export\b[^;]*\bfrom\b|.*\brequire\(|.*\bimport\()/.test(l));
+    // TR1 — an offending import line holds one of these names, so a file whose text holds none of them cannot offend: only the
+    // others are split into lines (the per-line test over ~45 MB of production source was most of this case's time).
+    const offenders = prod.filter(f => { const text = fs.readFileSync(f, "utf8"); return TEST_CODE.test(text) && imports(text).some(l => TEST_CODE.test(l)); });
     expect(offenders.map(f => path.relative(repo, f))).toEqual([]);
   });
   it("the AI composer dialog is reached ONLY through a lazy edge (the bundle guard checks every built chunk; this pins the source edge)", () => {

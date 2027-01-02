@@ -8,7 +8,7 @@
 //   • only where the page's tool bar offers a C# editor that runs (a book; never an exam's bar); a trace without a program has no button;
 //   • the solution window closes when its program is handed, so the editor is in reach; the trace and the window never change.
 import INV from "../../../scripts/ds-course/inventory.json";
-import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, within, act } from "@testing-library/react";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -63,6 +63,10 @@ const editorOf = async () => {
   const tool = await within(dialog).findByTestId("csharp-editor-tool");
   return { tool, code: () => (within(tool).getByRole("textbox", { name: "كود C#" }) as HTMLTextAreaElement).value, input: () => (tool.querySelector(".stt-cs-input") as HTMLTextAreaElement).value };
 };
+
+// TR1 — the lazy chunk these cases open is loaded once here, before them: a cold first import (module transform) took ~0.5 s idle
+// and ~1 s with the machine busy, the whole default bound of the `findBy` that waits for the opened editor / dialog.
+beforeAll(async () => { await import("../../studentTools/CSharpEditorTool"); });
 
 describe("CS-B2 — the course's traces carry their whole program", () => {
   it("the book's tool bar offers a C# editor that runs; every trace and every solution trace comes with a program the reader reads", () => {

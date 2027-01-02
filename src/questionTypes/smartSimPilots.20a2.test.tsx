@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { useEffect, useRef, useState } from "react";
 import { render, cleanup, fireEvent, screen, act, within } from "@testing-library/react";
 import fs from "node:fs";
@@ -55,6 +55,10 @@ async function mountBuilder(initial: StructuredExam) { let hist!: Hist; render(<
 
 beforeEach(() => { vi.spyOn(console, "error").mockImplementation(() => {}); mockReducedMotion(false); });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+
+// TR1 — the lazy chunk these cases open is loaded once here, before them: a cold first import (module transform) took ~0.5 s idle
+// and ~1 s with the machine busy, the whole default bound of the `findBy` that waits for the opened editor / dialog.
+beforeAll(async () => { await import("./QuestionTypePalette"); });
 
 describe("physicsFreeFall@1 — student workspace", () => {
   const ws = async () => screen.findByTestId("freefall-workspace", {}, { timeout: 3000 });

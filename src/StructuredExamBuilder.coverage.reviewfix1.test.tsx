@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { useEffect, useRef, useState } from "react";
 import { render, cleanup, fireEvent, screen, act, within } from "@testing-library/react";
 import StructuredExamBuilder from "./StructuredExamBuilder";
@@ -44,6 +44,10 @@ const NET_SCOPE = { subjectId: "networking", courseId: "791381" };
 
 beforeEach(() => { window.confirm = vi.fn(() => true); });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+
+// TR1 — the lazy chunks these cases open are loaded once here, before them: a cold first import (module transform) took ~0.5 s idle
+// and ~1 s with the machine busy, the whole default bound of the `findBy` that waits for the opened editor / dialog.
+beforeAll(async () => { await Promise.all([import("./BlueprintCoveragePanel"), import("./BankQuestionPicker")]); });
 
 describe("R1 — guided bank discovery is gated by the bank service's declared scope (data), the manual picker is not", () => {
   it("Physics (topic), Chemistry (difficulty) and Mathematics (type) blueprints get NO 'ابحث في بنك الأسئلة' against the networking / 791381 bank; the manual toolbar button stays", async () => {

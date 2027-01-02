@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, beforeAll } from "vitest";
 import { useState } from "react";
 import { render, cleanup, act, fireEvent, screen, within, waitFor } from "@testing-library/react";
 import RichContentEditor from "./RichContentEditor";
@@ -45,9 +45,11 @@ async function openPalette() {
   const toggle = screen.getByRole("button", { name: "نماذج الصيغ العلمية" });
   expect(toggle.getAttribute("aria-expanded")).toBe("false");
   fireEvent.click(toggle);
-  await settle();
-  return screen.getByRole("group", { name: "نماذج الصيغ الرياضية" });
+  return await screen.findByRole("group", { name: "نماذج الصيغ الرياضية" });
 }
+// TR1 — the palette is a lazy chunk, loaded once here: `openPalette` waits for the palette itself (condition), not for 12 fixed
+// sleeps per opening — those were most of the time of the case that opens it eight times.
+beforeAll(async () => { await import("./MathSnippetPalette"); });
 const snippet = (palette: HTMLElement, id: string) => palette.querySelector(`button.rc-math-snippet[data-feature="${id}"]`) as HTMLButtonElement;
 
 describe("21A-ED1 the math source field", () => {

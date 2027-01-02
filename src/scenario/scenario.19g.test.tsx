@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { useEffect, useRef } from "react";
 import { render, cleanup, fireEvent, screen, act, within, waitFor } from "@testing-library/react";
 import StructuredExamBuilder from "../StructuredExamBuilder";
@@ -46,6 +46,10 @@ function Host({ initial, onHistory }: { initial: StructuredExam; onHistory: (h: 
   return <StructuredExamBuilder exam={hist.present} onChange={hist.update} onSave={() => {}} saving={false} onUndo={hist.undo} onRedo={hist.redo} canUndo={hist.canUndo} canRedo={hist.canRedo} saveState={examSaveState(hist.history, false)} backupStorage={null} onRecover={hist.recover} autosaveDelayMs={5} />;
 }
 async function mountBuilder(initial: StructuredExam) { let hist!: Hist; render(<Host initial={initial} onHistory={h => { hist = h; }} />); await tick(30); return { hist: () => hist, sec: () => hist.present!.sections[0] as BuilderSection }; }
+
+// TR1 — the lazy chunk these cases open is loaded once here, before them: a cold first import (module transform) took ~0.5 s idle
+// and ~1 s with the machine busy, the whole default bound of the `findBy` that waits for the opened editor / dialog.
+beforeAll(async () => { await import("../questionTypes/QuestionTypePalette"); });
 
 describe("19G-U1 — teacher authoring: a scenario card inside the section", () => {
   it("U1 «+ إضافة سيناريو» adds a card; a text source is added through typed controls; linking an existing question records membership ONLY on the scenario and shows the chip", async () => {

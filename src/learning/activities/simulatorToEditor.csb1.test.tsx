@@ -7,7 +7,7 @@
 //   • the editor opens its own copy, says so, undoes it once; a simulator's program keeps no trace-table columns for a class (V27b
 //     keeps them per `code` block), a code block's example still does;
 //   • a `code` block's «افتح في محرر C#» hands a runnable copy too: an example printed as bare statements arrives inside Main.
-import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeAll, beforeEach, vi } from "vitest";
 import { render, cleanup, screen, fireEvent, within, act } from "@testing-library/react";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -60,6 +60,10 @@ const editorOf = async () => {
   const tool = await within(dialog).findByTestId("csharp-editor-tool");
   return { tool, code: () => (within(tool).getByRole("textbox", { name: "كود C#" }) as HTMLTextAreaElement).value, input: () => (tool.querySelector(".stt-cs-input") as HTMLTextAreaElement).value };
 };
+
+// TR1 — the lazy chunk these cases open is loaded once here, before them: a cold first import (module transform) took ~0.5 s idle
+// and ~1 s with the machine busy, the whole default bound of the `findBy` that waits for the opened editor / dialog.
+beforeAll(async () => { await import("../../studentTools/CSharpEditorTool"); });
 
 describe("CS-B1 — the course's simulators", () => {
   it("the book's tool bar offers a C# editor that runs", () => {
