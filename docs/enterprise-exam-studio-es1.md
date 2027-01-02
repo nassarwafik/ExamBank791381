@@ -76,5 +76,6 @@ decision allows, is still allowed; the Studio only says that it has no questions
 
 On 2 January 2027 two tests of the root suite fail on the baseline itself, without this change: a case of
 `src/AssignmentsPanel.timing5a.test.tsx` (a «future» date written as 2027-01-01) and a case of
-`src/bagrutScreens/bagrut.tasks.bgr52.test.tsx`. Both pass on the same source with the clock set to 31 December 2026. They are reported to
-the owner and left alone here (`AGENTS.md` §12: an unrelated failure is not patched inside the pull request).
+`src/bagrutScreens/bagrut.tasks.bgr52.test.tsx`. Both pass on the same source with the clock set to 31 December 2026. They were left
+alone here (`AGENTS.md` §12: an unrelated failure is not patched inside the pull request); #1107 fixed them on `main`, and this branch
+takes that fix by a normal merge.
