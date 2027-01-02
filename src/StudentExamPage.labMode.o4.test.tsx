@@ -56,14 +56,19 @@ async function typeFirst(r: ReturnType<typeof mount>, value: string) {
   fireEvent.change(ta, { target: { value } });
 }
 // Offline: the edit cannot reach the server; the page is then closed (unmounted) with the answer unsent.
+// FU2 — the 900 ms wait runs on a faked clock that still advances on its own: the same window (the 800 ms autosave debounce fires
+// inside it and is skipped offline), without waiting for it in real time. The real clock is back before the caller goes on.
 async function typeOfflineAndClose(value: string, token = S1, asg: unknown = labAssignment) {
-  setOnline(false);
-  const r = mount(token, asg);
-  await typeFirst(r, value);
-  await new Promise(res => setTimeout(res, 900));                     // past the autosave debounce: skipped offline
-  expect(saves.length).toBe(0);
-  cleanup();
-  setOnline(true);
+  vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
+  try {
+    setOnline(false);
+    const r = mount(token, asg);
+    await typeFirst(r, value);
+    await vi.advanceTimersByTimeAsync(900);                           // past the autosave debounce: skipped offline
+    expect(saves.length).toBe(0);
+    cleanup();
+    setOnline(true);
+  } finally { vi.useRealTimers(); }
 }
 const journalOf = (sub = "stu-1") => readJournal<unknown>(sub, "asg1");
 
@@ -75,7 +80,7 @@ beforeEach(() => {
   installFetch();
   saveHandler = n => json(200, { ok: true, savedAt: SERVER_NOW, draftRevision: n, serverNow: SERVER_NOW });
 });
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.useRealTimers(); });
 
 const journalKeys = (s: Storage) => Object.keys(s).filter(k => k.startsWith("examBankAnswerJournal"));
 const unload = () => { const e = new Event("beforeunload", { cancelable: true }); window.dispatchEvent(e); return e.defaultPrevented; };
@@ -88,7 +93,7 @@ beforeEach(() => {
   installFetch();
   saveHandler = n => json(200, { ok: true, savedAt: SERVER_NOW, draftRevision: n, serverNow: SERVER_NOW });
 });
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.useRealTimers(); });
 
 describe("O4 — the exam page in lab mode", () => {
   it("offline edit → page closed: the copy is in this tab only (nothing on the device); reopened in the same tab: restored, saved, removed once confirmed", async () => {

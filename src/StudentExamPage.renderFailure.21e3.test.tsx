@@ -17,7 +17,7 @@ vi.mock("./questionTypes/studentRegistry", async importOriginal => {
 });
 import StudentExamPage from "./StudentExamPage";
 
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.useRealTimers(); });
 const json = (status: number, body: unknown) => Promise.resolve({ ok: status >= 200 && status < 300, status, json: async () => body, headers: { get: () => "" } } as unknown as Response);
 const Q1 = { examQuestionId: "q1", presentationType: "multipleChoice", text: "ما هي عاصمة فلسطين؟", marks: 2, options: [{ text: "القدس" }, { text: "رام الله" }] };
 const QN = { examQuestionId: "qn", type: "numericResponse", questionTypeVersion: 1, text: "كم عدد طبقات نموذج OSI؟", marks: 1 };
@@ -53,6 +53,11 @@ beforeEach(() => {
 });
 const posts = () => calls.filter(c => c.method === "POST").map(c => c.body!);
 const next = () => fireEvent.click(screen.getByRole("button", { name: "التالي" }));
+// FU2 — the two slow cases wait for the page's own timers (the report sync 1200 ms after a card fails or recovers, the 800 ms autosave
+// debounce). A faked clock that still advances on its own runs them: `advance` moves it by exactly that window, and the waitFor / expect
+// after it is unchanged and still decides.
+const useClock = () => vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance"] });
+const advance = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
 const cell = (label: string) => Array.from(document.querySelectorAll(".iex-review-stats > div")).find(d => d.querySelector("dt")?.textContent === label)?.querySelector("dd")?.textContent;
 
 describe("a question whose renderer cannot recover", () => {
@@ -100,15 +105,18 @@ describe("a question whose renderer cannot recover", () => {
   });
 
   it("after a successful retry the question is an ordinary question again: no «تعذّر عرضه», no warning, and the next save clears the server record", async () => {
+    useClock();
     ctl.mode = "throw";
     render(<StudentExamPage token="t" assignment={assignment as never} studentName="أحمد" className="الحادي عشر" onBack={vi.fn()} onLogout={vi.fn()} />);
     await screen.findByText("ما هي عاصمة فلسطين؟");
     next();
     await screen.findByTestId("question-recovery");
+    await advance(1200);                                                    // the report sync
     await waitFor(() => expect(posts().some(b => b.action === "saveDraft" && Array.isArray(b.renderFailures) && b.renderFailures.length === 1)).toBe(true), { timeout: 4000 });
     ctl.mode = "ok";
     fireEvent.click(screen.getByRole("button", { name: "إعادة المحاولة" }));
     await screen.findByLabelText("الإجابة الرقمية");
+    await advance(1200);                                                    // the report sync after the recovery
     await waitFor(() => expect(posts().some(b => b.action === "saveDraft" && Array.isArray(b.renderFailures) && b.renderFailures.length === 0)).toBe(true), { timeout: 4000 });
     fireEvent.click(screen.getByRole("button", { name: /قائمة الأسئلة/ }));
     expect(await screen.findByRole("button", { name: "السؤال 2 — الحالي" })).toBeTruthy();
@@ -145,16 +153,18 @@ describe("a question whose renderer cannot recover", () => {
 
 describe("Review Fix 4 (P1) — a report the sync could not persist is retried", () => {
   it("offline when the card fails: nothing is marked synced; on reconnect the report is saved even though no answer changed", async () => {
+    useClock();
     ctl.mode = "throw";
     render(<StudentExamPage token="t" assignment={assignment as never} studentName="أحمد" className="الحادي عشر" onBack={vi.fn()} onLogout={vi.fn()} />);
     await screen.findByText("ما هي عاصمة فلسطين؟");
     fireEvent.click(screen.getByLabelText("القدس"));
+    await advance(800);                                                                    // the autosave debounce
     await waitFor(() => expect(posts().some(b => b.action === "saveDraft")).toBe(true), { timeout: 4000 });
     Object.defineProperty(navigator, "onLine", { configurable: true, value: false });
     await act(async () => { window.dispatchEvent(new Event("offline")); });
     next();
     await screen.findByTestId("question-recovery");
-    await act(async () => { await new Promise(r => setTimeout(r, 1600)); });               // the sync fires while offline → skipped
+    await advance(1600);                                                                   // the sync fires while offline → skipped
     expect(posts().some(b => b.action === "saveDraft" && Array.isArray(b.renderFailures))).toBe(false);
     Object.defineProperty(navigator, "onLine", { configurable: true, value: true });
     await act(async () => { window.dispatchEvent(new Event("online")); });
