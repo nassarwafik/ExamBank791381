@@ -9,6 +9,7 @@ import { FieldRevealContext } from "../ui/fieldContext";
 import { headerFieldIssues, HEADER_FIELD_CODES } from "../teacher/questionFieldIssues";
 import { domIdPart, questionLabelOf } from "../builder/issueIndex";
 import { questionTypeDefinition, questionTypeLabel } from "../questionTypeCatalog";
+import { typeSpecificContentPresent } from "../questionTypes/typeContent";
 import { IconEye, IconCopy, IconTrash, IconArrowUp, IconArrowDown, IconChevronUp, IconImage, IconWarning, IconSliders } from "../icons";
 import QuestionSummary from "./QuestionSummary";
 import StudioTypeIcon from "./StudioTypeIcon";
@@ -49,8 +50,12 @@ function StudioQuestionCard(props: Props) {
   const id = q.examQuestionId;
   const label = questionLabelOf(q.displayNumber, index);
   const prompt = (q.text || "").trim();
-  const errors = (issues || []).filter(i => i.severity === "error").length;
-  const warnings = (issues || []).length - errors;
+  // ES3 — an open question nobody has written in yet lists no errors until the teacher types, leaves it, or opens it from the review. The
+  // outline, the review and the finalization count it as before.
+  const untouched = active && !prompt && !revealIssues && !(q as { richContent?: unknown }).richContent && !q.image && !typeSpecificContentPresent(q as unknown as Record<string, unknown>);
+  const shown = untouched ? undefined : issues;
+  const errors = (shown || []).filter(i => i.severity === "error").length;
+  const warnings = (shown || []).length - errors;
   const register = useCallback((el: HTMLElement | null) => actions.registerNode(id, el as HTMLDivElement | null), [actions, id]);
   const onChange = useCallback((p: Partial<BuilderQuestion>) => actions.changeQuestion(scope, sectionId, id, p), [actions, scope, sectionId, id]);
   const fieldIssues = useMemo(() => headerFieldIssues(q), [q]);
@@ -102,7 +107,7 @@ function StudioQuestionCard(props: Props) {
         <button type="button" className="st-icon-btn is-danger" aria-label="حذف السؤال" title="حذف السؤال" onClick={() => actions.deleteQuestion(scope, sectionId, id)} disabled={disabled}><IconTrash size={16} /></button>
         <button type="button" className="st-icon-btn" aria-label="إنهاء تحرير السؤال" title="إنهاء التحرير" onClick={onDeactivate}><IconChevronUp size={16} /></button>
       </div>
-      {issues && <InlineIssues id={"sb-issues-q-" + domIdPart(id)} issues={issues} label={"مشكلات السؤال " + label} />}
+      {shown && <InlineIssues id={"sb-issues-q-" + domIdPart(id)} issues={shown} label={"مشكلات السؤال " + label} />}
       <FieldRevealContext.Provider value={revealed}>
         <div className="st-card-body sb-q-body">
           {needsImage && (

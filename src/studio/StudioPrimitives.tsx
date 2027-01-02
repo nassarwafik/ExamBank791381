@@ -7,13 +7,13 @@ import { STUDIO_STEPS, type StudioStepKey } from "./studioSteps";
 // Phase 21F.2 — the Exam Studio's presentational primitives. They own no exam data: the builder passes state and handlers in.
 
 
-/** The four-step workflow bar. Every step stays reachable (a teacher may go back and forth); `done` marks the steps before the
+/** The workflow bar (four steps; three in the simple view, where the publish page belongs to the last one). Every step stays reachable (a teacher may go back and forth); `done` marks the steps before the
  *  current one. The current step carries aria-current="step"; the step number is never the only cue (each has its label). */
-export function StudioStepper({ current, onSelect }: { current: StudioStepKey; onSelect: (step: StudioStepKey) => void }) {
-  const at = STUDIO_STEPS.findIndex(s => s.key === current);
+export function StudioStepper({ current, steps = STUDIO_STEPS, onSelect }: { current: StudioStepKey; steps?: typeof STUDIO_STEPS; onSelect: (step: StudioStepKey) => void }) {
+  const found = steps.findIndex(s => s.key === current), at = found < 0 ? steps.length - 1 : found;
   return (
     <nav className="st-steps" aria-label="خطوات العمل">
-      {STUDIO_STEPS.map((s, i) => (
+      {steps.map((s, i) => (
         <button key={s.key} type="button" className={"st-step" + (i < at ? " is-done" : "")} aria-current={i === at ? "step" : undefined} onClick={() => onSelect(s.key)} data-step={s.key}>
           <span className="st-step-n" aria-hidden="true">{i < at ? <IconCheck size={12} /> : i + 1}</span>
           <span className="st-step-label">{s.label}</span>

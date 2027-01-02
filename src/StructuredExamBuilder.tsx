@@ -19,7 +19,7 @@ import {
   type StructuredExamUpdater, genId } from "./examBuilderState";
 import { hasBlockingErrors, type StructuredIssue } from "./examQuality";
 import { examActivityContext } from "./assessmentActivityPolicy";
-import { evaluateExamFinalization } from "./examFinalization";
+import { evaluateDraftFinalization } from "./draftFinalization";
 import { withQualityPolicy } from "./assessmentQualityPolicy";
 import ExamSectionEditor from "./ExamSectionEditor";
 import ExamCoverEditor from "./ExamCoverEditor";
@@ -56,6 +56,7 @@ import type { BuilderActions } from "./builder/builderActions";
 import type { StudioStepKey, InspectorTab } from "./studio/studioSteps";
 import { readExperimentalTools, writeExperimentalTools } from "./studio/studioPreference";
 import { insertQuestionAt, placeQuestion as placeQuestionAt } from "./studio/studioOps";
+import { destinationIn, insertAfter, type InsertPlace } from "./studio/insertPlace";
 // Phase 21F.3 — the Exam Studio layout is its own chunk inside the builder chunk (the classic layout never loads it).
 const StudioWorkspace = lazy(() => import("./studio/StudioWorkspace"));
 const StudioReview = lazy(() => import("./studio/StudioReview"));
@@ -958,26 +959,37 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
     insertDecisions.current.delete(insertBatch);
     settle(decision ?? "stale");                                        // an updater that never ran is never a success
   }, [insertBatch]);
-  const decideInsertion = (candidate: StructuredExam, openedFor: string, targetSectionId: string, bankIds: string[]): InsertOutcome => {
+  const decideInsertion = (candidate: StructuredExam, openedFor: string, targetSectionId: string, bankIds: string[], afterId?: string | null): InsertOutcome => {
     if (candidate.examId !== openedFor) return "stale";
     if (!(candidate.sections || []).some(s => s.id === targetSectionId)) return "missing-target";
     if (hasAnyUsedBankQuestion(candidate, bankIds)) return "already-used";
+    if (afterId !== undefined && !insertAfter(candidate.sections || [], targetSectionId, afterId, [])) return "missing-place";
     return "ok";
   };
-  const insertBankQuestions = (openedFor: string) => (questions: BankExamQuestion[], targetSectionId: string, marks: number): InsertOutcome | Promise<InsertOutcome> => {
+  // ES3 — the place a bank / AI question was asked for («+» between two questions, or the open question), said by the Studio right before the
+  // dialog opens and forgotten when it closes. The classic layout says none: its dialogs keep adding to the end of the chosen section.
+  const [addPlace, setAddPlace] = useState<{ examId: string; place: InsertPlace } | null>(null);
+  const insertPlace = addPlace?.examId === exam.examId ? addPlace.place : null;
+  const destinationOf = (sectionId: string) => destinationIn(exam.sections || [], sectionId, insertPlace);
+  const insertBankQuestions = (openedFor: string) => (questions: BankExamQuestion[], targetSectionId: string, marks: number, afterId?: string | null): InsertOutcome | Promise<InsertOutcome> => {
     if (!alive.current) return "stale";
     const bankIds = questions.map(q => String(q.bankQuestionId || ""));
-    const verdict = decideInsertion(latestExamRef.current, openedFor, targetSectionId, bankIds);
+    const verdict = decideInsertion(latestExamRef.current, openedFor, targetSectionId, bankIds, afterId);
     if (verdict !== "ok") return verdict;                              // committed authority already rejects: nothing dispatched
     const converted = questions.map(q => bankExamQuestionToBuilderQuestion(q, marks));
     const batch = ++insertBatchSeq.current;
     return new Promise<InsertOutcome>(settle => {
-      insertWaiters.current.set(batch, settle);
+      // ES3 — in the Studio the last question added opens, so that what the teacher adds next follows it.
+      insertWaiters.current.set(batch, outcome => {
+        settle(outcome);
+        if (studio && outcome === "ok" && converted.length) window.setTimeout(() => { if (alive.current) activate(converted[converted.length - 1].examQuestionId); }, 0);
+      });
       setInsertBatch(batch);                                           // guarantees a builder commit after the updater ran
       onChange(prev => {
-        const decision = decideInsertion(prev, openedFor, targetSectionId, bankIds);
+        const decision = decideInsertion(prev, openedFor, targetSectionId, bankIds, afterId);
         insertDecisions.current.set(batch, decision);
-        return decision === "ok" ? { ...prev, sections: insertQuestionsIntoSection(prev.sections || [], targetSectionId, converted) } : prev;
+        if (decision !== "ok") return prev;
+        return { ...prev, sections: (afterId !== undefined && insertAfter(prev.sections || [], targetSectionId, afterId, converted)) || insertQuestionsIntoSection(prev.sections || [], targetSectionId, converted) };
       });
     });
   };
@@ -1020,8 +1032,9 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
     const fits = (candidate: StructuredExam) => candidate.examId === openedFor && (candidate.sections || []).some(sec => sec.id === targetSectionId);
     if (!fits(latestExamRef.current)) return "stale";
     const fresh = cloneQuestionWithNewIds(question);
-    onChange(prev => (fits(prev) ? { ...prev, sections: insertQuestionsIntoSection(prev.sections || [], targetSectionId, [fresh]) } : prev));
-    window.setTimeout(() => focusCard(fresh.examQuestionId), 0);
+    const after = studio ? destinationOf(targetSectionId)?.afterId : undefined;
+    onChange(prev => (fits(prev) ? { ...prev, sections: (after !== undefined && insertAfter(prev.sections || [], targetSectionId, after, [fresh])) || insertQuestionsIntoSection(prev.sections || [], targetSectionId, [fresh]) } : prev));
+    window.setTimeout(() => { if (studio) activate(fresh.examQuestionId); else focusCard(fresh.examQuestionId); }, 0);
     return "ok";
   };
   // Phase 21U — «تحرير هذا السؤال» from the composer's applied review: the question opens like an issue does (the Studio makes it the
@@ -1075,11 +1088,11 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
   // duplicate refusal, latest-authority insertion, races) is the unchanged 13B picker.
   const [pickerFocus, setPickerFocus] = useState<BankPickerFocus | null>(null);
   const openBankWithFocus = (focus: BankPickerFocus) => { setCoverageOpen(false); setPickerFocus(focus); setPickerOpenFor(exam.examId); };
-  const closePicker = () => { setPickerOpenFor(""); setPickerFocus(null); };
+  const closePicker = () => { setPickerOpenFor(""); setPickerFocus(null); setAddPlace(null); };
   const blueprintIssueCount = useMemo(() => (exam.blueprint ? validateBlueprintForExam(exam.blueprint, exam).length : 0), [exam]);   // R4: section refs checked against the real exam
 
   // ── Phase 13C-C · ONE canonical finalization decision (structural validity + quality gates), derived from the exam ──
-  const decision = useMemo(() => evaluateExamFinalization(exam), [exam]);
+  const decision = useMemo(() => evaluateDraftFinalization(exam), [exam]);
   const errors = decision.structuralErrors;
   const warnings = decision.structuralWarnings;
   const hasPolicy = !!exam.blueprint?.qualityPolicy;
@@ -1096,7 +1109,7 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
   // snapshot it persists (second-line guard).
   const requestFinalSave = () => {
     if (!onSave) return;
-    const latest = evaluateExamFinalization(latestExamRef.current);
+    const latest = evaluateDraftFinalization(latestExamRef.current);
     if (!latest.canFinalize) { setReadinessOpen(true); return; }
     onSave("final");
   };
@@ -1230,7 +1243,9 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
   // ── Phase 21F.3 · Studio: activation moves focus to the opened card (the control that opened it — a collapsed card, an outline
   //    row — may have left the page); the card is aligned in the canvas like every other reveal.
   const pendingActiveFocus = useRef<string | null>(null);
-  const activate = (id: string | null) => {
+  const pendingWrite = useRef(false);
+  const activate = (id: string | null, write = false) => {
+    pendingWrite.current = write;
     setStudioUi(prev => ({ ...prev, activeId: id, sectionId: id ? null : prev.sectionId }));
     pendingActiveFocus.current = id;
   };
@@ -1241,7 +1256,9 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
     const el = nodes.current.get(id);
     if (!el || !alive.current) return;
     alignCard(el);
-    el.focus({ preventScroll: true });
+    // ES3 — a question just added is opened to be written: the cursor goes to its text; an existing one is opened as before.
+    ((pendingWrite.current && el.querySelector<HTMLElement>(".sb-composer textarea:not([disabled])")) || el).focus({ preventScroll: true });
+    pendingWrite.current = false;
   }, [studio, studioUi.activeId]);                                       // eslint-disable-line react-hooks/exhaustive-deps
   // Phase 21F.1 — the implementation behind the stable `actions` (refreshed every commit, before any event can run it).
   const scoped = (scope: string) => scope === exam.examId && alive.current;
@@ -1341,12 +1358,14 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
 
       {aiOpen && aiAuthor && (
         <Suspense fallback={<p className="sb-hint" role="status">جارٍ تحميل أداة الذكاء الاصطناعي…</p>}>
-          <AiQuestionAuthorDialog key={exam.examId} open onClose={() => setAiOpenFor("")} service={aiAuthor} sections={sectionOptions} onInsert={insertAiQuestion(exam.examId)} disabled={saving} />
+          <AiQuestionAuthorDialog key={exam.examId} open onClose={() => { setAiOpenFor(""); setAddPlace(null); }} service={aiAuthor} sections={sectionOptions}
+            defaultSectionId={insertPlace?.sectionId} destinationText={studio ? id => destinationOf(id)?.text : undefined} onInsert={insertAiQuestion(exam.examId)} disabled={saving} />
         </Suspense>
       )}
       {aiScenarioOpen && aiAuthor && (
         <Suspense fallback={<p className="sb-hint" role="status">جارٍ تحميل أداة الذكاء الاصطناعي…</p>}>
-          <AiScenarioAuthorDialog key={exam.examId} open onClose={() => setAiScenarioOpenFor("")} service={aiAuthor} sections={sectionOptions} onInsert={insertAiScenario(exam.examId)} disabled={saving} />
+          <AiScenarioAuthorDialog key={exam.examId} open onClose={() => { setAiScenarioOpenFor(""); setAddPlace(null); }} service={aiAuthor} sections={sectionOptions}
+            defaultSectionId={insertPlace?.sectionId} destinationText={studio ? id => destinationIn(exam.sections || [], id, null)?.text : undefined} onInsert={insertAiScenario(exam.examId)} disabled={saving} />
         </Suspense>
       )}
 
@@ -1361,7 +1380,8 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
       {pickerOpen && bankPicker && (
         <Suspense fallback={<p className="sb-hint sb-picker-loading" role="status">جارٍ تحميل أداة بنك الأسئلة…</p>}>
           <BankQuestionPicker key={exam.examId + "|" + focusKey(pickerFocus)} open onClose={closePicker} service={bankPicker} sections={sectionOptions}
-            usedBankQuestionIds={usedBankIds} onInsert={insertBankQuestions(exam.examId)} focus={pickerFocus ?? undefined} />
+            usedBankQuestionIds={usedBankIds} onInsert={insertBankQuestions(exam.examId)} focus={pickerFocus ?? undefined}
+            defaultSectionId={insertPlace?.sectionId} destinationOf={studio ? destinationOf : undefined} />
         </Suspense>
       )}
 
@@ -1492,12 +1512,14 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
             finalizeBlocked={!decision.canFinalize}
             decision={decision}
             addItems={addMenuItems}
+            onInsertPlace={place => setAddPlace({ examId: exam.examId, place })}
             toolItems={studioToolItems}
             onPreview={() => setPreview(exam)}
             step={studioUi.step}
             onStep={step => setStudioUi(prev => ({ ...prev, step }))}
             activeId={studioUi.activeId}
             onActivate={activate}
+            onWrite={id => activate(id, true)}
             inspectorSectionId={studioUi.sectionId}
             onOpenSection={sectionId => setStudioUi(prev => ({ ...prev, sectionId }))}
             inspectorTab={studioUi.tab}

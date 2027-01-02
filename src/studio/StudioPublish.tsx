@@ -1,3 +1,4 @@
+import { useContext } from "react";
 import type { StructuredExam } from "../examTypes";
 import type { ExamSaveState } from "../examHistory";
 import type { FinalizationDecision } from "../examFinalization";
@@ -6,6 +7,7 @@ import { SAVE_LABELS } from "../teacher/saveLabels";
 import { IconCheck, IconSave, IconHistory, IconAssignments, IconWarning } from "../icons";
 import { publishTimeline, type PublishStageKey } from "./studioPublishState";
 import { finalizeReasons } from "./finalizeReasons";
+import { SimpleViewContext } from "./simpleView";
 import type { StudioStepKey } from "./studioSteps";
 
 // Phase 21F.7 — the Studio's publish step: where the exam stands (saved on the server · ready · final · assigned) and the ONE next
@@ -37,6 +39,7 @@ const STAGE_TEXT: Record<PublishStageKey, { title: string; done: string; todo: s
 };
 
 export default function StudioPublish({ exam, decision, saveState, saving, mediaPending, mediaWait, onSaveDraft, onFinalize, onAssign, tools, onStep, studentTools }: Props) {
+  const simple = useContext(SimpleViewContext);
   const timeline = publishTimeline({ saveState: saving ? "saving" : saveState, canFinalize: decision.canFinalize, final: exam.status === "final" });
   const governance = tools.find(t => t.key === "governance" && !t.disabled);
   const busy = saving || mediaPending;
@@ -54,7 +57,7 @@ export default function StudioPublish({ exam, decision, saveState, saving, media
       <div className="st-step-grid">
         <header className="st-step-head">
           <div>
-            <h2>النشر</h2>
+            <h2>{simple ? "الاعتماد" : "النشر"}</h2>
             <p>احفظ الامتحان، واعتمده نهائيًا بعد المراجعة، ثم أسنده إلى طلابك.</p>
           </div>
           <div className="st-row-actions">

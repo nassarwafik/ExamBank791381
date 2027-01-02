@@ -17,7 +17,7 @@ import { questionLabelOf } from "../builder/issueIndex";
 import { isTextEditingTarget } from "../examHistoryShortcuts";
 import StudioCommandPalette, { type StudioCommand } from "./StudioCommandPalette";
 import { StudioStepper, StudioSaveStatus } from "./StudioPrimitives";
-import { STUDIO_STEPS, type StudioStepKey, type InspectorTab } from "./studioSteps";
+import { SIMPLE_STEPS, STUDIO_STEPS, type StudioStepKey, type InspectorTab } from "./studioSteps";
 import StudioOutline from "./StudioOutline";
 import { questionReadiness, readinessState } from "./studioReview";
 import { fmtMarks, marksSummary } from "./studioMarks";
@@ -25,6 +25,8 @@ import { readStudioView, writeStudioView, type StudioView } from "./studioPrefer
 import { finalizeReasons } from "./finalizeReasons";
 import { ReviewFixContext, type ReviewFixFocus, type ReviewFixValue } from "./reviewFix";
 import { useStableHandlers } from "./useStableHandlers";
+import { placeAtIndex, type InsertPlace } from "./insertPlace";
+import { SimpleViewContext } from "./simpleView";
 import StudioCanvas from "./StudioCanvas";
 import StudioInspector, { type InspectorTarget } from "./StudioInspector";
 import "./studio.css";
@@ -55,12 +57,16 @@ export type StudioWorkspaceProps = {
   finalizeBlocked: boolean;
   decision: FinalizationDecision;
   addItems: ToolbarItem[];
+  /** ES3 — the place the next question from the bank or the AI goes to (said right before its dialog opens). */
+  onInsertPlace: (place: InsertPlace) => void;
   toolItems: ToolbarItem[];
   onPreview: () => void;
   step: StudioStepKey;
   onStep: (step: StudioStepKey) => void;
   activeId: string | null;
   onActivate: (questionId: string | null) => void;
+  /** ES3 — open a question just added: the cursor goes to its text. */
+  onWrite: (questionId: string) => void;
   inspectorSectionId: string | null;
   onOpenSection: (sectionId: string | null) => void;
   inspectorTab: InspectorTab;
@@ -80,6 +86,8 @@ export type StudioWorkspaceProps = {
 
 const FINALIZE_WHY_ID = "st-finalize-why";
 const NO_SECTIONS: readonly BuilderSection[] = [];
+/** ES3 — the entries whose questions go to a place in the exam (the whole-exam composer has none). */
+const PLACED_ITEMS: readonly string[] = ["bank", "ai-question", "ai-scenario"];
 
 function MenuItems({ items }: { items: ToolbarItem[] }) {
   return <>{items.map(item => (
@@ -124,6 +132,9 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
   const [insertOpen, setInsertOpen] = useState<string | null>(null);
   const stepIndex = STUDIO_STEPS.findIndex(s => s.key === step);
   const nextStep = STUDIO_STEPS[stepIndex + 1]?.key;
+  // ES3 — the simple view names three steps; the publish page is the second half of «المراجعة والاعتماد».
+  const steps = simple ? SIMPLE_STEPS : STUDIO_STEPS;
+  const nextLabel = simple ? (step === "review" ? "الاعتماد" : step === "content" ? "المراجعة" : "الأسئلة") : STUDIO_STEPS[stepIndex + 1]?.label;
 
   // The inspector's subject: a section opened from its card, else the active question, else nothing.
   const { inspectorSectionId, activeId, issuesOfQuestion } = p;
@@ -193,20 +204,48 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
     else if (delta < 0 && si > 0) placeQuestion(questionId, sections[si - 1].id, sections[si - 1].questions.length);
     else if (delta > 0 && si < sections.length - 1) placeQuestion(questionId, sections[si + 1].id, 0);
   };
-  // ES2 — «إضافة سؤال» in the simple bar opens the insert bar where the question will go: after the open question, else at the end of the
-  // section being set up, else at the end of the exam. Focus goes to its first choice (and brings it into view).
-  const [insertFocus, setInsertFocus] = useState(0);
-  const openInsert = () => {
+  // ES2 — where a question is added when no «+» says so: after the open question, else at the end of the section being set up, else at the
+  // end of the exam. ES3 — the same place whatever it comes from: a new question, the bank or the AI.
+  const currentPlace = () => {
     const at = locate(p.activeId);
-    const sec = at ? at.section : sections.find(s => s.id === p.inspectorSectionId) ?? sections[sections.length - 1];
-    if (!sec) return;
-    setInsertOpen(sec.id + ":" + (at ? at.qi + 1 : sec.questions.length));
-    setInsertFocus(n => n + 1);
+    const section = at ? at.section : sections.find(s => s.id === p.inspectorSectionId) ?? sections[sections.length - 1];
+    return section ? { section, index: at ? at.qi + 1 : section.questions.length } : null;
   };
-  useEffect(() => { if (insertFocus) document.querySelector<HTMLElement>(".st-studio .st-insert-menu button")?.focus(); }, [insertFocus]);
+  /** «إضافة سؤال» opens the insert bar there; focus goes to its first choice (and brings it into view). */
+  const [insertFocus, setInsertFocus] = useState<{ key: string } | null>(null);
+  const openInsert = () => {
+    const at = currentPlace();
+    if (!at) return;
+    const key = at.section.id + ":" + at.index;
+    if (step !== "content") p.onStep("content");
+    setInsertOpen(key);
+    setInsertFocus({ key });
+  };
+  useEffect(() => {
+    if (insertFocus) [...document.querySelectorAll<HTMLElement>(".st-studio [data-insert]")].find(m => m.dataset.insert === insertFocus.key)?.querySelector<HTMLElement>("button")?.focus();
+  }, [insertFocus]);
+  const placedAt = (sectionId: string, index: number) => {
+    const section = sections.find(s => s.id === sectionId);
+    if (section) p.onInsertPlace(placeAtIndex(section, index));
+  };
+  const addItems = p.addItems.map(item => (PLACED_ITEMS.includes(item.key)
+    ? { ...item, onSelect: () => { const at = currentPlace(); if (at) placedAt(at.section.id, at.index); item.onSelect(); } } : item));
 
-  const latest = useRef({ p, nudge, sections });
-  useEffect(() => { latest.current = { p, nudge, sections }; });
+  // ES3 — a new exam, still without a question: typing goes to its title, selected so that the first key replaces it. Not on a phone (the
+  // keyboard would cover the choices below), and never from under a dialog that opened with the exam (the AI composer).
+  const fresh = useRef(!phone && p.saveState !== "saved" && !p.history?.canUndo && !p.history?.canRedo && sections.length > 0 && sections.every(s => s.questions.length === 0));
+  const titleRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!fresh.current) return;
+    fresh.current = false;
+    const title = titleRef.current, own = title?.closest("[role='dialog']") ?? null;
+    if (!title || [...document.querySelectorAll("[role='dialog']")].some(d => d !== own && !d.contains(title))) return;
+    title.focus({ preventScroll: true });
+    title.select();
+  }, []);
+
+  const latest = useRef({ p, nudge, openInsert });
+  useEffect(() => { latest.current = { p, nudge, openInsert }; });
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const { p: cur, nudge: move } = latest.current;
@@ -217,9 +256,7 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
       if (mod && !e.altKey && e.key.toLowerCase() === "k") { e.preventDefault(); setPaletteOpen(true); return; }
       if (mod && !e.altKey && e.key === "Enter" && cur.step === "content") {
         e.preventDefault();
-        const at = active ? locate(active) : null;
-        const sec = at ? at.section : latest.current.sections[0];
-        if (sec) setInsertOpen(sec.id + ":" + (at ? at.qi + 1 : sec.questions.length));
+        latest.current.openInsert();
         return;
       }
       if (e.altKey && !mod && (e.key === "ArrowUp" || e.key === "ArrowDown") && active && cur.step === "content") { e.preventDefault(); move(active, e.key === "ArrowUp" ? -1 : 1); return; }
@@ -236,20 +273,19 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
   }, []);                                                                // eslint-disable-line react-hooks/exhaustive-deps
 
   const commands: StudioCommand[] = [
-    ...STUDIO_STEPS.map(st => ({ id: "step-" + st.key, group: "الخطوات", label: "الانتقال إلى خطوة " + st.label, run: () => p.onStep(st.key) })),
+    ...steps.map(st => ({ id: "step-" + st.key, group: "الخطوات", label: "الانتقال إلى خطوة " + st.label, run: () => p.onStep(st.key) })),
     ...sections.flatMap((sec, si) => sec.questions.map((q, qi) => ({ id: "q-" + q.examQuestionId, group: "الأسئلة",
       label: "السؤال " + questionLabelOf(q.displayNumber, qi) + " في القسم " + (si + 1) + ": " + ((q.text || "").trim().slice(0, 60) || "سؤال بلا نص"),
       run: () => { p.onStep("content"); openQuestion(q.examQuestionId); } }))),
     ...listQuestionTypes().map(d => ({ id: "add-" + d.key, group: "إضافة سؤال", label: "إضافة سؤال: " + d.label, keywords: d.key, disabled: p.saving || sections.length === 0,
       run: () => {
-        const at = locate(p.activeId);
-        const sec = at ? at.section : sections[sections.length - 1];
-        if (!sec) return;
+        const at = currentPlace();
+        if (!at) return;
         const q = newQuestion(d.key as BuilderQuestion["presentationType"]);
-        p.actions.insertQuestion(p.scope, sec.id, at ? at.qi + 1 : sec.questions.length, q);
-        p.onStep("content"); openQuestion(q.examQuestionId);
+        p.actions.insertQuestion(p.scope, at.section.id, at.index, q);
+        p.onStep("content"); p.onOpenSection(null); p.onWrite(q.examQuestionId);
       } })),
-    ...[...p.addItems, ...p.toolItems].map(item => ({ id: "tool-" + item.key, group: "الأدوات", label: item.label, disabled: item.disabled, run: item.onSelect })),
+    ...[...addItems, ...p.toolItems].map(item => ({ id: "tool-" + item.key, group: "الأدوات", label: item.label, disabled: item.disabled, run: item.onSelect })),
     { id: "preview", group: "الامتحان", label: "معاينة الامتحان كما يراه الطالب", run: p.onPreview },
     ...(p.onSaveDraft ? [{ id: "save", group: "الامتحان", label: SAVE_LABELS.saveDraft, disabled: p.saving || p.mediaPending, run: p.onSaveDraft }] : []),
     { id: "add-section", group: "الامتحان", label: "إضافة قسم جديد", disabled: p.saving, run: p.onAddSection },
@@ -285,6 +321,7 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
   // Stable identities for what every (memoized) question card receives: an edit re-renders the edited card only.
   const cardEvents = useStableHandlers({
     onActivate: (id: string) => { p.onOpenSection(null); p.onActivate(id); },
+    onWrite: (id: string) => { p.onOpenSection(null); p.onWrite(id); },
     onDeactivate: () => p.onActivate(null),
     onOpenMedia: () => { p.onInspectorTab("media"); p.onOpenSection(null); if (!inspectorBeside) setDrawer("inspector"); },
     onOpenProperties: () => { p.onOpenSection(null); setDrawer("inspector"); }
@@ -292,9 +329,9 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
   const canvas = (
     <StudioCanvas sections={sections} scope={p.scope} actions={p.actions} activeId={p.activeId} selectedIds={p.selectedIds} flashId={p.flashId} disabled={p.saving}
       issuesOfSection={p.issuesOfSection} questionIssuesOfSection={p.questionIssuesOfSection} revealedQuestions={p.revealedQuestions}
-      onActivate={cardEvents.onActivate} onDeactivate={cardEvents.onDeactivate} onOpenSection={openSection}
+      onActivate={cardEvents.onActivate} onWrite={cardEvents.onWrite} onDeactivate={cardEvents.onDeactivate} onOpenSection={openSection}
       onOpenMedia={cardEvents.onOpenMedia} onOpenProperties={simple ? cardEvents.onOpenProperties : undefined} onAddSection={p.onAddSection}
-      header={header} insertOpen={insertOpen} onInsertOpen={setInsertOpen} insertExtras={p.addItems} />
+      header={header} insertOpen={insertOpen} onInsertOpen={setInsertOpen} insertExtras={p.addItems} onInsertPlace={placedAt} />
   );
   const bodyClass = "st-body" + (step !== "content" ? " is-wide" : !outlineBeside ? " no-outline no-inspector" : !inspectorBeside ? " no-inspector" : "");
   // ES2 — the tools menu: in the professional view the switch comes last, so every item keeps its place; in the simple view it comes
@@ -309,10 +346,10 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
 
 
   const forward = returning ? { step: "review" as const, label: "العودة إلى المراجعة", short: "المراجعة" }
-    : nextStep ? { step: nextStep, label: "متابعة إلى " + STUDIO_STEPS[stepIndex + 1].label, short: "التالي" } : null;
+    : nextStep ? { step: nextStep, label: "متابعة إلى " + nextLabel, short: "التالي" } : null;
 
   return (
-    <ReviewFixContext.Provider value={reviewFix}>
+    <SimpleViewContext.Provider value={simple}><ReviewFixContext.Provider value={reviewFix}>
       <header className="st-topbar">
         <h1 id={p.headingId} className="st-visually-hidden">{p.heading}</h1>
         <div className="st-topbar-start">
@@ -320,12 +357,12 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
           <div className={"st-title" + (simple ? " is-simple" : "")}>
             <span className="st-crumb">{simple ? <span className="st-official" data-official-total>المجموع المعتمد: <b>{fmtMarks(marks.official)}</b></span> : <span className="st-crumb-name">استوديو الامتحان</span>}<StudioSaveStatus state={p.saving ? "saving" : p.saveState} /></span>
             <div className="st-title-row">
-              <input className="st-title-input" value={exam.title ?? ""} placeholder="امتحان بلا عنوان" aria-label="عنوان الامتحان" onChange={e => p.onTitle(e.target.value)} disabled={p.saving} />
+              <input ref={titleRef} className="st-title-input" value={exam.title ?? ""} placeholder="امتحان بلا عنوان" aria-label="عنوان الامتحان" onChange={e => p.onTitle(e.target.value)} disabled={p.saving} />
               <span className={"st-chip-dark" + (exam.status === "final" ? " is-final" : "")}>{exam.status === "final" ? "معتمد نهائيًا" : "مسودة"}</span>
             </div>
           </div>
         </div>
-        <StudioStepper current={step} onSelect={p.onStep} />
+        <StudioStepper current={step} steps={steps} onSelect={p.onStep} />
         <div className="st-topbar-end">
           <div className="st-topbar-tools">
           {p.mediaPending && <span className="st-chip-dark" role="status">{p.mediaWait}</span>}
@@ -336,7 +373,7 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
             {!simple && <button type="button" className="st-icon-btn st-redo-btn" aria-label="إعادة" title="إعادة (Ctrl+Y)" onClick={p.history.onRedo} disabled={!p.history.canRedo || p.saving}><IconRedo size={18} /></button>}
           </>}
           {simple && step === "content" && <button type="button" className="st-btn st-add-btn" onClick={openInsert} disabled={p.saving || sections.length === 0}><IconPlus size={16} aria-hidden="true" /><span className="st-add-label">إضافة سؤال</span></button>}
-          {!simple && p.addItems.length > 0 && <ActionMenu label="إضافة أسئلة" className="st-menu" icon={<IconPlus size={16} />} text="إضافة"><MenuItems items={p.addItems} /></ActionMenu>}
+          {!simple && <ActionMenu label="إضافة أسئلة" className="st-menu" icon={<IconPlus size={16} />} text="إضافة"><MenuItems items={[{ key: "manual", label: "سؤال جديد تكتبه", icon: <IconPlus size={16} />, onSelect: openInsert, disabled: p.saving || sections.length === 0 }, ...addItems]} /></ActionMenu>}
           {!simple && <button type="button" className="st-icon-btn st-palette-btn" onClick={() => setPaletteOpen(true)} aria-label="الأوامر (Ctrl+K)" title="الأوامر (Ctrl+K)" aria-haspopup="dialog"><IconSearch size={18} /></button>}
           <ActionMenu label={simple ? "المزيد من أدوات الامتحان" : "أدوات الامتحان"} className="st-menu" icon={<IconMore size={18} />} text={simple ? "المزيد" : undefined}><MenuItems items={menuItems} /></ActionMenu>
           <button type="button" className="st-icon-btn st-preview-btn" onClick={p.onPreview} aria-label="معاينة الامتحان كما يراه الطالب" title="معاينة الامتحان"><IconEye size={18} /></button>
@@ -360,7 +397,7 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
       {phone && (
         <nav className="st-bottombar" aria-label="أقسام الاستوديو">
           <button type="button" aria-pressed={drawer === "outline"} onClick={() => { p.onStep("content"); setDrawer("outline"); }}><IconOutline size={18} aria-hidden="true" />المخطط</button>
-          <button type="button" aria-pressed={step === "content" && drawer === null} onClick={() => { p.onStep("content"); setDrawer(null); }}><IconFile size={18} aria-hidden="true" />المحتوى</button>
+          <button type="button" aria-pressed={step === "content" && drawer === null} onClick={() => { p.onStep("content"); setDrawer(null); }}><IconFile size={18} aria-hidden="true" />{simple ? "الأسئلة" : "المحتوى"}</button>
           <button type="button" aria-pressed={drawer === "inspector"} onClick={() => { p.onStep("content"); setDrawer("inspector"); }}><IconSliders size={18} aria-hidden="true" />الخصائص</button>
           <button type="button" aria-pressed={step === "review"} onClick={() => { setDrawer(null); p.onStep("review"); }}><IconCheck size={18} aria-hidden="true" />المراجعة</button>
         </nav>
@@ -388,6 +425,6 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
       <Dialog open={drawer === "inspector" && !inspectorBeside} size="md" title="لوحة الخصائص" onClose={() => setDrawer(null)} className="st-drawer-shell">
         <div className="st-drawer" dir="rtl">{inspector}</div>
       </Dialog>
-    </ReviewFixContext.Provider>
+    </ReviewFixContext.Provider></SimpleViewContext.Provider>
   );
 }

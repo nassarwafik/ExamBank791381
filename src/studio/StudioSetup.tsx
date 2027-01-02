@@ -3,6 +3,7 @@ import type { StructuredExam } from "../examTypes";
 import type { ToolbarItem } from "../builder/BuilderToolbar";
 import { IconChevronBack, IconFile } from "../icons";
 import { ReviewFixContext } from "./reviewFix";
+import { SimpleViewContext } from "./simpleView";
 import type { StudioStepKey } from "./studioSteps";
 
 // Phase 21F.7 — the Studio's setup step: the exam's identity (title), its cover and general instructions (the EXISTING cover editor,
@@ -33,6 +34,7 @@ export default function StudioSetup({ exam, onTitle, coverEditor, studentTools, 
   const questions = exam.sections.reduce((n, s) => n + s.questions.length, 0);
   const available = SETUP_TOOLS.map(t => ({ ...t, item: tools.find(i => i.key === t.key) })).filter((t): t is { key: string; note: string; item: ToolbarItem } => !!t.item);
   // ES1 — opened from the review to fix the cover: its panel comes into view and takes focus, once.
+  const simple = useContext(SimpleViewContext);
   const coverRef = useRef<HTMLElement>(null);
   const { focus, focused } = useContext(ReviewFixContext);
   useEffect(() => {
@@ -46,11 +48,11 @@ export default function StudioSetup({ exam, onTitle, coverEditor, studentTools, 
       <div className="st-step-grid">
         <header className="st-step-head">
           <div>
-            <h2>إعداد الامتحان</h2>
+            <h2>{simple ? "بيانات الامتحان" : "إعداد الامتحان"}</h2>
             <p>العنوان، وأدوات الطالب أثناء الامتحان، والغلاف والتعليمات العامة، وأدوات التصميم قبل كتابة الأسئلة.</p>
           </div>
           <div className="st-row-actions">
-            <button type="button" className="st-btn is-primary" onClick={() => onStep("content")}>متابعة إلى المحتوى<IconChevronBack size={16} aria-hidden="true" /></button>
+            <button type="button" className="st-btn is-primary" onClick={() => onStep("content")}>{simple ? "متابعة إلى الأسئلة" : "متابعة إلى المحتوى"}<IconChevronBack size={16} aria-hidden="true" /></button>
           </div>
         </header>
         <div className="st-cols is-two">

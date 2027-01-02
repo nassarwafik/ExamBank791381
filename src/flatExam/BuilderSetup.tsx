@@ -61,14 +61,9 @@ export default function BuilderSetup({ request, saved, templates: examTemplates,
     openComposerFromRequest
   } = structured;
   const { exam, recoveryAvailable, restoreRecoveryDraft, discardRecoveryDraft } = editor;
-  return (
-    <details className="builder-setup-zone" open={!exam}>
-      <summary>
-        <IconSparkles size={16} />
-        <span>إعداد الامتحان — الذكاء الاصطناعي، الامتحانات المحفوظة، القوالب</span>
-        <IconChevronDown size={14} className="details-chevron" />
-      </summary>
-      <div className="builder-setup-body">
+  // The request in free words, its route, the availability filters and the recovery bar: on top of the classic page; ES3 — in the Studio
+  // layout inside «امتحاناتي», after the ways to start directly.
+  const requestPanel = (<>
     <div className="builder-card prompt-card">
       <div className="builder-heading">
         <span className="ai-badge">AI</span>
@@ -336,9 +331,18 @@ export default function BuilderSetup({ request, saved, templates: examTemplates,
         </div>
       </div>
     )}
-
+  </>);
+  return (
+    <details className="builder-setup-zone" open={!exam}>
+      <summary>
+        <IconSparkles size={16} />
+        <span>إعداد الامتحان — الذكاء الاصطناعي، الامتحانات المحفوظة، القوالب</span>
+        <IconChevronDown size={14} className="details-chevron" />
+      </summary>
+      <div className="builder-setup-body">
+    {builderLayout !== "studio" && requestPanel}
     {builderLayout === "studio" ? (
-      <Suspense fallback={<div className="platform-loading" role="status">جارٍ تحميل امتحاناتي…</div>}>
+      <Suspense fallback={<><div className="platform-loading" role="status">جارٍ تحميل امتحاناتي…</div>{requestPanel}</>}>
         <StudioExamsHome
           exams={savedExams}
           loading={savedExamsBusy}
@@ -353,6 +357,7 @@ export default function BuilderSetup({ request, saved, templates: examTemplates,
           continueTitle={structuredExam?.title}
           onConvertLegacy={item => { void convertSavedLegacyExam(item); }}
           onClassic={() => changeBuilderLayout("classic")}
+          request={requestPanel}
         />
         {homePresetsOpen && (
           <HomePresetLibrary open onClose={() => setHomePresetsOpen(false)} service={structuredPresets}

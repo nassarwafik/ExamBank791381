@@ -99,6 +99,15 @@ describe("21F.7 «امتحاناتي»", () => {
     expect(await screen.findByRole("dialog", { name: /استوديو الامتحان: امتحان الشبكات/ }, { timeout: 15000 })).toBeTruthy();
   }, 30000);
 
+  it("ES3 — «امتحان فارغ» starts without a placeholder question, so none is left behind in what is saved", async () => {
+    await openHome();
+    await click(document.querySelector('[data-create="blank"]')!);
+    const overlay = await screen.findByRole("dialog", { name: /استوديو الامتحان: امتحان منظّم جديد/ }, { timeout: 15000 });
+    await click(await within(overlay).findByRole("button", { name: /حفظ مسودة/ }, { timeout: 15000 }));
+    await settle(80);
+    expect((saveBodies[0].exam as unknown as { sections: { questions: unknown[] }[] }).sections.map(s => s.questions)).toEqual([[]]);
+  }, 30000);
+
   it("«المؤلف الذكي» opens a new exam with the composer", async () => {
     await openHome();
     await click(document.querySelector('[data-create="compose"]')!);

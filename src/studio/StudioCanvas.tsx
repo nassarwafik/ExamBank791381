@@ -30,6 +30,8 @@ type Props = {
   questionIssuesOfSection: ReadonlyMap<string, ReadonlyMap<string, readonly StructuredIssue[]>>;
   revealedQuestions: ReadonlyMap<string, number>;
   onActivate: (questionId: string) => void;
+  /** ES3 — open a question just added, ready for writing. */
+  onWrite: (questionId: string) => void;
   onDeactivate: () => void;
   onOpenSection: (sectionId: string) => void;
   onOpenMedia: () => void;
@@ -42,6 +44,8 @@ type Props = {
   insertOpen?: string | null;
   onInsertOpen?: (key: string | null) => void;
   insertExtras?: ToolbarItem[];
+  /** ES3 — said before an extra opens: its questions go to this position. */
+  onInsertPlace?: (sectionId: string, index: number) => void;
 };
 
 // Phase 21F.5 — the types a teacher adds most, one click away in the insert bar (every other type: «كل الأنواع…», the palette).
@@ -57,7 +61,7 @@ const mCount = (n: number) => (n === 1 ? "علامة واحدة" : n === 2 ? "ع
 export default memo(StudioCanvas);
 
 function StudioCanvas(props: Props) {
-  const { sections, scope, actions, disabled, onActivate, onAddSection, header, insertOpen = null, onInsertOpen, insertExtras = [] } = props;
+  const { sections, scope, actions, disabled, onWrite, onAddSection, header, insertOpen = null, onInsertOpen, insertExtras = [], onInsertPlace } = props;
   // The type palette, opened for one section (and, from a scenario, for that scenario: the new question joins it; from an insert bar,
   // at that position).
   const [palette, setPalette] = useState<{ sectionId: string; scenarioId: string | null; index?: number } | null>(null);
@@ -70,7 +74,7 @@ function StudioCanvas(props: Props) {
     if (target.scenarioId) { const next = createQuestionInScenario(section, target.scenarioId, q); actions.patchSection(scope, section.id, { scenarios: next.scenarios, questions: next.questions }); }
     else if (target.index !== undefined) actions.insertQuestion(scope, section.id, target.index, q);
     else actions.addQuestion(scope, section.id, q);
-    onActivate(q.examQuestionId);
+    onWrite(q.examQuestionId);
   };
   return (
     <main className="st-canvas" aria-label="محتوى الامتحان" data-studio-scroller>
@@ -82,11 +86,11 @@ function StudioCanvas(props: Props) {
             renderInsert={onInsertOpen ? (sectionId, position) => {
               const key = sectionId + ":" + position;
               const close = () => onInsertOpen(null);
-              return <InsertBar key={"ins-" + key} open={insertOpen === key} disabled={disabled} label={"إضافة سؤال في الموضع " + (position + 1) + " من القسم " + (si + 1)}
+              return <InsertBar key={"ins-" + key} place={key} start={section.questions.length === 0} first={sections.every(s => s.questions.length === 0)} open={insertOpen === key} disabled={disabled} label={"إضافة سؤال في الموضع " + (position + 1) + " من القسم " + (si + 1)}
                 onToggle={() => onInsertOpen(insertOpen === key ? null : key)}
-                onQuick={type => { close(); const q = newQuestion(type); actions.insertQuestion(scope, sectionId, position, q); onActivate(q.examQuestionId); }}
+                onQuick={type => { close(); const q = newQuestion(type); actions.insertQuestion(scope, sectionId, position, q); onWrite(q.examQuestionId); }}
                 onAll={() => { close(); setPalette({ sectionId, scenarioId: null, index: position }); }}
-                extras={insertExtras.map(item => ({ ...item, onSelect: () => { close(); item.onSelect(); } }))} />;
+                extras={insertExtras.map(item => ({ ...item, onSelect: () => { close(); onInsertPlace?.(sectionId, position); item.onSelect(); } }))} />;
             } : undefined} />
         ))}
         <button type="button" className="st-add-zone" onClick={onAddSection} disabled={disabled}><IconPlus size={15} aria-hidden="true" />إضافة قسم</button>
@@ -102,7 +106,8 @@ function StudioCanvas(props: Props) {
 
 function StudioSection({ section, index, scope, actions, activeId, selectedIds, flashId, disabled, issuesOfSection, questionIssuesOfSection, revealedQuestions, onActivate, onDeactivate, onOpenSection, onOpenMedia, onOpenProperties, onAddQuestion, onAddToScenario, renderInsert }: Props & { section: BuilderSection; index: number; onAddQuestion: () => void; onAddToScenario: (scenarioId: string) => void; renderInsert?: (sectionId: string, position: number) => ReactNode }) {
   const scenarios = Array.isArray(section.scenarios) ? section.scenarios : [];
-  const sectionIssues = issuesOfSection.get(section.id);
+  // ES3 — an empty section says so by offering its first question, not by a warning next to the offer.
+  const sectionIssues = section.questions.length ? issuesOfSection.get(section.id) : issuesOfSection.get(section.id)?.filter(i => i.code !== "EMPTY_SECTION");
   const qIssues = questionIssuesOfSection.get(section.id);
   const applySection = (next: BuilderSection) => { if (next !== section) actions.patchSection(scope, section.id, { scenarios: next.scenarios, questions: next.questions }); };
   return (
@@ -114,7 +119,7 @@ function StudioSection({ section, index, scope, actions, activeId, selectedIds, 
           <span className="st-grow" />
           <button type="button" className="st-btn is-ghost is-small" onClick={() => onOpenSection(section.id)} aria-label={"إعدادات القسم " + (index + 1)}><IconSettings size={15} aria-hidden="true" />إعدادات القسم</button>
         </div>
-        {sectionIssues && <InlineIssues id={"sb-issues-s-" + domIdPart(section.id)} issues={sectionIssues} label={"مشكلات القسم " + (index + 1)} />}
+        {sectionIssues && sectionIssues.length > 0 && <InlineIssues id={"sb-issues-s-" + domIdPart(section.id)} issues={sectionIssues} label={"مشكلات القسم " + (index + 1)} />}
         <h3>{section.title || "قسم بلا عنوان"}</h3>
         {section.instructions?.trim() && <p className="st-instr">{section.instructions}</p>}
       </section>
@@ -146,17 +151,19 @@ function StudioSection({ section, index, scope, actions, activeId, selectedIds, 
   );
 }
 
-/** Phase 21F.5 — «+» between two cards: the quick types, every type, and the bank / AI entries; the new question takes that place. */
-function InsertBar({ open, disabled, label, onToggle, onQuick, onAll, extras }: { open: boolean; disabled: boolean; label: string; onToggle: () => void; onQuick: (type: BuilderQuestionType) => void; onAll: () => void; extras: ToolbarItem[] }) {
+/** Phase 21F.5 — «+» between two cards: the quick types, every type, and the bank / AI entries; the new question takes that place.
+ *  ES3 — an empty section shows the choices at once, as the way to start it. */
+function InsertBar({ place, start, first, open, disabled, label, onToggle, onQuick, onAll, extras }: { place: string; start: boolean; first: boolean; open: boolean; disabled: boolean; label: string; onToggle: () => void; onQuick: (type: BuilderQuestionType) => void; onAll: () => void; extras: ToolbarItem[] }) {
   return (
     <>
-      <div className={"st-insert" + (open ? " is-open" : "")}>
+      {!start && <div className={"st-insert" + (open ? " is-open" : "")}>
         <button type="button" className="st-insert-btn" onClick={onToggle} disabled={disabled} aria-expanded={open} aria-label={label} title={label}><IconPlus size={14} aria-hidden="true" /></button>
-      </div>
-      {open && (
-        <div className="st-insert-menu" role="group" aria-label={label}>
-          {QUICK_TYPES.map(t => <button key={t.type} type="button" className="st-btn" onClick={() => onQuick(t.type)}>{t.icon}{t.label}</button>)}
-          <button type="button" className="st-btn" onClick={onAll} aria-haspopup="dialog"><IconMore size={15} aria-hidden="true" />كل الأنواع…</button>
+      </div>}
+      {(open || start) && (
+        <div className={"st-insert-menu" + (start ? " is-start" : "")} role="group" aria-label={label} data-insert={place}>
+          {start && <p className="st-start-line"><b>{first ? "ابدأ بسؤالك الأول" : "أضف أول سؤال في هذا القسم"}</b> اكتبه بنفسك أو خذه من مصدر آخر.</p>}
+          {QUICK_TYPES.map(t => <button key={t.type} type="button" className="st-btn" onClick={() => onQuick(t.type)} disabled={disabled}>{t.icon}{t.label}</button>)}
+          <button type="button" className="st-btn" onClick={onAll} disabled={disabled} aria-haspopup="dialog"><IconMore size={15} aria-hidden="true" />كل الأنواع…</button>
           {extras.length > 0 && <span className="st-sep" aria-hidden="true" />}
           {extras.map(item => <button key={item.key} type="button" className={"st-btn" + (item.key.startsWith("ai") ? " is-ai" : "")} onClick={item.onSelect} disabled={item.disabled} aria-haspopup={item.dialog ? "dialog" : undefined}>{item.icon}{item.label}</button>)}
         </div>

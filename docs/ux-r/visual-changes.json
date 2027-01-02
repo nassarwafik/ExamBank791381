@@ -2775,6 +2775,56 @@
       "page": "state-ai-composer",
       "viewport": "all",
       "reason": "ES2 (docs/enterprise-exam-studio-es2.md) — the sheet behind the AI author dialog opens with the offer of the simple view, shown to a teacher who has not chosen a view yet; what follows on the sheet moves down by its height, nothing else changes."
+    },
+    {
+      "page": "studio-home",
+      "viewport": "all",
+      "reason": "ES3 (docs/enterprise-exam-studio-es3.md) — «امتحاناتي» comes first, with «امتحان فارغ» as its main choice and «متابعة آخر مسودة»; the free-words request panel follows it."
+    },
+    {
+      "page": "studio-setup",
+      "viewport": "all",
+      "reason": "ES3 (docs/enterprise-exam-studio-es3.md) — a new exam starts without a placeholder question, so the outline beside the exam data has no question row and no error."
+    },
+    {
+      "page": "studio-content",
+      "viewport": "all",
+      "reason": "ES3 (docs/enterprise-exam-studio-es3.md) — a new exam starts without a placeholder question; its section offers the ways to add the first one, and the title is ready to be replaced."
+    },
+    {
+      "page": "studio-review",
+      "viewport": "all",
+      "reason": "ES3 (docs/enterprise-exam-studio-es3.md) — a new exam starts without a placeholder question; the review says there are no questions yet instead of listing a missing text."
+    },
+    {
+      "page": "studio-publish",
+      "viewport": "all",
+      "reason": "ES3 (docs/enterprise-exam-studio-es3.md) — a new exam starts without a placeholder question; finalization is refused because there are no questions yet."
+    },
+    {
+      "page": "state-studio-title-focus",
+      "viewport": "all",
+      "reason": "ES3 (docs/enterprise-exam-studio-es3.md) — a new exam starts without a placeholder question; its section offers the ways to add the first one."
+    },
+    {
+      "page": "state-question-types",
+      "viewport": "all",
+      "reason": "ES3 (docs/enterprise-exam-studio-es3.md) — a new exam starts without a placeholder question; the sheet and the outline behind the question type palette show it."
+    },
+    {
+      "page": "state-governance",
+      "viewport": "all",
+      "reason": "ES3 (docs/enterprise-exam-studio-es3.md) — a new exam starts without a placeholder question; the sheet and the outline behind the publishing dialog show it."
+    },
+    {
+      "page": "state-ai-composer",
+      "viewport": "all",
+      "reason": "ES3 (docs/enterprise-exam-studio-es3.md) — a new exam starts without a placeholder question; the sheet and the outline behind the AI author dialog show it."
+    },
+    {
+      "page": "state-classic-builder",
+      "viewport": "all",
+      "reason": "ES3 (docs/enterprise-exam-studio-es3.md) — a new exam starts without a placeholder question; opened from the Studio in the classic layout, it shows the empty section notice instead of a missing text error."
     }
   ]
 }

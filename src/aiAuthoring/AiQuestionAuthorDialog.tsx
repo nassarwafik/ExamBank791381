@@ -16,7 +16,7 @@ import type { AiAuthorIssueView, AiAuthorService } from "./aiAuthorService";
 // inserted as ONE builder update only when the teacher confirms, with fresh ids. A refusal or a failure inserts nothing.
 export type AiInsertOutcome = "ok" | "stale";
 type SectionOption = { id: string; title: string };
-type Props = { open: boolean; onClose: () => void; service: AiAuthorService; sections: SectionOption[]; defaultSectionId?: string; onInsert: (question: BuilderQuestion, sectionId: string) => AiInsertOutcome; disabled?: boolean };
+type Props = { open: boolean; onClose: () => void; service: AiAuthorService; sections: SectionOption[]; defaultSectionId?: string; destinationText?: (sectionId: string) => string | undefined; onInsert: (question: BuilderQuestion, sectionId: string) => AiInsertOutcome; disabled?: boolean };
 const PREFERRED: [string, string][] = [["", "تلقائي (يختار الذكاء الاصطناعي)"], ["networkCli", "محاكي أوامر الشبكة"], ["inlineCloze", "إكمال نص تفاعلي"], ["parametricNumeric", "سؤال رقمي بمعطيات متغيرة"], ["openResponse", "إجابة مفتوحة مع سلم تقييم"], ["fillBlank", "إكمال فراغات"], ["multipleChoice", "اختيار من متعدد"], ["trueFalse", "صح أو خطأ"], ["shortAnswer", "إجابة قصيرة"], ["tableFill", "تتبع تنفيذ كود (جدول)"], ["coding", "برمجة (بلا اختبارات مخفية)"]];
 type Ready = { question: BuilderQuestion; notes: string[] };
 type Failure = { message: string; issues: AiAuthorIssueView[] };
@@ -38,7 +38,7 @@ function summaryOf(q: BuilderQuestion): string {
   return parts.join(" · ");
 }
 
-export default function AiQuestionAuthorDialog({ open, onClose, service, sections, defaultSectionId, onInsert, disabled }: Props) {
+export default function AiQuestionAuthorDialog({ open, onClose, service, sections, defaultSectionId, destinationText, onInsert, disabled }: Props) {
   const [request, setRequest] = useState("");
   const [preferred, setPreferred] = useState("");
   const [sectionId, setSectionId] = useState(defaultSectionId ?? sections[0]?.id ?? "");
@@ -90,6 +90,7 @@ export default function AiQuestionAuthorDialog({ open, onClose, service, section
           <label className="sb-field"><span>القسم الهدف</span>
             <select aria-label="القسم الهدف" value={sectionId} disabled={busy || disabled} onChange={e => setSectionId(e.target.value)}>{sections.map(s => <option key={s.id} value={s.id}>{s.title}</option>)}</select>
           </label>
+          {destinationText?.(sectionId) && <p className="sb-hint" data-insert-destination>{"سيُضاف السؤال " + destinationText(sectionId)}</p>}
         </div>
         <div className="sb-inline">
           <button type="button" className="sb-btn sb-btn-primary" onClick={() => void generate()} disabled={busy || disabled || request.trim() === "" || !sectionId}>{busy ? "⏳ جارٍ الإنشاء…" : "إنشاء المسودة"}</button>
