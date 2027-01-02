@@ -1,0 +1,34 @@
+/* ES7 — «توزيع العلامات» (loaded with its dialog). Tokens only. */
+.mp-body { display: grid; gap: 12px; min-inline-size: 0; }
+.mp-controls, .mp-modes, .mp-sums { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.mp-controls label, .mp-modes label { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; }
+.mp-controls input, .mp-groups input { inline-size: 90px; }
+.mp-modes { margin: 0; padding: 0; border: 0; }
+.mp-modes legend { float: inline-start; font-weight: 700; }
+.mp-groups { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--eb-line); border-radius: var(--eb-r); }
+.mp-groups label { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 44px; }
+.mp-groups span { min-inline-size: 0; overflow-wrap: anywhere; }
+.mp-sums { margin: 0; padding: 8px 12px; border-radius: var(--eb-r); background: var(--eb-surface-2); }
+.mp-sums div { display: inline-flex; gap: 8px; }
+.mp-sums dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mp-problems, .mp-notes { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.mp-problems li { color: var(--eb-danger-tx); font-weight: 700; }
+.mp-notes li { color: var(--eb-muted); font-size: 13px; }
+.mp-table { inline-size: 100%; border-collapse: collapse; }
+.mp-table :is(th, td) { padding: 6px 8px; border-block-end: 1px solid var(--eb-line); text-align: start; }
+.mp-table td { inline-size: 64px; font-variant-numeric: tabular-nums; }
+.mp-table tbody th { font-weight: 400; overflow-wrap: anywhere; }
+.mp-table tbody th > :is(b, span, small) { display: block; }
+.mp-table tbody th > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
+.mp-table small { color: var(--eb-muted); font-size: 12px; }
+.mp-table .is-changed td:nth-child(3) { color: var(--eb-primary-strong); font-weight: 700; }
+.mp-table td label { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; min-inline-size: 44px; }
+.mp-state { margin: 0; margin-inline-end: auto; font-weight: 700; font-size: 13px; }
+.mp-state.is-error { color: var(--eb-danger-tx); }
+@media (max-width: 767px) {
+  .mp-state { flex-basis: 100%; }
+  .mp-controls label { display: flex; flex: 1 1 100%; justify-content: space-between; }
+  .mp-controls label > span { flex: none; }
+  .mp-controls select { min-inline-size: 0; }
+}
+@media (max-width: 1023px) { .mp-dialog :is(.eb-button, .sb-input) { min-block-size: 44px; } }

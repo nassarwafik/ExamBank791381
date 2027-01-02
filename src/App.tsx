@@ -772,8 +772,8 @@ function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; o
   // Phase 15A — a NEW draft instantiated from a preset opens through the ONE history authority as an unsaved exam: empty undo /
   // redo, fresh examId (independent autosave identity), never merged into the previous exam (the Builder already ran the 13A
   // unsaved-work guard).
-  function openExamFromPreset(next: StructuredExam) {
-    studio.openExam(next, "unsaved", null, "✓ أُنشئ امتحان جديد من القالب الأكاديمي — راجعه ثم احفظه ليصبح مسودة على الخادم.");
+  function openExamFromPreset(next: StructuredExam, notice = "✓ أُنشئ امتحان جديد من القالب الأكاديمي — راجعه ثم احفظه ليصبح مسودة على الخادم.") {
+    studio.openExam(next, "unsaved", null, notice);
     setStructuredBuilderOpen(true);
   }
   // Phase 16B-A — the App-owned SimulationService («المحاكاة التفاعلية»): JSON calls through the same request helper, the raw
