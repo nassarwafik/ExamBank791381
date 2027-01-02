@@ -81,9 +81,13 @@ beforeEach(() => {
   });
   HTMLElement.prototype.scrollIntoView = function (this: HTMLElement, opts?: boolean | ScrollIntoViewOptions) { scrollCalls.push({ el: this, opts, margin: this.style.scrollMarginBlockStart }); };
 });
-afterEach(() => { cleanup(); vi.restoreAllMocks(); HTMLElement.prototype.scrollIntoView = originalScroll; });
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); HTMLElement.prototype.scrollIntoView = originalScroll; });
 
 const tick = (ms = 5) => act(async () => { await new Promise(r => setTimeout(r, ms)); });
+// TR1 — the live region's wait (ISSUE_SETTLE_MS) is a timer: the announcement cases run it on fake timers after the mount, so the same
+// 300 / 900 / 1000 ms windows are checked without sleeping them in real time (they were most of the case's time, near the 5 s bound).
+const fakeTimers = () => vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+const advance = (ms = 5) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
 const mount = async () => { render(<Host />); await tick(); scrollCalls = []; };
 const card = (id: string) => document.getElementById("sb-q-" + id) as HTMLElement;
 const sectionEl = (id: string) => document.querySelector<HTMLElement>(`[data-section-id="${id}"]`)!;
@@ -136,34 +140,36 @@ describe("K3 C-F3 — the summary's reveal ends with the question's issues", () 
 describe("K3 C-F5 — another exam opened in the same builder instance", () => {
   it("is not announced when it opens (its counts are its baseline)", async () => {
     await mount();
+    fakeTimers();
     const region = liveRegion();
-    await tick(1000);
+    await advance(1000);
     expect(region.textContent).toBe("");
     act(() => h.open(otherExam(), "saved"));                                                // App's preset path: no key, no remount
-    await tick();
+    await advance();
     expect(liveRegion()).toBe(region);                                                       // the same builder instance
     expect(document.querySelectorAll(".sb-issue-link")).toHaveLength(canonical(otherExam()).length);
-    await tick(1000);
+    await advance(1000);
     expect(region.textContent).toBe("");
   });
   it("the previous exam's announcement leaves with it; the new exam's own changes are announced", async () => {
     await mount();
+    fakeTimers();
     const region = liveRegion();
-    await tick(1000);
+    await advance(1000);
     expect(region.textContent).toBe("");
     act(() => h.update(e => ({ ...e, sections: e.sections.map(s => ({ ...s, questions: s.questions.map(q => (q.examQuestionId === "m1" ? { ...q, text: "طابق" } : q)) })) })));
-    await tick(1000);
+    await advance(1000);
     const d = evaluateExamFinalization(makeExam());
     expect(region.textContent).toBe(issueSummaryText(d.structuralErrors.length - 1, d.structuralWarnings.length));
     act(() => h.open(otherExam(), "saved"));                                                // App's preset path: no key, no remount
-    await tick();
+    await advance();
     expect(document.querySelector(".sb-builder")).toBeTruthy();
     expect(liveRegion()).toBe(region);                                                       // the same builder instance
     expect(region.textContent).toBe("");                                                     // the old exam's sentence is gone
-    await tick(1000);
+    await advance(1000);
     expect(region.textContent).toBe("");                                                     // the new exam's counts are its baseline
     act(() => h.update(e => ({ ...e, sections: e.sections.map(s => ({ ...s, questions: s.questions.map(q => ({ ...q, text: q.text || "سؤال" })) })) })));
-    await tick(1000);
+    await advance(1000);
     expect(region.textContent).toBe(issueSummaryText(0, 0));                                 // and its own changes are announced
   });
   it("useIssueAnnouncer: a new identity resets the baseline and the text", async () => {

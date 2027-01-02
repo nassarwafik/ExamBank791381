@@ -68,9 +68,13 @@ beforeEach(() => {
   });
   HTMLElement.prototype.scrollIntoView = function (this: HTMLElement, opts?: boolean | ScrollIntoViewOptions) { scrollCalls.push({ el: this, opts, margin: this.style.scrollMarginBlockStart }); };
 });
-afterEach(() => { cleanup(); vi.restoreAllMocks(); HTMLElement.prototype.scrollIntoView = originalScroll; });
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); HTMLElement.prototype.scrollIntoView = originalScroll; });
 
 const tick = (ms = 5) => act(async () => { await new Promise(r => setTimeout(r, ms)); });
+// TR1 — the live region's wait (ISSUE_SETTLE_MS) is a timer: the announcement cases run it on fake timers after the mount, so the same
+// 300 / 900 / 1000 ms windows are checked without sleeping them in real time (they were most of the case's time, near the 5 s bound).
+const fakeTimers = () => vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+const advance = (ms = 5) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
 const mount = async () => { render(<Host />); await tick(); scrollCalls = []; };
 const card = (id: string) => document.getElementById("sb-q-" + id) as HTMLElement;
 const sectionEl = (id: string) => document.querySelector<HTMLElement>(`[data-section-id="${id}"]`)!;
@@ -122,20 +126,21 @@ describe("D — inline issues next to their question / section", () => {
 describe("D — one polite live region for issues", () => {
   it("is mounted once, silent on first render and on edits that keep the counts, and announces the settled counts once", async () => {
     await mount();
+    fakeTimers();
     expect(liveRegions()).toHaveLength(1);
     const live = liveRegions()[0];
     expect(live.getAttribute("role")).toBe("status");
     expect(live.getAttribute("aria-live")).toBe("polite");
     expect(document.querySelectorAll(".sb-issues [aria-live], .sb-inline-issues[aria-live], .sb-inline-issues [aria-live]")).toHaveLength(0);
-    await tick(1000);
+    await advance(1000);
     expect(live.textContent).toBe("");
     act(() => h.update(e => ({ ...e, title: "امتحان معدّل" })));                     // counts unchanged → nothing to announce
-    await tick(1000);
+    await advance(1000);
     expect(liveRegions()[0].textContent).toBe("");
     act(() => h.update(e => ({ ...e, sections: e.sections.map(s => ({ ...s, questions: s.questions.map(q => (q.examQuestionId === "q2" ? { ...q, text: "ما هو المبدّل" } : q)) })) })));
-    await tick(300);
+    await advance(300);
     expect(liveRegions()[0].textContent).toBe("");                                   // not before the counts settle
-    await tick(900);
+    await advance(900);
     const d = evaluateExamFinalization(makeExam());
     expect(liveRegions()).toHaveLength(1);
     expect(liveRegions()[0].textContent).toBe(issueSummaryText(d.structuralErrors.length - 1, d.structuralWarnings.length));
