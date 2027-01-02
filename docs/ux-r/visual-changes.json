@@ -2027,6 +2027,16 @@
       "reason": "Tadris+ HERO-2.1 (docs/enterprise-login-hero-tadris.md §5, requested by the owner 2026-12-05: add «تطوعي+») — the login hero names «تطوعي+»: the lead now says «مشاريع صفية وتطوّع» and a fifth point «تطوعي+: ساعات التطوع وأماكنه ومشاريعه المجتمعية» (heart icon) sits before «بجروتي+»; the module tiles are rearranged (a column at the far edge and an arc along the top, the heart of «تطوعي+» in place of the people tile) and the drawing stops growing at 760px, so on a wide or short screen no tile is drawn over the kicker or the logo's caption. The form itself does not move."
     },
     {
+      "page": "login",
+      "viewport": "phone",
+      "reason": "UX1 (docs/enterprise-ux1-mobile-login.md) — the teacher / student sign-in on a phone: a shorter banner and tighter spacing so both fields, «دخول» and «الدخول بالباركود» are on screen without scrolling; fields at 16px, 44px touch targets."
+    },
+    {
+      "page": "login-error",
+      "viewport": "phone",
+      "reason": "UX1 (docs/enterprise-ux1-mobile-login.md) — the teacher / student sign-in on a phone: a shorter banner and tighter spacing so both fields, «دخول» and «الدخول بالباركود» are on screen without scrolling; fields at 16px, 44px touch targets."
+    },
+    {
       "page": "learning",
       "viewport": "all",
       "reason": "BGB1 (docs/enterprise-bagrut-exam-books.md) — the library lists an eighth available course, «791381 حلول امتحانات بجروت» (791381b — Bagrut exam solutions for networks: each exam's questions answered with an immediate right / wrong and the solution, the owner's request), as its own card after «883589W — لغات الويب وقواعد البيانات», and the count chip reads «8 كتب متاحة»; the page is one card taller, nothing else on the page moves."
