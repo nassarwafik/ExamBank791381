@@ -30,7 +30,7 @@ beforeEach(async () => {
   Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
   calls = routeFetch(() => p);
 });
-afterEach(() => { cleanup(); history.replaceState(null, "", "/"); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); history.replaceState(null, "", "/"); vi.useRealTimers(); vi.restoreAllMocks(); });
 
 describe("BGR52 «المهام والمواعيد»", () => {
   it("the coordinator sees his own, then all; gives one to the homeroom teacher — with a day only — and the button's number is asked for again", async () => {
@@ -65,6 +65,10 @@ describe("BGR52 «المهام والمواعيد»", () => {
   });
 
   it("the homeroom teacher ends a task with its outcome; one the coordinator gave her she does not edit; the choice stays while a card is open", async () => {
+    // The server records closedAt on the fixture's clock (fx.T0); the page counts «the last 30 days» from the browser's school day.
+    // Pin the browser clock (Date only, so findBy/waitFor keep real timers) to the same instant, as in production both read one clock.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(fx.T0);
     await save(CARMEL, LAYER, "s101", add({ assignee: ALIA }));
     await save(ALIA, CLASS_A, "s102", add());
     go("/class/cA/tasks");
