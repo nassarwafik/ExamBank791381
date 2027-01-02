@@ -32,6 +32,8 @@ type Props = {
   onOpenSection: (sectionId: string) => void;
   onAddSection: () => void;
   onShowBlockers: () => void;
+  onDistributeMarks?: () => void;
+  onSelectAll?: () => void;
   /** Phase 21F.5 — drag-and-drop: put a question before the item at `toIndex` of a section (≥ length: last). */
   onPlace?: (questionId: string, toSectionId: string, toIndex: number) => void;
   /** Phase 21F.5 — Alt + ↑ / ↓ on a row: one place up / down (across section boundaries). */
@@ -80,7 +82,7 @@ const OutlineRow = memo(function OutlineRow({ id, sectionId, index, label, text,
   );
 });
 
-function StudioOutline({ sections, activeId, activeSectionId, selectedIds, issuesOf, readiness, examState, blockers, warnings, marks, disabled, onOpenQuestion, onOpenSection, onAddSection, onShowBlockers, onPlace, onNudge }: Props) {
+function StudioOutline({ sections, activeId, activeSectionId, selectedIds, issuesOf, readiness, examState, blockers, warnings, marks, disabled, onOpenQuestion, onOpenSection, onAddSection, onShowBlockers, onDistributeMarks, onSelectAll, onPlace, onNudge }: Props) {
   // Phase 21F.5 — drag-and-drop (pointer): the dragged question and where it would land (before / after a row, or a section's top).
   const [dragId, setDragId] = useState<string | null>(null);
   const [drop, setDrop] = useState<Drop | null>(null);
@@ -182,6 +184,12 @@ function StudioOutline({ sections, activeId, activeSectionId, selectedIds, issue
           <span className="st-total">المجموع المعتمد: {fmtMarks(marks.official)} علامة</span>
         </div>
         <MarksNote marks={marks} />
+        {questionCount > 0 && onDistributeMarks && onSelectAll && (
+          <div className="st-marks-tools">
+            <button type="button" className="st-link-btn" onClick={onDistributeMarks} disabled={disabled}>توزيع العلامات</button>
+            <button type="button" className="st-link-btn" onClick={onSelectAll} disabled={disabled}>تحديد كل الأسئلة</button>
+          </div>
+        )}
         <div className="st-ready">
           <div className="st-ready-row"><span>أسئلة بلا أخطاء مانعة</span><b>{errorFree} من {readiness.total}</b></div>
           <div className="st-meter" role="img" aria-label={"أسئلة بلا أخطاء مانعة " + errorFree + " من " + readiness.total}><i style={{ inlineSize: readiness.share + "%" }} /></div>

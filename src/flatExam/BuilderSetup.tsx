@@ -32,7 +32,7 @@ export type StructuredEntry = {
   structuredPresets: AssessmentPresetService;
   homePresetsOpen: boolean;
   setHomePresetsOpen: (open: boolean) => void;
-  openExamFromPreset: (next: StructuredExam) => void;
+  openExamFromPreset: (next: StructuredExam, notice?: string) => void;
   openNewStructuredExam: (title?: string) => Promise<string>;
   composeNewStructuredExam: (prefill?: ComposerPrefill | null, title?: string) => Promise<void>;
   openComposerFromRequest: () => Promise<void>;
@@ -351,6 +351,7 @@ export default function BuilderSetup({ request, saved, templates: examTemplates,
           onDelete={item => { void deleteSavedExam(item); }}
           onCreateBlank={() => { void openNewStructuredExam(); }}
           onCreateFromPreset={() => setHomePresetsOpen(true)}
+          onQuickStart={next => openExamFromPreset(next, "✓ أُنشئ امتحان جديد بأقسام جاهزة — أضف أسئلتك، وغيّر ما تريد.")}
           onImport={() => setStructuredImportOpen(true)}
           onCompose={() => { void composeNewStructuredExam(); }}
           onContinue={structuredExam && !structuredBuilderOpen ? () => setStructuredBuilderOpen(true) : undefined}

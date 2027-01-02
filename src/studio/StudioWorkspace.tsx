@@ -79,6 +79,9 @@ export type StudioWorkspaceProps = {
   revealedQuestions: ReadonlyMap<string, number>;
   requestQuestionImage?: (q: AiImageRequestQuestion) => Promise<BuilderImageAsset>;
   onAddSection: () => void;
+  /** ES7 — the two ways to set many marks, beside the total: share out a total, or select the questions and give them one mark. */
+  onDistributeMarks?: () => void;
+  onSelectAll?: () => void;
   bulkBar?: ReactNode;
   /** The non-content steps (setup / review / publish) are rendered by the builder through these slots. */
   stepViews: Partial<Record<StudioStepKey, ReactNode>>;
@@ -297,7 +300,8 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
     <StudioOutline sections={sections} activeId={p.activeId} activeSectionId={p.inspectorSectionId} selectedIds={p.selectedIds} issuesOf={p.issuesOfQuestion}
       onPlace={placeQuestion} onNudge={nudge}
       readiness={readiness} examState={readinessState(readiness, p.decision)} blockers={p.decision.blockers.length} warnings={p.decision.warnings.length} marks={marks}
-      onShowBlockers={() => { setDrawer(null); p.onStep("review"); }} disabled={p.saving} onOpenQuestion={openQuestion} onOpenSection={openSection} onAddSection={p.onAddSection} />
+      onShowBlockers={() => { setDrawer(null); p.onStep("review"); }}
+      onDistributeMarks={p.onDistributeMarks && (() => { setDrawer(null); p.onDistributeMarks?.(); })} onSelectAll={p.onSelectAll && (() => { setDrawer(null); p.onSelectAll?.(); })} disabled={p.saving} onOpenQuestion={openQuestion} onOpenSection={openSection} onAddSection={p.onAddSection} />
   );
   const inspector = (
     <StudioInspector target={target} tab={p.inspectorTab} onTab={p.onInspectorTab} scope={p.scope} actions={p.actions} sections={sections.map(s => ({ id: s.id, title: s.title }))}

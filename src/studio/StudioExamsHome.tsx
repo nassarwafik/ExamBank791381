@@ -1,6 +1,9 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { IconPlus, IconSearch, IconRefresh, IconCopy, IconUpload, IconSparkles, IconBuilder, IconTrash, IconWarning, IconCheck } from "../icons";
 import { HOME_FILTERS, filterHomeExams, homeCounts, lastDraft, type HomeExam, type HomeFilter } from "./studioHome";
+import type { StructuredExam } from "../examTypes";
+import { newExamId } from "../examIds";
+import { QUICK_STARTS, quickStartExam } from "./quickStarts";
 import { startNewTeacherSimple } from "./studioPreference";
 import "./studio.css";
 import "./studio-home-cards.css";
@@ -18,6 +21,8 @@ type Props = {
   onDelete: (exam: HomeExam) => void;
   onCreateBlank: () => void;
   onCreateFromPreset?: () => void;
+  /** ES7 — a new draft with its sections ready (short, networks 60/40, C#, practice). Absent → not offered. */
+  onQuickStart?: (exam: StructuredExam) => void;
   onImport?: () => void;
   onCompose?: () => void;
   /** An exam is open in memory but the editor is closed: continue it. */
@@ -87,6 +92,13 @@ export default function StudioExamsHome(p: Props) {
           </li>
         ))}
       </ul>
+
+      {p.onQuickStart && (
+        <div className="st-home-quick" role="group" aria-label="بدايات جاهزة">
+          <b>بدايات جاهزة</b>
+          {QUICK_STARTS.map(q => <button key={q.key} type="button" className="st-quick" data-quick-start={q.key} onClick={() => p.onQuickStart?.(quickStartExam(q, newExamId()))}><b>{q.label}</b> <span>{q.note}</span></button>)}
+        </div>
+      )}
 
       {draft && (
         <div className="st-home-draft" data-last-draft={draft.examId}>

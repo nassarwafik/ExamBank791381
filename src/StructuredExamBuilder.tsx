@@ -35,7 +35,7 @@ import { historyShortcut, isTextEditingTarget } from "./examHistoryShortcuts";
 import { browserBackupStorage, clearExamBackup, isRecoveryCandidate, readExamBackup, writeExamBackup, type BackupStorage, type ExamBackup } from "./examAutosave";
 import {
   EMPTY_NAVIGATOR_FILTERS, indexExamQuestions, pruneSelection, usedBankQuestionIds as collectUsedBankIds, hasAnyUsedBankQuestion,
-  bulkDeleteQuestions, bulkDuplicateQuestions, bulkMoveQuestions, bulkSetMarks, insertQuestionsIntoSection, bankExamQuestionToBuilderQuestion,
+  bulkDeleteQuestions, bulkDuplicateQuestions, bulkMoveQuestions, bulkSetMarks, marksComeFromParts, insertQuestionsIntoSection, bankExamQuestionToBuilderQuestion,
   type BankExamQuestion, type NavigatorFilters
 } from "./structuredExamProductivity";
 import ExamQuestionNavigator from "./ExamQuestionNavigator";
@@ -56,6 +56,7 @@ import type { BuilderActions } from "./builder/builderActions";
 import type { StudioStepKey, InspectorTab } from "./studio/studioSteps";
 import { readExperimentalTools, writeExperimentalTools } from "./studio/studioPreference";
 import { insertQuestionAt, placeQuestion as placeQuestionAt } from "./studio/studioOps";
+import { applyMarks } from "./studio/marksPlan";
 import { destinationIn, insertAfter, type InsertPlace } from "./studio/insertPlace";
 // Phase 21F.3 — the Exam Studio layout is its own chunk inside the builder chunk (the classic layout never loads it).
 const StudioWorkspace = lazy(() => import("./studio/StudioWorkspace"));
@@ -99,6 +100,8 @@ const GovernancePanel = lazy(() => import("./GovernancePanel"));
 const PresetLibraryPanel = lazy(() => import("./presets/PresetLibraryPanel"));
 // Phase 19A — «سؤال بالذكاء الاصطناعي»: lazy like the other panels (the dialog + its canonical re-verification never enter the initial graph).
 // ES6 — a group of questions pasted as text, read in the browser (the Studio only).
+// ES7 — a total shared out over the questions (the Studio only).
+const MarksPlanDialog = lazy(() => import("./studio/MarksPlanDialog"));
 const PasteQuestionsDialog = lazy(() => import("./studio/PasteQuestionsDialog"));
 const AiQuestionAuthorDialog = lazy(() => import("./aiAuthoring/AiQuestionAuthorDialog"));
 // Phase 19G — AI scenario authoring (shared sources + questions), its own lazy chunk.
@@ -923,7 +926,18 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
   // Bulk actions: each is ONE functional updater → ONE history step (a no-op result creates no entry).
   const bulkMove = (target: string) => { const ids = selectedIds(); if (ids.some(id => pendingMediaRef.current.has(id))) return; update(prev => ({ ...prev, sections: bulkMoveQuestions(prev.sections || [], ids, target) })); };
   const bulkDuplicate = () => { const ids = selectedIds(); if (ids.some(id => pendingMediaRef.current.has(id))) return; update(prev => ({ ...prev, sections: bulkDuplicateQuestions(prev.sections || [], ids) })); };
-  const bulkMarks = (marks: number) => { const ids = selectedIds(); update(prev => ({ ...prev, sections: bulkSetMarks(prev.sections || [], ids, marks) })); };
+  const bulkMarks = (marks: number) => {
+    const ids = selectedIds(), skipped = (exam.sections || []).flatMap(s => s.questions || []).filter(q => selected.has(q.examQuestionId) && marksComeFromParts(q)).length;
+    update(prev => ({ ...prev, sections: bulkSetMarks(prev.sections || [], ids, marks) }));
+    if (skipped) showToast({ tone: "info", message: (skipped === 1 ? "سؤال واحد بقيت علامته كما هي، لأنها مجموع علامات أجزائه." : skipped + " من الأسئلة بقيت علاماتها كما هي، لأنها مجموع علامات أجزائها.") });
+  };
+  // ES7 — «توزيع العلامات»: the plan was made from `base`; if the questions changed since, nothing is applied.
+  const [marksOpenFor, setMarksOpenFor] = useState("");
+  const applyMarksPlan = (changes: ReadonlyMap<string, number>, base: BuilderSection[]): "ok" | "stale" => {
+    if (!alive.current || latestExamRef.current.sections !== base) return "stale";
+    onChange(prev => (prev.sections === base ? { ...prev, sections: applyMarks(base, changes) } : prev));
+    return "ok";
+  };
   const bulkDelete = async () => {
     const ids = selectedIds();
     if (!ids.length) return;
@@ -1332,6 +1346,7 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
   // appear only once the teacher turns them on (remembered per browser).
   const [experimentalTools, setExperimentalTools] = useState(readExperimentalTools);
   const studioToolItems: ToolbarItem[] = [
+    { key: "marks-plan", label: "توزيع العلامات", icon: <IconSliders size={16} />, onSelect: () => setMarksOpenFor(exam.examId), disabled: saving, dialog: true },
     ...toolMenuItems.filter(item => item.key !== "explorer" && (experimentalTools || item.key !== "surface-lab")),
     { key: "experimental", label: experimentalTools ? "إخفاء الأدوات التجريبية" : "إظهار الأدوات التجريبية", icon: <IconSparkles size={16} />,
       onSelect: () => { writeExperimentalTools(!experimentalTools); setExperimentalTools(!experimentalTools); } }
@@ -1367,6 +1382,11 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
         <Suspense fallback={<p className="sb-hint" role="status">جارٍ فتح نافذة اللصق…</p>}>
           <PasteQuestionsDialog key={exam.examId} onClose={() => { setPasteOpenFor(""); setAddPlace(null); }} sections={sectionOptions} defaultSectionId={insertPlace?.sectionId}
             destinationOf={destinationOf} onInsert={insertPasted(exam.examId)} disabled={saving} />
+        </Suspense>
+      )}
+      {studio && marksOpenFor === exam.examId && (
+        <Suspense fallback={<p className="sb-hint" role="status">جارٍ فتح توزيع العلامات…</p>}>
+          <MarksPlanDialog key={exam.examId} exam={exam} onClose={() => setMarksOpenFor("")} onApply={applyMarksPlan} disabled={saving} />
         </Suspense>
       )}
       {aiOpen && aiAuthor && (
@@ -1545,6 +1565,8 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
             revealedQuestions={revealedQuestions}
             requestQuestionImage={requestQuestionImage ? stableRequestImage : undefined}
             onAddSection={addSectionNow}
+            onDistributeMarks={() => setMarksOpenFor(exam.examId)}
+            onSelectAll={() => selectMany((exam.sections || []).flatMap(s => (s.questions || []).map(q => q.examQuestionId)))}
             bulkBar={selected.size > 0 ? (
               <BulkActionBar count={selected.size} sections={sectionOptions} mediaPending={selectedMediaPending} disabled={saving}
                 onMove={bulkMove} onDuplicate={bulkDuplicate} onSetMarks={bulkMarks} onDelete={() => { void bulkDelete(); }} onClear={clearSelection}
