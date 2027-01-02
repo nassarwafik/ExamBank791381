@@ -9,7 +9,18 @@
   background:var(--eb-danger-bg); color:var(--eb-danger-tx);
 }
 .iex-topbar-save.is-retrying{ background:var(--eb-info-bg); color:var(--eb-info-tx); }
-.iex-topbar-save-label{ display:inline-flex; align-items:center; gap:var(--eb-space-1); min-width:0; overflow-wrap:anywhere; }
+.iex-topbar-save-label{ font-size:var(--eb-fs-14); display:inline-flex; align-items:center; gap:var(--eb-space-1); min-width:0; overflow-wrap:anywhere; }
 @media (min-width: 768px){
   .iex-topbar-save{ flex:0 1 auto; order:0; border-radius:var(--eb-pill); }
+}
+/* UX2 · H3-1 (docs/enterprise-ux2-h3-1-save-failure.md) — the message reads at 14px, and the retry button is a 44px target wherever
+   the finger is the pointer (from 768px up the small button was 34px on a tablet). */
+@media (pointer: coarse){
+  .iex-topbar-save .iex-retry-save{ min-height:44px; }
+}
+/* On a phone the message wraps beside its button, so the bar never takes a third row from the question. */
+@media (max-width: 767px){
+  .iex-topbar-save{ flex-wrap:nowrap; }
+  .iex-topbar-save-label{ flex:1 1 auto; }
+  .iex-topbar-save .iex-retry-save{ flex:0 0 auto; }
 }
