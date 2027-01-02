@@ -38,7 +38,7 @@ export function SessionCheckPage({ onRetry, checking }: { onRetry?: () => void; 
 export function LoginPage({ form, onSubmit }: { form: ReturnType<typeof useTeacherSession>["signInForm"]; onSubmit: (event: FormEvent) => void }) {
   const { userCode, setUserCode, password, setPassword, loginError, loginFieldErrors, setLoginFieldErrors, loginBusy } = form;
   return (
-    <main className="auth" dir="rtl">
+    <main className="auth auth--signin" dir="rtl">
       <section className="auth-brand">
         {/* Tadris+ HERO-2 — hero illustration: the platform's MODULES (a report, a book, code, a checked task, the heart of
             «تطوعي+», the cap of «بجروتي+») as soft tiles joined by one path: a column at the far edge and an arc along the top,
