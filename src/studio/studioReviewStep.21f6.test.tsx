@@ -43,7 +43,7 @@ describe("21F.6 the review step", () => {
     await openReview();
     expect(screen.getByRole("img", { name: "أسئلة بلا أخطاء مانعة 2 من 3 (67%)" })).toBeTruthy();
     expect(document.querySelector("[data-readiness]")?.getAttribute("data-readiness")).toBe("blocked");
-    const list = screen.getByRole("list", { name: "العوائق والتنبيهات" });
+    const list = screen.getByRole("list", { name: "العوائق" });
     const blockers = list.querySelectorAll('[data-review-level="blocker"]');
     expect(blockers).toHaveLength(1);
     expect(blockers[0].textContent).toMatch(/بلا نص/);
@@ -51,7 +51,7 @@ describe("21F.6 the review step", () => {
 
   it("«إصلاح» opens the question in the content step, active, with focus on its issues", async () => {
     await openReview();
-    const fix = within(screen.getByRole("list", { name: "العوائق والتنبيهات" })).getByRole("button", { name: "إصلاح" });
+    const fix = within(screen.getByRole("list", { name: "العوائق" })).getByRole("button", { name: "إصلاح" });
     await act(async () => { fireEvent.click(fix); });
     await settle(); await settle();
     expect(document.querySelector('.st-topbar [data-step="content"]')?.getAttribute("aria-current")).toBe("step");

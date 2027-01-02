@@ -1,7 +1,8 @@
 import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { IconCheck } from "../icons";
 import type { ExamSaveState } from "../examHistory";
-import { SAVE_STATE_LABELS } from "../teacher/saveLabels";
+import { SAVE_LABELS, SAVE_STATE_LABELS } from "../teacher/saveLabels";
+import type { StudioSaveView } from "./saveFacts";
 import { STUDIO_STEPS, type StudioStepKey } from "./studioSteps";
 
 // Phase 21F.2 — the Exam Studio's presentational primitives. They own no exam data: the builder passes state and handlers in.
@@ -24,12 +25,13 @@ export function StudioStepper({ current, steps = STUDIO_STEPS, onSelect }: { cur
 }
 
 /** The ONE polite region that announces the save state (one whole sentence per change; the dot is decoration). */
-export function StudioSaveStatus({ state }: { state?: ExamSaveState }) {
+/** `view` (ES8): the case behind unsaved changes — never saved, a failed save, a conflict. */
+export function StudioSaveStatus({ state, view = null }: { state?: ExamSaveState; view?: StudioSaveView }) {
   if (!state) return null;
   return (
-    <span className={"st-save is-" + state} role="status" aria-live="polite" aria-atomic="true" data-testid="studio-save-state">
+    <span className={"st-save is-" + (view ?? state)} role="status" aria-live="polite" aria-atomic="true" data-testid="studio-save-state">
       <span className="st-save-dot" aria-hidden="true" />
-      {SAVE_STATE_LABELS[state]}
+      {view ? SAVE_LABELS[view] : SAVE_STATE_LABELS[state]}
     </span>
   );
 }

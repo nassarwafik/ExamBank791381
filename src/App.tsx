@@ -82,6 +82,7 @@ import { type TeacherNavId } from "./shell/teacherNav";
 import { NO_PROJECT_ATTENTION, projectAttentionOf, type ProjectAttention, type ProjectsSummaryResponse } from "./projects/projectAttention";
 import { queueItemKey, queueNeighbour, queueView, type ProjectDrillTarget, type ProjectEvaluationQueue, type ProjectEvaluationQueueItem, type ProjectStudentRef } from "./projects/drillTarget";
 import type { AssignmentDrill, AssignmentDrillTarget } from "./assignments/drillTarget";
+import type { ExamCompose } from "./assignments/examCompose";
 import type { LessonCompose, LessonComposeTarget } from "./tutoring/lessonCompose";
 import { rebuildSummary } from "./flatExam/flatExamModel";
 import { buildDraftFromImportedQuestions, buildExamCopy } from "./flatExam/examEdits";
@@ -335,11 +336,18 @@ function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; o
   const [lessonCompose, setLessonCompose] = useState<LessonCompose | null>(null);
   const lessonComposeSeq = useRef(0);
 
+  // ES8 — the finalized exam handed to the assignments wizard (the same discipline).
+  const [examCompose, setExamCompose] = useState<ExamCompose | null>(null);
+  const examComposeSeq = useRef(0);
+  const consumeExamCompose = (seq: number) => setExamCompose(d => (d && d.seq === seq ? null : d));
+
   function goToWorkspace(tab: "dashboard" | "students" | "assignments" | "audit") {
     setTeacherView("platform");
     setWorkspaceTab(tab);
     setAssignmentDrill(null);
     setLessonCompose(null);
+    setExamCompose(null);
+    if (tab === "assignments") studio.assignmentsVisited();
   }
   /** A Today Hub row → the assignments workspace, scoped to that exact assignment (newest click always wins: fresh seq). */
   function openAssignmentTarget(target: AssignmentDrillTarget) {
@@ -472,6 +480,7 @@ function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; o
     setEvaluationQueue(null);                                                   // 9F: any shell navigation ends the evaluation session
     setAssignmentDrill(null);                                                   // 12B: … and forgets any unconsumed assignment drill
     setLessonCompose(null);                                                     // TU6: nor a lesson's «مهمة جديدة»
+    setExamCompose(null);                                                       // ES8: nor the exam from the Studio
     if (id === "dashboard" || id === "students" || id === "assignments" || id === "audit") { goToWorkspace(id); return; }
     if (id === "home") { setTeacherView("home"); return; }                // the welcome page («الرئيسية»)
     if (id === "learning") { setTeacherView("learning"); return; }
@@ -931,6 +940,8 @@ function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; o
             onComposeForLesson={openLessonCompose}
             lessonCompose={lessonCompose}
             onLessonComposeConsumed={consumeLessonCompose}
+            examCompose={examCompose}
+            onExamComposeConsumed={consumeExamCompose}
             onSessionExpired={handleLogout}
             onCredentialsPendingChange={reportCredentialsPending}
           />
@@ -1057,7 +1068,8 @@ function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; o
               onLayoutChange={changeBuilderLayout}
               startTool={builderStartTool}
               onStartToolConsumed={() => setBuilderStartTool(null)}
-              onOpenAssignments={() => { setStructuredBuilderOpen(false); goToWorkspace("assignments"); }}
+              onOpenAssignments={examId => { setStructuredBuilderOpen(false); goToWorkspace("assignments"); if (examId) setExamCompose({ examId, seq: ++examComposeSeq.current }); }}
+              saveFacts={{ issue: studio.saveIssue, conflict: structuredConflict !== null, onOpenConflict: studio.openConflict, neverSaved: studio.neverSaved, unassigned: studio.unassigned }}
               onSave={saveStructuredExam}
               onExit={() => { setStructuredBuilderOpen(false); }}
               saving={structuredSaving}
@@ -1082,7 +1094,7 @@ function SessionApp({ resumeStored, onSessionEnded }: { resumeStored: boolean; o
               returnFocusTo={() => continueStructuredRef.current ?? savedExamsToggleRef.current}
             />
           </Suspense>
-          {structuredConflict && (
+          {structuredConflict && studio.conflictOpen && (
             <Suspense fallback={null}>
               <SaveConflictDialog conflict={structuredConflict} busy={structuredSaving} onClose={studio.dismissConflict}
                 onReloadServer={() => { void studio.reloadFromServer(); }} onSaveAsCopy={studio.saveAsCopy} onReplaceServer={studio.replaceServer} />

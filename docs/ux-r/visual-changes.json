@@ -2905,6 +2905,46 @@
       "page": "state-classic-builder",
       "viewport": "all",
       "reason": "ES7 (docs/enterprise-exam-studio-es7.md) — the tools menu has one more item, so the capture's pointer comes to rest over another control (its hover line). The classic layout is as before."
+    },
+    {
+      "page": "studio-setup",
+      "viewport": "all",
+      "reason": "ES8 (docs/enterprise-exam-studio-es8.md) — the save status of an exam the server has never held says «لم يُحفظ بعد» instead of «تغييرات غير محفوظة»."
+    },
+    {
+      "page": "studio-content",
+      "viewport": "all",
+      "reason": "ES8 (docs/enterprise-exam-studio-es8.md) — the save status of an exam the server has never held says «لم يُحفظ بعد» instead of «تغييرات غير محفوظة»."
+    },
+    {
+      "page": "state-studio-title-focus",
+      "viewport": "all",
+      "reason": "ES8 (docs/enterprise-exam-studio-es8.md) — the save status of an exam the server has never held says «لم يُحفظ بعد» instead of «تغييرات غير محفوظة»."
+    },
+    {
+      "page": "state-question-types",
+      "viewport": "all",
+      "reason": "ES8 (docs/enterprise-exam-studio-es8.md) — the save status of an exam the server has never held says «لم يُحفظ بعد» instead of «تغييرات غير محفوظة»."
+    },
+    {
+      "page": "state-ai-composer",
+      "viewport": "all",
+      "reason": "ES8 (docs/enterprise-exam-studio-es8.md) — the save status of an exam the server has never held says «لم يُحفظ بعد» instead of «تغييرات غير محفوظة»."
+    },
+    {
+      "page": "state-governance",
+      "viewport": "all",
+      "reason": "ES8 (docs/enterprise-exam-studio-es8.md) — the save status of an exam the server has never held says «لم يُحفظ بعد» instead of «تغييرات غير محفوظة»."
+    },
+    {
+      "page": "studio-review",
+      "viewport": "all",
+      "reason": "ES8 (docs/enterprise-exam-studio-es8.md) — the same save status; the issues are two lists, blockers then warnings, each with its heading."
+    },
+    {
+      "page": "studio-publish",
+      "viewport": "all",
+      "reason": "ES8 (docs/enterprise-exam-studio-es8.md) — the same save status; the assign stage says that the class and the dates are chosen before anything is assigned."
     }
   ]
 }

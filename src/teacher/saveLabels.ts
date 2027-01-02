@@ -30,7 +30,14 @@ export const SAVE_LABELS = {
   /** Status: edits since the last save are not on the server yet. */
   dirty: "تغييرات غير محفوظة",
   /** Status: a recovered local copy is shown; it is not on the server yet. */
-  recovered: "نسخة مسترجعة — غير محفوظة"
+  recovered: "نسخة مسترجعة — غير محفوظة",
+  // ES8 — the three cases «تغييرات غير محفوظة» used to hide.
+  /** Status: the server has never held this exam. */
+  never: "لم يُحفظ بعد",
+  /** Status: the last save did not succeed. */
+  failed: "تعذّر الحفظ",
+  /** Status: the server holds a newer version; the teacher has to choose. */
+  conflict: "تعارض نسخ"
 } as const;
 
 export type SaveLabelKey = keyof typeof SAVE_LABELS;

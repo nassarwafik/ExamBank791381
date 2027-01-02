@@ -25,6 +25,7 @@ import { reviewNav, type ReviewTarget } from "./reviewNav";
 import { normalizeResultsRelease, type ResultsRelease } from "./resultsRelease";
 import { normalizeLatePolicy, type LatePolicy } from "./latePolicy";
 import type { AssignmentDrill } from "./drillTarget";
+import { EXAM_COMPOSE_LOST, examComposeNote, type ExamCompose } from "./examCompose";
 import { copyForLesson, lessonClassDropped, lessonLinkedNotice, lessonLinkFailed, type LessonCompose, type LessonComposeTarget } from "../tutoring/lessonCompose";
 import type { AssignmentProgress, CodingEvidenceTotals, CodingGradingStatus, Classroom, Item, Impact, Exam, StudentResult, MovedStudentResult, LifecycleSnap, Stats, GradebookFilter, GradebookSort, ItemAnalysis, AnalysisSort, WorkspaceMode } from "./types";
 
@@ -40,6 +41,9 @@ export type AssignmentsControllerProps = {
   /** Tadris+ TU6 — «مهمة جديدة لهذه الحصة»: open the wizard on the lesson's class; the created task joins the lesson. */
   lessonCompose?: LessonCompose | null;
   onLessonComposeConsumed?: (seq: number) => void;
+  /** ES8 — the finalized exam the teacher came from: the wizard opens with it chosen. */
+  examCompose?: ExamCompose | null;
+  onExamComposeConsumed?: (seq: number) => void;
 };
 
 /** The DOM anchors the controller moves focus to. The view owns them (it renders the elements) and hands them in, so the controller's
@@ -50,7 +54,7 @@ export type AssignmentsWorkspaceRefs = {
   detailHeadingRef: RefObject<HTMLHeadingElement | null>;
 };
 
-export function useAssignmentsController({ token, classes, currentExam, onCopyLibraryExamToBuilder, drill = null, onDrillConsumed, lessonCompose = null, onLessonComposeConsumed }: AssignmentsControllerProps, { toolbarRef, composerHeadingRef, detailHeadingRef }: AssignmentsWorkspaceRefs) {
+export function useAssignmentsController({ token, classes, currentExam, onCopyLibraryExamToBuilder, drill = null, onDrillConsumed, lessonCompose = null, onLessonComposeConsumed, examCompose = null, onExamComposeConsumed }: AssignmentsControllerProps, { toolbarRef, composerHeadingRef, detailHeadingRef }: AssignmentsWorkspaceRefs) {
   const current = currentExam && typeof currentExam === "object" ? currentExam as Exam : null;
   const api = assignmentsApi(token);
   const [items, setItems] = useState<Item[]>([]), [busy, setBusy] = useState(false), [loading, setLoading] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
@@ -160,6 +164,17 @@ export function useAssignmentsController({ token, classes, currentExam, onCopyLi
     if (known) { composer.fields.setClassIds([t.classId]); setLessonTarget({ classId: t.classId, lessonId: t.lessonId, lessonTitle: t.lessonTitle }); }
     else { setLessonTarget(null); setError("تعذّر فتح الحصة المطلوبة: صفها غير متاح الآن. يمكنك إنشاء الواجب كالمعتاد ثم إضافته من لوحة «الحصص»."); }
   }, [lessonCompose, active]);// eslint-disable-line react-hooks/exhaustive-deps
+  // ES8 — the exam the teacher came from: consumed ONCE. The class is left for the teacher to choose (never the first one by default).
+  const appliedExamSeq = useRef(0);
+  useEffect(() => {
+    if (!examCompose || examCompose.seq <= appliedExamSeq.current || !classes.length || !sources.own) return;
+    appliedExamSeq.current = examCompose.seq;
+    onExamComposeConsumed?.(examCompose.seq);
+    setLessonTarget(null); setMode("composer");
+    composer.fields.setClassIds([]);
+    if (current?.examId === examCompose.examId && composer.source.hasCurrent) { void composer.source.chooseExam("current"); setNotice(examComposeNote(String(current.title || "امتحان"))); }
+    else { setNotice(""); setError(EXAM_COMPOSE_LOST); }
+  }, [examCompose, active]);// eslint-disable-line react-hooks/exhaustive-deps
   /** After a create: the copy made in the lesson's class joins the lesson (the existing linkAssignment action). Returns the message to show. */
   async function linkToLesson(target: LessonComposeTarget, created: Item[]): Promise<{ ok: boolean; message: string }> {
     const copy = copyForLesson(created, target);

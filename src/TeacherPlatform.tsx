@@ -25,6 +25,7 @@ import RosterPane from "./students/RosterPane";
 import ClassLearningMaterialsPanel from "./students/ClassLearningMaterialsPanel";
 import LazyClassGradebook from "./gradebook/LazyClassGradebook";
 import LazyTutoringLessons from "./tutoring/LazyTutoringLessons";
+import type { ExamCompose } from "./assignments/examCompose";
 import type { LessonCompose, LessonComposeTarget } from "./tutoring/lessonCompose";   // Tadris+ TU1 — its own lazy chunk
 import { classReleasedModuleIds } from "./students/classSolutionsRelease";
 import {classLearningMaterials} from "./students/classLearningMaterials";
@@ -71,6 +72,9 @@ type TeacherPlatformProps={token:string;currentExam:unknown|null;workspaceTab:Wo
  onComposeForLesson?:(target:LessonComposeTarget)=>void;
  lessonCompose?:LessonCompose|null;
  onLessonComposeConsumed?:(seq:number)=>void;
+ /** ES8 — the finalized exam the teacher came from in the Exam Studio. */
+ examCompose?:ExamCompose|null;
+ onExamComposeConsumed?:(seq:number)=>void;
  /** The shell's logout: an authoritative 401 from this workspace's API ends the teacher session (like App's apiRequest). */
  onSessionExpired?:()=>void;
  /** Phase S.3 — reports whether a generated credential batch is open and was never downloaded or printed: App asks before a
@@ -1056,7 +1060,7 @@ function TeacherPlatform(props:TeacherPlatformProps){
   return <section className="teacher-platform" dir="rtl"><div className="teacher-platform-inner"><TodaySlot.Provider value={hub}><Suspense fallback={<p className="eb-muted" role="status">جارٍ تحميل لوحة المتابعة...</p>}><TeacherDashboard token={token}/></Suspense></TodaySlot.Provider></div></section>;
  }
  if(workspaceTab==="audit")return <AuditHistoryPanel token={token}/>;
- if(workspaceTab==="assignments")return <section className="teacher-platform" dir="rtl"><div className="teacher-platform-inner"><AssignmentsPanel token={token} classes={classes} currentExam={currentExam} onCopyLibraryExamToBuilder={onCopyLibraryExamToBuilder} drill={props.assignmentDrill??null} onDrillConsumed={props.onAssignmentDrillConsumed} lessonCompose={props.lessonCompose??null} onLessonComposeConsumed={props.onLessonComposeConsumed}/></div></section>;
+ if(workspaceTab==="assignments")return <section className="teacher-platform" dir="rtl"><div className="teacher-platform-inner"><AssignmentsPanel token={token} classes={classes} currentExam={currentExam} onCopyLibraryExamToBuilder={onCopyLibraryExamToBuilder} drill={props.assignmentDrill??null} onDrillConsumed={props.onAssignmentDrillConsumed} lessonCompose={props.lessonCompose??null} onLessonComposeConsumed={props.onLessonComposeConsumed} examCompose={props.examCompose??null} onExamComposeConsumed={props.onExamComposeConsumed}/></div></section>;
 
  const classActive=selectedClass?isActiveClass(selectedClass):false;
  const canCreateStudent=Boolean(newFirstName.trim()&&newFamilyName.trim()&&validIdentity(newIdentityNumber));

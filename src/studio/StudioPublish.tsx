@@ -25,6 +25,8 @@ type Props = {
   onSaveDraft?: () => void;
   onFinalize?: () => void;
   onAssign?: () => void;
+  /** ES8 — true only when no assignment can have been made from this exam yet; otherwise nothing is claimed. */
+  unassigned?: boolean;
   tools: readonly ToolbarItem[];
   onStep: (step: StudioStepKey) => void;
   /** Phase T12 — what the student will find in the exam's tool bar, and the way back to its panel (the setup step). */
@@ -35,15 +37,17 @@ const STAGE_TEXT: Record<PublishStageKey, { title: string; done: string; todo: s
   saved: { title: "مسودة محفوظة على الخادم", done: "يحفظ الخادم ما تراه الآن.", todo: "توجد تغييرات لم تُحفظ على الخادم بعد." },
   ready: { title: "جاهز للاعتماد", done: "لا عوائق تمنع الاعتماد النهائي.", todo: "أصلح العوائق التي تمنع الاعتماد النهائي." },
   final: { title: "معتمد نهائيًا", done: "الامتحان معتمد ومحفوظ؛ حفظه كمسودة يعيده مسودة.", todo: "يُعتمد بعد الحفظ وإصلاح العوائق." },
-  assigned: { title: "إسناد للطلاب", done: "", todo: "أنشئ واجبًا من هذا الامتحان في مساحة الواجبات." }
+  assigned: { title: "إسناد للطلاب", done: "", todo: "أنشئ واجبًا من هذا الامتحان. ستختار الصف والموعد قبل أن يُعيَّن." }
 };
 
-export default function StudioPublish({ exam, decision, saveState, saving, mediaPending, mediaWait, onSaveDraft, onFinalize, onAssign, tools, onStep, studentTools }: Props) {
+export default function StudioPublish({ exam, decision, saveState, saving, mediaPending, mediaWait, onSaveDraft, onFinalize, onAssign, unassigned = false, tools, onStep, studentTools }: Props) {
   const simple = useContext(SimpleViewContext);
   const timeline = publishTimeline({ saveState: saving ? "saving" : saveState, canFinalize: decision.canFinalize, final: exam.status === "final" });
   const governance = tools.find(t => t.key === "governance" && !t.disabled);
   const busy = saving || mediaPending;
   const [refusal, ...reasons] = finalizeReasons(decision);
+  // Final AND saved: what the server holds is the finalized exam.
+  const settled = exam.status === "final" && saveState === "saved" && !saving;
   const empty = (exam.sections ?? []).every(s => s.questions.length === 0);
   const action = (key: PublishStageKey) => {
     if (key === "saved" && onSaveDraft) return <button type="button" className="st-btn is-primary" onClick={onSaveDraft} disabled={busy} title={mediaPending ? mediaWait : undefined}><IconSave size={16} aria-hidden="true" />{saving ? SAVE_LABELS.saving : SAVE_LABELS.saveDraft}</button>;
@@ -83,7 +87,12 @@ export default function StudioPublish({ exam, decision, saveState, saving, media
           <div className="st-review-side">
             <section className="st-panel" aria-labelledby="st-publish-final">
               <h3 id="st-publish-final">الاعتماد النهائي</h3>
-              {decision.canFinalize
+              {settled ? (
+                <div className="st-final-state" data-final-state={unassigned ? "unassigned" : "unknown"}>
+                  <p><b>{unassigned ? "تم الاعتماد، لم يُعيَّن للطلاب بعد" : "تم الاعتماد"}</b></p>
+                  <p className="st-sub">{unassigned ? "لن يراه الطلاب قبل أن تعيّنه لصف." : "الاعتماد وحده لا يعيّن الامتحان لأي صف. تجد ما عُيّن منه في الواجبات."}</p>
+                </div>
+              ) : decision.canFinalize
                 ? <p className="st-sub">{empty ? "لا توجد أسئلة في الامتحان بعد. أضف الأسئلة قبل اعتماده." : "يمكن اعتماد الامتحان. الاعتماد يتحقق من آخر نسخة مرة أخرى قبل الحفظ."}</p>
                 : (
                   <div id="st-publish-why" className="st-finalize-why" data-finalize-reasons>

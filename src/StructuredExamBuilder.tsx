@@ -56,6 +56,7 @@ import type { BuilderActions } from "./builder/builderActions";
 import type { StudioStepKey, InspectorTab } from "./studio/studioSteps";
 import { readExperimentalTools, writeExperimentalTools } from "./studio/studioPreference";
 import { insertQuestionAt, placeQuestion as placeQuestionAt } from "./studio/studioOps";
+import type { StudioSaveFacts } from "./studio/saveFacts";
 import { applyMarks } from "./studio/marksPlan";
 import { destinationIn, insertAfter, type InsertPlace } from "./studio/insertPlace";
 // Phase 21F.3 — the Exam Studio layout is its own chunk inside the builder chunk (the classic layout never loads it).
@@ -139,7 +140,9 @@ type Props = {
   startTool?: { examId: string; key: string; composerPrefill?: ComposerPrefill | null } | null;
   onStartToolConsumed?: () => void;
   /** Phase 21F.7 — the publish step's hand-off to the assignments workspace (after the unsaved-work guard); absent → not offered. */
-  onOpenAssignments?: () => void;
+  onOpenAssignments?: (examId?: string) => void;
+  /** ES8 — what the owner knows about saving beyond `saveState` (the Studio only). */
+  saveFacts?: StudioSaveFacts;
   /** Phase 21F.8 — the exam has had unsaved edits and no new edit for `idleSaveDelayMs` (no save, no media upload in flight): the owner
    *  may save a draft to the server (it decides whether it is allowed). Absent → no server autosave. */
   onIdleSave?: () => void;
@@ -295,7 +298,7 @@ type ProductivityUi = { examId: string; ids: ReadonlySet<string>; filters: Navig
 type ActionImpl = Omit<BuilderActions, "registerNode"> & { requestImage: (q: AiImageRequestQuestion) => Promise<BuilderImageAsset> };
 const formatBackupTime = (iso: string) => { const t = Date.parse(iso); return Number.isFinite(t) ? new Date(t).toLocaleString("ar", { dateStyle: "medium", timeStyle: "short" }) : ""; };
 
-export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, layout = "classic", onLayoutChange, startTool, onStartToolConsumed, onOpenAssignments, onIdleSave, idleSaveDelayMs = IDLE_SAVE_DELAY_MS, onSave, onExit, saving, notice, error, requestQuestionImage, onUndo, onRedo, canUndo = false, canRedo = false, saveState, recoveryScope, onRecover, backupStorage, autosaveDelayMs = AUTOSAVE_DELAY_MS, undoToastMs = UNDO_TOAST_MS, bankPicker, governance, presets, onOpenExamFromPreset, simulations, meshAssets, aiAuthor, returnFocusTo }: Props) {
+export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, layout = "classic", onLayoutChange, startTool, onStartToolConsumed, onOpenAssignments, saveFacts, onIdleSave, idleSaveDelayMs = IDLE_SAVE_DELAY_MS, onSave, onExit, saving, notice, error, requestQuestionImage, onUndo, onRedo, canUndo = false, canRedo = false, saveState, recoveryScope, onRecover, backupStorage, autosaveDelayMs = AUTOSAVE_DELAY_MS, undoToastMs = UNDO_TOAST_MS, bankPicker, governance, presets, onOpenExamFromPreset, simulations, meshAssets, aiAuthor, returnFocusTo }: Props) {
   const [preview, setPreview] = useState<StructuredExam | null>(null);
   const [surfaceLabOpen, setSurfaceLabOpen] = useState(false);
   const [showIssues, setShowIssues] = useState(true);
@@ -1362,7 +1365,7 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
     };
   });
   useEffect(() => { if (startTool && startTool.examId === exam.examId) runStartTool.current(); }, [startTool, exam.examId]);
-  const openAssignments = async () => { if (onOpenAssignments && (await confirmLeaveUnsaved("المتابعة دون حفظ"))) onOpenAssignments(); };
+  const openAssignments = async () => { if (onOpenAssignments && (await confirmLeaveUnsaved("المتابعة دون حفظ"))) onOpenAssignments(saveState === "saved" && exam.status === "final" ? exam.examId : undefined); };
 
   // The layers both layouts share: every dialog / panel the menus open, the student preview, the confirmations, the recovery offer
   // and the «تراجع» toast (21E.1 slice 2 — inside the builder's fixed overlay, above --eb-z-toast).
@@ -1504,7 +1507,7 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
     ),
     publish: (
       <Suspense fallback={<p className="sb-hint" role="status">جارٍ تحميل النشر…</p>}>
-        <StudioPublish exam={exam} decision={decision} saveState={saveState} saving={!!saving} mediaPending={mediaPending} mediaWait={MEDIA_WAIT}
+        <StudioPublish unassigned={!!saveFacts?.unassigned} exam={exam} decision={decision} saveState={saveState} saving={!!saving} mediaPending={mediaPending} mediaWait={MEDIA_WAIT}
           onSaveDraft={onSave ? () => onSave("draft") : undefined} onFinalize={onSave ? requestFinalSave : undefined} onAssign={onOpenAssignments ? () => { void openAssignments(); } : undefined}
           tools={toolMenuItems} onStep={step => setStudioUi(prev => ({ ...prev, step }))} studentTools={{ text: studentToolsLine.text, onEdit: openStudentTools }} />
       </Suspense>
@@ -1532,6 +1535,7 @@ export default function StructuredExamBuilder({ exam, onChange, onTypingEnd, lay
             actions={actions}
             saving={!!saving}
             saveState={saveState}
+            saveFacts={saveFacts}
             mediaPending={mediaPending}
             mediaWait={MEDIA_WAIT}
             pendingMediaIds={pendingMediaIds}
