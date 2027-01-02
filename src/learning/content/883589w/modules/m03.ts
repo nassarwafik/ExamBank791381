@@ -234,13 +234,6 @@ const m03: ContentModule = {
               "title": "أشهر خطأين",
               "spans": [
                 {
-                  "text": "نسيان الفاصلة",
-                  "style": "strong"
-                },
-                {
-                  "text": " بين عمودين، أو "
-                },
-                {
                   "text": "فاصلة زائدة",
                   "style": "strong"
                 },
@@ -252,9 +245,56 @@ const m03: ContentModule = {
                   "dir": "ltr"
                 },
                 {
-                  "text": ". المحرّر يقول لك أين الخطأ."
+                  "text": ": المحرّر يرفض الاستعلام ويقول لك أين الخطأ. أمّا "
+                },
+                {
+                  "text": "نسيان الفاصلة",
+                  "style": "strong"
+                },
+                {
+                  "text": " بين عمودين فأخطر، لأنه يمرّ "
+                },
+                {
+                  "text": "بلا رسالة خطأ",
+                  "style": "strong"
+                },
+                {
+                  "text": ": يظهر عمود واحد فقط، وعنوانه اسم العمود الثاني."
                 }
               ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l01-p01-c01",
+              "type": "simulation",
+              "simulationType": "sql-editor",
+              "version": 1,
+              "title": "صحّح الخطأ: أين العمود الثاني؟",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "mode": "task",
+                "starter": "SELECT PersonFirstName PersonAge\nFROM Persons",
+                "solution": "SELECT PersonFirstName, PersonAge\nFROM Persons",
+                "goals": [
+                  {
+                    "label": "عمودان: الاسم ثم العمر",
+                    "check": "result",
+                    "expected": "SELECT PersonFirstName, PersonAge\nFROM Persons"
+                  }
+                ],
+                "intro": "أراد طالب عمودين من جدول Persons: الاسم ثم العمر. ظهر عمود واحد عنوانه PersonAge وتحته أسماء! صحّح الاستعلام.",
+                "hints": [
+                  "كم اسم عمود كُتب بعد SELECT؟ وماذا يجب أن يكون بينهما؟",
+                  "ضع فاصلة بعد PersonFirstName."
+                ]
+              },
+              "fallback": {
+                "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: أراد طالب عمودين من جدول Persons: الاسم ثم العمر. ظهر عمود واحد عنوانه PersonAge وتحته أسماء! صحّح الاستعلام."
+              },
               "origin": "teacher-enrichment"
             },
             {
@@ -287,6 +327,132 @@ const m03: ContentModule = {
               },
               "fallback": {
                 "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: اعرض من جدول Banks عمودين فقط: اسم البنك bankName ثم المدينة bankCity."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l01-p01-c02",
+              "type": "heading",
+              "level": 3,
+              "text": "أعمدة أم صفوف؟",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l01-p01-c03",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "فكّر في قائمة طلاب على ورقة. «أريد الأسماء فقط» تعني "
+                },
+                {
+                  "text": "عمودًا",
+                  "style": "strong"
+                },
+                {
+                  "text": " من القائمة. «أريد معلومات طالبة واحدة» تعني "
+                },
+                {
+                  "text": "صفًّا",
+                  "style": "strong"
+                },
+                {
+                  "text": " منها. هذان طلبان مختلفان، ولكل منهما كلمة في الاستعلام."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l01-p01-c04",
+              "type": "list",
+              "variant": "plain",
+              "items": [
+                {
+                  "id": "i1",
+                  "term": "العمود",
+                  "text": [
+                    {
+                      "text": "معلومة واحدة عن كل السجلّات، مثل اسم البنك. نختار الأعمدة بعد "
+                    },
+                    {
+                      "text": "SELECT",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "id": "i2",
+                  "term": "الصفّ",
+                  "text": [
+                    {
+                      "text": "سجلّ واحد بكل معلوماته، مثل بنك واحد. نختار الصفوف بالشرط "
+                    },
+                    {
+                      "text": "WHERE",
+                      "dir": "ltr"
+                    },
+                    {
+                      "text": "، وهو موضوع الفصل القادم."
+                    }
+                  ]
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l01-p01-c05",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "توقّع قبل أن تنزل إلى المحرّر: في جدول Banks ستة سجلّات وثلاثة أعمدة. كم صفًّا وكم عمودًا في نتيجة ⁦SELECT bankName FROM Banks⁩؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "صفّ واحد و 3 أعمدة"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "6 صفوف وعمود واحد",
+                    "correct": true
+                  },
+                  {
+                    "id": "o3",
+                    "text": "6 صفوف و 3 أعمدة"
+                  },
+                  {
+                    "id": "o4",
+                    "text": "صفّ واحد وعمود واحد"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "اخترنا عمودًا واحدًا، ولم نطلب حذف أي صفّ. لذلك بقيت الصفوف الستة كلها."
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
+              "id": "m03-l01-p01-c06",
+              "type": "simulation",
+              "simulationType": "sql-editor",
+              "version": 1,
+              "title": "افحص توقّعك",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "mode": "example",
+                "starter": "SELECT bankName\nFROM Banks",
+                "intro": "عُدّ الصفوف والأعمدة. ثم أضف سطرًا أخيرًا: ⁦WHERE bankCode = 12⁩. ما الذي تغيّر: عدد الصفوف أم عدد الأعمدة؟",
+                "schema": false
+              },
+              "fallback": {
+                "text": "محرّر SQL تفاعلي على قاعدة البيانات ChequeDB. المثال: SELECT bankName FROM Banks"
               },
               "origin": "teacher-enrichment"
             }
@@ -475,6 +641,96 @@ const m03: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
+              "id": "m03-l01-p02-c01",
+              "type": "callout",
+              "kind": "warning",
+              "title": "القسمة تحذف الكسر أحيانًا",
+              "spans": [
+                {
+                  "text": "العمر "
+                },
+                {
+                  "text": "PersonAge",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " عدد صحيح. إذا قسمنا عددًا صحيحًا على عدد صحيح، تحذف "
+                },
+                {
+                  "text": "SQL",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " ما بعد الفاصلة: "
+                },
+                {
+                  "text": "41 / 2",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تعطي "
+                },
+                {
+                  "text": "20",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " لا "
+                },
+                {
+                  "text": "20.5",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". إذا أردنا الكسر نكتب "
+                },
+                {
+                  "text": "2.0",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " بدل "
+                },
+                {
+                  "text": "2",
+                  "dir": "ltr"
+                },
+                {
+                  "text": ". المبلغ "
+                },
+                {
+                  "text": "chequeAmount",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " معرَّف بعدد عشري، فلا يضيع كسره."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l01-p02-c02",
+              "type": "simulation",
+              "simulationType": "sql-editor",
+              "version": 1,
+              "title": "نصف العمر بطريقتين",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "mode": "example",
+                "starter": "SELECT PersonFirstName, PersonAge,\n       PersonAge / 2 AS HalfInt,\n       PersonAge / 2.0 AS HalfExact\nFROM Persons",
+                "intro": "قارن العمودين الأخيرين في سطر لينا، ثم في سطر ماهر الأول. متى يتساويان؟",
+                "schema": false
+              },
+              "fallback": {
+                "text": "محرّر SQL تفاعلي على قاعدة البيانات ChequeDB. المثال: SELECT PersonFirstName, PersonAge, PersonAge / 2 AS HalfInt, PersonAge / 2.0 AS HalfExact FROM Persons"
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m03-l01-p02-b08",
               "type": "simulation",
               "simulationType": "sql-editor",
@@ -551,7 +807,21 @@ const m03: ContentModule = {
               "type": "text",
               "spans": [
                 {
-                  "text": "بلا ترتيب، السجلّات تظهر كما هي محفوظة. بالكلمتين "
+                  "text": "بلا "
+                },
+                {
+                  "text": "ORDER BY",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " "
+                },
+                {
+                  "text": "لا ترتيب مضمون",
+                  "style": "strong"
+                },
+                {
+                  "text": ": قد تظهر السجلّات اليوم بترتيب، وفي مرّة أخرى بترتيب آخر. بالكلمتين "
                 },
                 {
                   "text": "ORDER BY",
@@ -565,7 +835,7 @@ const m03: ContentModule = {
                   "style": "strong"
                 },
                 {
-                  "text": " الاستعلام نرتّب النتيجة بحسب عمود."
+                  "text": " الاستعلام نطلب الترتيب الذي نريده، بحسب عمود نختاره."
                 }
               ],
               "origin": "teacher-enrichment"
@@ -734,6 +1004,21 @@ const m03: ContentModule = {
                 "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: اعرض رقم الشيك chequeCode والمبلغ chequeAmount لكل الشيكات، من الأكبر مبلغًا إلى الأصغر. إذا تساوى مبلغان فبحسب رقم الشيك تصاعديًّا."
               },
               "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p01-c01",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "trueFalse",
+                "prompt": "كتب طالب ⁦SELECT PersonFirstName FROM Persons⁩ فظهر ماهر أولًا. إذن سيظهر ماهر أولًا في كل مرّة، على أي خادم.",
+                "answer": false,
+                "feedback": {
+                  "explanation": "لا يوجد ⁦ORDER BY⁩، فلا ترتيب مضمون. هذا المحرّر يعيد الترتيب نفسه كل مرّة، لكن خادم قاعدة بيانات حقيقي قد يغيّره."
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
             }
           ]
         },
@@ -809,11 +1094,45 @@ const m03: ContentModule = {
               },
               "config": {
                 "mode": "example",
-                "starter": "SELECT TOP 5 chequeCode, chequeAmount, chequeDate\nFROM cheque\nORDER BY chequeAmount DESC"
+                "starter": "SELECT TOP 5 chequeCode, chequeAmount, chequeDate\nFROM cheque\nORDER BY chequeAmount DESC, chequeCode",
+                "intro": "غيّر الرقم 5 إلى 8 وانظر إلى المبلغ في السطر الأخير."
               },
               "fallback": {
-                "text": "محرّر SQL تفاعلي على قاعدة البيانات ChequeDB. المثال: SELECT TOP 5 chequeCode, chequeAmount, chequeDate FROM cheque ORDER BY chequeAmount DESC"
+                "text": "محرّر SQL تفاعلي على قاعدة البيانات ChequeDB. المثال: SELECT TOP 5 chequeCode, chequeAmount, chequeDate FROM cheque ORDER BY chequeAmount DESC, chequeCode"
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-c01",
+              "type": "callout",
+              "kind": "warning",
+              "title": "التعادل عند الحدّ",
+              "spans": [
+                {
+                  "text": "في الجدول "
+                },
+                {
+                  "text": "سبعة شيكات",
+                  "style": "strong"
+                },
+                {
+                  "text": " مبلغها 27500، و "
+                },
+                {
+                  "text": "TOP 5",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تعرض خمسة منها فقط. لو رتّبنا بحسب المبلغ وحده لما عرفنا أيّ خمسة ستظهر. لذلك أضفنا عمودًا ثانيًا لا يتكرّر: "
+                },
+                {
+                  "text": "chequeCode",
+                  "dir": "ltr"
+                },
+                {
+                  "text": "."
+                }
+              ],
               "origin": "teacher-enrichment"
             },
             {
@@ -917,6 +1236,49 @@ const m03: ContentModule = {
               "origin": "teacher-enrichment"
             },
             {
+              "id": "m03-l02-p02-c02",
+              "type": "text",
+              "spans": [
+                {
+                  "text": "DISTINCT",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تنظر إلى "
+                },
+                {
+                  "text": "الصفّ كلّه",
+                  "style": "strong"
+                },
+                {
+                  "text": "، لا إلى العمود الأول وحده. صفّان من البلدة نفسها وفيهما اسمان مختلفان ليسا مكرّرين، فيبقيان معًا."
+                }
+              ],
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-c03",
+              "type": "simulation",
+              "simulationType": "sql-editor",
+              "version": 1,
+              "title": "DISTINCT مع عمودين",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "mode": "example",
+                "starter": "SELECT DISTINCT PersonVillage, PersonFirstName\nFROM Persons",
+                "intro": "عدد البلدات المختلفة 7. كم صفًّا ظهر هنا؟ ابحث عن عرابة واشرح لماذا بقيت مرّتين.",
+                "schema": false
+              },
+              "fallback": {
+                "text": "محرّر SQL تفاعلي على قاعدة البيانات ChequeDB. المثال: SELECT DISTINCT PersonVillage, PersonFirstName FROM Persons"
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
               "id": "m03-l02-p02-b08",
               "type": "simulation",
               "simulationType": "sql-editor",
@@ -977,7 +1339,7 @@ const m03: ContentModule = {
                 "solution": "SELECT DISTINCT bankCode\nFROM cheque",
                 "goals": [
                   {
-                    "label": "كل رمز بنك يظهر مرة واحدة",
+                    "label": "كل رمز بنك يظهر مرة واحدة، ومعها سطر NULL واحد",
                     "check": "result",
                     "expected": "SELECT DISTINCT bankCode\nFROM cheque"
                   },
@@ -987,14 +1349,155 @@ const m03: ContentModule = {
                     "feature": "distinct"
                   }
                 ],
-                "intro": "اعرض رموز البنوك bankCode التي تظهر في جدول cheque، كل رمز مرة واحدة.",
+                "intro": "اعرض رموز البنوك bankCode التي تظهر في جدول cheque، كل رمز مرة واحدة. سيظهر أيضًا سطر NULL، لأن في الجدول شيكات لم يُسجَّل لها بنك.",
                 "hints": [
                   "كلمة واحدة بعد SELECT تحذف التكرار."
                 ]
               },
               "fallback": {
-                "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: اعرض رموز البنوك bankCode التي تظهر في جدول cheque، كل رمز مرة واحدة."
+                "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: اعرض رموز البنوك bankCode التي تظهر في جدول cheque، كل رمز مرة واحدة. سيظهر أيضًا سطر NULL، لأن في الجدول شيكات لم يُسجَّل لها بنك."
               },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-c04",
+              "type": "heading",
+              "level": 3,
+              "text": "اجمع ما تعلّمت",
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-c05",
+              "type": "practice",
+              "reveal": true,
+              "question": {
+                "kind": "multipleChoice",
+                "prompt": "حلّل: أيّ استعلام يعرض أكبر ثلاثة أشخاص عمرًا؟",
+                "options": [
+                  {
+                    "id": "o1",
+                    "text": "⁦SELECT TOP 3 PersonFirstName, PersonAge FROM Persons⁩"
+                  },
+                  {
+                    "id": "o2",
+                    "text": "⁦SELECT TOP 3 PersonFirstName, PersonAge FROM Persons ORDER BY PersonAge⁩"
+                  },
+                  {
+                    "id": "o3",
+                    "text": "⁦SELECT TOP 3 PersonFirstName, PersonAge FROM Persons ORDER BY PersonAge DESC⁩",
+                    "correct": true
+                  },
+                  {
+                    "id": "o4",
+                    "text": "⁦SELECT DISTINCT PersonFirstName, PersonAge FROM Persons ORDER BY PersonAge DESC⁩"
+                  }
+                ],
+                "feedback": {
+                  "explanation": "الأول بلا ترتيب. الثاني يبدأ من الأصغر، وأول سطر فيه بلا عمر. الأخير مرتّب صحيحًا لكنه يعرض الجميع. الثالث وحده يرتّب من الأكبر ثم يأخذ ثلاثة."
+                }
+              },
+              "origin": "teacher-enrichment",
+              "studyEligible": false
+            },
+            {
+              "id": "m03-l02-p02-c06",
+              "type": "simulation",
+              "simulationType": "sql-editor",
+              "version": 1,
+              "title": "مسألة: تكريم كبار السنّ",
+              "capabilities": {
+                "fullscreen": true,
+                "reset": true,
+                "interactive": true
+              },
+              "config": {
+                "mode": "task",
+                "starter": "SELECT\nFROM Persons",
+                "solution": "SELECT TOP 4 PersonFirstName + N' ' + PersonLastName AS FullName, PersonAge\nFROM Persons\nORDER BY PersonAge DESC",
+                "goals": [
+                  {
+                    "label": "أربعة أشخاص بالاسم الكامل والعمر، الأكبر أولًا",
+                    "check": "result",
+                    "expected": "SELECT TOP 4 PersonFirstName + N' ' + PersonLastName AS FullName, PersonAge\nFROM Persons\nORDER BY PersonAge DESC",
+                    "ordered": true
+                  },
+                  {
+                    "label": "استعملت TOP",
+                    "check": "uses",
+                    "feature": "top"
+                  },
+                  {
+                    "label": "استعملت ORDER BY",
+                    "check": "uses",
+                    "feature": "orderBy"
+                  },
+                  {
+                    "label": "استعملت اسمًا مستعارًا (AS)",
+                    "check": "uses",
+                    "feature": "alias"
+                  }
+                ],
+                "intro": "يريد المجلس المحلي تكريم أكبر أربعة أشخاص عمرًا في جدول Persons. جهّز له قائمة بعمودين: الاسم الكامل باسم FullName (الاسم الشخصي، فراغ، ثم اسم العائلة)، والعمر PersonAge. الأكبر أولًا.",
+                "hints": [
+                  "ابدأ بالأعمدة: كيف ألصقنا الاسمين في صفحة «اسم مستعار للعمود»؟",
+                  "بعد أن تظهر الأعمدة الصحيحة، رتّب بحسب العمر من الأكبر.",
+                  "بقي العدد: كلمة واحدة ورقم بعد ⁦SELECT⁩."
+                ]
+              },
+              "fallback": {
+                "text": "مهمة SQL تفاعلية على قاعدة البيانات ChequeDB: يريد المجلس المحلي تكريم أكبر أربعة أشخاص عمرًا في جدول Persons. جهّز له قائمة بعمودين: الاسم الكامل باسم FullName (الاسم الشخصي، فراغ، ثم اسم العائلة)، والعمر PersonAge. الأكبر أولًا."
+              },
+              "origin": "teacher-enrichment"
+            },
+            {
+              "id": "m03-l02-p02-c07",
+              "type": "callout",
+              "kind": "summary",
+              "title": "خلاصة الفصل",
+              "spans": [
+                {
+                  "text": "SELECT",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تختار الأعمدة، و "
+                },
+                {
+                  "text": "FROM",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تحدّد الجدول، و "
+                },
+                {
+                  "text": "AS",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تسمّي العمود في النتيجة فقط. "
+                },
+                {
+                  "text": "ORDER BY",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " وحدها تضمن الترتيب، و "
+                },
+                {
+                  "text": "TOP",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تحتاج إليها. "
+                },
+                {
+                  "text": "DISTINCT",
+                  "dir": "ltr"
+                },
+                {
+                  "text": " تحذف الصفوف المتطابقة كليًّا."
+                }
+              ],
               "origin": "teacher-enrichment"
             }
           ]
