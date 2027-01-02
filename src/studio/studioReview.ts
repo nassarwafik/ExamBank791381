@@ -30,15 +30,37 @@ export function readinessState(r: QuestionReadiness, decision: FinalizationDecis
   return decision.warnings.length ? "review" : "ready";
 }
 
-/** One line of the review list. `fix` says what «إصلاح» does: open the issue where it lives, or the panel that owns the rule. */
-export type ReviewFix = { kind: "issue"; target: IssueTarget; issue: StructuredIssue } | { kind: "readiness" } | { kind: "policy" } | null;
+/** ES1 — how many blockers / warnings, in words. */
+export const blockerCount = (n: number): string => (n === 1 ? "عائق واحد" : n === 2 ? "عائقان" : n % 100 >= 3 && n % 100 <= 10 ? n + " عوائق" : n % 100 >= 11 ? n + " عائقًا" : n + " عائق");
+export const warningCount = (n: number): string => (n === 1 ? "تنبيه واحد" : n === 2 ? "تنبيهان" : n % 100 >= 3 && n % 100 <= 10 ? n + " تنبيهات" : n % 100 >= 11 ? n + " تنبيهًا" : n + " تنبيه");
+
+/** ES1 — the exam's readiness for finalization in one line: the SAME words in the outline and the review. */
+export function readinessTitle(state: ReadinessState, blockers: number, warnings: number): string {
+  if (state === "empty") return "لا توجد أسئلة بعد";
+  if (state === "blocked") return "غير جاهز للاعتماد: " + blockerCount(blockers);
+  return state === "review" ? "جاهز للاعتماد، مع " + (warnings === 2 ? "تنبيهين" : warningCount(warnings)) : "جاهز للاعتماد";
+}
+
+/** One line of the review list. `fix` says what «إصلاح» does: open the issue where it lives, the panel that owns the rule, or — for an
+ *  exam-level issue, which no card shows — the tool (presentation, student tools) or step (cover, content) that owns what it names. */
+export type ReviewFix = { kind: "issue"; target: IssueTarget; issue: StructuredIssue } | { kind: "readiness" } | { kind: "policy" }
+  | { kind: "studio" } | { kind: "student-tools" } | { kind: "cover" } | { kind: "content" } | null;
+
+/** ES1 — the owner of an issue without a card: read from the canonical code only (validateStructuredExam's exam-level rules). */
+function examLevelFix(issue: StructuredIssue | undefined): ReviewFix {
+  if (!issue || issue.questionId || issue.sectionId) return null;
+  if (issue.code === "NO_SECTIONS") return { kind: "content" };
+  if (issue.code.startsWith("PRESENTATION_")) return { kind: "studio" };
+  if (issue.code.startsWith("STUDENT_TOOLS_")) return { kind: "student-tools" };
+  return issue.code.startsWith("RICH_CONTENT_") ? { kind: "cover" } : null;
+}
 export type ReviewItem = { id: string; level: "blocker" | "warning"; source: FinalizationItem["kind"]; message: string; place: string | null; fix: ReviewFix };
 
 export function reviewItems(decision: FinalizationDecision, targets: ReadonlyMap<StructuredIssue, IssueTarget>): ReviewItem[] {
   const one = (item: FinalizationItem, level: ReviewItem["level"], n: number): ReviewItem => {
     const target = item.structural ? targets.get(item.structural) : undefined;
     const fix: ReviewFix = item.kind === "structural"
-      ? (target && item.structural ? { kind: "issue", target, issue: item.structural } : null)
+      ? (target && item.structural ? { kind: "issue", target, issue: item.structural } : examLevelFix(item.structural))
       : item.kind === "policy" ? { kind: "policy" } : { kind: "readiness" };
     return { id: level + ":" + n + ":" + item.id, level, source: item.kind, message: item.message, place: target?.label ?? null, fix };
   };

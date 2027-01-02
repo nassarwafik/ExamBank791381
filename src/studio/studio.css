@@ -398,6 +398,19 @@
 .st-studio .st-bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .st-studio .st-tool { grid-template-columns: 36px minmax(0, 1fr) auto; }
 
+/* ES1 — the official total and its reason; the exam's readiness beside (never inside) the questions' state; why finalizing is refused */
+.st-outline .st-marks-note, .st-studio .st-marks-note { display: grid; gap: 4px; font-size: var(--eb-fs-12); color: var(--eb-muted); }
+.st-outline .st-marks-note p, .st-studio .st-marks-note p { margin: 0; }
+.st-outline .st-exam-ready { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; }
+.st-outline .st-exam-ready b { color: var(--eb-navy); }
+.st-outline .st-exam-ready.is-blocked b { color: var(--eb-danger-tx); }
+.st-outline .st-exam-ready.is-ready b { color: var(--st-teal-tx); }
+.st-outline .st-link-btn { font: inherit; font-weight: var(--eb-fw-semibold); min-block-size: 28px; padding: 2px 4px; border: 0; border-radius: var(--eb-r-sm); background: transparent; color: var(--eb-primary-strong); text-decoration: underline; cursor: pointer; }
+.st-studio .st-review-side > .st-panel > .st-btn { justify-self: start; }
+.st-studio .st-finalize-why { display: grid; gap: 6px; padding: 10px 12px; border-radius: var(--eb-r); background: var(--eb-danger-bg); color: var(--eb-danger-tx); font-size: var(--eb-fs-13); }
+.st-studio .st-finalize-why p { margin: 0; }
+.st-studio .st-finalize-why ul { margin: 0; padding-inline-start: 18px; }
+
 /* Phase 21F.7 — the setup and publish steps */
 .st-studio .st-step-view .st-field { display: grid; gap: 6px; font-size: var(--eb-fs-13); font-weight: var(--eb-fw-semibold); color: var(--eb-muted); }
 .st-studio .st-input { font: inherit; font-size: var(--eb-fs-14); min-block-size: 40px; border: 1px solid var(--eb-border-strong); border-radius: var(--eb-r-sm); padding-inline: 12px; color: var(--eb-ink); background: var(--eb-surface); inline-size: 100%; }
@@ -503,7 +516,7 @@
 @media (pointer: coarse) {
   .st-studio, .st-drawer { --st-target: 44px; }
   .st-home .st-btn, .st-home .st-btn.is-small, .st-home .st-filter, .st-home .st-home-search input,
-  .st-studio .st-step, .st-studio .st-btn, .st-studio .st-btn.is-small, .st-studio .st-insert-menu .st-btn, .st-studio .st-add-zone, .st-drawer .st-add-zone { min-block-size: 44px; }
+  .st-studio .st-step, .st-studio .st-btn, .st-studio .st-btn.is-small, .st-studio .st-insert-menu .st-btn, .st-studio .st-add-zone, .st-drawer .st-add-zone, .st-outline .st-link-btn { min-block-size: 44px; }
   .st-studio .st-card-bar .st-icon-btn, .st-studio .st-icon-btn, .st-home .st-icon-btn { inline-size: 44px; block-size: 44px; }
   .st-outline .st-row, .st-outline .st-tree-section-head { min-block-size: 44px; }
   .st-studio .st-insert-btn { inline-size: 44px; block-size: 44px; opacity: 1; }

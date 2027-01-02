@@ -2695,6 +2695,61 @@
       "page": "learning-search",
       "viewport": "all",
       "reason": "BNET5 (docs/enterprise-bnet-excellence.md §4) — the pages of 791381b are also found by their topic, and its new module m12 «تدريب حسب النمط» has VLAN pages: the search for «VLAN» lists 90 results instead of 75, all the new ones in 791381b, whose page totals grow, and the book's card counts one more section; the result list is taller, nothing else on the page moves."
+    },
+    {
+      "page": "studio-content",
+      "viewport": "all",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the outline names the total «المجموع المعتمد» and states the questions' state and the exam's readiness on separate lines; on widths without the outline column nothing moves."
+    },
+    {
+      "page": "studio-review",
+      "viewport": "all",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — «الجاهزية» becomes two panels, «جاهزية الامتحان للاعتماد» (the state, the blocker count, the first fix) and «حالة الأسئلة» (the ring and the counts), so what follows in that column moves down."
+    },
+    {
+      "page": "studio-publish",
+      "viewport": "all",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — «الاعتماد النهائي» states why finalizing is refused beside its button, with a way to the blockers."
+    },
+    {
+      "page": "state-ai-composer",
+      "viewport": "desktop",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline behind the AI author dialog has the new total, question and readiness lines; only the outline column moves."
+    },
+    {
+      "page": "state-ai-composer",
+      "viewport": "tablet",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline behind the AI author dialog has the new total, question and readiness lines; only the outline column moves."
+    },
+    {
+      "page": "state-governance",
+      "viewport": "desktop",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline behind the publishing dialog has the new total, question and readiness lines; only the outline column moves."
+    },
+    {
+      "page": "state-governance",
+      "viewport": "tablet",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline behind the publishing dialog has the new total, question and readiness lines; only the outline column moves."
+    },
+    {
+      "page": "state-question-types",
+      "viewport": "desktop",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline behind the question type palette has the new total, question and readiness lines; only the outline column moves."
+    },
+    {
+      "page": "state-question-types",
+      "viewport": "tablet",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline behind the question type palette has the new total, question and readiness lines; only the outline column moves."
+    },
+    {
+      "page": "state-studio-title-focus",
+      "viewport": "desktop",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline beside the focused title has the new total, question and readiness lines; only the outline column moves."
+    },
+    {
+      "page": "state-studio-title-focus",
+      "viewport": "tablet",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline beside the focused title has the new total, question and readiness lines; only the outline column moves."
     }
   ]
 }

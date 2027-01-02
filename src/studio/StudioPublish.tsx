@@ -5,6 +5,7 @@ import type { ToolbarItem } from "../builder/BuilderToolbar";
 import { SAVE_LABELS } from "../teacher/saveLabels";
 import { IconCheck, IconSave, IconHistory, IconAssignments, IconWarning } from "../icons";
 import { publishTimeline, type PublishStageKey } from "./studioPublishState";
+import { finalizeReasons } from "./finalizeReasons";
 import type { StudioStepKey } from "./studioSteps";
 
 // Phase 21F.7 — the Studio's publish step: where the exam stands (saved on the server · ready · final · assigned) and the ONE next
@@ -39,6 +40,8 @@ export default function StudioPublish({ exam, decision, saveState, saving, media
   const timeline = publishTimeline({ saveState: saving ? "saving" : saveState, canFinalize: decision.canFinalize, final: exam.status === "final" });
   const governance = tools.find(t => t.key === "governance" && !t.disabled);
   const busy = saving || mediaPending;
+  const [refusal, ...reasons] = finalizeReasons(decision);
+  const empty = (exam.sections ?? []).every(s => s.questions.length === 0);
   const action = (key: PublishStageKey) => {
     if (key === "saved" && onSaveDraft) return <button type="button" className="st-btn is-primary" onClick={onSaveDraft} disabled={busy} title={mediaPending ? mediaWait : undefined}><IconSave size={16} aria-hidden="true" />{saving ? SAVE_LABELS.saving : SAVE_LABELS.saveDraft}</button>;
     if (key === "ready") return <button type="button" className="st-btn is-primary" onClick={() => onStep("review")}><IconWarning size={16} aria-hidden="true" />مراجعة العوائق ({decision.blockers.length})</button>;
@@ -77,12 +80,18 @@ export default function StudioPublish({ exam, decision, saveState, saving, media
           <div className="st-review-side">
             <section className="st-panel" aria-labelledby="st-publish-final">
               <h3 id="st-publish-final">الاعتماد النهائي</h3>
-              <p className="st-sub">{decision.canFinalize
-                ? "يمكن اعتماد الامتحان. الاعتماد يتحقق من آخر نسخة مرة أخرى قبل الحفظ."
-                : "الاعتماد غير متاح بعد: " + decision.blockers.length + " عائق. أصلحها من خطوة المراجعة."}</p>
+              {decision.canFinalize
+                ? <p className="st-sub">{empty ? "لا توجد أسئلة في الامتحان بعد. أضف الأسئلة قبل اعتماده." : "يمكن اعتماد الامتحان. الاعتماد يتحقق من آخر نسخة مرة أخرى قبل الحفظ."}</p>
+                : (
+                  <div id="st-publish-why" className="st-finalize-why" data-finalize-reasons>
+                    <p><b>{refusal}</b></p>
+                    <ul>{reasons.map((r, i) => <li key={i}>{r}</li>)}</ul>
+                  </div>
+                )}
               <div className="st-row-actions">
                 {onSaveDraft && <button type="button" className="st-btn" onClick={onSaveDraft} disabled={busy}><IconSave size={16} aria-hidden="true" />{saving ? SAVE_LABELS.saving : SAVE_LABELS.saveDraft}</button>}
-                {onFinalize && <button type="button" className={"st-btn is-primary" + (decision.canFinalize ? "" : " is-gated")} onClick={onFinalize} disabled={busy} aria-disabled={!decision.canFinalize || undefined}><IconCheck size={16} aria-hidden="true" />{SAVE_LABELS.finalizeExam}</button>}
+                {onFinalize && <button type="button" className={"st-btn is-primary" + (decision.canFinalize ? "" : " is-gated")} onClick={onFinalize} disabled={busy} aria-disabled={!decision.canFinalize || undefined} aria-describedby={decision.canFinalize ? undefined : "st-publish-why"}><IconCheck size={16} aria-hidden="true" />{SAVE_LABELS.finalizeExam}</button>}
+                {!decision.canFinalize && <button type="button" className="st-btn" onClick={() => onStep("review")}>الانتقال إلى العوائق</button>}
               </div>
             </section>
             {studentTools && (

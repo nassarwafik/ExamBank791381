@@ -1,7 +1,8 @@
-import type { ReactNode } from "react";
+import { useContext, useEffect, useRef, type ReactNode } from "react";
 import type { StructuredExam } from "../examTypes";
 import type { ToolbarItem } from "../builder/BuilderToolbar";
 import { IconChevronBack, IconFile } from "../icons";
+import { ReviewFixContext } from "./reviewFix";
 import type { StudioStepKey } from "./studioSteps";
 
 // Phase 21F.7 — the Studio's setup step: the exam's identity (title), its cover and general instructions (the EXISTING cover editor,
@@ -31,6 +32,15 @@ const titleId = "st-setup-title";
 export default function StudioSetup({ exam, onTitle, coverEditor, studentTools, tools, disabled, onStep }: Props) {
   const questions = exam.sections.reduce((n, s) => n + s.questions.length, 0);
   const available = SETUP_TOOLS.map(t => ({ ...t, item: tools.find(i => i.key === t.key) })).filter((t): t is { key: string; note: string; item: ToolbarItem } => !!t.item);
+  // ES1 — opened from the review to fix the cover: its panel comes into view and takes focus, once.
+  const coverRef = useRef<HTMLElement>(null);
+  const { focus, focused } = useContext(ReviewFixContext);
+  useEffect(() => {
+    if (focus !== "cover") return;
+    coverRef.current?.scrollIntoView?.({ block: "start" });
+    coverRef.current?.focus({ preventScroll: true });
+    focused();
+  }, [focus, focused]);
   return (
     <div className="st-step-view st-setup" data-studio-step="setup">
       <div className="st-step-grid">
@@ -74,7 +84,7 @@ export default function StudioSetup({ exam, onTitle, coverEditor, studentTools, 
             {studentTools}
           </section>
         )}
-        <section className="st-panel st-setup-cover" aria-label="الغلاف والتعليمات العامة">
+        <section ref={coverRef} tabIndex={-1} className="st-panel st-setup-cover" aria-label="الغلاف والتعليمات العامة">
           {coverEditor}
         </section>
       </div>
