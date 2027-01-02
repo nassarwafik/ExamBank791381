@@ -2710,6 +2710,46 @@
       "page": "studio-publish",
       "viewport": "all",
       "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — «الاعتماد النهائي» states why finalizing is refused beside its button, with a way to the blockers."
+    },
+    {
+      "page": "state-ai-composer",
+      "viewport": "desktop",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline behind the AI author dialog has the new total, question and readiness lines; only the outline column moves."
+    },
+    {
+      "page": "state-ai-composer",
+      "viewport": "tablet",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline behind the AI author dialog has the new total, question and readiness lines; only the outline column moves."
+    },
+    {
+      "page": "state-governance",
+      "viewport": "desktop",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline behind the publishing dialog has the new total, question and readiness lines; only the outline column moves."
+    },
+    {
+      "page": "state-governance",
+      "viewport": "tablet",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline behind the publishing dialog has the new total, question and readiness lines; only the outline column moves."
+    },
+    {
+      "page": "state-question-types",
+      "viewport": "desktop",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline behind the question type palette has the new total, question and readiness lines; only the outline column moves."
+    },
+    {
+      "page": "state-question-types",
+      "viewport": "tablet",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline behind the question type palette has the new total, question and readiness lines; only the outline column moves."
+    },
+    {
+      "page": "state-studio-title-focus",
+      "viewport": "desktop",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline beside the focused title has the new total, question and readiness lines; only the outline column moves."
+    },
+    {
+      "page": "state-studio-title-focus",
+      "viewport": "tablet",
+      "reason": "ES1 (docs/enterprise-exam-studio-es1.md) — the exam outline beside the focused title has the new total, question and readiness lines; only the outline column moves."
     }
   ]
 }
