@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { BuilderQuestion, BuilderSection, StructuredExam, BuilderImageAsset } from "../examTypes";
 import type { StructuredIssue } from "../examQuality";
 import type { ExamSaveState } from "../examHistory";
@@ -10,7 +10,7 @@ import ActionMenu from "../ui/ActionMenu";
 import Dialog from "../ui/Dialog";
 import { useMediaQuery } from "../ui/useMediaQuery";
 import { SAVE_LABELS } from "../teacher/saveLabels";
-import { IconChevronBack, IconUndo, IconRedo, IconEye, IconSave, IconCheck, IconPlus, IconMore, IconOutline, IconSliders, IconFile, IconKeyboard, IconSearch } from "../icons";
+import { IconChevronBack, IconUndo, IconRedo, IconEye, IconSave, IconCheck, IconPlus, IconMore, IconOutline, IconSliders, IconFile, IconLayers, IconKeyboard, IconSearch } from "../icons";
 import { listQuestionTypes } from "../questionTypeCatalog";
 import { newQuestion } from "../examBuilderState";
 import { questionLabelOf } from "../builder/issueIndex";
@@ -20,7 +20,8 @@ import { StudioStepper, StudioSaveStatus } from "./StudioPrimitives";
 import { STUDIO_STEPS, type StudioStepKey, type InspectorTab } from "./studioSteps";
 import StudioOutline from "./StudioOutline";
 import { questionReadiness, readinessState } from "./studioReview";
-import { marksSummary } from "./studioMarks";
+import { fmtMarks, marksSummary } from "./studioMarks";
+import { readStudioView, writeStudioView, type StudioView } from "./studioPreference";
 import { finalizeReasons } from "./finalizeReasons";
 import { ReviewFixContext, type ReviewFixFocus, type ReviewFixValue } from "./reviewFix";
 import { useStableHandlers } from "./useStableHandlers";
@@ -97,6 +98,28 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
   const roomy = !useMediaQuery("(max-width: 1023px)");          // outline beside the canvas
   const phone = useMediaQuery("(max-width: 767px)");
   const [drawer, setDrawer] = useState<"outline" | "inspector" | null>(null);
+  // ES2 — the simple or the professional view (null: not chosen yet = professional, with the offer above the sheet). Switching changes
+  // what stands around the sheet and nothing else: the canvas keeps its place in the tree, so the open card, its fields, the selection
+  // and the history stay, and the card in view stays where it was on the screen.
+  const [view, setView] = useState<StudioView | null>(readStudioView);
+  const simple = view === "simple";
+  const outlineBeside = roomy && !simple, inspectorBeside = wide && !simple;
+  const anchor = useRef<{ el: Element; top: number } | null>(null);
+  const changeView = (next: StudioView) => {
+    const scroller = document.querySelector(".st-studio [data-studio-scroller]");
+    const from = scroller?.getBoundingClientRect().top ?? 0;
+    const el = scroller && (scroller.querySelector(".st-card.is-active") ?? [...scroller.querySelectorAll(".st-card")].find(c => c.getBoundingClientRect().bottom > from));
+    anchor.current = el ? { el, top: el.getBoundingClientRect().top } : null;
+    writeStudioView(next);
+    setDrawer(null);
+    setView(next);
+  };
+  useLayoutEffect(() => {
+    const kept = anchor.current;
+    anchor.current = null;
+    const scroller = kept?.el.closest("[data-studio-scroller]");
+    if (kept && scroller) scroller.scrollTop += kept.el.getBoundingClientRect().top - kept.top;
+  }, [view]);
   // Phase 21F.5 — the open insert bar ("sectionId:position"), opened by its «+» or by Ctrl / ⌘ + Enter after the active card.
   const [insertOpen, setInsertOpen] = useState<string | null>(null);
   const stepIndex = STUDIO_STEPS.findIndex(s => s.key === step);
@@ -137,7 +160,7 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
     focused: () => setFix(prev => (prev.focus ? { ...prev, focus: null } : prev))
   }), [fix.focus]);
 
-  const openQuestion = (id: string) => { p.onOpenSection(null); p.onActivate(id); if (!roomy) setDrawer(null); };
+  const openQuestion = (id: string) => { p.onOpenSection(null); p.onActivate(id); if (!outlineBeside) setDrawer(null); };
 
   // ── Phase 21F.5 · keyboard: shortcuts, the command palette, drag-and-drop announcements ──
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -170,6 +193,18 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
     else if (delta < 0 && si > 0) placeQuestion(questionId, sections[si - 1].id, sections[si - 1].questions.length);
     else if (delta > 0 && si < sections.length - 1) placeQuestion(questionId, sections[si + 1].id, 0);
   };
+  // ES2 — «إضافة سؤال» in the simple bar opens the insert bar where the question will go: after the open question, else at the end of the
+  // section being set up, else at the end of the exam. Focus goes to its first choice (and brings it into view).
+  const [insertFocus, setInsertFocus] = useState(0);
+  const openInsert = () => {
+    const at = locate(p.activeId);
+    const sec = at ? at.section : sections.find(s => s.id === p.inspectorSectionId) ?? sections[sections.length - 1];
+    if (!sec) return;
+    setInsertOpen(sec.id + ":" + (at ? at.qi + 1 : sec.questions.length));
+    setInsertFocus(n => n + 1);
+  };
+  useEffect(() => { if (insertFocus) document.querySelector<HTMLElement>(".st-studio .st-insert-menu button")?.focus(); }, [insertFocus]);
+
   const latest = useRef({ p, nudge, sections });
   useEffect(() => { latest.current = { p, nudge, sections }; });
   useEffect(() => {
@@ -218,9 +253,10 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
     { id: "preview", group: "الامتحان", label: "معاينة الامتحان كما يراه الطالب", run: p.onPreview },
     ...(p.onSaveDraft ? [{ id: "save", group: "الامتحان", label: SAVE_LABELS.saveDraft, disabled: p.saving || p.mediaPending, run: p.onSaveDraft }] : []),
     { id: "add-section", group: "الامتحان", label: "إضافة قسم جديد", disabled: p.saving, run: p.onAddSection },
+    { id: "view", group: "الامتحان", label: simple ? "الانتقال إلى العرض الاحترافي" : "الانتقال إلى العرض المبسّط", run: () => changeView(simple ? "pro" : "simple") },
     { id: "help", group: "الامتحان", label: "اختصارات لوحة المفاتيح", run: () => setHelpOpen(true) }
   ];
-  const openSection = (id: string) => { p.onOpenSection(id); if (!wide) setDrawer("inspector"); };
+  const openSection = (id: string) => { p.onOpenSection(id); if (!inspectorBeside) setDrawer("inspector"); };
   const outline = (
     <StudioOutline sections={sections} activeId={p.activeId} activeSectionId={p.inspectorSectionId} selectedIds={p.selectedIds} issuesOf={p.issuesOfQuestion}
       onPlace={placeQuestion} onNudge={nudge}
@@ -236,6 +272,13 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
     <>
       {p.error && <div className="st-banner is-error" role="alert">{p.error}</div>}
       {p.notice && <div className="st-banner is-ok" role="status">{p.notice}</div>}
+      {view === null && (
+        <div className="st-view-offer" role="note" data-view-offer>
+          <span><b>جديد: العرض المبسّط.</b> مساحة أوسع للكتابة، والأدوات الأقل استخدامًا تحت «المزيد». يمكنك الرجوع في أي وقت.</span>
+          <button type="button" className="st-btn is-small" onClick={() => changeView("simple")}>جرّب العرض المبسّط</button>
+          <button type="button" className="st-btn is-ghost is-small" onClick={() => changeView("pro")}>إبقاء العرض الحالي</button>
+        </div>
+      )}
       {p.bulkBar}
     </>
   );
@@ -243,16 +286,27 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
   const cardEvents = useStableHandlers({
     onActivate: (id: string) => { p.onOpenSection(null); p.onActivate(id); },
     onDeactivate: () => p.onActivate(null),
-    onOpenMedia: () => { p.onInspectorTab("media"); p.onOpenSection(null); if (!wide) setDrawer("inspector"); }
+    onOpenMedia: () => { p.onInspectorTab("media"); p.onOpenSection(null); if (!inspectorBeside) setDrawer("inspector"); },
+    onOpenProperties: () => { p.onOpenSection(null); setDrawer("inspector"); }
   });
   const canvas = (
     <StudioCanvas sections={sections} scope={p.scope} actions={p.actions} activeId={p.activeId} selectedIds={p.selectedIds} flashId={p.flashId} disabled={p.saving}
       issuesOfSection={p.issuesOfSection} questionIssuesOfSection={p.questionIssuesOfSection} revealedQuestions={p.revealedQuestions}
       onActivate={cardEvents.onActivate} onDeactivate={cardEvents.onDeactivate} onOpenSection={openSection}
-      onOpenMedia={cardEvents.onOpenMedia} onAddSection={p.onAddSection}
+      onOpenMedia={cardEvents.onOpenMedia} onOpenProperties={simple ? cardEvents.onOpenProperties : undefined} onAddSection={p.onAddSection}
       header={header} insertOpen={insertOpen} onInsertOpen={setInsertOpen} insertExtras={p.addItems} />
   );
-  const bodyClass = "st-body" + (step !== "content" ? " is-wide" : !roomy ? " no-outline no-inspector" : !wide ? " no-inspector" : "");
+  const bodyClass = "st-body" + (step !== "content" ? " is-wide" : !outlineBeside ? " no-outline no-inspector" : !inspectorBeside ? " no-inspector" : "");
+  // ES2 — the tools menu: in the professional view the switch comes last, so every item keeps its place; in the simple view it comes
+  // first, followed by what left the bar.
+  const viewItem: ToolbarItem = { key: "view", label: simple ? "العرض الاحترافي" : "العرض المبسّط", icon: <IconLayers size={16} />, onSelect: () => changeView(simple ? "pro" : "simple") };
+  const menuItems: ToolbarItem[] = !simple ? [...p.toolItems, viewItem] : [viewItem,
+    ...(phone ? [{ key: "preview", label: "معاينة الامتحان", icon: <IconEye size={16} />, onSelect: p.onPreview, dialog: true }] : []),
+    ...(p.history ? [{ key: "redo", label: "إعادة ما تراجعت عنه", icon: <IconRedo size={16} />, onSelect: () => p.history?.onRedo?.(), disabled: !p.history.canRedo || p.saving }] : []),
+    { key: "commands", label: "الأوامر والبحث عن سؤال", icon: <IconSearch size={16} />, onSelect: () => setPaletteOpen(true), dialog: true },
+    ...(step === "content" ? [{ key: "properties", label: "لوحة الخصائص", icon: <IconSliders size={16} />, onSelect: () => setDrawer("inspector"), dialog: true }] : []),
+    ...p.toolItems];
+
 
   const forward = returning ? { step: "review" as const, label: "العودة إلى المراجعة", short: "المراجعة" }
     : nextStep ? { step: nextStep, label: "متابعة إلى " + STUDIO_STEPS[stepIndex + 1].label, short: "التالي" } : null;
@@ -263,8 +317,8 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
         <h1 id={p.headingId} className="st-visually-hidden">{p.heading}</h1>
         <div className="st-topbar-start">
           {p.onExit && <button type="button" className="st-icon-btn sb-tb-exit" onClick={p.onExit} disabled={p.saving} aria-label="رجوع" title="رجوع"><IconChevronBack size={18} /></button>}
-          <div className="st-title">
-            <span className="st-crumb"><span className="st-crumb-name">استوديو الامتحان</span><StudioSaveStatus state={p.saving ? "saving" : p.saveState} /></span>
+          <div className={"st-title" + (simple ? " is-simple" : "")}>
+            <span className="st-crumb">{simple ? <span className="st-official" data-official-total>المجموع المعتمد: <b>{fmtMarks(marks.official)}</b></span> : <span className="st-crumb-name">استوديو الامتحان</span>}<StudioSaveStatus state={p.saving ? "saving" : p.saveState} /></span>
             <div className="st-title-row">
               <input className="st-title-input" value={exam.title ?? ""} placeholder="امتحان بلا عنوان" aria-label="عنوان الامتحان" onChange={e => p.onTitle(e.target.value)} disabled={p.saving} />
               <span className={"st-chip-dark" + (exam.status === "final" ? " is-final" : "")}>{exam.status === "final" ? "معتمد نهائيًا" : "مسودة"}</span>
@@ -275,15 +329,16 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
         <div className="st-topbar-end">
           <div className="st-topbar-tools">
           {p.mediaPending && <span className="st-chip-dark" role="status">{p.mediaWait}</span>}
-          {step === "content" && !roomy && !phone && <button type="button" className="st-icon-btn" aria-label="هيكل الامتحان" title="هيكل الامتحان" onClick={() => setDrawer("outline")} aria-haspopup="dialog"><IconOutline size={18} /></button>}
-          {step === "content" && !wide && !phone && <button type="button" className="st-icon-btn" aria-label="لوحة الخصائص" title="لوحة الخصائص" onClick={() => setDrawer("inspector")} aria-haspopup="dialog"><IconSliders size={18} /></button>}
+          {step === "content" && !outlineBeside && !phone && <button type="button" className="st-icon-btn" aria-label="هيكل الامتحان" title="هيكل الامتحان" onClick={() => setDrawer("outline")} aria-haspopup="dialog"><IconOutline size={18} /></button>}
+          {step === "content" && !wide && !simple && !phone && <button type="button" className="st-icon-btn" aria-label="لوحة الخصائص" title="لوحة الخصائص" onClick={() => setDrawer("inspector")} aria-haspopup="dialog"><IconSliders size={18} /></button>}
           {p.history && <>
             <button type="button" className="st-icon-btn" aria-label="تراجع" title="تراجع (Ctrl+Z)" onClick={p.history.onUndo} disabled={!p.history.canUndo || p.saving}><IconUndo size={18} /></button>
-            <button type="button" className="st-icon-btn st-redo-btn" aria-label="إعادة" title="إعادة (Ctrl+Y)" onClick={p.history.onRedo} disabled={!p.history.canRedo || p.saving}><IconRedo size={18} /></button>
+            {!simple && <button type="button" className="st-icon-btn st-redo-btn" aria-label="إعادة" title="إعادة (Ctrl+Y)" onClick={p.history.onRedo} disabled={!p.history.canRedo || p.saving}><IconRedo size={18} /></button>}
           </>}
-          {p.addItems.length > 0 && <ActionMenu label="إضافة أسئلة" className="st-menu" icon={<IconPlus size={16} />} text="إضافة"><MenuItems items={p.addItems} /></ActionMenu>}
-          <button type="button" className="st-icon-btn st-palette-btn" onClick={() => setPaletteOpen(true)} aria-label="الأوامر (Ctrl+K)" title="الأوامر (Ctrl+K)" aria-haspopup="dialog"><IconSearch size={18} /></button>
-          <ActionMenu label="أدوات الامتحان" className="st-menu" icon={<IconMore size={18} />}><MenuItems items={p.toolItems} /></ActionMenu>
+          {simple && step === "content" && <button type="button" className="st-btn st-add-btn" onClick={openInsert} disabled={p.saving || sections.length === 0}><IconPlus size={16} aria-hidden="true" /><span className="st-add-label">إضافة سؤال</span></button>}
+          {!simple && p.addItems.length > 0 && <ActionMenu label="إضافة أسئلة" className="st-menu" icon={<IconPlus size={16} />} text="إضافة"><MenuItems items={p.addItems} /></ActionMenu>}
+          {!simple && <button type="button" className="st-icon-btn st-palette-btn" onClick={() => setPaletteOpen(true)} aria-label="الأوامر (Ctrl+K)" title="الأوامر (Ctrl+K)" aria-haspopup="dialog"><IconSearch size={18} /></button>}
+          <ActionMenu label={simple ? "المزيد من أدوات الامتحان" : "أدوات الامتحان"} className="st-menu" icon={<IconMore size={18} />} text={simple ? "المزيد" : undefined}><MenuItems items={menuItems} /></ActionMenu>
           <button type="button" className="st-icon-btn st-preview-btn" onClick={p.onPreview} aria-label="معاينة الامتحان كما يراه الطالب" title="معاينة الامتحان"><IconEye size={18} /></button>
           </div>
           {p.onSaveDraft && <button type="button" className="st-btn st-save-btn" onClick={p.onSaveDraft} disabled={p.saving || p.mediaPending} title={p.mediaPending ? p.mediaWait : undefined}><IconSave size={16} aria-hidden="true" /><span className="st-btn-label">{p.saving ? SAVE_LABELS.saving : SAVE_LABELS.saveDraft}</span></button>}
@@ -296,9 +351,9 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
 
       <div className={bodyClass}>
         {step === "content" ? <>
-          {roomy && outline}
+          {outlineBeside && outline}
           {canvas}
-          {wide && inspector}
+          {inspectorBeside && inspector}
         </> : p.stepViews[step] ?? <div className="st-step-view"><div className="st-step-grid"><p className="st-summary-note"><IconFile size={16} aria-hidden="true" /> لا يوجد محتوى لهذه الخطوة.</p></div></div>}
       </div>
 
@@ -311,7 +366,7 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
         </nav>
       )}
 
-      <Dialog open={drawer === "outline" && !roomy} size="md" title="هيكل الامتحان" onClose={() => setDrawer(null)} className="st-drawer-shell">
+      <Dialog open={drawer === "outline" && !outlineBeside} size="md" title="هيكل الامتحان" onClose={() => setDrawer(null)} className="st-drawer-shell">
         <div className="st-drawer" dir="rtl">{outline}</div>
       </Dialog>
       <p className="st-visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-studio-live>{announcement}</p>
@@ -330,7 +385,7 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
           <p className="st-cmd-hint"><IconKeyboard size={14} aria-hidden="true" /> على أجهزة Mac استخدم <kbd>⌘</kbd> بدل <kbd>Ctrl</kbd>.</p>
         </div>
       </Dialog>
-      <Dialog open={drawer === "inspector" && !wide} size="md" title="لوحة الخصائص" onClose={() => setDrawer(null)} className="st-drawer-shell">
+      <Dialog open={drawer === "inspector" && !inspectorBeside} size="md" title="لوحة الخصائص" onClose={() => setDrawer(null)} className="st-drawer-shell">
         <div className="st-drawer" dir="rtl">{inspector}</div>
       </Dialog>
     </ReviewFixContext.Provider>

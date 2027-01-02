@@ -33,6 +33,8 @@ type Props = {
   onDeactivate: () => void;
   onOpenSection: (sectionId: string) => void;
   onOpenMedia: () => void;
+  /** ES2 — the simple view: the active card opens its own properties (no panel stands beside the sheet). */
+  onOpenProperties?: () => void;
   onAddSection: () => void;
   /** Banners and the bulk-selection bar, shown above the sheet. */
   header?: ReactNode;
@@ -98,7 +100,7 @@ function StudioCanvas(props: Props) {
   );
 }
 
-function StudioSection({ section, index, scope, actions, activeId, selectedIds, flashId, disabled, issuesOfSection, questionIssuesOfSection, revealedQuestions, onActivate, onDeactivate, onOpenSection, onOpenMedia, onAddQuestion, onAddToScenario, renderInsert }: Props & { section: BuilderSection; index: number; onAddQuestion: () => void; onAddToScenario: (scenarioId: string) => void; renderInsert?: (sectionId: string, position: number) => ReactNode }) {
+function StudioSection({ section, index, scope, actions, activeId, selectedIds, flashId, disabled, issuesOfSection, questionIssuesOfSection, revealedQuestions, onActivate, onDeactivate, onOpenSection, onOpenMedia, onOpenProperties, onAddQuestion, onAddToScenario, renderInsert }: Props & { section: BuilderSection; index: number; onAddQuestion: () => void; onAddToScenario: (scenarioId: string) => void; renderInsert?: (sectionId: string, position: number) => ReactNode }) {
   const scenarios = Array.isArray(section.scenarios) ? section.scenarios : [];
   const sectionIssues = issuesOfSection.get(section.id);
   const qIssues = questionIssuesOfSection.get(section.id);
@@ -131,7 +133,7 @@ function StudioSection({ section, index, scope, actions, activeId, selectedIds, 
             <StudioQuestionCard question={q} index={i} total={section.questions.length} sectionId={section.id} scope={scope} actions={actions}
               active={activeId === q.examQuestionId} selected={selectedIds.has(q.examQuestionId)} flash={flashId === q.examQuestionId} disabled={disabled}
               issues={qIssues?.get(q.examQuestionId)} revealIssues={revealedQuestions.get(q.examQuestionId)} scenarioLabel={sc ? (sc.title?.trim() || "سيناريو") : undefined}
-              onActivate={onActivate} onDeactivate={onDeactivate} onOpenMedia={onOpenMedia} />
+              onActivate={onActivate} onDeactivate={onDeactivate} onOpenMedia={onOpenMedia} onOpenProperties={onOpenProperties} />
             {renderInsert?.(section.id, i + 1)}
           </div>
         );

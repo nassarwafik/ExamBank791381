@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { IconPlus, IconSearch, IconRefresh, IconCopy, IconUpload, IconSparkles, IconBuilder, IconTrash, IconWarning, IconCheck } from "../icons";
 import { HOME_FILTERS, filterHomeExams, homeCounts, type HomeExam, type HomeFilter } from "./studioHome";
+import { startNewTeacherSimple } from "./studioPreference";
 import "./studio.css";
 import "./studio-home-cards.css";
 
@@ -39,6 +40,10 @@ export default function StudioExamsHome(p: Props) {
   // Load once when the home appears (the owner's refresh; later refreshes are the teacher's «تحديث»).
   const initialRefresh = useRef(p.onRefresh);
   useEffect(() => { initialRefresh.current(); }, []);
+  // ES2 — a new teacher starts in the simple view. Only a list that ARRIVED empty says so: a failed load leaves the array the page
+  // started with, and proves nothing.
+  const firstList = useRef(p.exams);
+  useEffect(() => { if (!p.loading && p.exams !== firstList.current && p.exams.length === 0) startNewTeacherSimple(); }, [p.loading, p.exams]);
   const counts = homeCounts(p.exams);
   const visible = filterHomeExams(p.exams, filter, query);
   const creators = [

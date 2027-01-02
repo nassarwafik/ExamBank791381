@@ -9,7 +9,7 @@ import { FieldRevealContext } from "../ui/fieldContext";
 import { headerFieldIssues, HEADER_FIELD_CODES } from "../teacher/questionFieldIssues";
 import { domIdPart, questionLabelOf } from "../builder/issueIndex";
 import { questionTypeDefinition, questionTypeLabel } from "../questionTypeCatalog";
-import { IconEye, IconCopy, IconTrash, IconArrowUp, IconArrowDown, IconChevronUp, IconImage, IconWarning } from "../icons";
+import { IconEye, IconCopy, IconTrash, IconArrowUp, IconArrowDown, IconChevronUp, IconImage, IconWarning, IconSliders } from "../icons";
 import QuestionSummary from "./QuestionSummary";
 import StudioTypeIcon from "./StudioTypeIcon";
 
@@ -37,6 +37,7 @@ type Props = {
   onActivate: (questionId: string) => void;
   onDeactivate: () => void;
   onOpenMedia: () => void;
+  onOpenProperties?: () => void;
 };
 
 const marksText = (n: number) => (n === 1 ? "علامة واحدة" : n === 2 ? "علامتان" : Number.isFinite(n) ? n + (n >= 3 && n <= 10 && Number.isInteger(n) ? " علامات" : " علامة") : "—");
@@ -44,7 +45,7 @@ const marksText = (n: number) => (n === 1 ? "علامة واحدة" : n === 2 ? 
 export default memo(StudioQuestionCard);
 
 function StudioQuestionCard(props: Props) {
-  const { question: q, index, total, sectionId, scope, actions, active, selected, flash, disabled, issues, revealIssues, scenarioLabel, onActivate, onDeactivate, onOpenMedia } = props;
+  const { question: q, index, total, sectionId, scope, actions, active, selected, flash, disabled, issues, revealIssues, scenarioLabel, onActivate, onDeactivate, onOpenMedia, onOpenProperties } = props;
   const id = q.examQuestionId;
   const label = questionLabelOf(q.displayNumber, index);
   const prompt = (q.text || "").trim();
@@ -120,6 +121,7 @@ function StudioQuestionCard(props: Props) {
           )}
           <p className="st-card-foot">
             <span>الرقم الظاهر، التصنيف، الوسائط والكود المرفق في لوحة الخصائص.</span>
+            {onOpenProperties && <button type="button" className="st-btn is-ghost is-small" onClick={onOpenProperties} aria-haspopup="dialog"><IconSliders size={15} aria-hidden="true" />خصائص السؤال</button>}
           </p>
         </div>
       </FieldRevealContext.Provider>
