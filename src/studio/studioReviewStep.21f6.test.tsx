@@ -41,7 +41,7 @@ const rows = (name: string) => within(screen.getByRole("list", { name })).getAll
 describe("21F.6 the review step", () => {
   it("shows the readiness of the questions and the blocker that refuses finalization", async () => {
     await openReview();
-    expect(screen.getByRole("img", { name: "الأسئلة السليمة 2 من 3 (67%)" })).toBeTruthy();
+    expect(screen.getByRole("img", { name: "أسئلة بلا أخطاء مانعة 2 من 3 (67%)" })).toBeTruthy();
     expect(document.querySelector("[data-readiness]")?.getAttribute("data-readiness")).toBe("blocked");
     const list = screen.getByRole("list", { name: "العوائق والتنبيهات" });
     const blockers = list.querySelectorAll('[data-review-level="blocker"]');
@@ -66,7 +66,7 @@ describe("21F.6 the review step", () => {
     await settle();
     expect(document.querySelector("[data-readiness]")?.getAttribute("data-readiness")).not.toBe("blocked");
     expect(document.querySelectorAll('[data-review-level="blocker"]')).toHaveLength(0);
-    expect(screen.getByRole("img", { name: "الأسئلة السليمة 3 من 3 (100%)" })).toBeTruthy();
+    expect(screen.getByRole("img", { name: "أسئلة بلا أخطاء مانعة 3 من 3 (100%)" })).toBeTruthy();
   });
 
   it("distributes the official marks over sections, types and the declared cognitive levels", async () => {

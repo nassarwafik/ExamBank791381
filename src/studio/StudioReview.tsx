@@ -1,4 +1,4 @@
-import { useId, useMemo } from "react";
+import { useContext, useId, useMemo } from "react";
 import type { BuilderQuestionType, StructuredExam } from "../examTypes";
 import type { StructuredIssue } from "../examQuality";
 import type { FinalizationDecision } from "../examFinalization";
@@ -7,7 +7,10 @@ import type { ToolbarItem } from "../builder/BuilderToolbar";
 import { QUESTION_TYPE_LABELS } from "../examTypes";
 import { buildAssessmentProfile, blueprintCognitiveLevels, difficultyValues } from "../assessmentBlueprint";
 import { IconWarning, IconInfo, IconCheck, IconEye, IconChevronBack, IconFile } from "../icons";
-import { questionReadiness, readinessState, reviewItems, distribution, type DistributionRow, type ReviewItem, type ReadinessState } from "./studioReview";
+import { questionReadiness, readinessState, readinessTitle, reviewItems, distribution, blockerCount, warningCount, type DistributionRow, type ReviewItem, type ReadinessState } from "./studioReview";
+import { fmtMarks as fmt, marksSummary } from "./studioMarks";
+import MarksNote from "./MarksNote";
+import { ReviewFixContext } from "./reviewFix";
 import type { StudioStepKey } from "./studioSteps";
 
 // Phase 21F.6 — the Studio's review step: is the exam ready, what must be fixed, and what does it assess. Every figure is the builder's
@@ -29,16 +32,15 @@ type Props = {
   studentTools?: { text: string; onEdit: () => void };
 };
 
-const STATE_TEXT: Record<ReadinessState, { title: string; note: string }> = {
-  empty: { title: "لا توجد أسئلة بعد", note: "أضف أسئلة في خطوة المحتوى، ثم عُد للمراجعة." },
-  blocked: { title: "غير جاهز للاعتماد", note: "أصلح العوائق أدناه؛ الاعتماد النهائي يرفضها." },
-  review: { title: "جاهز، مع تنبيهات", note: "يمكن الاعتماد. راجع التنبيهات قبل النشر." },
-  ready: { title: "جاهز للاعتماد", note: "لا عوائق ولا تنبيهات." }
+const STATE_NOTE: Record<ReadinessState, string> = {
+  empty: "أضف أسئلة في خطوة المحتوى، ثم عُد للمراجعة.",
+  blocked: "أصلح العوائق في القائمة؛ الاعتماد النهائي يرفض الامتحان ما دامت موجودة.",
+  review: "التنبيهات لا تمنع الاعتماد. راجعها قبل النشر.",
+  ready: "لا شيء يمنع الاعتماد."
 };
 const SOURCE_TEXT: Record<ReviewItem["source"], string> = { structural: "بنية الامتحان", quality: "بوابة جودة", policy: "سياسة الجودة" };
 const RING_R = 70, RING_C = 2 * Math.PI * RING_R;
 const qCount = (n: number) => (n === 1 ? "سؤال واحد" : n === 2 ? "سؤالان" : n >= 3 && n <= 10 ? n + " أسئلة" : n + " سؤالًا");
-const fmt = (n: number) => String(Math.round(n * 100) / 100);
 
 export default function StudioReview({ exam, decision, issuesOfQuestion, targets, tools, onOpenIssue, onPreview, onStep, studentTools }: Props) {
   const sections = exam.sections;
@@ -55,7 +57,6 @@ export default function StudioReview({ exam, decision, issuesOfQuestion, targets
     const rated = Object.keys(profile.byDifficulty).some(k => k !== "unspecified");
     const bySection = new Map(sections.map((s, i) => [s.id, "القسم " + (i + 1) + (s.title?.trim() ? ": " + s.title.trim() : "")]));
     return {
-      total,
       sections: distribution(profile.bySection, k => bySection.get(k) ?? k, total, sections.map(s => s.id)),
       types: distribution(profile.byType, k => (k === "unspecified" ? "غير محدد" : QUESTION_TYPE_LABELS[k as BuilderQuestionType] ?? k), total),
       levels: classified ? distribution(profile.byCognitiveLevel, k => (k === "unspecified" ? "غير مصنّف" : levelLabel.get(k) ?? k), total, levels.map(l => l.id), true) : null,
@@ -64,16 +65,24 @@ export default function StudioReview({ exam, decision, issuesOfQuestion, targets
     };
   }, [exam, sections]);
   const tool = (key: string) => tools.find(t => t.key === key && !t.disabled);
+  const marks = useMemo(() => marksSummary(sections), [sections]);
+  // ES1 — every fix is announced to the workspace, whose next-step button then leads back here.
+  const { begin } = useContext(ReviewFixContext);
   const fixOf = (item: ReviewItem): { label: string; run: () => void } | null => {
     const fix = item.fix;
     if (!fix) return null;
-    if (fix.kind === "issue") return { label: "إصلاح", run: () => onOpenIssue(fix.target, fix.issue) };
+    if (fix.kind === "issue") return { label: "إصلاح", run: () => { begin(); onOpenIssue(fix.target, fix.issue); } };
+    if (fix.kind === "cover") return { label: "فتح", run: () => { begin("cover"); onStep("setup"); } };
+    if (fix.kind === "content") return { label: "فتح", run: () => { begin(); onStep("content"); } };
     const t = tool(fix.kind);
-    return t ? { label: "فتح", run: t.onSelect } : null;
+    return t ? { label: "فتح", run: () => { begin(); t.onSelect(); } } : null;
   };
+  // The first blocker that leads somewhere; a warning is never offered as a problem to fix first.
+  const firstFix = blockers.map(item => ({ item, fix: fixOf(item) })).find(x => x.fix);
   const reviewTools = ["readiness", "coverage", "policy", "blueprint"].map(tool).filter((t): t is ToolbarItem => !!t);
   const percent = state === "empty" ? 0 : readiness.share;
-  const ringTone = state === "blocked" ? "is-blocked" : state === "review" ? "is-review" : state === "ready" ? "is-ready" : "";
+  // The ring is about the questions only, so its tone is too: an exam-level blocker never turns it red.
+  const ringTone = state === "empty" ? "" : readiness.error ? "is-blocked" : readiness.warn ? "is-review" : "is-ready";
 
   return (
     <div className="st-step-view st-review" data-studio-step="review">
@@ -89,27 +98,43 @@ export default function StudioReview({ exam, decision, issuesOfQuestion, targets
           </div>
         </header>
         <div className="st-cols">
+          <div className="st-review-side">
           <section className="st-panel" aria-labelledby="st-review-ready">
-            <h3 id="st-review-ready">الجاهزية</h3>
-            <div className={"st-ring " + ringTone} role="img" aria-label={"الأسئلة السليمة " + (readiness.ok + readiness.warn) + " من " + readiness.total + " (" + percent + "%)"}>
+            <h3 id="st-review-ready">جاهزية الامتحان للاعتماد</h3>
+            <p className={"st-ready-state is-" + state} data-readiness={state} data-blocker-count={blockers.length}>
+              <b>{readinessTitle(state, blockers.length, warnings.length)}</b>
+              <span>{STATE_NOTE[state]}</span>
+              {state === "blocked" && readiness.error === 0 && <span>لا يوجد خطأ مانع داخل أي سؤال؛ العائق على مستوى الامتحان أو أحد أقسامه.</span>}
+            </p>
+            {firstFix?.fix && <button type="button" className="st-btn is-primary" onClick={firstFix.fix.run} aria-describedby="st-review-first">إصلاح أول مشكلة</button>}
+            {firstFix?.fix && <p id="st-review-first" className="st-sub">{firstFix.item.message}</p>}
+            {state === "empty" && !firstFix && <button type="button" className="st-btn is-primary" onClick={() => onStep("content")}>إضافة أسئلة</button>}
+            <dl className="st-kv">
+              <dt>الأقسام</dt><dd>{sections.length}</dd>
+              <dt>المجموع المعتمد</dt><dd>{fmt(marks.official)}</dd>
+              {marks.reasons.length > 0 && <><dt>مجموع علامات الأسئلة قبل تطبيق سقف القسم</dt><dd>{fmt(marks.beforeCap)}</dd></>}
+            </dl>
+            <MarksNote marks={marks} numberShown />
+          </section>
+          <section className="st-panel" aria-labelledby="st-review-questions">
+            <h3 id="st-review-questions">حالة الأسئلة</h3>
+            <div className={"st-ring " + ringTone} role="img" aria-label={"أسئلة بلا أخطاء مانعة " + (readiness.ok + readiness.warn) + " من " + readiness.total + " (" + percent + "%)"}>
               <svg viewBox="0 0 170 170" width="170" height="170" aria-hidden="true">
                 <circle cx="85" cy="85" r={RING_R} className="st-ring-track" />
                 <circle cx="85" cy="85" r={RING_R} className="st-ring-fill" strokeDasharray={RING_C} strokeDashoffset={RING_C * (1 - percent / 100)} />
               </svg>
-              <span className="st-ring-v" aria-hidden="true">{percent}%<small>أسئلة سليمة</small></span>
+              <span className="st-ring-v" aria-hidden="true">{percent}%<small>بلا أخطاء مانعة</small></span>
             </div>
-            <p className={"st-ready-state is-" + state} data-readiness={state}><b>{STATE_TEXT[state].title}</b><span>{STATE_TEXT[state].note}</span></p>
             <dl className="st-kv">
-              <dt>أسئلة سليمة</dt><dd>{readiness.ok}</dd>
-              <dt>أسئلة بتنبيهات</dt><dd>{readiness.warn}</dd>
-              <dt>أسئلة بأخطاء</dt><dd>{readiness.error}</dd>
-              <dt>الأقسام</dt><dd>{sections.length}</dd>
-              <dt>مجموع العلامات</dt><dd>{fmt(charts.total)}</dd>
+              <dt>بلا ملاحظات</dt><dd>{readiness.ok}</dd>
+              <dt>بتنبيهات</dt><dd>{readiness.warn}</dd>
+              <dt>بأخطاء مانعة</dt><dd>{readiness.error}</dd>
             </dl>
           </section>
+          </div>
           <section className="st-panel" aria-labelledby="st-review-issues">
             <h3 id="st-review-issues">ما يجب إصلاحه</h3>
-            <p className="st-sub">{blockers.length ? blockers.length + " عائق" : "لا عوائق"} · {warnings.length ? warnings.length + " تنبيه" : "لا تنبيهات"}</p>
+            <p className="st-sub">{blockers.length ? blockerCount(blockers.length) : "لا عوائق"} · {warnings.length ? warningCount(warnings.length) : "لا تنبيهات"}</p>
             {items.length === 0
               ? <p className="st-review-empty"><IconCheck size={18} aria-hidden="true" />لا توجد مشكلات. الامتحان جاهز للنشر.</p>
               : <ReviewList items={items} fixOf={fixOf} />}

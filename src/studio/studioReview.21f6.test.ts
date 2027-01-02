@@ -5,7 +5,8 @@ import type { BuilderSection } from "../examTypes";
 import type { StructuredIssue } from "../examQuality";
 import type { FinalizationDecision, FinalizationItem } from "../examFinalization";
 import type { IssueTarget } from "../builder/issueIndex";
-import { questionReadiness, readinessState, reviewItems, distribution } from "./studioReview";
+import { questionReadiness, readinessState, readinessTitle, reviewItems, distribution, blockerCount, warningCount } from "./studioReview";
+import { finalizeReasons } from "./finalizeReasons";
 
 const issue = (id: string, severity: "error" | "warning", questionId?: string) => ({ id, code: "X", severity, message: "م " + id, questionId }) as unknown as StructuredIssue;
 const section = (id: string, qids: string[]) => ({ id, title: id, gradingPolicy: "all", questions: qids.map(q => ({ examQuestionId: q })) }) as unknown as BuilderSection;
@@ -58,5 +59,28 @@ describe("21F.6 distribution", () => {
     ]);
     expect(distribution(tally, label, 6, ["remember", "understand", "apply"]).map(r => r.key)).toEqual(["remember", "apply", "extra", "unspecified"]);
     expect(distribution(tally, label, 0).every(r => r.share === 0)).toBe(true);
+  });
+});
+
+describe("ES1 — exam-level fixes, counts and the refusal's words", () => {
+  const one = (code: string, place: Partial<StructuredIssue> = {}) => {
+    const i = { ...issue("x", "error"), code, ...place } as StructuredIssue;
+    return reviewItems(decision([{ kind: "structural", id: "x", message: "م", evidence: [], structural: i }], [], false), new Map())[0].fix?.kind ?? null;
+  };
+  it("an exam-level issue leads to what owns it, by its canonical code; an issue that names a question or section never does", () => {
+    expect([one("PRESENTATION_COLOR"), one("STUDENT_TOOLS_TOO_MANY"), one("RICH_CONTENT_LIMIT"), one("NO_SECTIONS"), one("SOMETHING_ELSE")]).toEqual(["studio", "student-tools", "cover", "content", null]);
+    expect(one("PRESENTATION_COLOR", { sectionId: "s1" })).toBeNull();
+    expect(one("RICH_CONTENT_LIMIT", { questionId: "q1" })).toBeNull();
+  });
+  it("counts in Arabic", () => {
+    expect([1, 2, 3, 10, 11, 100, 103].map(blockerCount)).toEqual(["عائق واحد", "عائقان", "3 عوائق", "10 عوائق", "11 عائقًا", "100 عائق", "103 عوائق"]);
+    expect([1, 2, 3, 11, 100].map(warningCount)).toEqual(["تنبيه واحد", "تنبيهان", "3 تنبيهات", "11 تنبيهًا", "100 تنبيه"]);
+    expect([readinessTitle("blocked", 2, 5), readinessTitle("review", 0, 2), readinessTitle("ready", 0, 0)]).toEqual(["غير جاهز للاعتماد: عائقان", "جاهز للاعتماد، مع تنبيهين", "جاهز للاعتماد"]);
+  });
+  it("the refusal: the count, the first three blockers, and how many more; nothing when finalization is allowed", () => {
+    const b = (n: number) => Array.from({ length: n }, (_, i) => ({ kind: "policy", id: "p" + i, message: "سبب " + (i + 1), evidence: [] }) as FinalizationItem);
+    expect(finalizeReasons(decision(b(5), [], false))).toEqual(["الاعتماد غير متاح بعد: 5 عوائق.", "سبب 1", "سبب 2", "سبب 3", "وفي خطوة المراجعة عائقان آخران."]);
+    expect(finalizeReasons(decision(b(3), [], false))).toHaveLength(4);
+    expect(finalizeReasons(decision([], b(1), true))).toEqual([]);
   });
 });

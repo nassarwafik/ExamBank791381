@@ -19,7 +19,10 @@ import StudioCommandPalette, { type StudioCommand } from "./StudioCommandPalette
 import { StudioStepper, StudioSaveStatus } from "./StudioPrimitives";
 import { STUDIO_STEPS, type StudioStepKey, type InspectorTab } from "./studioSteps";
 import StudioOutline from "./StudioOutline";
-import { questionReadiness } from "./studioReview";
+import { questionReadiness, readinessState } from "./studioReview";
+import { marksSummary } from "./studioMarks";
+import { finalizeReasons } from "./finalizeReasons";
+import { ReviewFixContext, type ReviewFixFocus, type ReviewFixValue } from "./reviewFix";
 import { useStableHandlers } from "./useStableHandlers";
 import StudioCanvas from "./StudioCanvas";
 import StudioInspector, { type InspectorTarget } from "./StudioInspector";
@@ -74,8 +77,8 @@ export type StudioWorkspaceProps = {
   stepViews: Partial<Record<StudioStepKey, ReactNode>>;
 };
 
+const FINALIZE_WHY_ID = "st-finalize-why";
 const NO_SECTIONS: readonly BuilderSection[] = [];
-const totalMarksOf = (sections: readonly BuilderSection[]) => sections.reduce((n, s) => n + s.questions.reduce((a, q) => a + (Number(q.marks) || 0), 0), 0);
 
 function MenuItems({ items }: { items: ToolbarItem[] }) {
   return <>{items.map(item => (
@@ -116,6 +119,23 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
   })();
 
   const readiness = useMemo(() => questionReadiness(sections, issuesOfQuestion, canFinalize), [sections, issuesOfQuestion, canFinalize]);
+  const marks = useMemo(() => marksSummary(sections), [sections]);
+
+  // ES1 — a fix started from the review («إصلاح»): while the teacher is in the content or setup step it leads to, the next-step button
+  // brings them back. It ends when they reach the review or publish step, or open another exam.
+  const [fixState, setFix] = useState<{ examId: string; step: StudioStepKey; active: boolean; focus: ReviewFixFocus }>({ examId: exam.examId, step, active: false, focus: null });
+  let fix = fixState;
+  if (fix.examId !== exam.examId || fix.step !== step) {
+    const keep = fix.active && fix.examId === exam.examId && (step === "content" || step === "setup");
+    fix = { examId: exam.examId, step, active: keep, focus: keep ? fix.focus : null };
+    setFix(fix);
+  }
+  const returning = fix.active && (step === "content" || step === "setup");
+  const reviewFix = useMemo<ReviewFixValue>(() => ({
+    begin: (focus = null) => setFix(prev => ({ ...prev, active: true, focus })),
+    focus: fix.focus,
+    focused: () => setFix(prev => (prev.focus ? { ...prev, focus: null } : prev))
+  }), [fix.focus]);
 
   const openQuestion = (id: string) => { p.onOpenSection(null); p.onActivate(id); if (!roomy) setDrawer(null); };
 
@@ -204,7 +224,8 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
   const outline = (
     <StudioOutline sections={sections} activeId={p.activeId} activeSectionId={p.inspectorSectionId} selectedIds={p.selectedIds} issuesOf={p.issuesOfQuestion}
       onPlace={placeQuestion} onNudge={nudge}
-      readiness={readiness} totalMarks={totalMarksOf(sections)} disabled={p.saving} onOpenQuestion={openQuestion} onOpenSection={openSection} onAddSection={p.onAddSection} />
+      readiness={readiness} examState={readinessState(readiness, p.decision)} blockers={p.decision.blockers.length} warnings={p.decision.warnings.length} marks={marks}
+      onShowBlockers={() => { setDrawer(null); p.onStep("review"); }} disabled={p.saving} onOpenQuestion={openQuestion} onOpenSection={openSection} onAddSection={p.onAddSection} />
   );
   const inspector = (
     <StudioInspector target={target} tab={p.inspectorTab} onTab={p.onInspectorTab} scope={p.scope} actions={p.actions} sections={sections.map(s => ({ id: s.id, title: s.title }))}
@@ -233,8 +254,11 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
   );
   const bodyClass = "st-body" + (step !== "content" ? " is-wide" : !roomy ? " no-outline no-inspector" : !wide ? " no-inspector" : "");
 
+  const forward = returning ? { step: "review" as const, label: "العودة إلى المراجعة", short: "المراجعة" }
+    : nextStep ? { step: nextStep, label: "متابعة إلى " + STUDIO_STEPS[stepIndex + 1].label, short: "التالي" } : null;
+
   return (
-    <>
+    <ReviewFixContext.Provider value={reviewFix}>
       <header className="st-topbar">
         <h1 id={p.headingId} className="st-visually-hidden">{p.heading}</h1>
         <div className="st-topbar-start">
@@ -263,9 +287,10 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
           <button type="button" className="st-icon-btn st-preview-btn" onClick={p.onPreview} aria-label="معاينة الامتحان كما يراه الطالب" title="معاينة الامتحان"><IconEye size={18} /></button>
           </div>
           {p.onSaveDraft && <button type="button" className="st-btn st-save-btn" onClick={p.onSaveDraft} disabled={p.saving || p.mediaPending} title={p.mediaPending ? p.mediaWait : undefined}><IconSave size={16} aria-hidden="true" /><span className="st-btn-label">{p.saving ? SAVE_LABELS.saving : SAVE_LABELS.saveDraft}</span></button>}
-          {step === "publish" || !nextStep
-            ? p.onFinalize && <button type="button" className={"st-btn is-primary st-next-btn" + (p.finalizeBlocked ? " is-gated" : "")} onClick={p.onFinalize} disabled={p.saving || p.mediaPending} aria-disabled={p.finalizeBlocked || undefined}><IconCheck size={16} aria-hidden="true" /><span className="st-btn-label">{SAVE_LABELS.finalizeExam}</span></button>
-            : <button type="button" className="st-btn is-primary st-next-btn" onClick={() => p.onStep(nextStep)} aria-label={"متابعة إلى " + STUDIO_STEPS[stepIndex + 1].label}><span className="st-btn-label st-long" aria-hidden="true">{"متابعة إلى " + STUDIO_STEPS[stepIndex + 1].label}</span><span className="st-short" aria-hidden="true">التالي</span></button>}
+          {step === "publish" || !forward
+            ? p.onFinalize && <button type="button" className={"st-btn is-primary st-next-btn" + (p.finalizeBlocked ? " is-gated" : "")} onClick={p.onFinalize} disabled={p.saving || p.mediaPending} aria-disabled={p.finalizeBlocked || undefined} aria-describedby={p.finalizeBlocked ? FINALIZE_WHY_ID : undefined}><IconCheck size={16} aria-hidden="true" /><span className="st-btn-label">{SAVE_LABELS.finalizeExam}</span></button>
+            : <button type="button" className="st-btn is-primary st-next-btn" onClick={() => p.onStep(forward.step)} aria-label={forward.label}><span className="st-btn-label st-long" aria-hidden="true">{forward.label}</span><span className="st-short" aria-hidden="true">{forward.short}</span></button>}
+          {step === "publish" && p.finalizeBlocked && <span id={FINALIZE_WHY_ID} className="st-visually-hidden">{finalizeReasons(p.decision).join(" ")}</span>}
         </div>
       </header>
 
@@ -308,6 +333,6 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
       <Dialog open={drawer === "inspector" && !wide} size="md" title="لوحة الخصائص" onClose={() => setDrawer(null)} className="st-drawer-shell">
         <div className="st-drawer" dir="rtl">{inspector}</div>
       </Dialog>
-    </>
+    </ReviewFixContext.Provider>
   );
 }

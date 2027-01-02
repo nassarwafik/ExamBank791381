@@ -6,7 +6,9 @@ import { sectionMaxMarks } from "../examBuilderState";
 import { IconSearch, IconPlus, IconGrip } from "../icons";
 import { StatusDot, type IssueTone } from "./StudioPrimitives";
 import StudioTypeIcon from "./StudioTypeIcon";
-import type { QuestionReadiness } from "./studioReview";
+import { readinessTitle, type QuestionReadiness, type ReadinessState } from "./studioReview";
+import { fmtMarks, type MarksSummary } from "./studioMarks";
+import MarksNote from "./MarksNote";
 
 // Phase 21F.3 — the Studio outline («هيكل الامتحان»): every section and question with its marks and canonical issue state, at one
 // glance. An ARIA tree (one Tab stop; ↑ / ↓ move, Home / End, Enter / Space opens the item; typing a letter jumps to the next item
@@ -20,11 +22,16 @@ type Props = {
   selectedIds: ReadonlySet<string>;
   issuesOf: ReadonlyMap<string, readonly StructuredIssue[]>;
   readiness: QuestionReadiness;
-  totalMarks: number;
+  /** ES1 — the exam's readiness for finalization (the decision's state and counts), apart from the questions' own state. */
+  examState: ReadinessState;
+  blockers: number;
+  warnings: number;
+  marks: MarksSummary;
   disabled: boolean;
   onOpenQuestion: (questionId: string) => void;
   onOpenSection: (sectionId: string) => void;
   onAddSection: () => void;
+  onShowBlockers: () => void;
   /** Phase 21F.5 — drag-and-drop: put a question before the item at `toIndex` of a section (≥ length: last). */
   onPlace?: (questionId: string, toSectionId: string, toIndex: number) => void;
   /** Phase 21F.5 — Alt + ↑ / ↓ on a row: one place up / down (across section boundaries). */
@@ -73,7 +80,7 @@ const OutlineRow = memo(function OutlineRow({ id, sectionId, index, label, text,
   );
 });
 
-function StudioOutline({ sections, activeId, activeSectionId, selectedIds, issuesOf, readiness, totalMarks, disabled, onOpenQuestion, onOpenSection, onAddSection, onPlace, onNudge }: Props) {
+function StudioOutline({ sections, activeId, activeSectionId, selectedIds, issuesOf, readiness, examState, blockers, warnings, marks, disabled, onOpenQuestion, onOpenSection, onAddSection, onShowBlockers, onPlace, onNudge }: Props) {
   // Phase 21F.5 — drag-and-drop (pointer): the dragged question and where it would land (before / after a row, or a section's top).
   const [dragId, setDragId] = useState<string | null>(null);
   const [drop, setDrop] = useState<Drop | null>(null);
@@ -159,7 +166,7 @@ function StudioOutline({ sections, activeId, activeSectionId, selectedIds, issue
     e.preventDefault();
     list[next]?.focus();
   };
-  const readyShare = readiness.share;
+  const errorFree = readiness.ok + readiness.warn;
   return (
     <aside className="st-outline" aria-label="هيكل الامتحان">
       <div className="st-outline-head">
@@ -172,11 +179,16 @@ function StudioOutline({ sections, activeId, activeSectionId, selectedIds, issue
         <div className="st-totals" aria-label="ملخص الامتحان">
           <span className="st-total">{sections.length} {sections.length === 1 ? "قسم" : sections.length === 2 ? "قسمان" : "أقسام"}</span>
           <span className="st-total">{questionCount} {questionCount === 1 ? "سؤال" : questionCount >= 3 && questionCount <= 10 ? "أسئلة" : "سؤالًا"}</span>
-          <span className="st-total">{totalMarks} علامة</span>
+          <span className="st-total">المجموع المعتمد: {fmtMarks(marks.official)} علامة</span>
         </div>
+        <MarksNote marks={marks} />
         <div className="st-ready">
-          <div className="st-ready-row"><span>{readiness.canFinalize ? "جاهز للاعتماد" : readiness.error ? readiness.error + (readiness.error === 1 ? " سؤال يحتاج إصلاحًا" : " أسئلة تحتاج إصلاحًا") : "يحتاج مراجعة قبل الاعتماد"}</span><b>{readyShare}%</b></div>
-          <div className="st-meter" role="img" aria-label={"الأسئلة السليمة " + (readiness.ok + readiness.warn) + " من " + readiness.total}><i style={{ inlineSize: readyShare + "%" }} /></div>
+          <div className="st-ready-row"><span>أسئلة بلا أخطاء مانعة</span><b>{errorFree} من {readiness.total}</b></div>
+          <div className="st-meter" role="img" aria-label={"أسئلة بلا أخطاء مانعة " + errorFree + " من " + readiness.total}><i style={{ inlineSize: readiness.share + "%" }} /></div>
+          <div className={"st-exam-ready is-" + examState} data-exam-readiness={examState}>
+            <b>{readinessTitle(examState, blockers, warnings)}</b>
+            {blockers > 0 && <button type="button" className="st-link-btn" onClick={onShowBlockers}>عرض العوائق</button>}
+          </div>
         </div>
       </div>
       {visible.length === 0
