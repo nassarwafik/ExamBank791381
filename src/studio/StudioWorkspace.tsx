@@ -87,7 +87,7 @@ export type StudioWorkspaceProps = {
 const FINALIZE_WHY_ID = "st-finalize-why";
 const NO_SECTIONS: readonly BuilderSection[] = [];
 /** ES3 — the entries whose questions go to a place in the exam (the whole-exam composer has none). */
-const PLACED_ITEMS: readonly string[] = ["bank", "ai-question", "ai-scenario"];
+const PLACED_ITEMS: readonly string[] = ["bank", "paste", "ai-question", "ai-scenario"];
 
 function MenuItems({ items }: { items: ToolbarItem[] }) {
   return <>{items.map(item => (
