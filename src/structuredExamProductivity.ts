@@ -171,11 +171,14 @@ export function bulkDuplicateQuestions(sections: BuilderSection[], ids: Iterable
 
 // ── A7 · bulk marks (the Builder's rule: finite and > 0 — examQuality MARKS_PROBLEM) ───────────────────────────────
 export function isValidQuestionMarks(v: unknown): v is number { return typeof v === "number" && Number.isFinite(v) && v > 0; }
+/** ES7 — a composite question, or a compound one with marks on its parts: its marks are the sum of its parts. A mark set on the question
+ *  itself would contradict them (a composite question then blocks finalization), so the group operations leave it as it is. */
+export const marksComeFromParts = (q: BuilderQuestion): boolean => q.presentationType === "composite" || (q.parts ?? []).some(p => p.marks != null && Number.isFinite(Number(p.marks)));
 export function bulkSetMarks(sections: BuilderSection[], ids: Iterable<string>, marks: number): BuilderSection[] {
   if (!isValidQuestionMarks(marks)) return sections;
   const want = existing(sections, idSet(ids));
   if (!want.size) return sections;
-  return rebuild(sections, s => (s.questions || []).map(q => (want.has(q.examQuestionId) && q.marks !== marks ? { ...q, marks } : q)));
+  return rebuild(sections, s => (s.questions || []).map(q => (want.has(q.examQuestionId) && q.marks !== marks && !marksComeFromParts(q) ? { ...q, marks } : q)));
 }
 
 // ── insertion (a batch, appended to an EXISTING target section; a missing target is never silently redirected) ──

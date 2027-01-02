@@ -479,6 +479,13 @@
 .st-studio .st-insert:not(:hover):not(.is-open) .st-insert-btn:not(:focus-visible) { color: var(--eb-muted); }
 .st-home .st-home-create { grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); }
 .st-home .st-create[data-create="blank"] { background: var(--eb-primary-050); border-color: var(--eb-primary); }
+/* ES7 — ready ways to start, and the marks tools beside the total. */
+.st-home .st-home-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.st-home .st-quick { min-block-size: 44px; padding: 6px 14px; border: 1px solid var(--eb-line); border-radius: var(--eb-r); background: var(--eb-surface); font: inherit; color: var(--eb-text); cursor: pointer; text-align: start; }
+.st-home .st-quick:hover { border-color: var(--eb-primary); }
+.st-home .st-quick > span { color: var(--eb-muted); font-size: var(--eb-fs-13); }
+.st-outline .st-marks-tools { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--eb-fs-13); }
+@media (max-width: 520px) { .st-home .st-home-quick > b { flex-basis: 100%; } .st-home .st-quick { flex: 1 1 40%; } .st-home .st-quick > span { display: none; } }
 .st-home .st-home-draft { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border: 1px solid var(--eb-line); border-radius: var(--eb-r); background: var(--eb-surface); }
 .st-home .st-home-draft > span { min-inline-size: 0; overflow-wrap: anywhere; }
 .st-home .st-home-draft small { color: var(--eb-muted); font-size: var(--eb-fs-13); }
