@@ -86,6 +86,34 @@ export default function StudioReview({ exam, decision, issuesOfQuestion, targets
   // The ring is about the questions only, so its tone is too: an exam-level blocker never turns it red.
   const ringTone = state === "empty" ? "" : readiness.error ? "is-blocked" : readiness.warn ? "is-review" : "is-ready";
 
+  // ES8 — what the exam assesses: beside the issues in the professional view, behind «تحليل الامتحان» in the simple one.
+  const byMarks = (
+    <>
+            <section className="st-panel" aria-labelledby="st-review-sections">
+              <h3 id="st-review-sections">العلامات حسب الأقسام</h3>
+              <Bars rows={charts.sections} label="العلامات حسب الأقسام" />
+            </section>
+            <section className="st-panel" aria-labelledby="st-review-types">
+              <h3 id="st-review-types">أنواع الأسئلة</h3>
+              <Bars rows={charts.types} label="أنواع الأسئلة" teal />
+            </section>
+    </>
+  );
+  const byLevel = (
+    <>
+          <section className="st-panel" aria-labelledby="st-review-levels">
+            <h3 id="st-review-levels">المستويات المعرفية</h3>
+            {charts.levels ? <Bars rows={charts.levels} label="المستويات المعرفية" />
+              : <p className="st-sub">لم تُصنَّف الأسئلة بعد حسب المستوى المعرفي. صنّفها من تبويب «التصنيف» في لوحة خصائص السؤال.</p>}
+          </section>
+          <section className="st-panel" aria-labelledby="st-review-difficulty">
+            <h3 id="st-review-difficulty">الصعوبة</h3>
+            {charts.difficulty ? <Bars rows={charts.difficulty} label="الصعوبة" teal />
+              : <p className="st-sub">لم تُحدَّد صعوبة الأسئلة بعد.</p>}
+          </section>
+    </>
+  );
+
   return (
     <div className="st-step-view st-review" data-studio-step="review">
       <div className="st-step-grid">
@@ -99,7 +127,7 @@ export default function StudioReview({ exam, decision, issuesOfQuestion, targets
             <button type="button" className="st-btn is-primary" onClick={() => onStep("publish")}>{simple ? "الانتقال إلى الاعتماد" : "الانتقال إلى النشر"}<IconChevronBack size={16} aria-hidden="true" /></button>
           </div>
         </header>
-        <div className="st-cols">
+        <div className={"st-cols" + (simple ? " is-two" : "")}>
           <div className="st-review-side">
           <section className="st-panel" aria-labelledby="st-review-ready">
             <h3 id="st-review-ready">جاهزية الامتحان للاعتماد</h3>
@@ -139,30 +167,15 @@ export default function StudioReview({ exam, decision, issuesOfQuestion, targets
             <p className="st-sub">{blockers.length ? blockerCount(blockers.length) : "لا عوائق"} · {warnings.length ? warningCount(warnings.length) : "لا تنبيهات"}</p>
             {items.length === 0
               ? <p className="st-review-empty"><IconCheck size={18} aria-hidden="true" />لا توجد مشكلات. الامتحان جاهز للنشر.</p>
-              : <ReviewList items={items} fixOf={fixOf} />}
+              : <>
+                  {blockers.length > 0 && <ReviewList items={blockers} fixOf={fixOf} label="العوائق" note="تمنع الاعتماد حتى تُصلَح." />}
+                  {warnings.length > 0 && <ReviewList items={warnings} fixOf={fixOf} label="التنبيهات" note="لا تمنع الاعتماد." />}
+                </>}
           </section>
-          <div className="st-review-side">
-            <section className="st-panel" aria-labelledby="st-review-sections">
-              <h3 id="st-review-sections">العلامات حسب الأقسام</h3>
-              <Bars rows={charts.sections} label="العلامات حسب الأقسام" />
-            </section>
-            <section className="st-panel" aria-labelledby="st-review-types">
-              <h3 id="st-review-types">أنواع الأسئلة</h3>
-              <Bars rows={charts.types} label="أنواع الأسئلة" teal />
-            </section>
-          </div>
+          {!simple && <div className="st-review-side">{byMarks}</div>}
         </div>
         <div className="st-cols is-three">
-          <section className="st-panel" aria-labelledby="st-review-levels">
-            <h3 id="st-review-levels">المستويات المعرفية</h3>
-            {charts.levels ? <Bars rows={charts.levels} label="المستويات المعرفية" />
-              : <p className="st-sub">لم تُصنَّف الأسئلة بعد حسب المستوى المعرفي. صنّفها من تبويب «التصنيف» في لوحة خصائص السؤال.</p>}
-          </section>
-          <section className="st-panel" aria-labelledby="st-review-difficulty">
-            <h3 id="st-review-difficulty">الصعوبة</h3>
-            {charts.difficulty ? <Bars rows={charts.difficulty} label="الصعوبة" teal />
-              : <p className="st-sub">لم تُحدَّد صعوبة الأسئلة بعد.</p>}
-          </section>
+          {!simple && byLevel}
           {studentTools && (
             <section className="st-panel" aria-labelledby="st-review-student-tools" data-review-panel="student-tools">
               <h3 id="st-review-student-tools">أدوات الطالب</h3>
@@ -186,15 +199,23 @@ export default function StudioReview({ exam, decision, issuesOfQuestion, targets
               : <p className="st-sub">لا توجد أدوات مراجعة لهذا الامتحان.</p>}
           </section>
         </div>
+        {simple && (
+          <details className="st-analysis">
+            <summary>تحليل الامتحان: العلامات والأنواع والمستويات والصعوبة</summary>
+            <div className="st-cols is-two">{byMarks}{byLevel}</div>
+          </details>
+        )}
       </div>
     </div>
   );
 }
 
-function ReviewList({ items, fixOf }: { items: readonly ReviewItem[]; fixOf: (item: ReviewItem) => { label: string; run: () => void } | null }) {
+/** ES8 — the blockers, then the warnings: two lists with their own headings, so a warning is never read as something that must be fixed. */
+function ReviewList({ items, fixOf, label, note }: { label: string; note: string; items: readonly ReviewItem[]; fixOf: (item: ReviewItem) => { label: string; run: () => void } | null }) {
   const base = "st-rv-" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  return (
-    <ul className="st-issue-list" aria-label="العوائق والتنبيهات">
+  return (<>
+    <h4 className="st-issue-head">{label} ({items.length}) <span>{note}</span></h4>
+    <ul className="st-issue-list" aria-label={label}>
       {items.map((item, n) => {
         const fix = fixOf(item);
         const id = base + "-" + n;
@@ -207,7 +228,7 @@ function ReviewList({ items, fixOf }: { items: readonly ReviewItem[]; fixOf: (it
         );
       })}
     </ul>
-  );
+  </>);
 }
 
 function Bars({ rows, label, teal = false }: { rows: readonly DistributionRow[]; label: string; teal?: boolean }) {

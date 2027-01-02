@@ -17,6 +17,8 @@ import { questionLabelOf } from "../builder/issueIndex";
 import { isTextEditingTarget } from "../examHistoryShortcuts";
 import StudioCommandPalette, { type StudioCommand } from "./StudioCommandPalette";
 import { StudioStepper, StudioSaveStatus } from "./StudioPrimitives";
+import SaveAlerts from "./SaveAlerts";
+import { saveView, type StudioSaveFacts } from "./saveFacts";
 import { SIMPLE_STEPS, STUDIO_STEPS, type StudioStepKey, type InspectorTab } from "./studioSteps";
 import StudioOutline from "./StudioOutline";
 import { questionReadiness, readinessState } from "./studioReview";
@@ -44,6 +46,7 @@ export type StudioWorkspaceProps = {
   actions: BuilderActions;
   saving: boolean;
   saveState?: ExamSaveState;
+  saveFacts?: StudioSaveFacts;
   mediaPending: boolean;
   mediaWait: string;
   pendingMediaIds: ReadonlySet<string>;
@@ -308,10 +311,12 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
       sectionCount={sections.length} blueprint={exam.blueprint} disabled={p.saving} mediaPending={!!(p.activeId && p.pendingMediaIds.has(p.activeId))}
       requestQuestionImage={p.requestQuestionImage} onOpenQuestionSettings={() => p.onOpenSection(null)} />
   );
+  // ES8 — the messages about saving belong to the exam, not to one step: in the sheet on «المحتوى», above the page on every other step.
+  const savedView = p.saving ? null : saveView(p.saveFacts, p.saveState);
+  const saveAlerts = <SaveAlerts view={savedView} facts={p.saveFacts} notice={p.notice} error={p.error} hasWork={sections.some(s => s.questions.length > 0)} busy={p.saving || p.mediaPending} onSaveDraft={p.onSaveDraft} onFinalize={p.onFinalize} />;
   const header = (
     <>
-      {p.error && <div className="st-banner is-error" role="alert">{p.error}</div>}
-      {p.notice && <div className="st-banner is-ok" role="status">{p.notice}</div>}
+      {saveAlerts}
       {view === null && (
         <div className="st-view-offer" role="note" data-view-offer>
           <span><b>جديد: العرض المبسّط.</b> مساحة أوسع للكتابة، والأدوات الأقل استخدامًا تحت «المزيد». يمكنك الرجوع في أي وقت.</span>
@@ -372,7 +377,7 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
         <div className="st-topbar-start">
           {p.onExit && <button type="button" className="st-icon-btn sb-tb-exit" onClick={p.onExit} disabled={p.saving} aria-label="رجوع" title="رجوع"><IconChevronBack size={18} /></button>}
           <div className={"st-title" + (simple ? " is-simple" : "")}>
-            <span className="st-crumb">{simple ? <span className="st-official" data-official-total>المجموع المعتمد: <b>{fmtMarks(marks.official)}</b></span> : <span className="st-crumb-name">استوديو الامتحان</span>}<StudioSaveStatus state={p.saving ? "saving" : p.saveState} /></span>
+            <span className="st-crumb">{simple ? <span className="st-official" data-official-total>المجموع المعتمد: <b>{fmtMarks(marks.official)}</b></span> : <span className="st-crumb-name">استوديو الامتحان</span>}<StudioSaveStatus state={p.saving ? "saving" : p.saveState} view={savedView} /></span>
             <div className="st-title-row">
               <input ref={titleRef} className="st-title-input" value={exam.title ?? ""} placeholder="امتحان بلا عنوان" aria-label="عنوان الامتحان" onChange={e => p.onTitle(e.target.value)} disabled={p.saving} />
               <span className={"st-chip-dark" + (exam.status === "final" ? " is-final" : "")}>{exam.status === "final" ? "معتمد نهائيًا" : "مسودة"}</span>
@@ -408,7 +413,7 @@ export default function StudioWorkspace(p: StudioWorkspaceProps) {
           {outlineBeside && outline}
           {canvas}
           {inspectorBeside && inspector}
-        </> : p.stepViews[step] ?? <div className="st-step-view"><div className="st-step-grid"><p className="st-summary-note"><IconFile size={16} aria-hidden="true" /> لا يوجد محتوى لهذه الخطوة.</p></div></div>}
+        </> : <><div className="st-step-alerts">{saveAlerts}</div>{p.stepViews[step] ?? <div className="st-step-view"><div className="st-step-grid"><p className="st-summary-note"><IconFile size={16} aria-hidden="true" /> لا يوجد محتوى لهذه الخطوة.</p></div></div>}</>}
       </div>
 
       {phone && (
